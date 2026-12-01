@@ -65,15 +65,15 @@
     "answer": 2,
     "chapter": "ch4-deploy",
     "difficulty": "facile",
-    "explain": "Asynchronous inference queues requests and handles long processing times up to an hour, notifying via SNS on completion. Real-time endpoints time out after 60 seconds and batch transform is not request-driven.",
+    "explain": "Asynchronous inference queues each request, allows processing times of up to one hour, can scale to zero instances when the queue is empty, and notifies through Amazon SNS on completion. A real-time endpoint times out after 60 seconds, so the 5-minute inference fails. A nightly batch transform job misses the 1-hour deadline. An asynchronous endpoint with a minimum of one instance keeps billing during the idle gaps.",
     "id": "ch4-q03",
     "options": [
-      "A real-time endpoint with autoscaling that returns every prediction synchronously within seconds",
-      "A batch transform job that runs nightly over all stored images regardless of arrival patterns",
-      "An asynchronous inference endpoint that queues each image and notifies completion via SNS",
-      "A multi-model endpoint that loads every model variant into memory for instant synchronous use"
+      "Deploy a real-time endpoint with auto scaling and invoke it synchronously for every uploaded photo.",
+      "Run a batch transform job every night over all the photos that were uploaded that day.",
+      "Deploy an asynchronous endpoint with a minimum instance count of zero and Amazon SNS notifications.",
+      "Deploy an asynchronous endpoint with a minimum instance count of one and Amazon SNS notifications."
     ],
-    "q": "An app receives large images at irregular times and each inference takes up to 5 minutes. Which option fits best?",
+    "q": "A real estate company uses a computer vision model on Amazon SageMaker AI to inspect large property photos. Photos arrive at irregular times, with idle gaps of several hours. Each inference takes up to 5 minutes, and each result is needed within 1 hour of the upload. The company must not pay for instances while no photos are waiting.\n\nWhich solution will meet these requirements?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -158,15 +158,15 @@
     "answer": 1,
     "chapter": "ch4-deploy",
     "difficulty": "facile",
-    "explain": "SageMaker Pipelines has a dedicated TrainingStep that launches training jobs inside the pipeline. Processing steps run preprocessing scripts, while evaluation and registration serve other stages.",
+    "explain": "A TrainingStep launches a managed SageMaker training job inside the pipeline and exposes the model artifact location as a step property for the steps that follow. A ProcessingStep runs a processing job, not a training job. A TransformStep runs batch inference with a model that already exists, and RegisterModel only catalogs a trained model in the Model Registry.",
     "id": "ch4-q06",
     "options": [
-      "A ProcessingStep that runs a preprocessing script on the training data before model fitting",
-      "A TrainingStep that launches a managed SageMaker training job as part of the pipeline flow",
-      "A QualityCheckStep that computes metrics on a held-out test set after the model is trained",
-      "A RegisterModel step that adds the trained artifact to the Model Registry with its metadata"
+      "Add a second ProcessingStep that runs the XGBoost fitting script in a processing container.",
+      "Add a TrainingStep that takes an estimator and the S3 outputs of the processing step.",
+      "Add a TransformStep that runs a batch transform job over the training and validation splits.",
+      "Add a RegisterModel step that creates a model package from the outputs of the processing step."
     ],
-    "q": "Which SageMaker Pipelines step actually launches a model training job inside the pipeline?",
+    "q": "An ML engineer builds a workflow in Amazon SageMaker Pipelines. A processing step already writes training and validation splits to Amazon S3. The next step must fit an XGBoost model on those splits as a managed SageMaker training job, and later steps must reference the model artifact that the job produces.\n\nWhich step should the ML engineer add next?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -720,15 +720,15 @@
     "answer": 3,
     "chapter": "ch4-deploy",
     "difficulty": "media",
-    "explain": "The ConditionStep branches on evaluation metrics, for example registering only when accuracy passes a threshold. Evaluation computes the numbers but does not branch the workflow.",
+    "explain": "A ConditionStep reads the F1 score from the property file with JsonGet and branches: the true branch runs RegisterModel and the false branch runs a FailStep, which ends the execution as failed. Registering every model as PendingManualApproval needs a human reviewer. Deleting after registration, or registering low scorers as Rejected, still creates a model version for a model below the threshold.",
     "id": "ch4-q24",
     "options": [
-      "Add a second TrainingStep that retrains with higher capacity whenever the accuracy metric drops low",
-      "Add a ProcessingStep that rewrites the evaluation script with stricter assertions on every run",
-      "Add a LambdaStep that deletes low-scoring model artifacts from S3 after each pipeline execution",
-      "Add a ConditionStep that registers the model only when the evaluation metric meets the threshold"
+      "Register every model as PendingManualApproval and have a reviewer approve the versions with a sufficient F1 score.",
+      "Add a LambdaStep after the RegisterModel step that deletes model package versions with a low F1 score.",
+      "Add a ConditionStep that reads F1 with JsonGet, then runs RegisterModel with an Approved or Rejected status.",
+      "Add a ConditionStep that reads F1 with JsonGet, then runs either RegisterModel or a FailStep."
     ],
-    "q": "A pipeline should register the model only if F1 exceeds 0.85. Which step implements that gate?",
+    "q": "A company retrains a churn classifier every week with Amazon SageMaker Pipelines. A processing step writes the F1 score of each new model to a JSON property file. A model version must be created in SageMaker Model Registry only when F1 is greater than 0.85. Otherwise, the pipeline execution must end with a failed status. Nobody reviews the score manually.\n\nWhich solution will meet these requirements?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1223,18 +1223,18 @@
     }
   },
   {
-    "answer": 3,
+    "answer": 1,
     "chapter": "ch4-deploy",
     "difficulty": "difficile",
-    "explain": "A CallbackStep sends a message with a token to an external process and waits for the response, so the pipeline can pause for a human decision. A LambdaStep runs a function and returns, so it cannot wait for sign-off. Approving in the Model Registry with an EventBridge rule is the other valid pattern. Automatic registration or deletion removes the governance gate.",
+    "explain": "A CallbackStep sends a message with a token to an Amazon SQS queue and pauses the execution until an external process returns that token, so the pipeline can wait for a human decision before RegisterModel runs. A LambdaStep runs a function and returns, so it cannot wait days for a sign-off. Manual approval in the Model Registry is a valid gate in general, but here it creates a model version before the sign-off. A ConditionStep only compares values and involves no reviewer.",
     "id": "ch4-q40",
     "options": [
-      "Register every trained model automatically and deploy it straight to the production endpoint stage",
-      "Delete the Model Registry from the flow and copy artifacts to production with S3 replication rules",
-      "Add a TrainingStep that retrains continuously until metrics pass, without any human decision point",
-      "Add a CallbackStep that sends a token to the approver and waits for the response before registration"
+      "Register the model as PendingManualApproval and start the deployment from an Amazon EventBridge rule on approval.",
+      "Add a CallbackStep before RegisterModel and have the ticketing system return the callback token after sign-off.",
+      "Add a LambdaStep before RegisterModel that polls the ticketing system until the officer closes the ticket.",
+      "Add a ConditionStep before RegisterModel that compares the evaluation metrics with the compliance thresholds."
     ],
-    "q": "A pipeline must pause for compliance sign-off between evaluation and registration. How should this be implemented?",
+    "q": "A bank trains credit risk models with Amazon SageMaker Pipelines. After the evaluation step, a compliance officer must review the evaluation report in an external ticketing system, which can take several days. The pipeline execution must wait for the decision, and no model version may be created in SageMaker Model Registry before the sign-off.\n\nWhich solution will meet these requirements?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1891,15 +1891,15 @@
   {
     "id": "ch4-ext16",
     "chapter": "ch4-deploy",
-    "q": "A serverless endpoint for an internal tool shows slow first requests after idle gaps but is otherwise cheap. Traffic spikes are predictable each morning. What helps?",
+    "q": "A company hosts a CPU-based model for an internal reporting tool on a SageMaker Serverless Inference endpoint. Employees open the tool between 08:00 and 09:00 every weekday, and the first requests are slow because of cold starts. For the rest of the day, requests are rare and a slow first response is acceptable.\n\nWhich solution will remove the morning delay MOST cost-effectively?",
     "options": [
-      "Raise MaxPayloadInMB beyond 100 MB to absorb the morning burst in one call",
-      "Move the workload to batch transform with hourly schedules and S3 polling",
-      "Disable autoscaling and pin one GPU instance running through the night",
-      "Set provisioned concurrency for the morning window to keep workers warm"
+      "Add provisioned concurrency and schedule it for the morning window with Application Auto Scaling.",
+      "Convert the endpoint to a real-time endpoint with one instance that stays in service all day.",
+      "Increase both the memory size and the maximum concurrency in the serverless endpoint configuration.",
+      "Add provisioned concurrency at a fixed value that stays in place on every day of the week."
     ],
-    "answer": 3,
-    "explain": "Provisioned concurrency keeps serverless workers initialized during known windows, cutting cold starts while preserving scale-to-zero outside them. Payload tuning or switching to batch does not warm workers.",
+    "answer": 0,
+    "explain": "Provisioned concurrency keeps serverless capacity initialized, and Application Auto Scaling can apply it on a schedule, so the endpoint is warm only during the morning window and bills on demand for the rest of the day. A real-time instance or fixed provisioned concurrency also removes the cold starts, but both bill around the clock. More memory or a higher maximum concurrency does not keep capacity warm after an idle night.",
     "difficulty": "media",
     "tags": [
       "sagemaker",
@@ -2530,16 +2530,16 @@
     ],
     "chapter": "ch4-deploy",
     "difficulty": "media",
-    "explain": "Batch transform is an offline job that reads from and writes to S3 without a persistent endpoint, and it runs in parallel across instances. It is not a request-response API and does not lower latency per record.",
+    "explain": "Batch transform is an offline job that reads from and writes to Amazon S3 without a persistent endpoint, so no instance runs between jobs, and it distributes the input objects across the instances of the job in parallel. A real-time endpoint or provisioned concurrency bills outside the nightly run and works one request at a time. Merging the data into one object removes the parallelism, because a single input file is processed by a single instance.",
     "id": "ch4-b10",
     "options": [
-      "It returns each prediction to the caller in the same HTTP request",
-      "It needs no persistent endpoint, so no instance runs between jobs",
-      "It gives lower latency per record than a real-time endpoint",
-      "It spreads a large S3 dataset across several instances in parallel",
-      "It captures every request automatically for Model Monitor"
+      "Keep a real-time endpoint in service and send each record with InvokeEndpoint every night.",
+      "Run a SageMaker batch transform job every night instead of keeping an endpoint in service.",
+      "Merge the input objects into one large object before the nightly scoring run starts.",
+      "Increase the instance count of the scoring job and keep the input as separate S3 objects.",
+      "Deploy a serverless endpoint with provisioned concurrency and invoke it once for each record."
     ],
-    "q": "Which TWO statements about batch transform compared with a real-time endpoint are correct? (Select TWO.)",
+    "q": "A retailer scores its whole customer base once every night. The input is about 400 GB of JSON Lines data stored as several thousand objects under one Amazon S3 prefix. The company wants to pay for inference compute only while the nightly scoring runs. The scoring currently runs on one instance and takes too long.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
     "source": "AWS docs: SageMaker AI Developer Guide — Batch transform for inference with Amazon SageMaker AI",
     "tags": [
       "batch-transform",
@@ -3783,6 +3783,136 @@
     "lesson": {
       "chapter": "ch4-deploy",
       "slide": 5
+    }
+  },
+  {
+    "id": "ch4-ext-r01",
+    "chapter": "ch4-deploy",
+    "q": "A SaaS company trains a separate XGBoost model for each of its several hundred customers. All models use the same serving container. Each model receives only a few synchronous requests per day, and a short delay on the first request to a model is acceptable. The application must call a single endpoint for all customers. The company wants to minimize hosting cost.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Deploy one multi-model endpoint and name the customer's model artifact in the TargetModel parameter.",
+      "Deploy one real-time endpoint for each customer on the smallest available instance type.",
+      "Deploy one multi-container endpoint that runs a separate container for each customer's model.",
+      "Deploy one endpoint with a production variant for each customer and route requests with TargetVariant."
+    ],
+    "answer": 0,
+    "explain": "A multi-model endpoint hosts many same-framework models behind one endpoint on shared instances, loads each model from Amazon S3 on first use, and selects it with TargetModel. One endpoint per customer breaks the single-endpoint requirement and pays for hundreds of mostly idle instances. A multi-container endpoint supports only a small, fixed number of containers, far fewer than several hundred. Every production variant runs on its own instances, so one variant per customer costs as much as dedicated endpoints.",
+    "difficulty": "media",
+    "tags": [
+      "sagemaker",
+      "multi-model",
+      "cost",
+      "endpoints"
+    ],
+    "source": "Adattata da CertSafari (MLA-C01)",
+    "origin": "esterna",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch4-ext-r02",
+    "chapter": "ch4-deploy",
+    "q": "A labeling team uploads new labeled datasets to an Amazon S3 bucket at unpredictable times. A pipeline in Amazon SageMaker Pipelines already finds the newest dataset by itself, and it must start within minutes of each upload. The ML engineer does not want to run polling jobs or maintain custom code.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+    "options": [
+      "Create an Amazon EventBridge schedule that starts the pipeline every night at midnight.",
+      "Schedule an AWS CodeBuild project every five minutes to list the bucket and start the pipeline.",
+      "Configure an S3 event notification that invokes an AWS Lambda function, which calls StartPipelineExecution.",
+      "Send the bucket's events to Amazon EventBridge and add an Object Created rule that targets the pipeline."
+    ],
+    "answer": 3,
+    "explain": "With EventBridge notifications turned on for the bucket, an EventBridge rule that matches Object Created events can start the SageMaker pipeline directly as its target, with no code and no polling. A nightly schedule misses the requirement to start within minutes of an upload. The CodeBuild project is a polling job. The S3 notification with a Lambda function works, but the function is custom code that the engineer must maintain.",
+    "difficulty": "media",
+    "tags": [
+      "eventbridge",
+      "s3",
+      "pipelines",
+      "retraining"
+    ],
+    "source": "Adattata da CertSafari (MLA-C01)",
+    "origin": "esterna",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch4-ext-r03",
+    "chapter": "ch4-deploy",
+    "q": "A data scientist will host a PyTorch model on a SageMaker real-time endpoint with the prebuilt SageMaker PyTorch inference container. The inference script imports a Python package with a compiled C extension that is not in the prebuilt image. The endpoint runs in a VPC without internet access, so packages cannot be downloaded when the container starts. The team wants to keep the AWS-maintained model server.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "List the package in a requirements.txt file next to the inference script in the model archive.",
+      "Build a new image from a plain Python base image with a custom web server and all dependencies.",
+      "Extend the prebuilt PyTorch image with a Dockerfile that installs the package, and push it to Amazon ECR.",
+      "Put the package in a second container and chain both containers in an inference pipeline."
+    ],
+    "answer": 2,
+    "explain": "Extending the prebuilt image installs the compiled package at image build time, so nothing is downloaded at startup and the AWS-maintained model server stays in place; the new image is pushed to Amazon ECR and referenced by the model. A requirements.txt file is installed when the container starts, which needs a package index that the VPC cannot reach. A container built from scratch replaces the AWS model server. A second container in an inference pipeline is a separate process, so the inference script still cannot import the package.",
+    "difficulty": "media",
+    "tags": [
+      "sagemaker",
+      "containers",
+      "byoc",
+      "ecr",
+      "pytorch"
+    ],
+    "source": "Adattata da CertSafari (MLA-C01)",
+    "origin": "esterna",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 12,
+      "approx": true
+    }
+  },
+  {
+    "id": "ch4-ext-r04",
+    "chapter": "ch4-deploy",
+    "q": "An ML engineer hosts a model on a SageMaker real-time endpoint with one instance. Traffic rises from about 10 requests per second at night to about 100 during business hours, at times that change from day to day. The endpoint must add and remove instances automatically. The ML engineer does not want to maintain CloudWatch alarms or scaling code.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create CloudWatch alarms that invoke a Lambda function, which calls UpdateEndpointWeightsAndCapacities for the variant.",
+      "Register the variant with Application Auto Scaling and add a target tracking policy on SageMakerVariantInvocationsPerInstance.",
+      "Register the variant with Application Auto Scaling and add scheduled actions for 09:00 and 18:00.",
+      "Register the variant with Application Auto Scaling and add a step scaling policy on CPUUtilization alarms."
+    ],
+    "answer": 1,
+    "explain": "A target tracking policy on the predefined SageMakerVariantInvocationsPerInstance metric keeps the load per instance near a target value, and Application Auto Scaling creates and manages the CloudWatch alarms itself. Scheduled actions fire at fixed hours, but the traffic rises at different times each day. A step scaling policy and the Lambda approach both rely on alarms or code that the engineer has to define and maintain.",
+    "difficulty": "facile",
+    "tags": [
+      "sagemaker",
+      "autoscaling",
+      "target-tracking",
+      "real-time"
+    ],
+    "source": "Adattata da CertLand (MLA-C01)",
+    "origin": "esterna",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 13
     }
   }
 ]

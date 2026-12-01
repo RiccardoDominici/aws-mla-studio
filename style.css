@@ -587,6 +587,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   font-size: 1.05rem;
   margin: 0 0 12px;
   line-height: 1.55;
+  white-space: pre-line;   /* scenario, poi la domanda su una riga a parte, come all'esame */
 }
 
 .qopts { display: flex; flex-direction: column; gap: 6px; }
