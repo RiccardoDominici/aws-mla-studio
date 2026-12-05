@@ -13,6 +13,7 @@ set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 stage="$(mktemp -d)"
+site="$stage/site"
 trap 'rm -rf "$stage"' EXIT
 
 # Solo ciò che il sito serve: file statici, content/, audio mp3, functions,
@@ -25,12 +26,22 @@ rsync -a \
   --exclude '__pycache__' \
   --exclude '.DS_Store' \
   --exclude 'tools' \
+  --exclude 'migrations' \
+  --exclude 'functions' \
+  --exclude 'wrangler.toml' \
   --exclude 'docs' \
   --exclude 'audio/*.wav' \
   --exclude '*.md' \
   --exclude 'session-*' \
-  "$repo"/ "$stage"/
+  --exclude 'opencode.json' \
+  "$repo"/ "$site"/
 
-echo "Deploy di $(du -sh "$stage" | cut -f1) di sito da $stage"
+# Functions e config dei binding (database dei voti) stanno accanto al sito, non
+# dentro: così wrangler.toml e il sorgente delle Functions non vengono serviti
+# come file statici. pages_build_output_dir punta alla cartella del sito.
+cp -R "$repo/functions" "$stage/functions"
+sed 's|^pages_build_output_dir = .*|pages_build_output_dir = "./site"|' "$repo/wrangler.toml" > "$stage/wrangler.toml"
+
+echo "Deploy di $(du -sh "$site" | cut -f1) di sito da $site"
 cd "$stage"
-npx wrangler pages deploy . --project-name mla-c01-studio --branch main --commit-dirty=true "$@"
+npx wrangler pages deploy --project-name mla-c01-studio --branch main --commit-dirty=true "$@"

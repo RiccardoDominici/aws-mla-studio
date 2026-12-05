@@ -60,6 +60,15 @@
     { id: 'ai', label: '🤖 Generate dal sito' },
     { id: 'esterna', label: '🌐 Da pratica online' }
   ];
+  var USECASE_FILTERS = [
+    { id: 'scenario', label: '🧩 Use case (scenario)' },
+    { id: 'diretta', label: 'Domanda diretta' }
+  ];
+  var VOTE_FILTERS = [
+    { id: 'top', label: '👍 Più votate' },
+    { id: 'low', label: '👎 Mal votate' },
+    { id: 'mine', label: 'Votate da me' }
+  ];
   var STATUS_FILTERS = [
     { id: 'todo', label: 'Da fare' },
     { id: 'wrong', label: 'Sbagliate' },
@@ -82,7 +91,7 @@
    * lezione, che stanno nell'URL). */
   var view = {
     mode: 'studio',
-    filters: { chapters: [], domains: [], exams: [], types: [], difficulties: [], statuses: [], text: '', origins: [], lesson: '' },
+    filters: { chapters: [], domains: [], exams: [], types: [], usecases: [], difficulties: [], statuses: [], votes: [], text: '', origins: [], lesson: '' },
     shuffled: false,
     limit: PAGE_STEP,
     all: [],
@@ -93,7 +102,7 @@
   };
 
   var nodes = {};   // riferimenti ai contenitori creati una volta sola
-  var app, qbank;
+  var app, qbank, votes;
 
   /* ---------- Helper di presentazione ---------- */
 
@@ -208,11 +217,37 @@
     filterRow(host, 'domains', 'Dominio', 'Filtra per dominio dell’esame', 'Tutti', DOMAIN_FILTERS);
     filterRow(host, 'exams', 'Esame', 'Filtra per esame', 'Entrambi', EXAM_FILTERS);
     filterRow(host, 'types', 'Tipo', 'Filtra per tipo di domanda', 'Tutti', TYPE_FILTERS);
+    filterRow(host, 'usecases', 'Use case', 'Filtra tra domande-scenario e domande dirette', 'Tutte', USECASE_FILTERS);
 
     /* Difficoltà, stato di avanzamento (OR tra stati), origine */
     filterRow(host, 'difficulties', 'Difficoltà', 'Filtra per difficoltà', 'Tutte', DIFF_FILTERS);
-    filterRow(host, 'statuses', 'Stato', 'Filtra per stato', 'Tutte', STATUS_FILTERS);
+    var nExcluded = votes.exclusions.count(view.all);
+    filterRow(host, 'statuses', 'Stato', 'Filtra per stato', 'Tutte',
+      STATUS_FILTERS.concat([{ id: 'excluded', label: '🚫 Escluse (' + nExcluded + ')' }]));
+    filterRow(host, 'votes', 'Voti', 'Filtra per voti degli utenti', 'Tutti', VOTE_FILTERS);
     filterRow(host, 'origins', 'Origine', 'Filtra per origine delle domande', 'Tutte', ORIGIN_FILTERS);
+
+    /* Esclusione di interi capitoli (solo in questo browser) */
+    var exRow = app.el('div', 'qb-row', '');
+    exRow.appendChild(app.el('span', 'qb-label', 'Escludi capitoli'));
+    var exGroup = app.el('div', 'chip-group', '');
+    exGroup.setAttribute('role', 'group');
+    exGroup.setAttribute('aria-label', 'Escludi interi capitoli dal banco');
+    app.CHAPTERS.forEach(function (c) {
+      if (!(view.byChapter[c.id] || []).length) return;
+      var off = votes.exclusions.chapterExcluded(c.id);
+      var b = chip((off ? '🚫 ' : '') + c.n + '. ' + c.short, off, function () {
+        if (off) votes.exclusions.restoreChapter(c.id);
+        else votes.exclusions.excludeChapter(c.id);
+        console.info('[qbank-ui] capitolo ' + c.id + (off ? ' riammesso' : ' escluso'));
+        view.limit = PAGE_STEP;
+        redraw();
+      });
+      b.title = off ? 'Riammetti le domande di questo capitolo' : 'Nascondi tutte le domande di questo capitolo';
+      exGroup.appendChild(b);
+    });
+    exRow.appendChild(exGroup);
+    host.appendChild(exRow);
 
     /* Ricerca testuale + azioni */
     var fRow = app.el('div', 'qb-row', '');
@@ -480,6 +515,96 @@
 
   /* ---------- Card domanda ---------- */
 
+  /* ---------- Voti ed esclusioni ---------- */
+
+  /** Aggiorna il contatore dei voti nell'intestazione della card: 👍 n · 👎 m. */
+  function refreshTotals(card, q) {
+    var t = votes.totalsOf(q.id);
+    var el = card.querySelector('.qvote-total');
+    if (!el) return;
+    el.textContent = '👍 ' + t.up + ' · 👎 ' + t.down;
+    el.title = votes.isOnline()
+      ? 'Voti degli utenti: utile / non utile'
+      : 'Voti non disponibili: offline o server non raggiungibile';
+    el.classList.toggle('offline', !votes.isOnline());
+  }
+
+  /** "Ti è stata utile?" — compare dopo la risposta, quando si può giudicare la domanda. */
+  function voteBar(q, card) {
+    var bar = app.el('div', 'qvote', '');
+    bar.appendChild(app.el('span', 'qvote-ask', 'Questa domanda ti è stata utile?'));
+    var up = app.el('button', 'btn ghost small', '👍 Utile');
+    var down = app.el('button', 'btn ghost small', '👎 Non utile');
+    [up, down].forEach(function (b) { b.type = 'button'; });
+    function paint() {
+      var m = votes.mine(q.id);
+      up.classList.toggle('on', m === 1);
+      down.classList.toggle('on', m === -1);
+      up.setAttribute('aria-pressed', m === 1 ? 'true' : 'false');
+      down.setAttribute('aria-pressed', m === -1 ? 'true' : 'false');
+    }
+    function cast(v) {
+      votes.vote(q.id, v).then(function () {
+        paint();
+        refreshTotals(card, q);
+      });
+      paint();
+      refreshTotals(card, q);
+    }
+    up.addEventListener('click', function () { cast(1); });
+    down.addEventListener('click', function () { cast(-1); });
+    paint();
+    bar.appendChild(up);
+    bar.appendChild(down);
+    return bar;
+  }
+
+  /**
+   * Pulsante "Escludi" nell'intestazione. Esclude la domanda dal banco (solo qui)
+   * e registra un voto negativo. Nella vista "Escluse" diventa "Riammetti".
+   * Dopo il click la card si riduce a una riga con "Annulla", così non si perde
+   * il punto nella lista; alla prossima ridisegnata la domanda sparisce.
+   */
+  function excludeButton(q, num, card, opts) {
+    var already = votes.exclusions.questionExcluded(q.id);
+    var priorVote = votes.mine(q.id);
+    var b = app.el('button', 'qexclude', already ? '↩ Riammetti' : '🚫 Escludi');
+    b.type = 'button';
+    b.title = already ? 'Rimetti la domanda nel banco'
+      : 'Nascondi la domanda dal banco; conta anche come voto negativo';
+    b.addEventListener('click', function () {
+      if (already) {
+        votes.exclusions.restoreQuestion(q.id);
+        console.info('[qbank-ui] domanda riammessa: ' + q.id);
+        redraw();
+        return;
+      }
+      votes.exclusions.excludeQuestion(q.id).then(function () { refreshTotals(card, q); });
+      console.info('[qbank-ui] domanda esclusa: ' + q.id);
+      collapseExcluded(q, num, card, priorVote);
+      renderStats();
+    });
+    return b;
+  }
+
+  /** Sostituisce la card con una riga "esclusa · Annulla". */
+  function collapseExcluded(q, num, card, priorVote) {
+    var note = app.el('div', 'qcard qexcluded', '');
+    note.appendChild(app.el('span', 'qnum', 'D' + num));
+    note.appendChild(document.createTextNode(' esclusa dal banco, con voto negativo. '));
+    var undo = app.el('button', 'btn ghost small', '↩ Annulla');
+    undo.type = 'button';
+    undo.addEventListener('click', function () {
+      votes.exclusions.restoreQuestion(q.id);
+      if (priorVote !== -1) votes.vote(q.id, -1);   // ritira il -1 dato dall'esclusione (stesso valore = toggle)
+      note.replaceWith(card);
+      refreshTotals(card, q);
+      renderStats();
+    });
+    note.appendChild(undo);
+    card.replaceWith(note);
+  }
+
   /**
    * Costruisce la card di una domanda.
    * @param {Object} q domanda normalizzata
@@ -498,6 +623,13 @@
        indizi utili a indovinare (i filtri in toolbar restano visibili). */
     var head = app.el('div', 'qcard-head', '');
     head.appendChild(app.el('span', 'qnum', 'D' + num));
+    if (q.usecase) {
+      var uc = app.el('span', 'qbadge', '🧩 Use case');
+      uc.title = 'Domanda-scenario: situazione concreta con vincoli';
+      head.appendChild(uc);
+    }
+    head.appendChild(app.el('span', 'qvote-total', ''));
+    refreshTotals(card, q);
 
     var starred = qbank.state.get(q.id).starred;
     var star = app.el('button', 'star' + (starred ? ' on' : ''), starred ? '★' : '☆');
@@ -513,6 +645,7 @@
       renderStats();
     });
     head.appendChild(star);
+    if (opts.canExclude) head.appendChild(excludeButton(q, num, card, opts));
     card.appendChild(head);
 
     /* Testo domanda */
@@ -595,6 +728,7 @@
     var lesson = lessonLink(q);
     if (lesson) box.appendChild(lesson);
     built.fbHost.appendChild(box);
+    built.fbHost.appendChild(voteBar(q, built.card));
   }
 
   /**
@@ -645,6 +779,7 @@
     shown.forEach(function (q, idx) {
       var saved = qbank.state.get(q.id);
       var built = questionCard(q, idx + 1, {
+        canExclude: true,
         onAnswer: function (chosen) {
           var ok = qbank.isCorrect(q, chosen);
           qbank.state.record(q.id, chosen, ok);
@@ -997,6 +1132,16 @@
 
   function applyFilters() {
     var res = qbank.filter(view.all, view.filters);
+    var vf = view.filters.votes;
+    if (vf.indexOf('top') !== -1 || vf.indexOf('low') !== -1) {
+      /* "Più votate" ordina per punteggio decrescente; "Mal votate" da solo, crescente. */
+      var dir = vf.indexOf('top') !== -1 ? -1 : 1;
+      res = res.slice().sort(function (a, b) {
+        return dir * (votes.totalsOf(a.id).score - votes.totalsOf(b.id).score);
+      });
+      view.visible = res;
+      return;
+    }
     view.visible = view.shuffled ? qbank.shuffle(res) : res;
   }
 
@@ -1058,6 +1203,7 @@
       syncUrl();   // allinea l'URL: niente ?ch= superfluo, niente ?lesson= non valido
     }
 
+    votes = window.MLA.votes;
     qbank.load().then(function (res) {
       view.all = res.questions;
       view.byChapter = res.byChapter;
@@ -1076,6 +1222,13 @@
         nodes.stats.parentNode.insertBefore(w, nodes.stats);
       }
       redraw();
+      /* I voti arrivano dalla rete: la pagina parte subito, poi si aggiorna. */
+      votes.load().then(function () {
+        if (view.filters.votes.length) { redraw(); return; }
+        Array.prototype.forEach.call(document.querySelectorAll('.qcard[data-qid]'), function (card) {
+          refreshTotals(card, { id: card.dataset.qid });
+        });
+      });
     });
   }
 

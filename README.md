@@ -279,6 +279,19 @@ elemento punti a una slide esistente e che le trappole note restino riconosciute
 node tools/check_traps.mjs
 ```
 
+## Voti e esclusioni (banco domande)
+
+- **Voti**: 👍/👎 dopo aver risposto, un voto per browser e domanda, salvati online in un
+  database **D1** (`mla-votes`, binding `VOTES_DB` in `wrangler.toml`) tramite la Function
+  `functions/api/votes.js`. Lo schema è in `migrations/`; per applicarlo:
+  `npx wrangler d1 migrations apply mla-votes --remote`. Il votante è un UUID anonimo in
+  localStorage.
+- **Esclusioni**: una domanda o un intero capitolo si nascondono (solo in quel browser).
+  Escludere una singola domanda conta anche come voto negativo; escludere un capitolo no.
+- **Use case**: filtro derivato dal testo (scenario con almeno due frasi e 20 parole, non
+  META, che non inizia con Which/What/How…); non è un campo dei JSON.
+- Prova locale con il database: `npx wrangler pages dev . --d1 VOTES_DB=<id>`.
+
 ## Deploy
 
 Deploy su **Cloudflare Pages** (progetto `mla-c01-studio`, solo file necessari, `.wav` esclusi):

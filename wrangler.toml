@@ -1,0 +1,12 @@
+# Config Cloudflare Pages: solo i binding delle Functions (il database dei voti).
+# In sviluppo locale (`npx wrangler pages dev .`) il sito è la cartella corrente;
+# tools/deploy.sh ne fa una copia con pages_build_output_dir = "./site".
+name = "mla-c01-studio"
+compatibility_date = "2026-03-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "VOTES_DB"
+database_name = "mla-votes"
+database_id = "5f8b54d7-e6b6-4c2c-b1be-3434365f49b5"
+migrations_dir = "migrations"

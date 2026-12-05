@@ -149,6 +149,22 @@
     return { chapter: ch, slide: l.slide, approx: l.approx === true };
   }
 
+  /**
+   * "Use case" = domanda-scenario: un attore concreto, una situazione e un vincolo,
+   * poi la domanda ("A retailer hosts 300 models... How can it cut cost?").
+   * Il contrario è la domanda diretta/nozionistica ("Which metric measures X?").
+   * Non c'è un campo nei JSON: si ricava dal testo. Scenario se la domanda non
+   * è META, non inizia con una parola interrogativa/imperativa, ha almeno due
+   * frasi e 20 parole o più.
+   */
+  function isUsecase(text, domain) {
+    if (domain === 'META') return false;
+    var t = String(text).trim();
+    if (/^(which|what|how|when|why|where|who|select|choose|true|according)\b/i.test(t)) return false;
+    var sentences = t.split(/(?<=[.?!])\s+/).filter(Boolean).length;
+    return sentences >= 2 && t.split(/\s+/).length >= 20;
+  }
+
   function normalize(o, chapterId, index) {
     var diff = String(o.difficulty || 'media').toLowerCase();
     var origin = String(o.origin || 'ai').toLowerCase();
@@ -167,6 +183,7 @@
       source: String(o.source || ''),
       origin: origin === 'esterna' ? 'esterna' : 'ai',
       domain: String(o.domain),
+      usecase: isUsecase(o.q, String(o.domain)),
       task: String(o.task),
       exam: EXAMS.filter(function (e) { return o.exam.indexOf(e) !== -1; }),
       todo: Array.isArray(o.todo) ? o.todo.map(String) : [],
@@ -383,6 +400,11 @@
    *          OR tra stati: la domanda passa se ALMENO uno matcha)
    *        text: ricerca libera su domanda, opzioni, tag e spiegazione
    *        origins: sottoinsieme di ['ai','esterna'] (vuoto = tutte)
+   *        usecases: sottoinsieme di ['scenario','diretta'] (vuoto = tutte)
+   *        votes: sottoinsieme di ['top','low','mine'] (vuoto = tutti): più votate
+   *          (punteggio > 0), mal votate (< 0), votate da me
+   *        statuses accetta anche 'excluded': le domande escluse sono nascoste
+   *          salvo che sia selezionato questo stato
    *        lesson: chiave "<chapterId>:<slide>" (vedi lessonKey): solo le domande la cui
    *          slide della lezione è quella, di qualunque capitolo siano (vuota = nessuna
    *          restrizione; chiave non valida = nessuna domanda, con un warning)
@@ -408,6 +430,11 @@
     var domains = toList(f.domains);
     var exams = toList(f.exams);
     var types = toList(f.types);
+    var usecases = toList(f.usecases);
+    var voteModes = toList(f.votes);
+    var votes = window.MLA && window.MLA.votes;
+    var excl = votes ? votes.exclusions.snapshot() : null;
+    var showExcluded = statuses.indexOf('excluded') !== -1;
 
     /* Slide della lezione: una chiave malformata non deve allargare il filtro a tutto
      * il banco, quindi non fa passare nessuna domanda. */
@@ -417,13 +444,24 @@
     if (lessonInvalid) console.warn('[qbank] filtro lesson non valido: ' + lessonRaw);
 
     /* Vero se lo stato persistente della domanda matcha almeno uno stato selezionato. */
-    function statusMatch(e, answered) {
-      for (var i = 0; i < statuses.length; i++) {
-        var s = statuses[i];
+    function statusMatchList(list, e, answered) {
+      for (var i = 0; i < list.length; i++) {
+        var s = list[i];
         if (s === 'todo' && !answered) return true;
         if (s === 'wrong' && answered && !e.ok) return true;
         if (s === 'correct' && answered && e.ok) return true;
         if (s === 'starred' && e.starred) return true;
+      }
+      return false;
+    }
+
+    /* Vero se la domanda passa il filtro "voti" (OR tra le modalità scelte). */
+    function voteMatch(q) {
+      var t = votes.totalsOf(q.id);
+      for (var i = 0; i < voteModes.length; i++) {
+        if (voteModes[i] === 'top' && t.score > 0) return true;
+        if (voteModes[i] === 'low' && t.score < 0) return true;
+        if (voteModes[i] === 'mine' && votes.mine(q.id) !== 0) return true;
       }
       return false;
     }
@@ -443,11 +481,18 @@
       if (types.length && types.indexOf(isMulti(q) ? 'multipla' : 'singola') === -1) return false;
       if (difficulties.length && difficulties.indexOf(q.difficulty) === -1) return false;
       if (origins.length && origins.indexOf(q.origin || 'ai') === -1) return false;
+      if (usecases.length && usecases.indexOf(q.usecase ? 'scenario' : 'diretta') === -1) return false;
+      if (voteModes.length && votes && !voteMatch(q)) return false;
 
-      if (statuses.length) {
+      var isEx = !!excl && votes.exclusions.isExcluded(q, excl);
+      if (isEx && !showExcluded) return false;
+
+      var realStatuses = statuses.filter(function (s) { return s !== 'excluded'; });
+      if (realStatuses.length || showExcluded) {
         var e = entryOf(data, q.id);
         var answered = e.given !== null && e.given !== undefined;
-        if (!statusMatch(e, answered)) return false;
+        var hit = (showExcluded && isEx) || (realStatuses.length && statusMatchList(realStatuses, e, answered));
+        if (!hit) return false;
       }
 
       if (needle) {
@@ -491,7 +536,11 @@
 
   /** Domande candidate a una simulazione d'esame: quell'esame, META escluse. */
   function examPool(questions, examId) {
-    return withoutMeta(questions).filter(function (q) { return q.exam.indexOf(examId) !== -1; });
+    var votes = window.MLA && window.MLA.votes;
+    var excl = votes ? votes.exclusions.snapshot() : null;
+    return withoutMeta(questions).filter(function (q) {
+      return q.exam.indexOf(examId) !== -1 && !(excl && votes.exclusions.isExcluded(q, excl));
+    });
   }
 
   /**
