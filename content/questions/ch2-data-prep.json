@@ -1808,7 +1808,7 @@
       "Export the catalog table to Amazon S3 every night with an AWS Glue job and join the two S3 tables."
     ],
     "answer": 1,
-    "explain": "Athena federated query uses a data source connector that runs on AWS Lambda to read MySQL at query time, so one SQL statement joins the live catalog with the S3 orders and nothing is copied. DMS replication and a nightly Glue export both create a copy of the catalog in S3, and the nightly export is also stale. A JDBC crawler only registers metadata in the Data Catalog: Athena cannot read a JDBC table without a connector.",
+    "explain": "Athena federated query uses a data source connector to read MySQL at query time, so one SQL statement joins the live catalog with the S3 orders and nothing is copied. DMS replication and a nightly Glue export both create a copy of the catalog in S3, and the nightly export is also stale. A JDBC crawler only registers metadata in the Data Catalog: Athena cannot read a JDBC table without a connector.",
     "difficulty": "difficile",
     "tags": [
       "athena",
