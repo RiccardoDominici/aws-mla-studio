@@ -1924,7 +1924,7 @@
   {
     "id": "ch2-ext18",
     "chapter": "ch2-data-prep",
-    "q": "A recommendation service reads click features from the online store of an Amazon SageMaker Feature Store feature group with GetRecord calls. The feature group also has an offline store that training jobs query. Click features that are older than 24 hours must no longer be returned to the service, but the complete history must remain available for training.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+    "q": "A recommendation service reads click features from the online store of an Amazon SageMaker Feature Store feature group with GetRecord calls. The feature group also has an offline store that training jobs query. Click features must expire from the online store 24 hours after their event time, and a delay in the physical removal of expired records is acceptable. The complete history must remain available for training.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
     "options": [
       "Add an S3 Lifecycle rule that expires objects in the offline store prefix after one day.",
       "Schedule an AWS Lambda function every hour that calls DeleteRecord for records older than 24 hours.",
@@ -1932,7 +1932,7 @@
       "Recreate the feature group as online-only with the InMemory storage type for the online store."
     ],
     "answer": 2,
-    "explain": "With a TTL duration on the online store, each record expires at its event time plus 24 hours: it is hard deleted from the online store and no longer served by low-latency online reads, while the history stays in the offline store. A Lifecycle rule on the offline prefix deletes the training history and leaves the online store untouched. An hourly Lambda function with DeleteRecord works but is code to operate. An online-only in-memory group drops the offline history and expires nothing.",
+    "explain": "With a TTL duration on the online store, each record expires at its event time plus 24 hours and is then hard deleted from the online store by a managed background process, typically within a few days, while the history stays in the offline store. A Lifecycle rule on the offline prefix deletes the training history and leaves the online store untouched. An hourly Lambda function with DeleteRecord works but is code to operate. An online-only in-memory group drops the offline history and expires nothing.",
     "difficulty": "difficile",
     "tags": [
       "feature-store",
@@ -3391,15 +3391,15 @@
   {
     "id": "ch2-b37",
     "chapter": "ch2-data-prep",
-    "q": "A logistics company validates daily shipment files with AWS Glue Data Quality before the data is used for training. Today the team sees only which rules failed and an overall score. The team now needs the exact rows that fail the checks written to a quarantine prefix in Amazon S3, while the rows that pass continue to the curated bucket in the same run.\n\nWhich solution will meet these requirements?",
+    "q": "A logistics company validates daily shipment files with AWS Glue Data Quality before the data is used for training. Today the team sees only which rules failed and an overall score. The team now needs a single run that writes the exact rows that fail the checks to a quarantine prefix in Amazon S3 and writes the rows that pass to the curated bucket.\n\nWhich solution will meet these requirements?",
     "options": [
-      "Run a Data Catalog data quality evaluation on the table, and write the results to an S3 location.",
+      "Start a Data Catalog evaluation run on the table that writes row-level results of type FAILED_ONLY.",
       "Create a CloudWatch alarm on the data quality score that invokes a Lambda function to move the file.",
       "Add an Evaluate Data Quality transform to an AWS Glue ETL job, and route its row-level outcomes.",
       "Send the evaluation results to Amazon EventBridge, and start a job that deletes the failed partition."
     ],
     "answer": 2,
-    "explain": "Identifying the records that fail the checks is supported in AWS Glue ETL jobs, where the Evaluate Data Quality transform returns row-level outcomes that the job can split between two targets. A Data Catalog evaluation reports rule results and a score without per-record identification. An alarm or an event reacts to the result of the whole run, so it can move or delete a file or a partition, not single rows.",
+    "explain": "In an AWS Glue ETL job, the Evaluate Data Quality transform returns row-level outcomes that the same job can split between two S3 targets, the quarantine prefix and the curated bucket. A Data Catalog evaluation run can also identify the failed records, but it only records them in an Apache Iceberg results table: it does not deliver the rows that pass to the curated bucket. An alarm or an event reacts to the result of the whole run, so it can move or delete a file or a partition, not single rows.",
     "difficulty": "difficile",
     "tags": [
       "glue-data-quality",
