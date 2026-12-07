@@ -220,15 +220,15 @@
     "answer": 2,
     "chapter": "ch5-monitor-security",
     "difficulty": "difficile",
-    "explain": "Each monitoring execution writes its report, including the constraint violations, to the S3 output location of the schedule, and the job publishes metrics to CloudWatch under the Model Monitor namespace. The data capture prefix holds the raw payloads, and the container logs hold the output of the inference code. Execution statuses say whether a run found violations but not which checks failed, and CloudTrail records only the API calls.",
+    "explain": "Each monitoring execution writes a violations report to its S3 output location, and with CloudWatch metrics enabled the job also publishes per-feature drift metrics in the Model Monitor namespace. The baseline constraints file holds the rules, not the failures of each hourly run, and the statistics file of a run describes the data without saying which rule was broken. The invocation metrics of the endpoint count requests, errors, and latency, so they carry no drift values.",
     "id": "ch5-q08",
     "options": [
-      "To the data capture prefix in Amazon S3, and to the invocation metrics of the endpoint in CloudWatch.",
-      "To the container log group of the endpoint in CloudWatch Logs, and to a metric filter on that log group.",
-      "To the violations report in the S3 output location of the schedule, and to the Model Monitor metrics in CloudWatch.",
-      "To the execution statuses that ListMonitoringExecutions returns, and to the CloudTrail event history of the schedule."
+      "To the constraints file in the output of the baseline job, and to the Model Monitor metrics in CloudWatch.",
+      "To the violations report in the output of each run, and to the endpoint invocation metrics in CloudWatch.",
+      "To the violations report in the output of each run, and to the Model Monitor metrics in CloudWatch.",
+      "To the statistics file in the output of each run, and to the endpoint invocation metrics in CloudWatch."
     ],
-    "q": "A company runs an hourly SageMaker Model Monitor data quality schedule on a pricing endpoint, with CloudWatch metrics enabled on the schedule. For a weekly review, a data steward needs two things: the detailed list of which features failed which constraint check in each run, and a time series of the drift values to place on a dashboard.\n\nWhere should the ML engineer direct the data steward?",
+    "q": "A company runs an hourly SageMaker Model Monitor data quality schedule on a pricing endpoint, with CloudWatch metrics enabled on the schedule. The baseline job ran once, three months ago. For a weekly review, a data steward needs two things: for each hourly run, the list of features that broke a rule together with the rule that each one broke, and a time series of the drift values for a dashboard.\n\nWhere should the ML engineer direct the data steward?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -437,15 +437,15 @@
     "answer": 1,
     "chapter": "ch5-monitor-security",
     "difficulty": "facile",
-    "explain": "A SageMaker endpoint publishes operational metrics to CloudWatch on its own: invocation counts, latency, and instance resource use. Fairness metrics, SHAP attributions, and per-feature statistics come from Model Monitor and Clarify schedules, which need data capture and a baseline and are not configured here.",
+    "explain": "A SageMaker endpoint publishes operational metrics to CloudWatch on its own: invocation counts, errors, model and overhead latency, and instance resource use for each variant. Feature drift, missing-value rates, and accuracy against labels are not endpoint metrics: they come from monitoring jobs that need data capture, a baseline, and for accuracy also ground truth labels, and none of this exists for an endpoint that was created with only a production variant.",
     "id": "ch5-q15",
     "options": [
-      "Disparate impact and other fairness metrics of the predictions for each demographic group, per hour.",
-      "Invocation counts, model latency, and instance CPU utilization for each production variant, per minute.",
-      "The SHAP attribution rank of each input feature across the live requests, per hour.",
-      "The missing-value rate and the mean of each input feature across the live requests, per hour."
+      "Invocation counts, 5XX errors, and the drift of each input feature from the training baseline.",
+      "Invocation counts, model latency, and instance CPU utilization for each production variant.",
+      "Model latency, overhead latency, and the accuracy of the predictions against ground truth labels.",
+      "Invocation counts, instance memory utilization, and the missing-value rate of each input feature."
     ],
-    "q": "An operations team deployed a model to a SageMaker AI real-time endpoint yesterday with default settings. Data capture is disabled, and no SageMaker Model Monitor or SageMaker Clarify jobs have been configured. The team wants to build a first CloudWatch dashboard today by using only the metrics that the endpoint already publishes, without any additional setup.\n\nWhich dashboard can the team build?",
+    "q": "An operations team deployed a model to a SageMaker AI real-time endpoint yesterday. The endpoint configuration contains only one production variant with its model, instance type, and instance count, and nothing else has been set up for this endpoint. The team wants a first CloudWatch dashboard today that uses only metrics that the endpoint already publishes, without changing the endpoint or running any additional job.\n\nWhich dashboard can the team build?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "cloudwatch",
@@ -747,15 +747,15 @@
     "answer": 3,
     "chapter": "ch5-monitor-security",
     "difficulty": "media",
-    "explain": "Data drift means that the live feature distributions diverge from the training data, as with the new region. Concept drift means that the relationship between the features and the target changes, as when the same inputs lead to a different demand. Both degrade accuracy, but only the first one is visible in the input statistics.",
+    "explain": "Data drift means that the live feature distributions diverge from the training data, as with the orders of the new region. Concept drift means that the relationship between the features and the target changes: after the competitor launched, the same inputs lead to a different demand, so the error rises while the input statistics stay on the baseline. The second situation cannot be hidden data drift, because the monitor covers every input and the statistics match the baseline, not only the constraints.",
     "id": "ch5-q25",
     "options": [
-      "The first situation is concept drift, and the second situation is data drift.",
-      "Both situations are data drift, and they differ only in the features that are affected.",
-      "Both situations are concept drift, and they differ only in the event that caused them.",
-      "The first situation is data drift, and the second situation is concept drift."
+      "The first is concept drift; the second is data drift that the baseline constraints are too loose to catch.",
+      "Both are data drift; the second one affects features that the data quality monitor does not track.",
+      "Both are concept drift; the first one has simply not reached the forecast error yet.",
+      "The first is data drift; the second is concept drift in the relation between the inputs and demand."
     ],
-    "q": "A grocery delivery company monitors a demand model in production and records two situations. First, after the service opened in a new region, the order sizes and delivery distances in the requests differ clearly from the training data. Second, after a competitor launched, the requests look the same as before, but the same inputs now lead to lower actual demand than the model learned.\n\nHow should the ML engineer classify the two situations?",
+    "q": "A grocery delivery company runs a demand model on a SageMaker AI endpoint. A data quality monitor covers every model input, and a model quality monitor compares the forecasts with the actual demand, which is known the next day. After the service opened in a new region, the data quality reports show violations on order size and delivery distance. Later, after a competitor launched, the statistics of every input match the baseline closely, but the forecast error rises every week.\n\nHow should the ML engineer classify the two situations?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "drift",
@@ -778,15 +778,15 @@
     "answer": 0,
     "chapter": "ch5-monitor-security",
     "difficulty": "media",
-    "explain": "Data drift is detected by statistically comparing the live feature distributions with the baseline, which a data quality monitor does on a schedule without labels. A model quality monitor needs the default labels, which arrive after 90 days. Latency and error metrics say nothing about feature distributions, and ad hoc queries after defaults rise are neither automatic nor early.",
+    "explain": "Data drift is detected by statistically comparing the live feature distributions with the baseline, which a data quality monitor does on a schedule without labels. A model quality monitor and a bias drift monitor both take ground truth labels as input, and the labels arrive after 90 days; a bias metric also compares groups instead of describing the distribution of each input. Anomaly detection on invocations and latency is automatic and early, but these metrics do not contain feature values.",
     "id": "ch5-q26",
     "options": [
-      "Schedule a data quality monitor that compares the captured feature distributions with baseline statistics.",
+      "Schedule a data quality monitor that compares the captured requests with baseline statistics and constraints.",
       "Schedule a model quality monitor that compares the captured predictions with default labels in Amazon S3.",
-      "Create CloudWatch alarms on the ModelLatency and Invocation4XXErrors metrics of the endpoint.",
-      "Query the captured data with Amazon Athena whenever the business reports a rise in loan defaults."
+      "Schedule a bias drift monitor with income as the facet and the default labels as the ground truth input.",
+      "Enable CloudWatch anomaly detection on the Invocations and ModelLatency metrics of the endpoint."
     ],
-    "q": "A lender scores loan applications with a model on a SageMaker AI endpoint with data capture enabled. Whether a loan defaults is known only after 90 days. The ML engineer wants an automatic early warning, long before the labels exist, when the distributions of features such as income and loan amount move away from the training data.\n\nWhich solution will meet these requirements?",
+    "q": "A lender scores loan applications with a model on a SageMaker AI endpoint with data capture enabled. Whether a loan defaults is known only after 90 days. After a marketing campaign, the ML engineer suspects that the applicant population is changing. The engineer wants an automatic warning within days when incomes, loan amounts, and the other inputs no longer resemble the training data.\n\nWhich solution will meet these requirements?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "drift",
@@ -809,15 +809,15 @@
     "answer": 1,
     "chapter": "ch5-monitor-security",
     "difficulty": "media",
-    "explain": "Falling recall against fresh labels while the input statistics look normal signals that the learned relationship between features and target broke, which is concept drift. A shifted mean, a new mix of countries, and more missing values are all changes in the input distributions, so they indicate data drift or data quality problems.",
+    "explain": "Falling recall against fresh labels while the input statistics look normal signals that the learned relationship between features and target broke, which is concept drift. When recall falls together with violations on the inputs, the drop can be explained by data drift, so the two are not separated. Violations with stable recall are data drift without a change in the relationship, and a shift in the predictions without labels says nothing yet about whether the predictions are wrong.",
     "id": "ch5-q27",
     "options": [
-      "The data quality monitor reports that the mean transaction amount is outside the range in the baseline.",
+      "Recall on fresh labels falls in the same week in which the data quality reports show violations on several features.",
       "Recall on fresh labels falls in the model quality reports, while the data quality reports stay clean.",
-      "The share of captured transactions that come from one new country rises from 2% to 30%.",
-      "The data quality monitor reports a higher missing-value rate for the merchant category feature."
+      "The data quality reports show violations on several features, while recall on fresh labels stays stable.",
+      "The share of transactions that the model flags as fraud falls, before the labels for that period arrive."
     ],
-    "q": "A card issuer monitors a fraud model on a SageMaker AI endpoint with both a data quality monitor and a model quality monitor. Fraud labels arrive within three days. The ML engineer wants to distinguish concept drift, in which fraudsters change tactics so that the same inputs no longer mean the same thing, from data drift in the inputs.\n\nWhich observation indicates concept drift rather than data drift?",
+    "q": "A card issuer monitors a fraud model on a SageMaker AI endpoint with a data quality monitor and a model quality monitor. Fraud labels arrive within three days. The ML engineer wants evidence of concept drift, in which fraudsters change tactics so that the same inputs no longer mean the same thing, and must not confuse it with a change in the inputs themselves.\n\nWhich observation is the strongest evidence of concept drift?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "drift",
@@ -871,12 +871,12 @@
     "answer": 3,
     "chapter": "ch5-monitor-security",
     "difficulty": "media",
-    "explain": "A sensible trigger combines a sustained quality drop or drift with enough fresh labeled data to learn from. Retraining on every single violation wastes budget and risks unstable releases, and retraining without new labels reproduces almost the same model. A fixed weekly schedule retrains even while the model performs well.",
+    "explain": "A sensible trigger combines a sustained quality drop or drift with enough fresh labeled data to learn from. Persistent drift alone still retrains on almost the same labeled data, which reproduces nearly the same model at full cost. A trigger on every label batch or on a fixed schedule aligned with the labels has new data but retrains even while the model performs well.",
     "id": "ch5-q29",
     "options": [
-      "On a fixed weekly schedule, whether or not the monitors reported drift or a drop in quality.",
-      "As soon as a single hourly monitoring run reports a drift violation on any feature.",
-      "As soon as the drift alarm enters ALARM state, even if no new labels arrived since the last training.",
+      "When drift violations persist over several consecutive runs, however few new labels have arrived since the last training.",
+      "Whenever a new batch of churn labels arrives in the training dataset, whatever the monitors report.",
+      "Every three weeks on a fixed schedule that matches the delay of the churn labels.",
       "When drift or a quality drop persists over several runs and enough new labeled data has accumulated."
     ],
     "q": "A subscription company retrains a churn model with SageMaker Pipelines. Each retraining run costs several hundred dollars, and churn labels arrive about three weeks after each prediction. Last quarter, the pipeline started on every hourly drift violation, which produced frequent releases that were trained on almost the same labeled data and were sometimes worse than the previous version. The model should not be retrained while it performs well.\n\nWhen should the retraining pipeline start?",
@@ -1459,15 +1459,15 @@
   {
     "id": "ch5-ext03",
     "chapter": "ch5-monitor-security",
-    "q": "A company runs an Amazon SageMaker AI training job with a custom image from Amazon ECR. The job has network isolation enabled and uses private subnets with no NAT gateway and no internet gateway. The job fails with connection timeouts while the training data is downloaded from Amazon S3. The execution role has the required permissions. Security policy forbids any internet route and requires network isolation to stay enabled.\n\nWhat should the ML engineer add so that the job runs?",
+    "q": "A company runs an Amazon SageMaker AI training job with a custom image from Amazon ECR. The job has network isolation enabled and uses private subnets with no NAT gateway and no internet gateway. The job starts and then fails with connection timeouts while the training data is downloaded from Amazon S3. The execution role and the bucket policy allow the access. Security policy forbids any internet route and requires network isolation to stay enabled.\n\nWhat should the ML engineer add so that the job runs?",
     "options": [
       "A NAT gateway in a public subnet, and a default route to it from the private subnets",
-      "A second network interface for the container, by turning off network isolation in the job definition",
-      "A gateway VPC endpoint for S3, and interface endpoints for ECR, the SageMaker API, and CloudWatch Logs",
-      "An S3 bucket policy and an ECR repository policy that allow the private subnets' CIDR ranges"
+      "Interface VPC endpoints for the Amazon ECR API and for Amazon ECR Docker in the private subnets",
+      "A gateway VPC endpoint for Amazon S3, associated with the route tables of the private subnets",
+      "An S3 access point with the VPC as its network origin, used as the training data location"
     ],
     "answer": 2,
-    "explain": "When network isolation is combined with a VPC, the S3 downloads and uploads are routed through the VPC subnets, so a VPC with no internet route needs a gateway endpoint for S3; interface (PrivateLink) endpoints give the same private path to ECR, the SageMaker API, and CloudWatch Logs. A NAT gateway is an internet route, and turning off network isolation breaks the policy without creating any path to S3. Resource policies do not help, because the failure is a timeout and not an authorization error.",
+    "explain": "When network isolation is combined with a VPC, the S3 downloads and uploads are routed through the VPC subnets, so a VPC with no internet route needs a gateway endpoint for S3 in the route tables of those subnets. A NAT gateway is an internet route, which the policy forbids. ECR endpoints do not help: the job already starts, and the timeout is on the path to S3. An access point restricted to the VPC limits who can reach the data but creates no network path, and the failure is a timeout, not an authorization error.",
     "difficulty": "facile",
     "tags": [
       "vpc",
@@ -1769,15 +1769,15 @@
   {
     "id": "ch5-ext13",
     "chapter": "ch5-monitor-security",
-    "q": "A bank runs an Amazon SageMaker Model Monitor bias drift schedule on a loan approval endpoint, with applicant gender as the facet. Over four weeks, the Difference in Positive Proportions in Predicted Labels (DPPL) has risen from 0.04 to 0.19 and now violates the baseline constraint. Ground truth labels for these loans will not be available for months. A risk officer asks what the trend shows and what to do.\n\nHow should the ML engineer respond?",
+    "q": "A bank runs an Amazon SageMaker Model Monitor bias drift schedule on a loan approval endpoint, with applicant gender as the facet. Over four weeks, the Difference in Positive Proportions in Predicted Labels (DPPL) has risen from 0.04 to 0.19 and now violates the baseline constraint. The other metrics in the reports, including the accuracy difference between the groups, stay within their constraints. A risk officer asks what the trend shows and what to do.\n\nHow should the ML engineer respond?",
     "options": [
       "The gap between the groups' approval rates in live predictions is growing; review the model and its recent inputs.",
       "The gap between the groups' positive label rates in the training dataset is growing; rebalance the training data.",
-      "The model's accuracy for one of the groups is falling; wait for the ground truth labels before acting.",
+      "The gap between the groups' prediction accuracy is growing; compare the error rates of the two groups.",
       "The distributions of the input features are drifting from the baseline; rerun the data quality baseline job."
     ],
     "answer": 0,
-    "explain": "DPPL compares the proportions of positive predictions that the facet groups receive on live traffic, so a rising value means that approvals are becoming more unequal and the model needs a review. The gap in training labels is DPL, a pre-training metric. DPPL does not measure accuracy and needs no ground truth. Feature distribution drift is reported by data quality monitoring, not by a bias metric.",
+    "explain": "DPPL compares the proportions of positive predictions that the facet groups receive on live traffic, so a rising value means that approvals are becoming more unequal and the model needs a review. The gap in training labels is DPL, a pre-training metric. DPPL is computed from the predicted labels only, so it says nothing about accuracy, and the accuracy difference in the same reports has not moved. Feature distribution drift is reported by data quality monitoring, not by a bias metric.",
     "difficulty": "media",
     "tags": [
       "clarify",
@@ -1831,15 +1831,15 @@
   {
     "id": "ch5-ext15",
     "chapter": "ch5-monitor-security",
-    "q": "A data science team in account A stores a model artifact in Amazon S3, encrypted with a customer managed AWS KMS key that account A owns. A production team in account B must host the model on a SageMaker AI endpoint. The bucket policy already lets the execution role in account B read the object, and that role's IAM policy already allows kms:Decrypt on the key ARN. Model creation still fails with a KMS access error. The artifact must stay in account A, encrypted with the same key.\n\nWhat should account A configure?",
+    "q": "A data science team in account A stores a model artifact in Amazon S3, encrypted with a customer managed AWS KMS key that account A owns. Until now, only principals in account A have used the key. A production team in account B must host the model on a SageMaker AI endpoint. The bucket policy lets the execution role in account B read the object, and that role's IAM policy allows kms:Decrypt on the key ARN. Model creation still fails with a KMS access denied error.\n\nWhich change will resolve the error?",
     "options": [
-      "Extend the bucket policy to grant the account B role s3:GetObject and s3:ListBucket on the artifact prefix.",
-      "Re-encrypt the artifact with the AWS managed key for Amazon S3 and remove the customer managed key.",
-      "Update the key policy to permit the account B execution role and create a grant that allows decryption.",
-      "Copy the artifact to a bucket in account B and encrypt the copy with a key owned by account B."
+      "Enable an S3 Bucket Key on the bucket in account A and upload the model artifact again.",
+      "Call CreateGrant from an administrator role in account B to give the execution role the Decrypt operation.",
+      "Add a key policy statement in account A that lets the account B execution role decrypt with the key.",
+      "Create an S3 access point in account A that delegates access to the account B execution role."
     ],
     "answer": 2,
-    "explain": "Cross-account use of a KMS key needs both sides: the IAM policy in account B is already there, so the missing piece is the key policy in account A that permits the external role, plus a grant that authorizes Decrypt for the deployment role. More S3 permissions do not help because the failure is on the key, not on the object. Switching to another key or copying the artifact breaks the requirement to keep it in account A under the same key.",
+    "explain": "Cross-account use of a KMS key needs both sides: the IAM policy in account B is already there, so the missing piece is a statement in the key policy in account A that permits the external role. Account B cannot authorize itself, because creating a grant on the key also requires permission from the key policy. An S3 Bucket Key reduces the calls to KMS but the reader still needs to decrypt with the key, and an access point changes only the S3 permissions, while the failure is on the key.",
     "difficulty": "media",
     "tags": [
       "kms",
@@ -2268,15 +2268,15 @@
     "answer": 0,
     "chapter": "ch5-monitor-security",
     "difficulty": "difficile",
-    "explain": "AWS documents the open-source SageMaker AI monitoring solutions, together with CloudWatch and QuickSight dashboards, as the replacement for accounts that cannot start with Model Monitor, while existing customers keep the service. The availability change is not a quota and does not depend on whether the console or the SDK is used. CloudTrail events do not carry inference payloads, so they cannot show drift.",
+    "explain": "AWS documents the open-source SageMaker AI monitoring solutions, together with CloudWatch and QuickSight dashboards, as the replacement for customers that cannot start with Model Monitor, while existing customers keep the service. An older account does not help, because the company has never used Model Monitor anywhere. Anomaly detection on invocation metrics sees traffic and latency, not feature values or labels, and data quality rules on the captured requests do not measure model quality against the labels.",
     "id": "ch5-b04",
     "options": [
-      "Build monitoring with the open-source SageMaker AI monitoring solutions, Amazon CloudWatch, and Amazon QuickSight.",
-      "Analyze the InvokeEndpoint events that AWS CloudTrail records with Amazon Athena to detect drift in the inputs.",
-      "Request a service quota increase for monitoring schedules in the new account through Service Quotas.",
-      "Create the monitoring schedules with the SageMaker Python SDK instead of the SageMaker AI console."
+      "Build the monitoring with the open-source SageMaker AI monitoring solutions, Amazon CloudWatch, and Amazon QuickSight.",
+      "Create the monitoring schedules in one of the company's older accounts and point them at the new endpoint.",
+      "Enable CloudWatch anomaly detection on the endpoint's invocation metrics and build CloudWatch dashboards.",
+      "Run AWS Glue Data Quality rules on the captured requests and publish the results to Amazon QuickSight."
     ],
-    "q": "A company that has never used SageMaker Model Monitor in any of its accounts opens a new AWS account for a business unit. The unit must start drift and model quality monitoring for a production SageMaker AI endpoint next week, with dashboards for its governance board. The architect notes that the AWS documentation says Model Monitor is no longer open to new customers, while existing customers can continue to use it.\n\nWhich recommendation fits this situation?",
+    "q": "A company that has never used SageMaker Model Monitor in any of its accounts opens a new AWS account for a business unit. The unit must start data drift and model quality monitoring for a production SageMaker AI endpoint next week, with dashboards for its governance board. Ground truth labels arrive daily in Amazon S3. While planning the monitoring schedules, the architect reads in the documentation that Model Monitor is no longer open to new customers.\n\nWhich approach does AWS recommend in this situation?",
     "source": "AWS availability change for Model Monitor",
     "tags": [
       "model-monitor",
@@ -2333,15 +2333,15 @@
     "answer": 1,
     "chapter": "ch5-monitor-security",
     "difficulty": "facile",
-    "explain": "Sampling captures a fraction of the traffic that is still representative, which lowers both the storage and the analysis cost. Keeping only failed responses loses the normal traffic, so input drift is missed. Without capture there are no inputs to analyze, and capturing everything with an expiration rule trims storage but still pays to write and process every request.",
+    "explain": "Sampling captures a fraction of the traffic that is spread over the whole day and is still representative, which lowers both the storage and the analysis cost. Capturing only the inputs or expiring the files later trims storage, but every one of the 40 million requests is still written and processed. Capturing during a single night hour is cheap but misses the daytime mix of advertisers.",
     "id": "ch5-b06",
     "options": [
-      "Capture every request and use a Lambda function to keep only the records of failed responses.",
+      "Capture every request, but record only the input payloads and leave out the model outputs.",
       "Set the data capture sampling percentage so that only a small share of requests is captured.",
-      "Disable data capture and track the endpoint's Invocations and ModelLatency metrics in CloudWatch.",
+      "Capture every request, but keep data capture enabled only during one off-peak hour each night.",
       "Capture every request and add an S3 lifecycle rule that expires the captured files after 30 days."
     ],
-    "q": "An ad-tech company serves about 40 million requests per day from a SageMaker AI real-time endpoint. A daily data quality job analyzes the captured requests for input drift. The team wants the lowest storage and processing cost for capture and analysis, and the analyzed data must still represent the normal mix of traffic, including successful requests.\n\nWhich data capture setup will meet these requirements?",
+    "q": "An ad-tech company serves about 40 million requests per day from a SageMaker AI real-time endpoint. A daily data quality job analyzes the captured requests for input drift. The team wants the lowest storage and processing cost for capture and analysis. The analyzed data must still represent the traffic of the whole day, because the mix of advertisers changes between day and night.\n\nWhich data capture setup will meet these requirements?",
     "source": "AWS docs: Amazon SageMaker AI Developer Guide — Data capture",
     "tags": [
       "data-capture",
@@ -2364,15 +2364,15 @@
     "answer": 2,
     "chapter": "ch5-monitor-security",
     "difficulty": "facile",
-    "explain": "Pipelines emit execution status change events to EventBridge, so a rule filtered on the Failed status can notify SNS within minutes with no polling. A rule on training job events never matches, because the failing step is a processing job. An hourly poll is too slow, and a step placed after the evaluation step does not run when that step fails.",
+    "explain": "Pipelines emit execution status change events to EventBridge, so a rule filtered on the Failed status notifies SNS within minutes for a failure in any step, with no polling and no change to the pipeline. A rule on training job events misses the failures of the processing steps, and an hourly poll is too slow. An extra step changes the frozen definition, covers only the failures around the evaluation step, and by default does not run at all when the step before it fails.",
     "id": "ch5-b07",
     "options": [
       "An EventBridge rule that matches SageMaker training job state change events with status Failed, with the SNS topic as its target.",
       "A Lambda function on an hourly schedule that lists the pipeline executions and publishes failures to SNS.",
       "An EventBridge rule that matches pipeline execution status change events with status Failed, with the SNS topic as its target.",
-      "A LambdaStep placed after the evaluation step that publishes the outcome of the execution to the SNS topic."
+      "A LambdaStep added after the evaluation step that publishes the outcome of the execution to the SNS topic."
     ],
-    "q": "A team runs a nightly retraining pipeline in Amazon SageMaker Pipelines. The evaluation step, a processing step, sometimes fails, and the team treats any failed execution as an anomaly that the on-call engineer must hear about within minutes. Nobody watches the console at night, and an Amazon SNS topic that pages the engineer already exists.\n\nWhich solution will meet these requirements?",
+    "q": "A team runs a nightly retraining pipeline in Amazon SageMaker Pipelines with processing, training, and model registration steps. On different nights, different steps have failed, most often the evaluation step, which is a processing step. The team treats any failed execution as an anomaly that the on-call engineer must hear about within minutes. An Amazon SNS topic that pages the engineer already exists, and the pipeline definition is frozen for an audit.\n\nWhich solution will meet these requirements?",
     "source": "AWS docs: Amazon SageMaker AI Developer Guide — Events that Amazon SageMaker AI sends to Amazon EventBridge",
     "tags": [
       "eventbridge",
@@ -2598,15 +2598,15 @@
     "answer": 3,
     "chapter": "ch5-monitor-security",
     "difficulty": "media",
-    "explain": "Matching the job frequency and the sampling to the daily review cuts the processing cost, and CloudWatch alarms keep watch cheaply between runs. Stopping the schedules ends the bias monitoring that must continue, and disabling capture leaves the jobs with nothing to analyze. Larger instances for the same hourly runs do not address the number of runs or the data volume.",
+    "explain": "Matching the job frequency and the sampling to the daily review cuts the processing cost, and the CloudWatch alarms keep watch cheaply between runs. Stopping the schedules ends the bias monitoring that must continue. Hourly runs on sampled data still pay for 24 runs a day when one is read, and daily runs on the full capture still process every request of a busy endpoint.",
     "id": "ch5-b14",
     "options": [
-      "Stop the bias and explainability schedules and rely on CloudWatch alarms for errors and latency.",
-      "Keep the hourly schedules and move the monitoring jobs to a larger instance type to finish sooner.",
-      "Keep the hourly schedules and disable data capture on the endpoint to reduce the data processed.",
-      "Run the schedules daily on a lower capture sampling percentage and keep CloudWatch alarms between runs."
+      "Stop the bias and explainability schedules and rely on the CloudWatch alarms for errors and latency.",
+      "Keep the hourly schedules and lower the capture sampling percentage to reduce the data in each run.",
+      "Run the schedules daily on the full 100 percent data capture and keep the CloudWatch alarms.",
+      "Run the schedules daily on a lower capture sampling percentage and keep the CloudWatch alarms."
     ],
-    "q": "A bank runs SageMaker Model Monitor bias drift and feature attribution drift schedules every hour on a busy endpoint with 100 percent data capture. Processing cost has quadrupled. A governance board reads the results once a day, and bias monitoring must continue. Operational problems such as errors and latency must still be detected within minutes.\n\nWhat is the MOST cost-effective change that meets these requirements?",
+    "q": "A bank runs SageMaker Model Monitor bias drift and feature attribution drift schedules every hour on a busy endpoint with 100 percent data capture. Processing cost has quadrupled. A governance board reads the results once a day, and bias monitoring must continue. CloudWatch alarms on errors and latency already exist, because operational problems must be detected within minutes.\n\nWhat is the MOST cost-effective change that meets these requirements?",
     "source": "AWS docs: Amazon SageMaker AI Developer Guide — Data capture",
     "tags": [
       "cost",
@@ -2629,15 +2629,15 @@
     "answer": 0,
     "chapter": "ch5-monitor-security",
     "difficulty": "media",
-    "explain": "AgentCore Observability records sessions, traces, spans, and metrics such as token usage and error rates in OpenTelemetry-compatible format and stores them in CloudWatch, which shows each step of an agent run and where it failed. Invocation logs cover the model calls, not the tool steps and their timing. CloudTrail events and CPU or memory alarms do not show the steps inside a session.",
+    "explain": "AgentCore Observability records sessions, traces, spans, and metrics such as token usage and error rates in OpenTelemetry-compatible format and stores them in CloudWatch, which shows each step of an agent run in order, with its timing and where it failed. Invocation logs cover the model calls, not the tool steps. Per-tool metrics and alarms on the agent's error rate and latency are aggregates: they show that failures happen, not the sequence of steps inside one conversation.",
     "id": "ch5-b15",
     "options": [
       "Enable AgentCore Observability and inspect the traces and spans of each session in CloudWatch.",
-      "Enable Bedrock model invocation logging and read the prompts and responses of every model call in a session.",
-      "Record the agent's API calls with AWS CloudTrail and query the events for errors in Athena.",
-      "Create CloudWatch alarms on the CPU and memory of the compute that runs the agent code."
+      "Enable Amazon Bedrock model invocation logging and read the prompts and responses of each model call.",
+      "Publish a custom CloudWatch metric from each tool with its duration and error count, and graph it per tool.",
+      "Create CloudWatch alarms on the error rate and latency metrics that AgentCore reports for the agent."
     ],
-    "q": "A travel company runs a multi-step booking agent on Amazon Bedrock AgentCore. Some sessions stop mid-answer with a truncated stream when a downstream tool times out. To find the cause, the team needs the timing of every step in a session and the exact span where the tool failure occurred.\n\nWhich observability setup will meet these requirements?",
+    "q": "A travel company runs a multi-step booking agent on Amazon Bedrock AgentCore. Some conversations stop mid-answer with a truncated stream, and the team suspects tool failures when a downstream booking API times out. For any single affected conversation, the team needs the ordered sequence of model calls and tool calls, how long each one took, and which one failed.\n\nWhich observability setup will meet these requirements?",
     "source": "AWS docs: Amazon Bedrock AgentCore — Observe your agent applications on Amazon Bedrock AgentCore Observability",
     "tags": [
       "agentcore",
@@ -2665,16 +2665,16 @@
     ],
     "chapter": "ch5-monitor-security",
     "difficulty": "difficile",
-    "explain": "AgentCore Observability reports token usage and error rates and stores them as metrics in CloudWatch next to the traces: token usage measures the model consumption of each run, and the error rate measures how often runs fail. Session duration describes speed, not consumption or failures. Guardrail interventions and configuration change events describe content filtering and administration, not failed agent runs.",
+    "explain": "AgentCore Observability reports token usage and error rates and stores them as metrics in CloudWatch next to the traces: token usage follows the model consumption that drives the bill, and the error rate measures how often runs fail. The session count stayed flat while the bill doubled, so it would not have shown the growth. Latency describes speed, and guardrail interventions describe content filtering, not runs that fail on a tool.",
     "id": "ch5-b16",
     "options": [
-      "Token usage per session, reported by AgentCore Observability for each agent run.",
-      "Average session duration, taken from the start and end times of each agent trace.",
-      "Error rates for agent runs, reported by AgentCore Observability as CloudWatch metrics.",
-      "Guardrail intervention counts for the model calls that the agent makes in a session.",
-      "The count of CloudTrail management events for changes to the agent's configuration."
+      "Token usage of the agent runs, reported by AgentCore Observability.",
+      "Latency of the agent runs, taken from the duration of each trace.",
+      "Error rates of the agent runs, reported by AgentCore Observability.",
+      "Session count per day, reported by AgentCore Observability.",
+      "Guardrail intervention counts for the model calls that the agent makes."
     ],
-    "q": "A support agent runs on Amazon Bedrock AgentCore. After the last release, the monthly model bill doubled and more sessions end with tool failures. Besides answer accuracy, the operations team wants two AgentCore Observability signals on its CloudWatch dashboard: one that tracks how much model consumption each agent run creates and one that tracks how often agent runs fail.\n\nWhich signals should the team add? (Select TWO.)",
+    "q": "A support agent runs on Amazon Bedrock AgentCore. After the last release, the number of sessions per day stayed flat, but the monthly model bill doubled and more sessions end without an answer because of tool failures. The operations team wants two AgentCore Observability signals on its CloudWatch dashboard: one that would have shown the cost growth early, and one that shows how often agent runs do not complete successfully.\n\nWhich signals should the team add? (Select TWO.)",
     "source": "AWS docs: Amazon Bedrock AgentCore — Observe your agent applications on Amazon Bedrock AgentCore Observability",
     "tags": [
       "agents",
@@ -2835,15 +2835,15 @@
     "answer": 0,
     "chapter": "ch5-monitor-security",
     "difficulty": "facile",
-    "explain": "Invocation5XXErrors counts the requests that fail with a server-side error returned to callers, which is the failure introduced by the new container. Invocation4XXErrors counts client errors such as malformed requests, which the alarm must ignore. ModelLatency measures speed, and Invocations counts every request, including the successful ones.",
+    "explain": "Invocation5XXErrors records 1 for each request that the model answers with a 5xx code, so its Sum over 5 minutes is the number of failed requests, which is the failure introduced by the new container. Invocation4XXErrors counts the malformed requests that the alarm must ignore, and InvocationModelErrors counts every response that is not 2XX, including the 4xx ones. The Average of Invocation5XXErrors is the share of failed requests, which depends on the traffic volume and cannot express a fixed count.",
     "id": "ch5-b21",
     "options": [
       "Invocation5XXErrors in the AWS/SageMaker namespace, with the Sum statistic",
-      "Invocation4XXErrors in the AWS/SageMaker namespace, with the Sum statistic",
-      "ModelLatency in the AWS/SageMaker namespace, with the Maximum statistic",
-      "Invocations in the AWS/SageMaker namespace, with the SampleCount statistic"
+      "Invocation4XXErrors in the AWS/SageMaker namespace, with the Average statistic",
+      "InvocationModelErrors in the AWS/SageMaker namespace, with the Sum statistic",
+      "Invocation5XXErrors in the AWS/SageMaker namespace, with the Average statistic"
     ],
-    "q": "A logistics company serves a delivery-time model on an Amazon SageMaker AI real-time endpoint that a mobile app calls. After a new container version was deployed, some app requests fail even though the request payloads are valid and have not changed. The ML engineer needs an Amazon CloudWatch alarm that fires when the endpoint returns server-side errors to callers. The alarm must not fire for malformed client requests or for slow but successful responses.\n\nWhich metric should the alarm use?",
+    "q": "A logistics company serves a delivery-time model on an Amazon SageMaker AI real-time endpoint that a mobile app calls. After a new container version was deployed, the inference code raises exceptions on some valid payloads, and the container answers those requests with HTTP 500. To protect the availability of the app, the ML engineer needs an Amazon CloudWatch alarm that fires when more than 20 requests fail in this way within 5 minutes, whatever the traffic volume. Requests that the container rejects as malformed with HTTP 400 must not count.\n\nWhich metric and statistic should the alarm use?",
     "source": "AWS docs: Amazon SageMaker AI Developer Guide — Amazon SageMaker AI metrics in Amazon CloudWatch",
     "tags": [
       "cloudwatch",
@@ -3521,13 +3521,13 @@
     "explain": "AWS Config rules are evaluated on configuration changes, on a periodic schedule, or both, and AWS Config flags both the resource and the rule as NON_COMPLIANT. Detective rules check resources that are already deployed and do not block their creation, and nothing is stopped or fixed unless a remediation action is configured. Rules are Regional, so a rule evaluates only the resources recorded in its own Region.",
     "id": "ch5-b41",
     "options": [
-      "A rule can be triggered by configuration changes to the resources in its scope, or it can run periodically.",
-      "When a notebook instance does not comply, both the instance and the rule are flagged as NON_COMPLIANT.",
-      "A NON_COMPLIANT result stops the notebook instance, even when no remediation action is configured.",
-      "A rule in detective mode blocks the creation of a notebook instance that would not comply.",
-      "A rule that is deployed in one Region also evaluates the notebook instances in the other Regions."
+      "The rule can be triggered by configuration changes to notebook instances and can also run every 24 hours.",
+      "A notebook instance that fails the check is flagged as NON_COMPLIANT, and so is the rule.",
+      "A notebook instance that fails the check is stopped until direct internet access is disabled.",
+      "A request to create a notebook instance with direct internet access is rejected by the rule.",
+      "The notebook instances in us-east-1 are evaluated by the rule that is deployed in eu-west-1."
     ],
-    "q": "A platform team will deploy an AWS Config rule that checks whether Amazon SageMaker AI notebook instances have direct internet access disabled. AWS Config already records the resource type in the Region. The team wants an evaluation soon after a notebook instance is created or modified and a regular re-evaluation every 24 hours. Before the rollout, the engineers disagree about how AWS Config rules behave.\n\nWhich statements about the behavior of AWS Config rules are correct? (Select TWO.)",
+    "q": "A platform team will deploy a custom AWS Config rule in detective evaluation mode that checks whether Amazon SageMaker AI notebook instances have direct internet access disabled. AWS Config records the resource type in the eu-west-1 Region, where the rule will be deployed; the company also runs notebook instances in us-east-1. The team wants an evaluation soon after a notebook instance is created or modified and a re-evaluation every 24 hours. No remediation action is configured.\n\nWhich outcomes should the team expect after the rollout? (Select TWO.)",
     "source": "AWS docs: AWS Config Developer Guide — Components of an AWS Config Rule",
     "tags": [
       "config",
