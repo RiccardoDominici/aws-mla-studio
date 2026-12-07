@@ -282,15 +282,15 @@
     "answer": 1,
     "chapter": "ch4-deploy",
     "difficulty": "facile",
-    "explain": "Bring Your Own Container lets a team package a custom framework and its system dependencies that the built-in images lack, and the image then runs on a normal SageMaker endpoint. A requirements.txt file in a prebuilt container only adds pip packages, and this framework is not installable with pip. Conversion to ONNX is ruled out because the framework cannot export models. EC2 instances behind a load balancer are not a SageMaker endpoint.",
+    "explain": "Bring Your Own Container packages the Julia runtime and the system libraries that the prebuilt images lack into an image that Amazon ECR can scan, and the resulting SageMaker model can run as a shadow variant. A requirements.txt file adds only pip packages, and it installs them when the container starts, as does code in model_fn, so that software is never scanned in the registry. The same image served from Amazon ECS is not a SageMaker model, so it cannot be a shadow variant on the endpoint.",
     "id": "ch4-q10",
     "options": [
-      "Use a prebuilt PyTorch inference container and list the framework in a requirements.txt file.",
-      "Build a custom inference image with the framework, push it to Amazon ECR, and deploy it.",
-      "Convert the model to ONNX format and deploy it on a prebuilt NVIDIA Triton container.",
-      "Install the framework on Amazon EC2 instances that serve the model behind an Application Load Balancer."
+      "Use a prebuilt PyTorch inference container, and list the framework's dependencies in a requirements.txt file.",
+      "Build a custom inference image with the runtime and libraries, push it to Amazon ECR, and create a SageMaker model.",
+      "Use a prebuilt PyTorch inference container, and install the runtime and libraries in model_fn when the model loads.",
+      "Build a custom image with the runtime and libraries, push it to Amazon ECR, and serve it from Amazon ECS."
     ],
-    "q": "A research team built a forecasting model with a niche probabilistic programming framework that is written in Julia and depends on native system libraries. No prebuilt SageMaker image includes the framework, the framework cannot be installed with pip, and it cannot export models to another format. The model must serve real-time predictions from a SageMaker endpoint with auto scaling.\n\nWhich solution will meet these requirements?",
+    "q": "A research team built a forecasting model with a niche probabilistic programming framework that is written in Julia and depends on native libraries installed with the operating system's package manager. No prebuilt SageMaker image includes them. Security policy requires all software that runs in production to be scanned in the image registry before deployment. The team will first validate the model as a shadow variant on the existing production SageMaker endpoint.\n\nWhich solution will meet these requirements?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -344,15 +344,15 @@
     "answer": 3,
     "chapter": "ch4-deploy",
     "difficulty": "facile",
-    "explain": "Data capture is an endpoint configuration setting that logs request and response payloads to Amazon S3 for later monitoring, bias, and drift analysis, with no change to the container or the client. Printing payloads to CloudWatch Logs requires a container change, and sending them to Firehose requires a client change. Lineage tracking records which data and jobs produced a model, not the live production inputs.",
+    "explain": "Data capture is an endpoint configuration setting that logs request and response payloads to Amazon S3 for later monitoring, bias, and drift analysis, with no change to the container or the client. An asynchronous endpoint keeps payloads in Amazon S3, but the client must upload each request and call InvokeEndpointAsync. A monitoring schedule analyzes captured data and records nothing by itself. Logging the payloads from the container requires a container change.",
     "id": "ch4-q12",
     "options": [
-      "Modify the inference container to print every request and response to Amazon CloudWatch Logs.",
-      "Have the client application send every request and response to Amazon Data Firehose.",
-      "Enable SageMaker lineage tracking to link each model version to its training dataset.",
-      "Enable data capture in the endpoint configuration with an Amazon S3 destination."
+      "Convert the endpoint to an asynchronous endpoint that reads each request from Amazon S3 and writes each response there.",
+      "Create a SageMaker Model Monitor data quality schedule on the endpoint with a baseline from the training data.",
+      "Have the container log each request and response, and deliver the logs to Amazon S3 with Amazon Data Firehose.",
+      "Update the endpoint with a new endpoint configuration that enables data capture to Amazon S3."
     ],
-    "q": "An insurer serves a claims model from a SageMaker real-time endpoint. In a few months, the data science team wants to compare the production requests and predictions with the training data to check for drift and bias. The team cannot change the client application or the inference container, and the records must be stored in Amazon S3.\n\nWhich solution will meet these requirements?",
+    "q": "An insurer serves a claims model from a SageMaker real-time endpoint. In a few months, the data science team wants to compare the production requests and predictions with the training data to check for drift and bias, so the payloads must be stored in Amazon S3 from now on. A partner owns the client application, which calls InvokeEndpoint, and the inference container is a vendor image. The team can change neither of them.\n\nWhich solution will meet these requirements?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -437,15 +437,15 @@
     "answer": 2,
     "chapter": "ch4-deploy",
     "difficulty": "facile",
-    "explain": "MWAA runs managed Apache Airflow, so existing DAGs, operators, and plugins move over directly while AWS operates the scheduler, workers, and metadata database. Step Functions and SageMaker Pipelines use different authoring models, so both mean rewriting 60 DAGs. Self-managed Airflow on EC2 keeps the DAG code but leaves the company managing the Airflow components.",
+    "explain": "A provisioned MWAA environment runs managed Apache Airflow, so the Python DAGs, custom operators, and plugins move over directly while AWS operates the scheduler, workers, and metadata database. Step Functions uses a different authoring model, so it means rewriting 60 DAGs. Self-managed Airflow on Amazon EKS keeps the DAG code but leaves the company operating the Airflow components. MWAA Serverless takes YAML workflow definitions instead of Python DAG files, so the dynamic DAGs would have to be converted.",
     "id": "ch4-q15",
     "options": [
       "Rewrite each DAG as an AWS Step Functions state machine with one task state per operator.",
-      "Install Apache Airflow on Amazon EC2 instances in an Auto Scaling group with Amazon RDS.",
-      "Create an Amazon MWAA environment and upload the DAGs and plugins to its S3 bucket.",
-      "Convert each DAG into a SageMaker pipeline by using the SageMaker Python SDK step classes."
+      "Deploy Apache Airflow on Amazon EKS with the official Helm chart and an Amazon RDS metadata database.",
+      "Create an Amazon MWAA environment, and upload the DAGs and plugins to its S3 bucket.",
+      "Create Amazon MWAA Serverless workflows for the DAGs, and supply the custom operators in a code package."
     ],
-    "q": "A company orchestrates its ML workflows on premises with about 60 Apache Airflow DAGs that use custom operators and plugins. The company is moving the workflows to AWS. It wants to keep the existing DAG code with minimal changes and does not want to manage the Airflow scheduler, workers, or metadata database.\n\nWhich solution will meet these requirements?",
+    "q": "A company orchestrates its ML workflows on premises with about 60 Apache Airflow DAGs. Many of the DAGs are Python files that generate their tasks dynamically, and they rely on custom operators and Airflow plugins. The company is moving the workflows to AWS. It wants to run the existing DAG files unchanged, and it does not want to operate the Airflow scheduler, workers, or metadata database.\n\nWhich solution will meet these requirements?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "mwaa",
@@ -596,15 +596,15 @@
     "answer": 3,
     "chapter": "ch4-deploy",
     "difficulty": "media",
-    "explain": "Multi-model endpoints suit many small models with the same serving stack, because the models share a container and are loaded into memory on demand. Models built with different frameworks cannot share one container, and large models that cannot tolerate loading delays break the on-demand assumption, so they need isolation. The other three groups each share a container and tolerate occasional cold loads.",
+    "explain": "Multi-model endpoints host all their models in one shared serving container, so a group that is split across two framework containers cannot be consolidated unless a container changes. A combined size above the instance memory is fine, because models are loaded on demand and unused models are unloaded. New models are added by copying their artifacts to the endpoint's S3 prefix, with no redeployment. Multi-model endpoints also support GPU-backed models, and those users tolerate cold loads.",
     "id": "ch4-q20",
     "options": [
-      "Three hundred scikit-learn models, one per customer, that share one container and are rarely invoked.",
-      "Forty regional XGBoost variants of one model that all use the same container version.",
-      "A catalog of small, rarely used PyTorch models whose users accept a delay on the first request.",
-      "Five large models built with different frameworks that must answer every request without loading delays."
+      "Three hundred rarely invoked scikit-learn models in one container, whose combined size exceeds the instance memory.",
+      "Forty XGBoost variants in one container version, with new variants added every week without a redeployment.",
+      "Sixty small PyTorch models in one NVIDIA Triton container on a GPU instance, whose users accept first-request delays.",
+      "Eight rarely invoked small models, four in a TensorFlow container and four in an XGBoost container."
     ],
-    "q": "A platform team wants to cut hosting costs by consolidating models on SageMaker multi-model endpoints. The team is reviewing four groups of models that currently run on dedicated real-time endpoints. The team will keep dedicated endpoints only for a group whose serving requirements a multi-model endpoint cannot satisfy.\n\nWhich group of models is NOT suited to a multi-model endpoint?",
+    "q": "A platform team wants to cut hosting costs by consolidating models on SageMaker multi-model endpoints. The team is reviewing four groups of models that currently run on dedicated real-time endpoints. The team will not change any model's serving container, and it will keep dedicated endpoints only for a group that a multi-model endpoint cannot host as it is.\n\nWhich group of models is NOT suited to a multi-model endpoint?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -909,15 +909,15 @@
     "answer": 1,
     "chapter": "ch4-deploy",
     "difficulty": "media",
-    "explain": "GPU instances cut latency for deep learning but cost far more per hour, while inference-optimized CPU or Inf1/Inf2 instances serve many models at a lower cost per request. With 135 ms of unused latency budget, the cheaper hardware is the right trade. A larger GPU instance raises the hourly cost for speed that nobody needs. Auto scaling cannot go below the one instance that already runs, and a multi-model endpoint saves nothing for a single model.",
+    "explain": "GPU instances cut latency for deep learning but cost far more per hour, and with 135 ms of unused latency budget and a GPU below 10% utilization, cheaper CPU or Inferentia hardware is the right trade without any commitment. A Savings Plan lowers the hourly rate but requires a one-year or three-year commitment. Serverless Inference allows at most 6 GB of memory, less than the 8 GB that the model needs. An asynchronous endpoint queues requests instead of answering the synchronous call, and steady traffic never lets it scale in to zero.",
     "id": "ch4-q30",
     "options": [
-      "Move the endpoint to a larger GPU instance type so that each request completes faster.",
-      "Move the endpoint to CPU or AWS Inferentia instances that still meet the 150 ms target.",
-      "Keep the GPU instance type and add a target-tracking scaling policy with a minimum of one instance.",
-      "Keep the GPU instance type and convert the endpoint to a multi-model endpoint."
+      "Keep the ml.g5.xlarge instance, and buy a one-year SageMaker Savings Plan that covers its usage.",
+      "Move the endpoint to a CPU or AWS Inferentia instance type that has at least 8 GB of memory.",
+      "Move the model to a serverless endpoint with provisioned concurrency sized for the steady traffic.",
+      "Move the model to an asynchronous endpoint on ml.g5.xlarge that scales in to zero instances when idle."
     ],
-    "q": "A company serves a text classification model from a SageMaker real-time endpoint on one ml.g5.xlarge GPU instance. P99 latency is 15 ms, but the application only requires responses within 150 ms. GPU utilization stays below 10%, and the hosting bill is the team's largest cost. The traffic is steady during the whole day.\n\nWhat should the ML engineer do to reduce the hosting cost while still meeting the latency requirement?",
+    "q": "A company serves a text classification model from a SageMaker real-time endpoint on one ml.g5.xlarge GPU instance. The application calls the endpoint synchronously and needs each response within 150 ms. P99 latency is 15 ms, and GPU utilization stays below 10%. The model needs 8 GB of memory. Traffic is steady around the clock. The company will not sign a term commitment, because the product may be retired within months.\n\nWhich solution will reduce the hosting cost while still meeting these requirements?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1066,15 +1066,15 @@
     "answer": 2,
     "chapter": "ch4-deploy",
     "difficulty": "media",
-    "explain": "Secrets Manager and Parameter Store supply configuration and credentials at deployment or run time, so one portable image works in every environment and a rotated password needs no rebuild. Baking credentials into per-environment images leaks them and blocks promotion of the same digest. An environment variable on the model puts the password in the model configuration. A credentials file inside the model artifact must be repackaged at every rotation.",
+    "explain": "Secrets Manager rotates database passwords with its managed rotation, and a container that reads the secret at run time keeps one portable image and picks up each new password without a rebuild or redeployment. Parameter Store SecureString parameters supply values at run time too, but Parameter Store has no built-in rotation. Resolving the secret into environment variables puts the password in the model configuration and requires a new model after every rotation. Writing the secret into the image at build time creates one image per environment and stores the credentials in the image.",
     "id": "ch4-q35",
     "options": [
-      "Build a separate image for each environment and set the credentials with Docker build arguments.",
-      "Set the database password as an environment variable in each environment's SageMaker model definition.",
-      "Store the credentials in AWS Secrets Manager and have the container read them at run time.",
-      "Encrypt a credentials file with AWS KMS and package it in each environment's model.tar.gz artifact."
+      "Store the credentials as Parameter Store SecureString parameters, and have the container read them at run time.",
+      "Store the credentials in AWS Secrets Manager, and resolve them into model environment variables at deployment.",
+      "Store the credentials in AWS Secrets Manager, and have the container read them at run time.",
+      "Store the credentials in AWS Secrets Manager, and have the build pipeline write them into each environment's image."
     ],
-    "q": "A team's custom inference container reads customer features from a database before each prediction. Staging and production use different database credentials, and the passwords are rotated every 30 days. The same image digest must be promoted from staging to production. Credentials must not appear in the image, in source code, or in the SageMaker model configuration, and rotation must not require a new image or model.\n\nWhich solution will meet these requirements?",
+    "q": "A team's custom inference container reads customer features from an Amazon RDS database before each prediction. Staging and production use different database credentials. The same image digest must be promoted from staging to production. Credentials must not appear in the image, in source code, or in the SageMaker model configuration. A managed rotation feature must rotate the passwords automatically every 30 days, and rotation must not require a new image, model, or endpoint update.\n\nWhich solution will meet these requirements?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "byoc",
@@ -2424,7 +2424,7 @@
       "Purchase Provisioned Throughput for the customized model in model units with no commitment.",
       "Purchase Provisioned Throughput for the customized model in model units with a six-month commitment."
     ],
-    "q": "A company fine-tuned an Amazon Titan Text model in Amazon Bedrock for an internal support assistant. The Amazon Bedrock console shows that this customized model cannot be deployed for on-demand inference. Agents will chat with the assistant interactively at a steady rate during business hours. The assistant is a pilot: the company may shut it down after three weeks and wants to stop paying as soon as it does.\n\nWhich solution will meet these requirements?",
+    "q": "A company fine-tuned a Meta Llama 3.1 70B Instruct model in Amazon Bedrock for an internal support assistant. The Amazon Bedrock console shows that this customized model cannot be deployed for on-demand inference. Agents will chat with the assistant interactively at a steady rate during business hours. The assistant is a pilot: the company may shut it down after three weeks and wants to stop paying as soon as it does.\n\nWhich solution will meet these requirements?",
     "source": "AWS docs: Amazon Bedrock User Guide — Increase model invocation capacity with Provisioned Throughput",
     "tags": [
       "bedrock",
@@ -3240,15 +3240,15 @@
     "answer": 3,
     "chapter": "ch4-deploy",
     "difficulty": "facile",
-    "explain": "ModelBuilder.deploy() creates the endpoint from the builder's configuration in one call. The three boto3 operations reach the same result with more code. Registering and approving a model package does not create an endpoint, and a transform job is offline and serves no synchronous requests.",
+    "explain": "ModelBuilder.deploy() with an instance type and an instance count creates the real-time endpoint from the builder's configuration in one call. The three boto3 operations reach the same result with more code. A serverless inference configuration creates a serverless endpoint with no dedicated ml.m5.large instance, and an asynchronous inference configuration creates an endpoint that queues each request and writes the result to Amazon S3 instead of returning it in the HTTP response.",
     "id": "ch4-b30",
     "options": [
       "Call the boto3 create_model, create_endpoint_config, and create_endpoint operations with the builder's settings.",
-      "Register the built model in SageMaker Model Registry, and set the model package status to Approved.",
-      "Create a transformer from the built model, and start a transform job on one ml.m5.large instance.",
+      "Call model_builder.deploy() with endpoint_name and a ServerlessInferenceConfig as the inference_config.",
+      "Call model_builder.deploy() with endpoint_name, instance_type, and an AsyncInferenceConfig as the inference_config.",
       "Call model_builder.deploy() with endpoint_name, instance_type, and initial_instance_count."
     ],
-    "q": "A data scientist works in a notebook with the SageMaker Python SDK. The scientist has configured a ModelBuilder object for an XGBoost model, with a schema builder and an execution role, and has built it. The model must now serve synchronous requests on a new real-time endpoint with a chosen name, on one ml.m5.large instance.\n\nWhich solution will meet these requirements with the LEAST code?",
+    "q": "A data scientist works in a notebook with the SageMaker Python SDK. The scientist has configured a ModelBuilder object for an XGBoost model, with a schema builder and an execution role, and has built it. An internal web application will send synchronous requests and needs each prediction in the same HTTP response. The model must run on a new real-time endpoint with a chosen name, on one ml.m5.large instance that is always running.\n\nWhich solution will meet these requirements with the LEAST code?",
     "source": "AWS docs: SageMaker AI Developer Guide — Deploy models for real-time inference",
     "tags": [
       "sagemaker-sdk",
