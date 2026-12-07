@@ -288,8 +288,9 @@ node tools/check_traps.mjs
   localStorage.
 - **Esclusioni**: una domanda o un intero capitolo si nascondono (solo in quel browser).
   Escludere una singola domanda conta anche come voto negativo; escludere un capitolo no.
-- **Use case**: filtro derivato dal testo (scenario con almeno due frasi e 20 parole, non
-  META, che non inizia con Which/What/How…); non è un campo dei JSON.
+- **Use case**: categoria del filtro «Tipo» per le domande nel formato dell'esame vero
+  (scenario, riga vuota, domanda; almeno 40 parole). Si riconosce dal testo, non è un
+  campo dei JSON, e convive con singola/multipla.
 - Prova locale con il database: `npx wrangler pages dev . --d1 VOTES_DB=<id>`.
 
 ## Deploy

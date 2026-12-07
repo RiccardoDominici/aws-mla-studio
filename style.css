@@ -1213,15 +1213,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .trap-group-title { flex-wrap: wrap; }
 }
 
-/* ---------- Voti, use case ed esclusioni nel banco domande ---------- */
-.qbadge {
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  color: var(--inchiostro-blu);
-  border: 1px solid var(--inchiostro-blu);
-  border-radius: 999px;
-  padding: 1px 8px;
-}
+/* ---------- Voti ed esclusioni nel banco domande ---------- */
 .qvote-total { font-family: var(--font-ui); font-size: 0.85rem; color: #5a5a5a; white-space: nowrap; }
 .qvote-total.offline { opacity: 0.5; }
 .qexclude {

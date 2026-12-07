@@ -49,7 +49,8 @@
   ];
   var TYPE_FILTERS = [
     { id: 'singola', label: 'Scelta singola' },
-    { id: 'multipla', label: 'Risposta multipla' }
+    { id: 'multipla', label: 'Risposta multipla' },
+    { id: 'usecase', label: 'Use case' }
   ];
   var DIFF_FILTERS = [
     { id: 'facile', label: 'facile' },
@@ -59,10 +60,6 @@
   var ORIGIN_FILTERS = [
     { id: 'ai', label: '🤖 Generate dal sito' },
     { id: 'esterna', label: '🌐 Da pratica online' }
-  ];
-  var USECASE_FILTERS = [
-    { id: 'scenario', label: '🧩 Use case (scenario)' },
-    { id: 'diretta', label: 'Domanda diretta' }
   ];
   var VOTE_FILTERS = [
     { id: 'top', label: '👍 Più votate' },
@@ -91,7 +88,7 @@
    * lezione, che stanno nell'URL). */
   var view = {
     mode: 'studio',
-    filters: { chapters: [], domains: [], exams: [], types: [], usecases: [], difficulties: [], statuses: [], votes: [], text: '', origins: [], lesson: '' },
+    filters: { chapters: [], domains: [], exams: [], types: [], difficulties: [], statuses: [], votes: [], text: '', origins: [], lesson: '' },
     shuffled: false,
     limit: PAGE_STEP,
     all: [],
@@ -217,7 +214,6 @@
     filterRow(host, 'domains', 'Dominio', 'Filtra per dominio dell’esame', 'Tutti', DOMAIN_FILTERS);
     filterRow(host, 'exams', 'Esame', 'Filtra per esame', 'Entrambi', EXAM_FILTERS);
     filterRow(host, 'types', 'Tipo', 'Filtra per tipo di domanda', 'Tutti', TYPE_FILTERS);
-    filterRow(host, 'usecases', 'Use case', 'Filtra tra domande-scenario e domande dirette', 'Tutte', USECASE_FILTERS);
 
     /* Difficoltà, stato di avanzamento (OR tra stati), origine */
     filterRow(host, 'difficulties', 'Difficoltà', 'Filtra per difficoltà', 'Tutte', DIFF_FILTERS);
@@ -623,11 +619,6 @@
        indizi utili a indovinare (i filtri in toolbar restano visibili). */
     var head = app.el('div', 'qcard-head', '');
     head.appendChild(app.el('span', 'qnum', 'D' + num));
-    if (q.usecase) {
-      var uc = app.el('span', 'qbadge', '🧩 Use case');
-      uc.title = 'Domanda-scenario: situazione concreta con vincoli';
-      head.appendChild(uc);
-    }
     head.appendChild(app.el('span', 'qvote-total', ''));
     refreshTotals(card, q);
 

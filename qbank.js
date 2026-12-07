@@ -30,7 +30,7 @@
   var DOMAINS = ['1', '2', '3', '4', 'META'];
   var TASKS = ['1.1', '1.2', '1.3', '2.1', '2.2', '2.3', '3.1', '3.2', '3.3', '4.1', '4.2', '4.3'];
   var EXAMS = ['C01', 'C02'];
-  var TYPES = ['singola', 'multipla'];
+  var TYPES = ['singola', 'multipla', 'usecase'];
 
   /* Ritmo d'esame: 2,0 minuti a domanda, sia per MLA-C01 (65 in 130) sia per
    * MLA-C02 beta (85 in 170). */
@@ -150,19 +150,22 @@
   }
 
   /**
-   * "Use case" = domanda-scenario: un attore concreto, una situazione e un vincolo,
-   * poi la domanda ("A retailer hosts 300 models... How can it cut cost?").
-   * Il contrario è la domanda diretta/nozionistica ("Which metric measures X?").
-   * Non c'è un campo nei JSON: si ricava dal testo. Scenario se la domanda non
-   * è META, non inizia con una parola interrogativa/imperativa, ha almeno due
-   * frasi e 20 parole o più.
+   * "Use case" = domanda nel formato dell'esame vero: uno scenario aziendale con
+   * i suoi vincoli, poi la domanda su una riga separata ("Which solution will
+   * meet these requirements?"). Vedi docs/stile-domande.md. Non è un campo dei
+   * JSON: si riconosce dal testo (riga vuota prima della domanda, almeno 40 parole).
+   * È una categoria del filtro "Tipo" e convive con singola/multipla.
    */
-  function isUsecase(text, domain) {
-    if (domain === 'META') return false;
+  function isUsecase(text) {
     var t = String(text).trim();
-    if (/^(which|what|how|when|why|where|who|select|choose|true|according)\b/i.test(t)) return false;
-    var sentences = t.split(/(?<=[.?!])\s+/).filter(Boolean).length;
-    return sentences >= 2 && t.split(/\s+/).length >= 20;
+    return /\n\s*\n/.test(t) && t.split(/\s+/).length >= 40;
+  }
+
+  /** Categorie del filtro "Tipo" a cui la domanda appartiene. */
+  function typesOf(q) {
+    var list = [isMulti(q) ? 'multipla' : 'singola'];
+    if (q.usecase) list.push('usecase');
+    return list;
   }
 
   function normalize(o, chapterId, index) {
@@ -183,7 +186,7 @@
       source: String(o.source || ''),
       origin: origin === 'esterna' ? 'esterna' : 'ai',
       domain: String(o.domain),
-      usecase: isUsecase(o.q, String(o.domain)),
+      usecase: isUsecase(o.q),
       task: String(o.task),
       exam: EXAMS.filter(function (e) { return o.exam.indexOf(e) !== -1; }),
       todo: Array.isArray(o.todo) ? o.todo.map(String) : [],
@@ -394,13 +397,12 @@
    *        chapters: array di id capitolo (vuoto = tutti)
    *        domains: sottoinsieme di ['1','2','3','4','META'] (vuoto = tutti)
    *        exams: sottoinsieme di ['C01','C02']: la domanda passa se si applica ad almeno uno
-   *        types: sottoinsieme di ['singola','multipla'] (vuoto = tutti)
+   *        types: sottoinsieme di ['singola','multipla','usecase'] (vuoto = tutti; OR)
    *        difficulties: sottoinsieme di ['facile','media','difficile'] (vuoto = tutte)
    *        statuses: sottoinsieme di ['todo','wrong','correct','starred'] (vuoto = tutti;
    *          OR tra stati: la domanda passa se ALMENO uno matcha)
    *        text: ricerca libera su domanda, opzioni, tag e spiegazione
    *        origins: sottoinsieme di ['ai','esterna'] (vuoto = tutte)
-   *        usecases: sottoinsieme di ['scenario','diretta'] (vuoto = tutte)
    *        votes: sottoinsieme di ['top','low','mine'] (vuoto = tutti): più votate
    *          (punteggio > 0), mal votate (< 0), votate da me
    *        statuses accetta anche 'excluded': le domande escluse sono nascoste
@@ -430,7 +432,6 @@
     var domains = toList(f.domains);
     var exams = toList(f.exams);
     var types = toList(f.types);
-    var usecases = toList(f.usecases);
     var voteModes = toList(f.votes);
     var votes = window.MLA && window.MLA.votes;
     var excl = votes ? votes.exclusions.snapshot() : null;
@@ -478,10 +479,9 @@
       if (chapters.length && chapters.indexOf(q.chapter) === -1) return false;
       if (domains.length && domains.indexOf(q.domain) === -1) return false;
       if (exams.length && !q.exam.some(function (e) { return exams.indexOf(e) !== -1; })) return false;
-      if (types.length && types.indexOf(isMulti(q) ? 'multipla' : 'singola') === -1) return false;
+      if (types.length && !typesOf(q).some(function (t) { return types.indexOf(t) !== -1; })) return false;
       if (difficulties.length && difficulties.indexOf(q.difficulty) === -1) return false;
       if (origins.length && origins.indexOf(q.origin || 'ai') === -1) return false;
-      if (usecases.length && usecases.indexOf(q.usecase ? 'scenario' : 'diretta') === -1) return false;
       if (voteModes.length && votes && !voteMatch(q)) return false;
 
       var isEx = !!excl && votes.exclusions.isExcluded(q, excl);
