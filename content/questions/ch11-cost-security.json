@@ -2,15 +2,15 @@
   {
     "id": "ch11-q001",
     "chapter": "ch11-cost-security",
-    "q": "A FinOps analyst at a retailer needs to review the last 13 months of ML spend per tag and see a forecast for the next 18 months. Which AWS tool fits best?",
+    "q": "A FinOps analyst at a retailer is preparing the annual plan for the ML workloads of four teams. Every team tags its resources, and the team tag has been active as a cost allocation tag for two years. The analyst needs each team's monthly spend for the last 12 months and a separate projection for each team for the next 18 months. No spending targets have been agreed, and the figures are needed today without building queries or pipelines.\n\nWhich solution will meet these requirements?",
     "options": [
-      "AWS Cost Explorer",
-      "AWS Budgets",
-      "AWS Trusted Advisor checks",
-      "AWS Config rules"
+      "In AWS Cost Explorer, group history by the team tag. Then remove grouping and forecast with one tag filter per team.",
+      "In AWS Budgets, create a cost budget filtered on each team tag. Then read each budget's actual and forecasted amounts.",
+      "In AWS Cost Explorer, group monthly costs by the team tag. Then extend the date range 18 months ahead and download the data.",
+      "In AWS Data Exports, create a cost and usage export to Amazon S3. Then query spend and trends by team tag with Amazon Athena."
     ],
     "answer": 0,
-    "explain": "Cost Explorer shows up to 13 months of history and forecasts spend for the next 18 months. Budgets alerts on thresholds, Trusted Advisor recommends, and Config tracks configuration.",
+    "explain": "Cost Explorer shows the monthly history grouped by an active cost allocation tag, but forecasting is not available for charts that have grouping, so each team's projection (up to 18 months at monthly granularity) comes from an ungrouped view filtered on that team's tag value. Extending the grouped chart into future months therefore gives no per-team forecast. A budget needs an amount and tracks its budget period rather than giving an 18-month projection. A data export has no forecast and requires queries to be built.",
     "difficulty": "facile",
     "tags": [
       "cost-explorer",
@@ -36,15 +36,15 @@
   {
     "id": "ch11-q002",
     "chapter": "ch11-cost-security",
-    "q": "A data science team must be emailed when its monthly ML spend reaches 80 percent of a fixed target. Which AWS service should the team configure?",
+    "q": "A data science team shares one AWS account with four other teams. All of the team's Amazon SageMaker AI resources carry an active cost allocation tag, and the team has a fixed target of 40,000 USD per month for that tagged spend. The team lead must receive an email when the month's actual tagged spend reaches 80 percent of the target. The team does not want to write or maintain any code.\n\nWhich solution will meet these requirements?",
     "options": [
-      "AWS Cost Explorer forecast view, which projects future spend but never sends threshold alerts",
-      "AWS Budgets cost budget with notifications",
-      "Amazon CloudWatch Logs Insights query run over the billing log group every hour",
-      "AWS Compute Optimizer recommendation applied to the training instances"
+      "Save an AWS Cost Explorer report that is filtered by the team tag and review its month-end forecast every week.",
+      "Create an AWS Budgets cost budget that is filtered by the team tag, with an alert at 80 percent of actual spend.",
+      "Create an AWS Cost Anomaly Detection monitor for the team tag with an email subscription for the lead.",
+      "Create an Amazon CloudWatch billing alarm on the EstimatedCharges metric at 32,000 USD with an email action."
     ],
     "answer": 1,
-    "explain": "A cost budget with a threshold notification sends alerts by email or Amazon SNS. Cost Explorer analyzes spend after the fact and does not alert on a threshold.",
+    "explain": "A cost budget can be filtered by a cost allocation tag and sends an email or Amazon SNS notification when actual spend crosses a percentage of the budgeted amount. A Cost Explorer report analyzes spend but does not send threshold alerts. Cost Anomaly Detection reports unusual spend patterns, not a fixed 80 percent threshold. The EstimatedCharges billing metric cannot be filtered by tag, so in a shared account it would measure the other teams too.",
     "difficulty": "facile",
     "tags": [
       "budgets",
@@ -69,15 +69,15 @@
   {
     "id": "ch11-q003",
     "chapter": "ch11-cost-security",
-    "q": "A company wants a service that inspects its AWS account and recommends improvements in cost, security, and fault tolerance. Which service is this?",
+    "q": "A company recently moved its ML workloads to AWS and has a Business Support plan. The platform lead wants one service that regularly inspects the account and lists recommended improvements in several areas at once: idle or underused resources that waste money, security gaps such as open ports, and missing redundancy that reduces fault tolerance. The team has no time to write or deploy rules or to select standards.\n\nWhich solution will meet these requirements?",
     "options": [
-      "AWS Config conformance rules for resource evaluation",
-      "AWS Service Catalog portfolios of approved products",
-      "AWS Trusted Advisor",
-      "AWS Systems Manager Explorer dashboards"
+      "Deploy AWS Config conformance packs and review the resources that are reported as noncompliant.",
+      "Opt in to AWS Compute Optimizer and review the findings that it produces for each resource.",
+      "Review the AWS Trusted Advisor checks for the account in each of the categories.",
+      "Enable AWS Security Hub and review the findings from the security standards that it runs."
     ],
     "answer": 2,
-    "explain": "Trusted Advisor inspects the environment and recommends best-practice improvements. Config records resource configuration history and evaluates rules, which is a different function.",
+    "explain": "Trusted Advisor inspects the environment and recommends best-practice improvements across cost optimization, security, and fault tolerance, and the Business Support plan includes the full set of checks. AWS Config evaluates configuration against rules that the team would have to deploy, and it does not look for wasted spend. Compute Optimizer covers only rightsizing, and Security Hub covers only security.",
     "difficulty": "facile",
     "tags": [
       "trusted-advisor"
@@ -101,15 +101,15 @@
   {
     "id": "ch11-q004",
     "chapter": "ch11-cost-security",
-    "q": "A team runs a model on EC2 instances whose CPU and memory use stays low for weeks. It wants AWS to suggest a smaller instance type from 14 days of metrics, without running a load test. Which service should it use?",
+    "q": "A team serves a model from a self-managed fleet of 12 Amazon EC2 instances of one large instance type. For weeks, CPU and memory utilization on the fleet has stayed low. The team wants AWS to suggest a smaller instance type based on the utilization metrics that were already collected over the last 14 days. The team will not run load tests and will not move the model to another hosting service.\n\nWhich solution will meet these requirements?",
     "options": [
-      "SageMaker Inference Recommender Advanced job",
-      "Amazon CloudWatch Logs Insights queries",
-      "AWS Budgets forecast reports",
-      "AWS Compute Optimizer recommendations"
+      "Run an Amazon SageMaker Inference Recommender Advanced job with a custom traffic pattern for the model.",
+      "Attach a target tracking scaling policy on CPU utilization to the fleet's Auto Scaling group.",
+      "Purchase a Compute Savings Plan that is sized to the current hourly spend of the fleet.",
+      "Opt in to AWS Compute Optimizer and review its recommendations for the EC2 instances."
     ],
     "answer": 3,
-    "explain": "Compute Optimizer analyzes utilization metrics from existing EC2 resources and suggests rightsizing. An Inference Recommender job runs load tests rather than analyzing existing usage, and for SageMaker endpoints Compute Optimizer gives only idle recommendations.",
+    "explain": "Compute Optimizer analyzes the utilization metrics of existing EC2 instances, by default over the last 14 days, and recommends rightsizing to a better-fitting instance type. An Inference Recommender job runs load tests on SageMaker AI instances instead of analyzing existing usage, which the team ruled out. A scaling policy changes the number of instances, not the instance type. A Savings Plan lowers the rate but keeps paying for oversized instances.",
     "difficulty": "facile",
     "tags": [
       "rightsizing",
@@ -134,15 +134,15 @@
   {
     "id": "ch11-q005",
     "chapter": "ch11-cost-security",
-    "q": "A team must pick the endpoint instance type for a new model. It needs a load test that uses its own traffic pattern and checks latency and throughput targets before launch. Which Inference Recommender job should it run?",
+    "q": "A team registered a new model package in Amazon SageMaker Model Registry and must choose the endpoint instance type before launch. Production traffic is expected to ramp in phases from 50 to 400 requests per second, and the p95 latency must stay under 200 ms. The team wants to benchmark three candidate instance types against exactly this traffic pattern and these targets. The endpoint has not received any production traffic yet.\n\nWhich solution will meet these requirements?",
     "options": [
-      "Advanced recommendation job with a custom load test",
-      "Default recommendation job, which needs only a model package",
-      "Compute Optimizer opt-in for the account",
-      "Managed Spot Training job with checkpoints"
+      "Run an Inference Recommender Advanced job with a custom traffic pattern and latency targets.",
+      "Run an Inference Recommender Default job on the model package and deploy the top-ranked instance type.",
+      "Opt in to AWS Compute Optimizer and apply the recommendation that it produces for the endpoint.",
+      "Deploy on the largest candidate instance type and rightsize it later from Amazon CloudWatch metrics."
     ],
     "answer": 0,
-    "explain": "The Advanced job runs a custom load test with a traffic pattern and latency or throughput requirements. The Default job is a quick preliminary benchmark that needs only the model package.",
+    "explain": "An Advanced Inference Recommender job runs a custom load test with the team's traffic pattern, a chosen list of instance types, and latency or throughput requirements. The Default job is a quick preliminary benchmark that needs only the model package and does not use a custom traffic pattern. Compute Optimizer needs utilization history from a running resource, and rightsizing after deployment does not give an answer before launch.",
     "difficulty": "facile",
     "tags": [
       "inference-recommender"
@@ -165,15 +165,15 @@
   {
     "id": "ch11-q006",
     "chapter": "ch11-cost-security",
-    "q": "A company runs training jobs for three teams. Tags were applied last week, but monthly cost reports in Cost Explorer do not show them. What should the ML engineer check first?",
+    "q": "Three teams in one AWS account launch Amazon SageMaker AI training jobs through the same pipeline role. Last week, an ML engineer added a Team tag to every job, and the tag is visible on the jobs in the SageMaker AI console. Finance wants monthly AWS Cost Explorer reports grouped by the Team tag, but the Team key does not appear in the list of tags that Cost Explorer can group by.\n\nWhat should the ML engineer do FIRST?",
     "options": [
-      "Whether the instance type supports network isolation",
-      "Whether the tag key has been activated as a cost allocation tag in the Billing console",
-      "Whether the S3 bucket has versioning enabled",
-      "Whether the endpoint has provisioned concurrency"
+      "Submit a cost allocation tag backfill request that covers the previous 12 months of usage.",
+      "Activate the Team key as a cost allocation tag in the AWS Billing and Cost Management console.",
+      "Add the Team tag to the shared pipeline role that launches all of the training jobs.",
+      "Activate the AWS-generated createdBy tag and group the Cost Explorer reports by that tag."
     ],
     "answer": 1,
-    "explain": "A user-defined cost allocation tag appears in cost reports only after it is activated in Billing. The other options concern security, storage, or Lambda features that do not affect cost reporting.",
+    "explain": "A user-defined tag appears in cost reports only after its key is activated as a cost allocation tag in Billing. A backfill applies to tags that are already active, so it cannot come first. Tagging the role does not change what Cost Explorer can group by, because the jobs already carry the tag. The createdBy tag identifies the principal that created a resource, and all three teams use the same pipeline role.",
     "difficulty": "facile",
     "tags": [
       "cost-allocation-tags"
@@ -197,19 +197,19 @@
   {
     "id": "ch11-q007",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO statements about cost allocation tags are correct? (Select TWO.)",
+    "q": "A company's ML resources have carried a CostCenter tag for two years, but the key was activated as a cost allocation tag only this week. A few inference endpoints received the tag just three months ago. Finance wants as much tagged cost history as possible in AWS Cost Explorer. An ML engineer submitted a backfill request this morning with the wrong start date and now wants to correct it.\n\nWhich statements describe what the ML engineer should expect? (Select TWO.)",
     "options": [
-      "A backfill request can be submitted only once every 24 hours",
-      "Backfill can cover up to 12 months of history, but only for resources that already carried the tag in that period",
-      "Activating a user-defined tag in Billing applies it retroactively to every previous month automatically",
-      "AWS-generated tags are created and applied by the customer through resource configuration templates",
-      "Cost allocation tags appear in Cost Explorer as soon as a resource is created, with no activation step"
+      "A corrected backfill request can be submitted only after 24 hours have passed since this morning's request.",
+      "The backfill covers at most 12 months, and only the months in which a resource actually carried the tag.",
+      "Activating the key already applied the tag to every previous billing period, so no backfill is needed.",
+      "The backfill assigns the tag to the endpoints' untagged months, because the endpoints carry the tag today.",
+      "The backfill restores the full two years, because most resources carried the tag for that whole period."
     ],
     "answer": [
       0,
       1
     ],
-    "explain": "Backfill can be requested once every 24 hours and covers at most 12 months, but only for resources that already carried the tag. Activation is not retroactive by default, and AWS-generated tags are applied by AWS.",
+    "explain": "A backfill can be requested only once every 24 hours and covers at most 12 months of history, and only for resources that already carried the tag in that period. Activation alone is not retroactive, which is why the backfill exists. The endpoints get tagged cost data only for the three months in which they had the tag, and no request reaches back two years.",
     "difficulty": "difficile",
     "tags": [
       "cost-allocation-tags",
@@ -234,15 +234,15 @@
   {
     "id": "ch11-q008",
     "chapter": "ch11-cost-security",
-    "q": "Finance asks the ML platform team where to find the monthly invoices and payment details for the account, and where to activate cost allocation tags. Which AWS console covers both?",
+    "q": "The finance department of a company that runs Amazon SageMaker AI workloads asks the ML platform team for help. Finance needs to download the monthly invoices for the account, check the status of payments, and activate the cost allocation tag that the platform team recently added to its training jobs. The platform team wants to send finance to the right place for all three tasks.\n\nWhere should the platform team direct the finance department?",
     "options": [
-      "AWS Trusted Advisor checks console",
-      "Amazon CloudWatch metrics console",
-      "AWS Billing and Cost Management",
-      "AWS Config resource inventory console"
+      "To AWS Cost Explorer for the invoices and payments, and to Tag Editor for the tag activation",
+      "To AWS Budgets reports for the invoices and payments, and to AWS Organizations tag policies for the tag activation",
+      "To the AWS Billing and Cost Management console for the invoices, the payments, and the tag activation",
+      "To AWS Artifact for the invoices and payments, and to the SageMaker AI console for the tag activation"
     ],
     "answer": 2,
-    "explain": "Billing and Cost Management covers invoices, payments, and tag activation. The other consoles serve different purposes.",
+    "explain": "The Billing and Cost Management console covers invoices, payments, and the activation of cost allocation tags. Cost Explorer analyzes spend and Tag Editor applies tags to resources; neither holds invoices or activates tags for billing. Tag policies standardize tag values across accounts, and AWS Artifact provides compliance reports and agreements, not invoices.",
     "difficulty": "facile",
     "tags": [
       "billing"
@@ -267,15 +267,15 @@
   {
     "id": "ch11-q009",
     "chapter": "ch11-cost-security",
-    "q": "A team runs SageMaker Studio notebooks and real-time inference steadily for at least a year. It wants a discount without tying itself to specific instance types. Which option fits best?",
+    "q": "A team runs Amazon SageMaker Studio notebooks and several real-time inference endpoints around the clock and expects the same steady usage for at least one more year. During that year the team plans to move the endpoints to a newer instance family and may relocate some of them to a second AWS Region. The team wants a discount on this usage that keeps applying after those changes.\n\nWhich solution will meet these requirements?",
     "options": [
-      "Managed Spot Training",
-      "Reserved Instances for one EC2 instance type",
-      "On-Demand pricing with no commitment",
-      "SageMaker Savings Plans"
+      "Move the notebooks and the endpoints to managed spot capacity and add checkpoints.",
+      "Purchase one-year Reserved Instances that match the current instance family and Region.",
+      "Purchase a one-year Compute Savings Plan that is sized to the steady hourly spend.",
+      "Purchase a one-year SageMaker Savings Plan that is sized to the steady hourly spend."
     ],
     "answer": 3,
-    "explain": "SageMaker Savings Plans commit to a dollar amount per hour for one or three years and apply across eligible SageMaker usage. Reserved Instances are tied to EC2 instance configurations.",
+    "explain": "SageMaker Savings Plans commit to a dollar amount per hour for one or three years and apply across eligible SageMaker usage, including Studio notebooks and real-time inference, whatever the instance family or Region. Reserved Instances are tied to EC2 instance configurations and would not follow the planned changes. Compute Savings Plans cover Amazon EC2, AWS Fargate, and AWS Lambda usage, not SageMaker usage. Managed spot capacity is an option for training jobs, not for notebooks or always-on endpoints.",
     "difficulty": "facile",
     "tags": [
       "savings-plans"
@@ -300,15 +300,15 @@
   {
     "id": "ch11-q010",
     "chapter": "ch11-cost-security",
-    "q": "A training job can tolerate interruptions and writes checkpoints to Amazon S3. Which purchasing option is designed for this pattern?",
+    "q": "A research team retrains an image model with an Amazon SageMaker AI training job that takes about 9 hours on GPU instances. The training script already writes checkpoints to Amazon S3 and can resume from them. Each result is needed within 24 hours of submission, so interruptions are acceptable. The project ends in two months, and the team must not manage any compute outside SageMaker AI.\n\nWhich solution will meet these requirements MOST cost-effectively?",
     "options": [
-      "Managed Spot Training",
-      "On-Demand training with no checkpoints",
-      "Compute Savings Plans for the management account",
-      "Reserved Instances for the C family"
+      "Enable managed spot training with the S3 checkpoint location and a maximum wait time of 24 hours.",
+      "Purchase a one-year SageMaker Savings Plan that is sized to the hourly rate of the training instances.",
+      "Run the job On-Demand and keep a SageMaker managed warm pool alive between the training runs.",
+      "Launch the training script on an Amazon EC2 Spot Fleet with a custom script that resumes from S3."
     ],
     "answer": 0,
-    "explain": "Managed Spot Training uses Spot capacity at a discount and resumes from S3 checkpoints after an interruption. The other options do not combine interruption tolerance with a discount.",
+    "explain": "Managed Spot Training uses Spot capacity at a discount and resumes from the S3 checkpoints after an interruption, which the 24-hour window tolerates. A one-year Savings Plan outlasts a project that ends in two months. A warm pool keeps billing for idle instances between runs. An EC2 Spot Fleet gives a similar discount but is compute that the team would manage outside SageMaker AI.",
     "difficulty": "facile",
     "tags": [
       "spot"
@@ -332,21 +332,21 @@
   {
     "id": "ch11-q011",
     "chapter": "ch11-cost-security",
-    "q": "Which THREE statements about SageMaker purchasing options are correct? (Select THREE.)",
+    "q": "A platform team is about to buy a SageMaker Savings Plan. The team runs Amazon SageMaker Studio notebooks, Processing jobs, Training jobs, real-time inference, and Batch Transform. Usage has a steady baseline with occasional spikes, and some training runs use managed spot capacity. Before approving the purchase, the finance director asks how the plan will behave.\n\nWhich statements about the plan are correct? (Select THREE.)",
     "options": [
-      "Reserved Instances apply to any SageMaker instance family automatically",
-      "Savings Plans reduce the hourly rate only for Spot instances, and never for On-Demand usage at all",
-      "SageMaker Savings Plans commit to a dollar amount per hour for one or three years",
-      "Usage above a Savings Plans commitment is billed at On-Demand rates",
-      "SageMaker Savings Plans cover Studio notebooks, Processing, Training, real-time inference, and Batch Transform",
-      "A Savings Plans commitment must be raised before each training job starts, or the job is stopped"
+      "The discount applies only to the instance family that is chosen at purchase, as with Reserved Instances.",
+      "The discount applies to the team's Spot training hours but not to any of its On-Demand usage.",
+      "The team commits to a fixed dollar amount per hour for a term of one or three years.",
+      "Usage during spikes that exceeds the hourly commitment is billed at On-Demand rates.",
+      "One commitment covers eligible Studio notebook, Processing, Training, real-time inference, and Batch Transform usage.",
+      "In hours when usage falls below the commitment, the unused amount carries over to later hours."
     ],
     "answer": [
       2,
       3,
       4
     ],
-    "explain": "Savings Plans are hourly dollar commitments covering several SageMaker services, with excess usage at On-Demand rates. Reserved Instances do not automatically cover every SageMaker family, and Savings Plans do not apply only to Spot.",
+    "explain": "SageMaker Savings Plans are hourly dollar commitments for one or three years that cover several SageMaker services, and usage above the commitment is billed at On-Demand rates. The plan is not tied to one instance family the way Reserved Instances are, and it discounts On-Demand usage rather than Spot. An unused part of the hourly commitment is not carried forward.",
     "difficulty": "difficile",
     "tags": [
       "savings-plans",
@@ -372,15 +372,15 @@
   {
     "id": "ch11-q012",
     "chapter": "ch11-cost-security",
-    "q": "A team wants to compare its cost this quarter with the same quarter last year and find the top services driving the change. Which tool fits best?",
+    "q": "An ML team's AWS bill for last month was 40 percent higher than for the same month last year. The team lead must tell management today which services drive the increase, ranked by how much their cost changed between the two months. AWS Cost Explorer is enabled with its default settings, but the account has no cost exports, budgets, or monitors, and nothing was set up last year.\n\nWhich solution will meet these requirements?",
     "options": [
-      "AWS Config",
-      "Cost Explorer",
-      "AWS CloudTrail",
-      "Amazon Inspector"
+      "Create an AWS Cost Anomaly Detection monitor for AWS services and review the anomalies that it detects.",
+      "In AWS Cost Explorer, group the monthly costs by service and compare the two months.",
+      "Create an AWS Budgets cost budget for each service and review budgeted against actual spend.",
+      "Review the AWS Trusted Advisor cost optimization checks and rank them by estimated monthly savings."
     ],
     "answer": 1,
-    "explain": "Cost Explorer compares periods and groups costs by service, which identifies cost drivers. Config, CloudTrail, and Inspector do not analyze spend.",
+    "explain": "Cost Explorer already holds 13 months of the account's cost history, compares periods, and groups costs by service, which identifies the cost drivers without any setup. A new anomaly monitor and new budgets evaluate spend from now on and do not compare last year's month service by service. Trusted Advisor lists savings recommendations, not the change in spend between two periods.",
     "difficulty": "facile",
     "tags": [
       "cost-explorer"
@@ -405,19 +405,19 @@
   {
     "id": "ch11-q013",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO statements about AWS cost tools are correct? (Select TWO.)",
+    "q": "An ML platform team on the Basic Support plan drafts a cost governance plan. The on-call channel, which subscribes to an Amazon SNS topic, must be alerted when monthly spend crosses a threshold. Finance wants a projection of spend for the next 18 months. The team also wants a full set of cost recommendations and hopes to react to runaway training jobs within a minute.\n\nWhich parts of the plan will work as described? (Select TWO.)",
     "options": [
-      "AWS Budgets can send notifications by email or Amazon SNS when a threshold is crossed",
-      "Cost Explorer forecasts spend for the next 18 months",
-      "Basic Support customers receive every Trusted Advisor check automatically",
-      "Budgets data refreshes in real time, every minute, so spend alerts arrive immediately after each charge",
-      "Trusted Advisor replaces Cost Explorer as the source of spend forecasts"
+      "Configure an AWS Budgets alert that publishes to the SNS topic and emails the team lead.",
+      "Use the AWS Cost Explorer forecast to project spend for the next 18 months.",
+      "Rely on the full set of AWS Trusted Advisor checks under the Basic Support plan.",
+      "Rely on AWS Budgets alerts that arrive within a minute of each new charge.",
+      "Use the AWS Trusted Advisor checks to produce the 18-month spend projection."
     ],
     "answer": [
       0,
       1
     ],
-    "explain": "Budgets notifies on thresholds through email or SNS, and Cost Explorer forecasts 18 months. Full Trusted Advisor checks require higher support plans, Budgets data is updated a few times per day, and Trusted Advisor does not forecast spend.",
+    "explain": "Budgets notifies on thresholds through email or Amazon SNS, and Cost Explorer forecasts spend for the next 18 months. The full set of Trusted Advisor checks requires a higher support plan than Basic. Budgets data is updated a few times per day, so alerts do not follow each charge within a minute, and Trusted Advisor does not forecast spend.",
     "difficulty": "difficile",
     "tags": [
       "budgets",
@@ -443,15 +443,15 @@
   {
     "id": "ch11-q014",
     "chapter": "ch11-cost-security",
-    "q": "A Lambda function for an interactive API has cold-start latency at peak traffic. Which configuration reduces this, and where should it be applied?",
+    "q": "An AWS Lambda function loads a small model and serves an interactive recommendation API. At the morning peak, about 50 requests run concurrently, and cold starts add several seconds to many of them. The API currently invokes the unpublished $LATEST version of the function. The team wants 50 execution environments to be initialized before the peak begins.\n\nWhich solution will meet these requirements?",
     "options": [
-      "Reserved concurrency set to zero for the whole account",
-      "Provisioned concurrency applied to the unpublished $LATEST version of the function",
-      "Provisioned concurrency on a published version or alias of the function",
-      "Increasing only the memory of the unpublished $LATEST version of the function"
+      "Set a reserved concurrency of 50 on the function and keep invoking the $LATEST version from the API.",
+      "Configure a provisioned concurrency of 50 on the $LATEST version and leave the API integration unchanged.",
+      "Publish a version behind an alias, configure a provisioned concurrency of 50 on the alias, and invoke the alias.",
+      "Schedule an Amazon EventBridge rule that invokes the $LATEST version every 5 minutes to keep it warm."
     ],
     "answer": 2,
-    "explain": "Provisioned concurrency keeps pre-initialized environments ready for requests, but it must target a published version or alias, not $LATEST.",
+    "explain": "Provisioned concurrency keeps pre-initialized environments ready for requests, but it must target a published version or an alias, not $LATEST, and the API must invoke that version or alias. Reserved concurrency only sets aside and caps capacity; it does not initialize anything in advance. A scheduled ping keeps a single environment warm, not the 50 needed at the peak.",
     "difficulty": "facile",
     "tags": [
       "provisioned-concurrency"
@@ -475,19 +475,19 @@
   {
     "id": "ch11-q015",
     "chapter": "ch11-cost-security",
-    "q": "An ML team's training launch fails because the account has reached a service quota for an instance type. Which TWO actions address this? (Select TWO.)",
+    "q": "An ML team's Amazon SageMaker AI training job requests 8 instances of a GPU instance type and fails at launch because the account's service quota for that instance type in training jobs is 2. The team needs the job to run in this account. The team's account vending pipeline must also ask for the same capacity automatically in every new ML account that it creates.\n\nWhich actions will meet these requirements? (Select TWO.)",
     "options": [
-      "Create a Budgets alert on monthly spend",
-      "Turn on Trusted Advisor full checks for the account",
-      "Request a quota increase in Service Quotas if the quota is adjustable",
-      "Request a quota increase through the Service Quotas API",
-      "Add a Savings Plans commitment for the instance family"
+      "Purchase a SageMaker Savings Plan that is sized to cover eight instances of the GPU instance type.",
+      "Add a retry policy to the training step so that the job is resubmitted until it starts.",
+      "In the Service Quotas console, confirm that the quota is adjustable and request an increase to 8.",
+      "Call the Service Quotas API from the account vending pipeline to request the quota increase.",
+      "Refresh the AWS Trusted Advisor service limits checks so that the account's usage is re-evaluated."
     ],
     "answer": [
       2,
       3
     ],
-    "explain": "Adjustable quotas can be increased from Service Quotas in the console or through the API. Alerts, Trusted Advisor checks, and commitments do not raise a quota.",
+    "explain": "Adjustable quotas can be increased from Service Quotas in the console, which fixes this account, or through the API, which lets the pipeline do it for new accounts. A Savings Plans commitment changes the price, not the quota. Retries keep failing while the job asks for 8 instances against a quota of 2, and Trusted Advisor checks only report usage against limits.",
     "difficulty": "difficile",
     "tags": [
       "service-quotas"
@@ -511,15 +511,15 @@
   {
     "id": "ch11-q016",
     "chapter": "ch11-cost-security",
-    "q": "A team must decide whether a SageMaker endpoint spends more time in its model code or in SageMaker overhead. Which metric answers this directly for the model container?",
+    "q": "Clients of an Amazon SageMaker AI real-time endpoint measure a p95 response time of 480 ms, which is too slow for the application. Before the team spends two sprints optimizing its inference code, it wants to know how much of that time is spent inside the model container, as opposed to the time that SageMaker AI adds around the container and the network time to reach the endpoint.\n\nWhich measurement should the team examine?",
     "options": [
-      "OverheadLatency",
-      "Invocation5XXErrors",
-      "InvocationsPerInstance",
-      "ModelLatency"
+      "The OverheadLatency metric of the production variant in Amazon CloudWatch",
+      "The round-trip time that the client application records around each InvokeEndpoint call",
+      "The CPUUtilization and MemoryUtilization metrics of the production variant's instances",
+      "The ModelLatency metric of the production variant in Amazon CloudWatch"
     ],
     "answer": 3,
-    "explain": "ModelLatency is the time the model container takes to respond. OverheadLatency is the time added by SageMaker. Error and invocation metrics do not measure time spent in the model.",
+    "explain": "ModelLatency is the time the model container takes to respond, so it isolates the team's own code. OverheadLatency is the time added by SageMaker AI around the container. The client's round-trip time mixes container, overhead, and network time, and utilization metrics do not measure time spent on a request.",
     "difficulty": "media",
     "tags": [
       "endpoint-metrics",
@@ -544,15 +544,15 @@
   {
     "id": "ch11-q017",
     "chapter": "ch11-cost-security",
-    "q": "An ML engineer wants to compare request load across the instances of one production variant. Which metric reports invocations normalized by the number of instances?",
+    "q": "A production variant of an Amazon SageMaker AI endpoint scales between 2 and 10 instances during the day. An ML engineer wants to know whether the request throughput that each instance handles has grown over the last month, and then use the same metric for a target tracking scaling policy. Payload sizes vary widely, so resource usage per request is not comparable from one week to the next.\n\nWhich Amazon CloudWatch metric should the ML engineer use?",
     "options": [
-      "InvocationsPerInstance",
-      "Invocations summed across the whole endpoint",
-      "CPUUtilization of the production variant",
-      "ModelLatency of each invocation"
+      "InvocationsPerInstance for the production variant",
+      "The sum of Invocations for the whole endpoint, compared week by week",
+      "The average CPUUtilization of the production variant's instances",
+      "The average ModelLatency of the variant's invocations"
     ],
     "answer": 0,
-    "explain": "InvocationsPerInstance normalizes invocations by the active instance count, which makes load comparable. The plain Invocations metric is a total for the endpoint.",
+    "explain": "InvocationsPerInstance normalizes invocations by the active instance count, which makes load comparable while the fleet changes size. The plain Invocations metric is a total for the endpoint, so it rises and falls with traffic regardless of how many instances share it. CPU utilization depends on the varying payloads, and ModelLatency measures time, not request load.",
     "difficulty": "media",
     "tags": [
       "endpoint-metrics",
@@ -577,19 +577,19 @@
   {
     "id": "ch11-q018",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO signals indicate that a SageMaker endpoint may be under-provisioned for its traffic? (Select TWO.)",
+    "q": "An Amazon SageMaker AI real-time endpoint runs on two instances without auto scaling. During the evening traffic peak, users report slow responses. An ML engineer reviews one week of Amazon CloudWatch metrics for the endpoint to decide whether the endpoint has too little capacity for its traffic or whether the slowness has another cause.\n\nWhich observations indicate that the endpoint is under-provisioned? (Select TWO.)",
     "options": [
-      "CPUUtilization approaching its ceiling during peak traffic",
-      "Invocation4XXErrors rising when clients send valid requests",
-      "CloudTrail trail status changing to disabled",
-      "A Budgets threshold being crossed in the month",
-      "ModelLatency rising under sustained load"
+      "CPUUtilization stays close to its maximum throughout the evening peak.",
+      "Invocation4XXErrors rise after a client release starts to send malformed payloads.",
+      "Invocations fall to almost zero overnight while CPUUtilization stays below 5 percent.",
+      "ModelLatency is high for the first requests after a deployment and then returns to normal.",
+      "ModelLatency climbs steadily for as long as the request rate remains high."
     ],
     "answer": [
       0,
       4
     ],
-    "explain": "High CPU and rising model latency under load show capacity pressure. Client-side 4XX errors and budget or trail events do not indicate capacity.",
+    "explain": "CPU utilization near its ceiling and model latency that rises under sustained load both show capacity pressure. Client-side 4XX errors come from the requests, not from capacity. Idle instances overnight point to spare capacity, and a brief latency bump after a deployment is a warm-up effect rather than a shortage.",
     "difficulty": "difficile",
     "tags": [
       "endpoint-metrics",
@@ -614,19 +614,19 @@
   {
     "id": "ch11-q019",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO actions improve the availability of a SageMaker real-time endpoint? (Select TWO.)",
+    "q": "A fraud model for a checkout flow is hosted on an Amazon SageMaker AI real-time endpoint with a single instance. Last month, a problem in one Availability Zone took the endpoint offline for an hour. The company wants better availability: the endpoint must keep serving if one Availability Zone fails, and that protection must remain in place when auto scaling reduces capacity at night.\n\nWhich actions will meet these requirements? (Select TWO.)",
     "options": [
-      "Increase MaxRuntimeInSeconds on the endpoint configuration",
-      "Set the production variant initial instance count to at least 2 so SageMaker can spread instances across Availability Zones",
-      "Increase CloudWatch log retention for the endpoint",
-      "Turn on Inter-container traffic encryption for the endpoint",
-      "Configure auto scaling with a minimum instance count above 1"
+      "Move the production variant to a larger instance type that has more vCPUs and memory.",
+      "Set the initial instance count of the production variant to 2 or more.",
+      "Create an Amazon CloudWatch alarm on Invocation5XXErrors that pages the on-call engineer.",
+      "Configure auto scaling for the production variant with a minimum instance count of 1.",
+      "Configure auto scaling for the production variant with a minimum instance count of 2."
     ],
     "answer": [
       1,
       4
     ],
-    "explain": "Two or more instances let SageMaker provide multi-AZ redundancy, and a minimum above 1 keeps that capacity under auto scaling. Runtime limits, logging, and traffic encryption do not improve availability.",
+    "explain": "With two or more instances, SageMaker AI spreads them across Availability Zones for redundancy, and an auto scaling minimum above 1 keeps that redundancy when the variant scales in. A larger single instance still sits in one Availability Zone. An alarm only reports the outage, and a minimum of 1 lets the night-time scale-in remove the redundancy, which reduces fault tolerance.",
     "difficulty": "difficile",
     "tags": [
       "availability",
@@ -652,15 +652,15 @@
   {
     "id": "ch11-q020",
     "chapter": "ch11-cost-security",
-    "q": "A team runs large in-memory analytics on its ML features and must choose an EC2 family before rebuilding its cluster. Which family is designed for large in-memory workloads?",
+    "q": "A team runs in-memory analytics on its ML features on Amazon EC2. Each job is a single process that must hold about 450 GiB of data in RAM on one node, and the data cannot be partitioned. On the current nodes, the jobs fail with out-of-memory errors while CPU utilization stays near 30 percent. The jobs use no GPU. The team wants to run each job at the lowest instance cost.\n\nWhich configuration should the team choose?",
     "options": [
-      "C family, compute optimized for CPU-bound work",
-      "R family, memory optimized for large in-memory data sets",
-      "M family, general purpose with balanced resources",
-      "G family, accelerated for graphics work"
+      "One c6i.32xlarge (128 vCPUs, 256 GiB) for each job",
+      "One r6i.16xlarge (64 vCPUs, 512 GiB) for each job",
+      "One m6i.32xlarge (128 vCPUs, 512 GiB) for each job",
+      "Two r6i.8xlarge (32 vCPUs, 256 GiB each) for each job"
     ],
     "answer": 1,
-    "explain": "The R family is memory optimized, C is compute optimized, M is general purpose, and G is accelerated for graphics and floating-point work.",
+    "explain": "An r6i.16xlarge is memory optimized and provides 512 GiB with 64 vCPUs, which fits the process without paying for extra compute. The compute optimized c6i.32xlarge has only 256 GiB. The general purpose m6i.32xlarge reaches 512 GiB only with 128 vCPUs, so it costs more while the CPUs stay idle. Two r6i.8xlarge instances have 256 GiB each, and a single process with unpartitionable data cannot span them.",
     "difficulty": "facile",
     "tags": [
       "instance-families"
@@ -684,15 +684,15 @@
   {
     "id": "ch11-q021",
     "chapter": "ch11-cost-security",
-    "q": "An agent built on Amazon Bedrock AgentCore must be monitored in production for session count, latency, token usage, and error rates. Which capability provides these built-in metrics and dashboards?",
+    "q": "A company deployed a customer-support agent on Amazon Bedrock AgentCore Runtime. The operations team must monitor the agent in production: session count, latency, token usage, and error rates, with dashboards in Amazon CloudWatch and traces of the agent's steps. The team will not write instrumentation code and will not build metric filters or dashboards by hand.\n\nWhich solution will meet these requirements?",
     "options": [
-      "Amazon Inspector vulnerability findings",
-      "AWS Trusted Advisor",
-      "AgentCore Observability",
-      "AWS CloudTrail trail"
+      "Enable Amazon Bedrock model invocation logging and create CloudWatch metric filters on the log group.",
+      "Enable AWS CloudTrail data events for the agent's invocations and query them in CloudTrail Lake.",
+      "Enable AgentCore Observability for the agent and use the dashboards that it provides in CloudWatch.",
+      "Add the AWS X-Ray SDK to the agent code and publish custom CloudWatch metrics for tokens and sessions."
     ],
     "answer": 2,
-    "explain": "AgentCore Observability provides built-in metrics for agents and dashboards in CloudWatch, using OpenTelemetry-compatible telemetry. The other services serve different purposes.",
+    "explain": "AgentCore Observability provides built-in metrics for agents, such as sessions, latency, token usage, and errors, with dashboards in CloudWatch and OpenTelemetry-compatible telemetry. Model invocation logging records individual model calls, and turning the logs into session metrics would require hand-built metric filters and dashboards. CloudTrail audits API calls and carries no latency or token metrics. Custom X-Ray and metric code is the instrumentation the team ruled out.",
     "difficulty": "media",
     "tags": [
       "agentcore",
@@ -717,19 +717,19 @@
   {
     "id": "ch11-q022",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO are valid ways to troubleshoot an ML workload with observability tools? (Select TWO.)",
+    "q": "An inference API passes each request through Amazon API Gateway, an AWS Lambda function, an Amazon SageMaker AI endpoint, and Amazon DynamoDB. Some requests take 6 seconds, and the ML engineer does not know which service adds the delay. Separately, one request returned an error, and the engineer has its request ID and needs the error message that the application wrote for that request.\n\nWhich actions will help the ML engineer troubleshoot these two problems? (Select TWO.)",
     "options": [
-      "Disable CloudWatch metrics to reduce noise during an incident",
-      "Replace all traces with a monthly Budgets report",
-      "Use AWS Config to see the latency of each inference request",
-      "Use AWS X-Ray to trace a request across services and find the slow one",
-      "Use CloudWatch Logs Insights to query application logs for a failing request"
+      "Compare the average Duration metric of each Lambda function on an Amazon CloudWatch dashboard.",
+      "Search the AWS CloudTrail event history for the calls that the failing request made.",
+      "Review the AWS Config configuration timeline of the endpoint for the time of the slow requests.",
+      "Enable AWS X-Ray tracing and inspect the traces of the slow requests across the services.",
+      "Run an Amazon CloudWatch Logs Insights query that filters the application logs by the request ID."
     ],
     "answer": [
       3,
       4
     ],
-    "explain": "X-Ray traces requests across services and Logs Insights queries logs. Disabling metrics, using budget reports, and using Config for latency do not troubleshoot runtime behavior.",
+    "explain": "X-Ray traces a request across services and shows where the time goes, and Logs Insights queries the application logs for the failing request. An average Duration metric hides individual slow requests and covers only Lambda. CloudTrail records API activity for auditing, not application error messages, and AWS Config tracks configuration changes, not the latency of requests.",
     "difficulty": "difficile",
     "tags": [
       "troubleshooting",
@@ -753,21 +753,21 @@
   {
     "id": "ch11-q023",
     "chapter": "ch11-cost-security",
-    "q": "Which THREE capabilities does AWS X-Ray provide? (Select THREE.)",
+    "q": "A team is adopting AWS X-Ray for an inference pipeline that spans Amazon API Gateway, AWS Lambda, an Amazon SageMaker AI endpoint, and Amazon DynamoDB. Before the rollout, the team lead collects what each engineer expects X-Ray to do for the pipeline, so that the team can plan other tools for the expectations that X-Ray does not meet.\n\nWhich expectations will X-Ray meet? (Select THREE.)",
     "options": [
-      "A trace map of the services a request calls downstream",
+      "A trace map that shows the downstream services that each request calls",
       "Segments and subsegments that record the work done for each request",
-      "Ten-year retention of application logs",
-      "Automatic creation of CloudWatch alarms",
-      "Enforcement of IAM permissions on Lambda functions",
-      "Identification of latency bottlenecks from trace data"
+      "Ten-year retention of the application logs that the functions write",
+      "Amazon CloudWatch alarms that are created automatically for each service",
+      "Enforcement of IAM permissions on the calls that the functions make",
+      "Identification of the latency bottleneck in the pipeline from trace data"
     ],
     "answer": [
       0,
       1,
       5
     ],
-    "explain": "X-Ray builds trace maps, records segments and subsegments, and helps locate bottlenecks. It does not retain logs for years, create alarms, or enforce IAM permissions.",
+    "explain": "X-Ray builds trace maps, records segments and subsegments, and helps locate bottlenecks. It does not retain logs for years, create alarms, or enforce IAM permissions; those belong to CloudWatch Logs, CloudWatch alarms, and IAM.",
     "difficulty": "difficile",
     "tags": [
       "xray",
@@ -793,15 +793,15 @@
   {
     "id": "ch11-q024",
     "chapter": "ch11-cost-security",
-    "q": "A microservice chain behind an ML inference API shows intermittent latency spikes. Which tool draws each downstream call and highlights the slow service?",
+    "q": "An ML inference API calls five microservices in sequence, including a feature lookup, a model endpoint, and a post-processing service. About one request in fifty is much slower than the rest, but each service's resource dashboards look normal and the services do not log timings. The team needs to see every downstream call of an affected request with its duration, so that the slow service stands out.\n\nWhich solution will meet these requirements?",
     "options": [
-      "CloudWatch Logs Insights field index",
-      "AWS Budgets action",
-      "AWS CloudTrail data event",
-      "AWS X-Ray trace map of the downstream services"
+      "Run Amazon CloudWatch Logs Insights queries on each service's log group and match the entries by timestamp.",
+      "Enable Amazon CloudWatch Lambda Insights and compare the memory and CPU usage of each service.",
+      "Enable AWS CloudTrail data events for the services and compare the timestamps of the recorded events.",
+      "Enable AWS X-Ray tracing on the services and open the trace map and the traces of slow requests."
     ],
     "answer": 3,
-    "explain": "The X-Ray trace map shows the client, the front-end service, and the backends it calls, so the slow hop is visible. The other options do not show request paths.",
+    "explain": "The X-Ray trace map shows the client, the front-end service, and the backends it calls, and each trace carries the duration of every hop, so the slow service is visible. Logs Insights can only search what the services log, and they do not log timings. Lambda Insights reports resource usage, which already looks normal, and CloudTrail records API activity, not the path and duration of a request.",
     "difficulty": "media",
     "tags": [
       "xray"
@@ -826,15 +826,15 @@
   {
     "id": "ch11-q025",
     "chapter": "ch11-cost-security",
-    "q": "A team wants per-invocation CPU, memory, and cold-start diagnostics for a Lambda function without writing custom metrics code. Which service should it enable?",
+    "q": "An AWS Lambda function preprocesses requests for an inference API and sometimes runs close to its timeout. The team suspects memory pressure and cold starts. It wants diagnostics for each invocation that include CPU time, memory use, network use, and initialization duration. The team does not want to add custom metrics code to the function handler.\n\nWhich solution will meet these requirements?",
     "options": [
-      "CloudWatch Lambda Insights extension",
-      "AWS Config conformance pack",
-      "AWS Organizations service control policy",
-      "Amazon Inspector vulnerability scan"
+      "Add the CloudWatch Lambda Insights extension layer to the function and review its performance metrics.",
+      "Enable AWS X-Ray active tracing on the function and review the timing of the segments in each trace.",
+      "Publish the readings from the handler in the CloudWatch embedded metric format on every invocation.",
+      "Query the function's REPORT log lines with CloudWatch Logs Insights for memory and init duration."
     ],
     "answer": 0,
-    "explain": "Lambda Insights uses a CloudWatch extension in a layer to collect system metrics and diagnostics such as cold starts for each invocation.",
+    "explain": "Lambda Insights uses a CloudWatch extension in a layer to collect system metrics such as CPU time, memory, and network use, and diagnostics such as cold starts, for each invocation without handler changes. X-Ray traces show where time is spent but not CPU or memory. The embedded metric format means writing custom metrics code. The REPORT lines contain memory and init duration only, with no CPU or network figures.",
     "difficulty": "media",
     "tags": [
       "lambda-insights"
@@ -858,19 +858,19 @@
   {
     "id": "ch11-q026",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO statements about CloudWatch Logs Insights are correct? (Select TWO.)",
+    "q": "An ML engineer investigates an incident by running Amazon CloudWatch Logs Insights queries over 90 days of endpoint container logs, which amount to several terabytes. The logs are in a production account, and the engineer works from a central monitoring account. The investigation will last two weeks, and colleagues will want to reopen earlier query results. The engineer writes down the assumptions behind the plan.\n\nWhich assumptions are correct? (Select TWO.)",
     "options": [
-      "The service supports only SQL as a query language",
-      "Queries are free regardless of how much log data they scan",
-      "Queries time out after 60 minutes if they have not completed",
-      "Query results are available for 7 days",
-      "Queries cannot reach log groups in other accounts under any setup"
+      "Every query must be written in SQL, because it is the only query language that is supported.",
+      "The queries add no cost to the investigation, however much log data each of them scans.",
+      "A query that has not completed after 60 minutes times out, so wide time ranges may need splitting.",
+      "The results of a completed query remain available for 7 days after the query runs.",
+      "The production log groups cannot be queried from the monitoring account under any configuration."
     ],
     "answer": [
       2,
       3
     ],
-    "explain": "Logs Insights queries time out after 60 minutes and results are kept for 7 days. It supports three query languages and charges by data scanned, and cross-account querying is possible with a monitoring account.",
+    "explain": "Logs Insights queries time out after 60 minutes and results are kept for 7 days. The service supports three query languages and charges by the amount of data scanned, and cross-account querying is possible from a monitoring account.",
     "difficulty": "difficile",
     "tags": [
       "logs-insights"
@@ -894,15 +894,15 @@
   {
     "id": "ch11-q027",
     "chapter": "ch11-cost-security",
-    "q": "Business stakeholders need interactive dashboards built on a data lake and want to filter the data themselves. Which service fits best?",
+    "q": "A retailer keeps sales data and model predictions in an Amazon S3 data lake that is cataloged in AWS Glue and queried with Amazon Athena. Regional managers need browser dashboards in which they can filter, drill down, and build new charts of their own by selecting fields. The managers do not know SQL or any programming language. The company does not want to install, patch, or upgrade any dashboard software.\n\nWhich solution will meet these requirements?",
     "options": [
-      "Amazon CloudWatch Logs Insights",
-      "Amazon Quick Sight, the business intelligence component of Amazon Quick",
-      "AWS Budgets",
-      "Amazon Simple Notification Service"
+      "Create an Amazon Managed Grafana workspace with the Athena data source and dashboards that use template variables.",
+      "Connect Amazon Quick Sight to Athena and share datasets and interactive dashboards with the regional managers.",
+      "Run Apache Superset on Amazon ECS with AWS Fargate, connect it to Athena, and publish shared datasets.",
+      "Create Amazon CloudWatch dashboards with custom widgets that call AWS Lambda functions to query Athena."
     ],
     "answer": 1,
-    "explain": "Amazon Quick Sight is the business intelligence component of Amazon Quick, the former QuickSight. The other services do not provide interactive business dashboards.",
+    "explain": "Amazon Quick Sight, the business intelligence capability of Amazon Quick, is a serverless service in which business users filter and drill into dashboards and, with author access, build visuals from a dataset by selecting fields. With the Athena data source in Amazon Managed Grafana, new panels are written as SQL queries. Apache Superset on Fargate removes the hosts but leaves the company to maintain and upgrade the software. CloudWatch custom widgets show what the Lambda code returns, so managers cannot build their own charts.",
     "difficulty": "media",
     "tags": [
       "quicksight",
@@ -928,15 +928,15 @@
   {
     "id": "ch11-q028",
     "chapter": "ch11-cost-security",
-    "q": "An on-call operator wants one page that shows several operational metrics as graphs. Which CloudWatch feature provides this?",
+    "q": "An ML team hosts fraud models on three Amazon SageMaker AI real-time endpoints, two in us-east-1 and one in eu-west-1. During an incident, the on-call operator opens a separate CloudWatch metrics view for each endpoint. The operator wants one page that shows ModelLatency, Invocation5XXErrors, and CPUUtilization for all three endpoints as graphs that refresh automatically. The team does not want to build or operate a data pipeline.\n\nWhich solution will meet these requirements?",
     "options": [
-      "AWS CloudTrail event history",
-      "AWS Config timeline",
-      "CloudWatch dashboard",
-      "AWS Budgets report"
+      "Export the metrics with CloudWatch metric streams to Amazon S3 and build an Amazon QuickSight dashboard on them.",
+      "Save a CloudWatch Logs Insights query over the endpoint log groups and run it during each incident.",
+      "Create a CloudWatch dashboard with metric graph widgets for the endpoints in both Regions.",
+      "Create a composite CloudWatch alarm over the three endpoints and open it during each incident."
     ],
     "answer": 2,
-    "explain": "A CloudWatch dashboard arranges metric graphs and query widgets on one page for monitoring. The other options record events or costs.",
+    "explain": "A CloudWatch dashboard places metric graph widgets on one auto-refreshing page, and a widget can read metrics from another Region, so nothing else has to be built. Metric streams with QuickSight also produce a dashboard, but they add the data pipeline that the team rules out. A Logs Insights query reads log events, not the endpoint metrics, and has to be rerun by hand. A composite alarm shows one alarm state, not graphs of the three metrics.",
     "difficulty": "facile",
     "tags": [
       "cloudwatch-dashboard"
@@ -960,15 +960,15 @@
   {
     "id": "ch11-q029",
     "chapter": "ch11-cost-security",
-    "q": "CloudWatch alarm notifications for an ML team must be posted to a Slack channel, with a button that runs a Lambda function. Which service handles this?",
+    "q": "An ML team receives Amazon CloudWatch alarm notifications for its Amazon SageMaker AI endpoints through an Amazon SNS topic that sends email. The team wants the notifications posted to its Slack channel instead. Each notification must include a button that runs an existing AWS Lambda function, which rolls the endpoint back to its previous configuration. The team wants to write as little integration code as possible.\n\nWhich solution will meet these requirements with the LEAST development effort?",
     "options": [
-      "AWS Config rules and conformance packs",
-      "AWS Secrets Manager rotation schedules",
-      "AWS CloudTrail trails and event selectors",
-      "Amazon Q Developer in chat applications"
+      "Subscribe a new Lambda function to the SNS topic that posts to a Slack webhook, and add an Amazon API Gateway API for the button.",
+      "Create an Amazon EventBridge rule for alarm state changes with an API destination that calls a Slack webhook.",
+      "Subscribe the email address of the Slack channel to the SNS topic that the alarms already use.",
+      "Configure the Slack channel in Amazon Q Developer in chat applications with the SNS topic and a custom action."
     ],
     "answer": 3,
-    "explain": "Amazon Q Developer in chat applications, formerly AWS Chatbot, receives SNS notifications, posts them to chat channels, and supports custom actions. The other services do not deliver chat notifications.",
+    "explain": "Amazon Q Developer in chat applications, formerly AWS Chatbot, receives SNS notifications, posts them to the Slack channel, and supports custom actions, which appear as a button that runs a Lambda function. A Lambda function with a webhook and an API for the button can do the same, but the team has to write and maintain all of it. The EventBridge API destination and the channel email address post a message without a button that runs the function.",
     "difficulty": "media",
     "tags": [
       "chatbot",
@@ -993,19 +993,19 @@
   {
     "id": "ch11-q030",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO chat platforms does Amazon Q Developer in chat applications support? (Select TWO.)",
+    "q": "A company sends Amazon CloudWatch alarm notifications for its ML pipelines to an Amazon SNS topic. Five product teams each use a different chat platform for their on-call channel. The platform team will set up Amazon Q Developer in chat applications (formerly AWS Chatbot) and will not write or host any integration code. The platform team must know which of the five platforms it can configure directly as chat clients.\n\nWhich chat platforms can receive the notifications under these constraints? (Select TWO.)",
     "options": [
       "Slack",
-      "Telegram",
-      "WhatsApp",
+      "Google Chat",
       "Discord",
+      "Zoom Team Chat",
       "Microsoft Teams"
     ],
     "answer": [
       0,
       4
     ],
-    "explain": "The service supports Slack, Microsoft Teams, and Amazon Chime. The other platforms are not supported.",
+    "explain": "Amazon Q Developer in chat applications can be added to Slack channels and Microsoft Teams channels (and to Amazon Chime chat rooms), and it forwards the SNS notifications to them. The other three platforms are not supported chat clients, so they would need custom integration code, which the platform team rules out.",
     "difficulty": "difficile",
     "tags": [
       "chatbot"
@@ -1029,15 +1029,15 @@
   {
     "id": "ch11-q031",
     "chapter": "ch11-cost-security",
-    "q": "The FinOps lead wants smaller instance types for under-used EC2 instances, based on existing utilization and with no load test. Which service can make rightsizing recommendations from 14 days of metrics?",
+    "q": "A company runs self-managed model servers on 60 Amazon EC2 instances that it launched two years ago. The instances have published Amazon CloudWatch metrics the whole time, and average CPU utilization is under 15%. The FinOps lead wants a recommended smaller instance type for each instance, derived from the utilization that is already recorded. The team has no time to run load tests, and the number of instances must stay the same.\n\nWhich solution will meet these requirements?",
     "options": [
-      "AWS Compute Optimizer, which suggests rightsizing from utilization metrics",
-      "AWS CloudTrail event history",
-      "Amazon Inspector vulnerability findings",
-      "AWS Config conformance packs"
+      "Opt in to AWS Compute Optimizer and review its EC2 rightsizing recommendations for the fleet.",
+      "Run an Amazon SageMaker Inference Recommender job for each model and apply the top-ranked instance type.",
+      "Place the instances in an EC2 Auto Scaling group with a target tracking policy on CPU utilization.",
+      "Purchase a Compute Savings Plan that is sized to the current hourly spend of the 60 instances."
     ],
     "answer": 0,
-    "explain": "Compute Optimizer analyzes utilization metrics of existing EC2 instances, using 14 days by default. For SageMaker endpoints it gives only idle recommendations.",
+    "explain": "Compute Optimizer analyzes the utilization metrics of existing EC2 instances, using the last 14 days by default, and returns rightsizing recommendations without any load test. Inference Recommender benchmarks a model with load tests on SageMaker instances, which the team has no time for. A target tracking policy changes the number of instances, not their type. A Savings Plan lowers the rate but keeps paying for the oversized instances.",
     "difficulty": "media",
     "tags": [
       "compute-optimizer"
@@ -1061,21 +1061,21 @@
   {
     "id": "ch11-q032",
     "chapter": "ch11-cost-security",
-    "q": "Which THREE statements about AWS Compute Optimizer are correct? (Select THREE.)",
+    "q": "A company with 40 accounts in AWS Organizations wants to cut the cost of its ML platform, which runs Amazon EC2 instances and Amazon SageMaker AI real-time endpoints. An ML engineer proposes AWS Compute Optimizer with its default settings. Before the rollout, the engineer must tell the FinOps team what the service will and will not do for this platform.\n\nWhich statements about Compute Optimizer should the engineer include? (Select THREE.)",
     "options": [
-      "It creates new endpoints automatically when it finds an under-used one",
-      "It requires the account or organization to opt in before it analyzes resources",
-      "Its default analysis uses 14 days of utilization metrics",
-      "It replaces Inference Recommender load tests for new models",
-      "It analyzes data only from the management account of an organization",
-      "It gives idle-resource recommendations for SageMaker endpoints"
+      "It deletes a SageMaker AI endpoint automatically after it has flagged the endpoint as idle.",
+      "It analyzes resources only after the account or the organization has opted in.",
+      "It bases its default recommendations on the last 14 days of utilization metrics.",
+      "It replaces SageMaker Inference Recommender load tests when a new model needs an instance type.",
+      "It analyzes only the resources that run in the management account of the organization.",
+      "It flags SageMaker AI endpoints that received no invocations as idle resources."
     ],
     "answer": [
       1,
       2,
       5
     ],
-    "explain": "Compute Optimizer requires opt-in, uses 14 days by default, and gives idle recommendations for SageMaker endpoints. It does not create endpoints, replace load tests, or limit analysis to the management account.",
+    "explain": "Compute Optimizer does nothing until the account or the organization opts in, its default lookback period is 14 days, and for SageMaker AI endpoints it gives idle recommendations when an endpoint had no invocations. It recommends an action for an idle endpoint and does not delete it. It needs utilization history, so it cannot size a model that is not deployed yet, which is the job of Inference Recommender. When the management account opts in, the member accounts are analyzed too.",
     "difficulty": "difficile",
     "tags": [
       "compute-optimizer"
@@ -1099,15 +1099,15 @@
   {
     "id": "ch11-q033",
     "chapter": "ch11-cost-security",
-    "q": "A team wants a managed service that uses machine learning to find operational anomalies in application metrics and events and then recommends fixes. Which service fits?",
+    "q": "A team runs an inference application that is defined in one AWS CloudFormation stack: Amazon API Gateway, AWS Lambda, Amazon DynamoDB, and an Amazon SageMaker AI endpoint. Incidents are found late because nobody maintains alarm thresholds for the dozens of metrics involved. The team wants a managed service that learns the normal operational behavior of the stack from its metrics and events, detects anomalies, and recommends how to fix them.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
     "options": [
-      "Trusted Advisor",
-      "Amazon DevOps Guru",
-      "AWS Budgets",
-      "Compute Optimizer"
+      "Create CloudWatch anomaly detection alarms on each metric that the resources in the stack publish.",
+      "Enable Amazon DevOps Guru and set its resource coverage to the CloudFormation stack.",
+      "Create a SageMaker Model Monitor data quality schedule with a baseline for the endpoint.",
+      "Enable the AWS Trusted Advisor checks and review the flagged resources in the account every week."
     ],
     "answer": 1,
-    "explain": "DevOps Guru applies machine learning to operational data, detects deviations, and produces insights with recommendations. The other services do not detect operational anomalies.",
+    "explain": "Amazon DevOps Guru applies machine learning to the operational metrics and events of the resources in the stack, detects deviations from normal behavior, and produces insights with recommendations. CloudWatch anomaly detection alarms must be created and maintained metric by metric and give no remediation advice. Model Monitor data quality watches the input data of the model, not the operational health of the application. Trusted Advisor checks the account against best practices and does not detect anomalies in metrics.",
     "difficulty": "facile",
     "tags": [
       "devops-guru"
@@ -1131,15 +1131,15 @@
   {
     "id": "ch11-q034",
     "chapter": "ch11-cost-security",
-    "q": "An operations team wants advance warning of issues that might hit its application later, not only the ones happening now. Which DevOps Guru output predicts future operational issues?",
+    "q": "An operations team uses Amazon DevOps Guru to watch the AWS resources behind an ML inference API. Today the team is notified through Amazon SNS only after an anomaly has started, for example when AWS Lambda errors spike. The team also wants a warning about operational issues that are likely to occur later, such as a resource that is moving toward a capacity limit, so that it can act before customers are affected.\n\nWhich solution will meet these requirements?",
     "options": [
-      "Reactive insights",
-      "Budget alerts",
-      "Proactive insights",
-      "Trusted Advisor"
+      "Act on the reactive insights that DevOps Guru sends to the SNS topic.",
+      "Create CloudWatch alarms with static thresholds on the Lambda error metrics.",
+      "Act on the proactive insights that DevOps Guru creates for the resources.",
+      "Route AWS Health events to the SNS topic with an Amazon EventBridge rule."
     ],
     "answer": 2,
-    "explain": "DevOps Guru creates reactive insights for current issues and proactive insights for likely future issues. Budget alerts and Trusted Advisor checks are different services.",
+    "explain": "DevOps Guru creates reactive insights for issues that are happening now and proactive insights for issues that it predicts will occur in the future, so the proactive insights give the advance warning. Reactive insights and alarms on error metrics fire only after the problem has started. AWS Health events describe events on the AWS side, not predicted issues in the team's own application.",
     "difficulty": "media",
     "tags": [
       "devops-guru"
@@ -1163,15 +1163,15 @@
   {
     "id": "ch11-q035",
     "chapter": "ch11-cost-security",
-    "q": "A team will run one EC2 instance configuration all year and wants a discount on it. Which purchase option is designed for EC2 reservations of specific instance configurations?",
+    "q": "A company serves a recommendation model from self-managed containers on eight m6i.2xlarge Linux instances on Amazon EC2. The fleet is not hosted on Amazon SageMaker AI. It runs 24 hours a day in one Availability Zone and will keep the same instance configuration for at least one year. The company wants a discount on these instances and wants capacity reserved for them in that Availability Zone.\n\nWhich purchase option will meet these requirements?",
     "options": [
-      "SageMaker Savings Plans",
-      "Managed Spot Training",
-      "On-Demand Instances",
-      "Reserved Instances, which apply to EC2 configurations"
+      "Purchase a 1-year SageMaker Savings Plan that covers the hourly cost of the fleet.",
+      "Move the fleet to Spot Instances in an EC2 Auto Scaling group in the same Availability Zone.",
+      "Create an On-Demand Capacity Reservation for eight instances in the Availability Zone.",
+      "Purchase 1-year zonal Reserved Instances for the instance type and platform."
     ],
     "answer": 3,
-    "explain": "Reserved Instances apply to EC2 configurations. Savings Plans commit a dollar amount per hour, and Spot and On-Demand do not involve reservations.",
+    "explain": "Reserved Instances apply to a specific EC2 instance configuration, and zonal Reserved Instances add a capacity reservation in the chosen Availability Zone, so they give both the discount and the reserved capacity. A SageMaker Savings Plan is an hourly dollar commitment that applies to SageMaker usage, not to these EC2 instances. Spot Instances are discounted but can be interrupted and reserve nothing. An On-Demand Capacity Reservation alone reserves capacity at the full On-Demand price.",
     "difficulty": "media",
     "tags": [
       "reserved-instances"
@@ -1196,15 +1196,15 @@
   {
     "id": "ch11-q036",
     "chapter": "ch11-cost-security",
-    "q": "A team must serve an already trained model at the lowest cost per prediction. Which compute option should it evaluate first?",
+    "q": "A media company serves a PyTorch text classification model from an Amazon SageMaker AI real-time endpoint on GPU instances. Traffic is high and steady all day. The model is already trained, and the team has confirmed that it compiles with the AWS Neuron SDK. The company wants the lowest cost per prediction and must keep a latency that CPU-only instances did not reach in earlier tests.\n\nWhich instances should the ML engineer evaluate first?",
     "options": [
-      "Inferentia-based Inf2 instances, designed for high-throughput inference",
-      "C family compute optimized instances without accelerators",
-      "P5 GPU instances for large model training",
-      "R family memory optimized instances"
+      "Inferentia-based Inf2 instances (ml.inf2)",
+      "Compute optimized C7i instances without accelerators (ml.c7i)",
+      "P5 instances with eight NVIDIA GPUs each (ml.p5)",
+      "Trainium-based Trn1 instances (ml.trn1)"
     ],
     "answer": 0,
-    "explain": "Inferentia is an AWS chip designed for inference, and Inferentia2 offers higher throughput and lower latency than the first generation. The other families are not designed for this inference pattern.",
+    "explain": "Inferentia is the AWS chip designed for inference, and Inferentia2 in Inf2 instances offers higher throughput and lower latency than the first generation, which fits a steady high-volume endpoint whose model already compiles with Neuron. CPU-only instances already missed the latency target. P5 instances are sized and priced for training large models, so they do not give the lowest cost per prediction. Trainium is the AWS chip built for training, not for serving a trained model.",
     "difficulty": "media",
     "tags": [
       "inferentia",
@@ -1230,15 +1230,15 @@
   {
     "id": "ch11-q037",
     "chapter": "ch11-cost-security",
-    "q": "A company runs a containerized CPU-bound inference API. It wants the lowest cost for the same performance and is willing to rebuild its images for ARM64. Which option fits best?",
+    "q": "A company runs a containerized inference API for an XGBoost model on x86-based C6i instances behind a load balancer. The workload is CPU-bound and uses no accelerators, and latency already meets the target. The company wants a lower cost for the same performance. The team can rebuild its container images for ARM64 but will not change the model or the serving code.\n\nWhich solution will meet these requirements?",
     "options": [
-      "x86 instances of the same size, with the same performance profile",
-      "Graviton-based instances",
-      "P5 GPU instances with eight accelerators for training",
-      "Trainium-based training clusters for large distributed jobs"
+      "Move to fewer, larger x86 instances of the same C6i family.",
+      "Move to Graviton-based C7g instances and rebuild the images.",
+      "Move to G5 GPU instances and enable GPU prediction in XGBoost.",
+      "Move to Inferentia-based Inf2 instances and compile the model with Neuron."
     ],
     "answer": 1,
-    "explain": "Graviton is AWS's ARM processor family, with a documented price-performance advantage over comparable x86 instances. The GPU and training options do not match a CPU-bound inference workload.",
+    "explain": "Graviton is the AWS ARM processor family, with a documented price-performance advantage over comparable x86 instances, and the only change is the ARM64 image rebuild that the team accepts. Fewer, larger instances of the same x86 family cost the same per vCPU. GPU instances and Inferentia accelerators need changes to the serving code or to the model and do not suit a CPU-bound tree model; Trainium is for training only.",
     "difficulty": "facile",
     "tags": [
       "graviton",
@@ -1264,15 +1264,15 @@
   {
     "id": "ch11-q038",
     "chapter": "ch11-cost-security",
-    "q": "A data science team trains a deep learning model that needs GPU memory for large language models. Which EC2 family is designed for high-performance GPU training?",
+    "q": "A data science team fine-tunes a large language model with a PyTorch script that depends on NVIDIA CUDA libraries. On ml.g5 instances, the Amazon SageMaker AI training job stops with GPU out-of-memory errors, because each GPU has 24 GB of memory. The team needs several GPUs in each instance with far more memory per GPU, and it cannot port the script to another accelerator SDK.\n\nWhich solution will meet these requirements?",
     "options": [
-      "M general purpose with balanced compute, memory, and networking",
-      "C compute optimized for CPU-bound batch processing work",
-      "P accelerated GPU for high-performance deep learning training",
-      "R memory optimized for large in-memory data set analysis"
+      "Keep the ml.g5 instance type and increase the instance count of the job.",
+      "Use memory optimized ml.r5 instances with the largest amount of RAM.",
+      "Use P family GPU instances, such as ml.p4d or ml.p5, for the job.",
+      "Use Trainium-based ml.trn1 instances with the AWS Neuron SDK."
     ],
     "answer": 2,
-    "explain": "The P family provides high-performance GPUs for deep learning and HPC, and P5 is described for training large models. The other families do not carry GPUs for this purpose.",
+    "explain": "The P family provides the high-performance NVIDIA GPUs for deep learning training, and P5 is described for training large models, so it gives more memory per GPU while the CUDA script stays unchanged. More ml.g5 instances add GPUs but each one still has 24 GB. Memory optimized R instances add system RAM and carry no GPU. Trainium instances are built for training but need the Neuron SDK, which the team cannot adopt.",
     "difficulty": "media",
     "tags": [
       "p-family",
@@ -1298,15 +1298,15 @@
   {
     "id": "ch11-q039",
     "chapter": "ch11-cost-security",
-    "q": "A study group reviews the Well-Architected material for the MLA-C01 exam. Which document provides design principles for ML workloads and is listed under monitoring in the MLA-C01 guide?",
+    "q": "A retail company is about to launch a demand forecasting workload: nightly sales ingestion, gradient boosting training on Amazon SageMaker AI, and scheduled batch predictions. The architecture board requires a design review organized by the AWS Well-Architected pillars. The guidance must also follow the work from framing the business goal, through data preparation and model development, to deployment and drift monitoring.\n\nWhich guidance should the ML engineer use for the review?",
     "options": [
-      "AWS Shared Responsibility Model guide",
-      "AWS Trusted Advisor cost and security report",
-      "SageMaker Model Card documentation template",
-      "Well-Architected Machine Learning Lens"
+      "The AWS Well-Architected Framework",
+      "The AWS Well-Architected Generative AI Lens",
+      "The AWS Well-Architected Data Analytics Lens",
+      "The AWS Well-Architected Machine Learning Lens"
     ],
     "answer": 3,
-    "explain": "The Well-Architected Machine Learning Lens defines design principles for ML workloads, and the MLA-C01 guide ties design principles for ML lenses to monitoring. The other documents cover different topics.",
+    "explain": "The Well-Architected Machine Learning Lens gives best practices for each pillar across the ML lifecycle, from the business goal to monitoring. The general Framework questions are not organized around that lifecycle. The Generative AI Lens is written for foundation model applications, not for a gradient boosting forecaster. The Data Analytics Lens addresses analytics pipelines such as the nightly ingestion, not model development, deployment, and drift.",
     "difficulty": "facile",
     "tags": [
       "well-architected"
@@ -1329,15 +1329,15 @@
   {
     "id": "ch11-q040",
     "chapter": "ch11-cost-security",
-    "q": "An ML platform team wants to version infrastructure, data, models, and code so that it can return to any point-in-time release. Which Well-Architected ML Lens principle addresses this?",
+    "q": "A regulator asks the ML platform team of a bank to recreate exactly the credit model release that was in production nine months ago. The team keeps only the training code in Git. The infrastructure templates, the training data snapshot, and the model artifact of that release were overwritten. The team wants to adopt the AWS Well-Architected Machine Learning Lens design principle that prevents this situation.\n\nWhich design principle should the team apply?",
     "options": [
       "Enable reproducibility",
       "Enable reusability",
       "Optimize resources",
-      "Minimize environmental impact"
+      "Enable automation"
     ],
     "answer": 0,
-    "explain": "Enable reproducibility asks for version control across components so releases can be traced back. Reusability concerns modular components, and the other two principles address different goals.",
+    "explain": "Enable reproducibility asks for version control across infrastructure, data, models, and code, so that the team can return to any point-in-time release. Enable reusability is about modular components that can be shared, optimize resources is about the right-sized use of compute, and automation of the pipeline does not by itself keep the old versions that were overwritten.",
     "difficulty": "facile",
     "tags": [
       "well-architected",
@@ -1361,15 +1361,15 @@
   {
     "id": "ch11-q041",
     "chapter": "ch11-cost-security",
-    "q": "A monitoring job reports a constraint violation on a production endpoint. Which action gives the fastest notification to the team?",
+    "q": "A company runs an Amazon SageMaker Model Monitor data quality schedule every hour on a production endpoint. The monitoring jobs publish their metrics to Amazon CloudWatch and write violation reports to Amazon S3. Last week, a constraint violation on an input feature went unnoticed for two days because nobody opened the report. The on-call team must be notified as soon as a monitoring job reports such an anomaly, and the team does not want to write code.\n\nWhich solution will meet these requirements?",
     "options": [
-      "Deleting the monitoring schedule",
-      "A CloudWatch alarm on the violation metric that notifies an SNS topic",
-      "Increasing the endpoint instance count",
-      "Disabling Data Capture on the endpoint"
+      "Add an S3 event notification on the report prefix that invokes a Lambda function to parse each report.",
+      "Create a CloudWatch alarm on the Model Monitor metric for the feature with an Amazon SNS action.",
+      "Create a CloudWatch alarm on the Invocation5XXErrors metric of the endpoint with an Amazon SNS action.",
+      "Build an Amazon QuickSight dashboard on the violation reports in S3 with Amazon Athena."
     ],
     "answer": 1,
-    "explain": "A CloudWatch alarm on the violation metric sends a notification when the violation appears. The other options do not notify anyone and some remove the monitoring signal.",
+    "explain": "A CloudWatch alarm on the violation metric that Model Monitor publishes notifies the SNS topic as soon as the violation appears, with no code. A Lambda function that parses the reports reaches the same result but must be written and maintained. An alarm on Invocation5XXErrors watches endpoint errors, which a data quality violation does not cause. A dashboard still depends on someone opening it.",
     "difficulty": "media",
     "tags": [
       "monitoring",
@@ -1394,15 +1394,15 @@
   {
     "id": "ch11-q042",
     "chapter": "ch11-cost-security",
-    "q": "A training job fails because of a bug in the training script, not because of a service error. Which retry behavior applies?",
+    "q": "An ML engineer starts a nightly Amazon SageMaker AI training job with a RetryStrategy that sets MaximumRetryAttempts to 3. After a schema change in the input data, the job fails with an AlgorithmError because the training script raises a KeyError on a missing column. The engineer expected three automatic retries, but the job was not retried at all. The job must complete tonight.\n\nWhat should the ML engineer do?",
     "options": [
-      "The job is retried up to MaximumRetryAttempts for any failure, including errors in the training script code",
-      "The job restarts automatically on a different instance family chosen by the service at launch time",
-      "The job is retried only for InternalServerError, so the bug must be fixed and the job submitted again",
-      "The job retries after the Spot interruption window expires, using the same checkpoint and configuration"
+      "Raise MaximumRetryAttempts to a higher value and start the same job again.",
+      "Start the job again on a different instance family with the same retry strategy.",
+      "Correct the training script for the new schema and submit a new training job.",
+      "Enable managed Spot training with checkpoints so that the job resumes after the failure."
     ],
     "answer": 2,
-    "explain": "RetryStrategy retries a training job only when it fails with an InternalServerError. A code bug is not retried automatically, so the code or input must be corrected.",
+    "explain": "RetryStrategy retries a training job only when it fails with an InternalServerError. A bug in the training script is not retried automatically, so the script must be corrected and the job submitted again. More retry attempts, another instance family, or Spot checkpoints all rerun the same failing code.",
     "difficulty": "facile",
     "tags": [
       "retry",
@@ -1427,15 +1427,15 @@
   {
     "id": "ch11-q043",
     "chapter": "ch11-cost-security",
-    "q": "A SageMaker pipeline has a failing step. Which pipeline metric is the right one to put on an alarm?",
+    "q": "A company runs a nightly Amazon SageMaker Pipelines pipeline with a data validation step, a training step, and a registration step. SageMaker AI publishes the pipeline metrics in the AWS/Sagemaker/ModelBuildingPipeline namespace. The data validation step fails several times a month. The team wants a CloudWatch alarm that goes off only when that specific step fails, so that the notification identifies the step. No custom metric code may be added to the steps.\n\nWhich metric should the alarm use?",
     "options": [
-      "CPUUtilization of the endpoint instances in the production variant group",
-      "ModelLatency of the endpoint for each invocation request received",
-      "Invocation4XXErrors of the endpoint for client request validation",
-      "StepFailed in the AWS/Sagemaker/ModelBuildingPipeline namespace"
+      "ExecutionFailed, filtered by the PipelineName dimension",
+      "ExecutionDuration, filtered by the PipelineName dimension",
+      "CPUUtilization of the processing job, filtered by the Host dimension",
+      "StepFailed, filtered by the PipelineName and StepName dimensions"
     ],
     "answer": 3,
-    "explain": "StepFailed counts failed steps in the pipeline namespace, which makes it the pipeline-level signal. The endpoint metrics describe inference, not pipeline steps.",
+    "explain": "StepFailed counts failed steps in the pipeline namespace and can be filtered by pipeline and step name, which makes it the signal for one specific step. ExecutionFailed goes off for a failure in any step and does not say which one. ExecutionDuration and the CPU utilization of the job describe how long or how hard something ran, not whether the step failed.",
     "difficulty": "media",
     "tags": [
       "pipelines",
@@ -1460,15 +1460,15 @@
   {
     "id": "ch11-q044",
     "chapter": "ch11-cost-security",
-    "q": "A company wants a record of every API call in its ML account, delivered to an S3 bucket. Which AWS feature creates this delivery?",
+    "q": "The compliance policy of a company requires a record of every management API call in its ML account, such as CreateTrainingJob and DeleteEndpoint. The records must be delivered continuously as log files to an Amazon S3 bucket in a central logging account and kept for seven years. Today the security team only looks up recent calls in the CloudTrail console when an incident occurs.\n\nWhich solution will meet these requirements?",
     "options": [
-      "A CloudTrail trail that delivers management event logs to an S3 bucket",
-      "A CloudWatch dashboard",
-      "An AWS Config conformance pack",
-      "A Trusted Advisor report"
+      "Create a CloudTrail trail for management events that delivers its log files to the S3 bucket.",
+      "Download the CloudTrail event history from the console and upload it to the S3 bucket every quarter.",
+      "Turn on the AWS Config recorder with a delivery channel that writes to the S3 bucket.",
+      "Create a CloudTrail Lake event data store for management events with a seven-year retention period."
     ],
     "answer": 0,
-    "explain": "A CloudTrail trail delivers management event logs to an S3 bucket. The other features do not record API calls to S3.",
+    "explain": "A CloudTrail trail delivers management event logs continuously to an S3 bucket, where a lifecycle policy can keep them for seven years. Event history is a console lookup of recent events and a manual download is not continuous delivery. AWS Config writes configuration changes of resources, not the API calls. A CloudTrail Lake event data store keeps the events inside CloudTrail Lake, not as log files in the company's S3 bucket.",
     "difficulty": "media",
     "tags": [
       "cloudtrail",
@@ -1493,15 +1493,15 @@
   {
     "id": "ch11-q045",
     "chapter": "ch11-cost-security",
-    "q": "An auditor needs to see reads of individual objects in a training data bucket, which are not recorded by default. Which setting is required?",
+    "q": "A company keeps training data that contains personal information in an Amazon S3 bucket. A CloudTrail trail already delivers the management events of the account to a logging bucket. An auditor asks which IAM principals read individual objects in the training bucket, but the logs of the trail contain no GetObject entries. The company wants to capture these reads from now on with the existing trail.\n\nWhich change should the ML engineer make?",
     "options": [
-      "Management events only, which the trail already records by default",
-      "Data events for the S3 resource type in the trail",
-      "A Savings Plans commitment applied to the S3 storage class",
-      "A Logs Insights field index on the bucket name"
+      "Set the management events of the trail to log both read and write API activity.",
+      "Add data events for the training bucket to the event selectors of the trail.",
+      "Enable CloudTrail Insights on the trail to analyze the rate of API calls.",
+      "Record the S3 bucket resource type with the AWS Config configuration recorder."
     ],
     "answer": 1,
-    "explain": "Object-level S3 reads are data events, which are not logged by default and must be selected for the trail. Management events do not include object reads.",
+    "explain": "Object-level S3 operations such as GetObject are data events, which a trail does not log by default and which must be selected for the bucket. Management events cover bucket-level and control plane calls, with or without read activity, and never include object reads. CloudTrail Insights reports unusual call rates, and AWS Config records the configuration of the bucket, not who read its objects.",
     "difficulty": "media",
     "tags": [
       "cloudtrail",
@@ -1526,21 +1526,21 @@
   {
     "id": "ch11-q046",
     "chapter": "ch11-cost-security",
-    "q": "A security team must answer two audit questions: who called an API, and what a security group looked like last month. Which THREE actions meet these needs? (Select THREE.)",
+    "q": "After an incident in an ML account, a security team has three audit requirements. The team must keep a record of who called AWS APIs in every Region, stored in Amazon S3. The team must be able to see what the rules of a security group looked like on a date last month. The team must be alerted when specific API calls, such as AuthorizeSecurityGroupIngress, are made.\n\nWhich combination of actions will meet these requirements? (Select THREE.)",
     "options": [
-      "Enable data events on the training data bucket to see who changed the security group",
-      "Use CloudWatch dashboards to view past IAM policy versions and the security group rules they contain for auditors",
-      "Use Trusted Advisor full checks to read the historical state of the security group",
-      "Create a multi-Region CloudTrail trail that delivers logs to an S3 bucket",
-      "Use AWS Config configuration history to see the security group configuration on a past date",
-      "Send CloudTrail events to CloudWatch Logs and create alarms on specific API calls"
+      "Enable S3 data events on the trail for the training data bucket to capture security group changes.",
+      "Enable VPC Flow Logs for the subnets and query them for the earlier security group rules.",
+      "Use the AWS Trusted Advisor security group checks to read the rules from last month.",
+      "Create a multi-Region CloudTrail trail that delivers its log files to an S3 bucket.",
+      "Use the AWS Config configuration history of the security group for the past date.",
+      "Send the CloudTrail events to CloudWatch Logs and create metric filters with alarms."
     ],
     "answer": [
       3,
       4,
       5
     ],
-    "explain": "CloudTrail answers who called the API and Config answers the past configuration. Sending CloudTrail to CloudWatch Logs adds alarms. Data events on the bucket do not record security group changes, and dashboards and Trusted Advisor do not keep this history.",
+    "explain": "A multi-Region CloudTrail trail records who called the APIs, AWS Config configuration history shows the security group as it was on a past date, and CloudTrail events in CloudWatch Logs allow alarms on specific API calls. S3 data events record object-level operations on the bucket, not security group changes. VPC Flow Logs record traffic, not rules, and Trusted Advisor shows only the current state.",
     "difficulty": "difficile",
     "tags": [
       "cloudtrail",
@@ -1568,15 +1568,15 @@
   {
     "id": "ch11-q047",
     "chapter": "ch11-cost-security",
-    "q": "An auditor asks for the history of resource configurations and their compliance against internal rules. Which AWS service records configuration history and evaluates resources against rules?",
+    "q": "The internal policy of a company states that Amazon SageMaker AI notebook instances must not have direct internet access. An auditor asks for two things: the history of configuration changes for each notebook instance, and the compliance status of each instance against the policy over time. The company wants a managed service that evaluates the resources continuously, without custom scripts.\n\nWhich solution will meet these requirements?",
     "options": [
-      "AWS CloudTrail",
-      "Amazon CloudWatch Logs",
-      "AWS Config",
-      "AWS X-Ray"
+      "Create a CloudTrail trail and query its logs with Amazon Athena for notebook API calls.",
+      "Enable Amazon Inspector and review its findings for the notebook instances every week.",
+      "Enable AWS Config recording and add a managed rule for notebook internet access.",
+      "Run the AWS Trusted Advisor security checks every week and export the results."
     ],
     "answer": 2,
-    "explain": "AWS Config records resource configurations and their history, and evaluates them with rules. CloudTrail records API calls, which is a different question.",
+    "explain": "AWS Config records the configuration of resources and its history, and evaluates the resources against rules to give a compliance status over time. CloudTrail records the API calls, which answers who did what but does not evaluate compliance. Amazon Inspector looks for software vulnerabilities, and Trusted Advisor gives point-in-time checks without a configuration history per resource.",
     "difficulty": "media",
     "tags": [
       "aws-config"
@@ -1601,15 +1601,15 @@
   {
     "id": "ch11-q048",
     "chapter": "ch11-cost-security",
-    "q": "An auditor needs proof of who changed an IAM role and what its policy looked like before the change. Which combination fits best?",
+    "q": "Six weeks ago, someone edited the inline policy of the IAM execution role that Amazon SageMaker AI training jobs use, and the jobs gained access to an extra S3 bucket. An auditor needs proof of which principal made the change and needs the policy document as it was before the change. CloudTrail and AWS Config recording have been enabled in the account for a year.\n\nWhich combination of sources provides this evidence?",
     "options": [
-      "CloudWatch dashboards for the API call history plus Trusted Advisor for the configuration history",
-      "AWS Budgets for the API call history plus Cost Explorer for the configuration history",
-      "AWS X-Ray traces for the API call history plus Logs Insights for the configuration history",
-      "CloudTrail for the API call history plus AWS Config for the configuration history"
+      "AWS Config for the calling principal plus CloudTrail Insights for the earlier policy document",
+      "The IAM credential report for the calling principal plus IAM Access Analyzer for the earlier policy",
+      "IAM last accessed information for the calling principal plus AWS Config for the earlier policy",
+      "CloudTrail for the calling principal plus AWS Config configuration history for the earlier policy"
     ],
     "answer": 3,
-    "explain": "CloudTrail shows the API call that made the change, and Config shows the configuration before and after. Together they answer both audit questions.",
+    "explain": "CloudTrail shows the API call that made the change and the principal that made it, and AWS Config shows the configuration of the role before and after the change. CloudTrail Insights reports unusual API activity, not earlier configurations. The credential report, last accessed information, and Access Analyzer describe credentials, service usage, and access findings, not who edited the policy.",
     "difficulty": "facile",
     "tags": [
       "cloudtrail",
@@ -1634,15 +1634,15 @@
   {
     "id": "ch11-q049",
     "chapter": "ch11-cost-security",
-    "q": "A training job processes regulated data and must not make any outbound network call, including calls to Amazon S3 from inside the container. Which setting meets this requirement?",
+    "q": "A healthcare company trains a model on regulated patient data with an Amazon SageMaker AI training job that uses a third-party algorithm container. The compliance team requires that the container cannot make any outbound network call, including calls to Amazon S3 or to other AWS services. SageMaker AI must still load the training data from S3 and upload the model artifact for the job.\n\nWhich solution will meet these requirements?",
     "options": [
-      "EnableNetworkIsolation set to True",
-      "Inter-container traffic encryption",
-      "A Savings Plans commitment",
-      "Managed Spot Training with checkpoints"
+      "Set EnableNetworkIsolation to True for the training job.",
+      "Run the job in private subnets that have only an S3 gateway endpoint.",
+      "Set EnableInterContainerTrafficEncryption to True for the training job.",
+      "Add a policy that denies all S3 actions to the execution role of the job."
     ],
     "answer": 0,
-    "explain": "Network isolation blocks inbound and outbound calls from the container, including to S3, and makes no AWS credentials available inside it. The other options address cost or encryption between nodes.",
+    "explain": "Network isolation blocks all outbound calls from the container, including calls to S3, and makes no AWS credentials available inside it, while SageMaker AI still downloads and uploads the S3 data with the execution role outside the container. Private subnets with an S3 gateway endpoint still let the container call S3. Inter-container encryption protects traffic between nodes and blocks nothing. Denying S3 to the execution role stops SageMaker AI from loading the data and leaves other outbound calls open.",
     "difficulty": "media",
     "tags": [
       "network-isolation"
@@ -1667,19 +1667,19 @@
   {
     "id": "ch11-q050",
     "chapter": "ch11-cost-security",
-    "q": "A distributed training job must be isolated from the internet, and its nodes must encrypt traffic between them. Which TWO settings are required? (Select TWO.)",
+    "q": "A genomics company runs a distributed Amazon SageMaker AI training job on eight instances with regulated data. The security team sets two requirements for the job. The training containers must have no outbound access to the internet or to AWS services. The data that the training nodes exchange with each other during training must be encrypted in transit.\n\nWhich settings should the ML engineer apply to the training job? (Select TWO.)",
     "options": [
-      "EnableNetworkIsolation set to True",
-      "EnableInterContainerTrafficEncryption set to True",
-      "Public subnets with an internet gateway attached",
-      "Managed Spot Training enabled for the job",
-      "A NAT gateway for outbound access from the training containers"
+      "Set EnableNetworkIsolation to True.",
+      "Set EnableInterContainerTrafficEncryption to True.",
+      "Use private subnets that route outbound traffic to a NAT gateway.",
+      "Set a customer managed KMS key for the ML storage volumes.",
+      "Set a customer managed KMS key for the S3 output location."
     ],
     "answer": [
       0,
       1
     ],
-    "explain": "Network isolation blocks the container from internet and AWS service calls, while inter-container encryption protects communication between nodes. Public subnets and NAT gateways add outbound access, which the requirement rules out.",
+    "explain": "Network isolation blocks the containers from the internet and from AWS service calls, and inter-container traffic encryption protects the communication between the nodes of the distributed job. A NAT gateway adds outbound internet access, which the requirement rules out. KMS keys on the storage volumes and on the output location encrypt data at rest, not the traffic between nodes.",
     "difficulty": "difficile",
     "tags": [
       "network-isolation",
@@ -1706,15 +1706,15 @@
   {
     "id": "ch11-q051",
     "chapter": "ch11-cost-security",
-    "q": "A single-instance training job is configured with inter-container traffic encryption. What effect does the setting have on training time?",
+    "q": "A security policy requires every Amazon SageMaker AI training job to set EnableInterContainerTrafficEncryption to True. A data science team has read that this setting can lengthen training, and it is worried about its nightly XGBoost jobs, each of which runs on one ml.m5.4xlarge instance. The team asks an ML engineer whether it should plan for extra training time or for larger instances.\n\nWhat effect will the setting have on these jobs?",
     "options": [
-      "It doubles the training time for every job, because all traffic is re-encrypted on each step",
-      "None, because there is no communication between instances in a single-instance job",
-      "It requires a NAT gateway to be created before the job can start in the VPC subnet",
-      "It disables CloudWatch metrics for the job, which then cannot report instance utilization"
+      "Training time increases in proportion to the size of the training dataset.",
+      "Training time stays the same as before the setting was enabled.",
+      "Training time increases only while the job downloads its data from Amazon S3.",
+      "Training time doubles unless the job moves to a larger instance type."
     ],
     "answer": 1,
-    "explain": "Inter-container encryption encrypts traffic between compute instances, so a single-instance job has no such traffic and is not affected. The other options describe effects the setting does not have.",
+    "explain": "Inter-container traffic encryption encrypts the traffic between the compute instances of a job, so a job with a single instance has no such traffic and its training time is not affected. The setting does not touch the S3 download or depend on the dataset size, and a larger instance changes nothing. Only jobs with several instances can slow down, depending on how much the nodes communicate.",
     "difficulty": "media",
     "tags": [
       "inter-container-encryption"
@@ -1738,15 +1738,15 @@
   {
     "id": "ch11-q052",
     "chapter": "ch11-cost-security",
-    "q": "A training job in private subnets must read training data from S3, but the subnets have no internet route. What is the most direct fix?",
+    "q": "A company runs Amazon SageMaker AI training jobs in private subnets of its VPC. The subnets have no route to the internet, and the jobs time out while they download training data from Amazon S3. The security policy forbids internet gateways, NAT devices, and public IP addresses in this VPC, and the jobs must keep running inside the VPC.\n\nWhich solution will meet these requirements?",
     "options": [
-      "Attach a public IP address to each training instance so it can reach S3 directly",
-      "Disable VPC mode for the job so that it runs on the service-managed network",
-      "Add an S3 gateway VPC endpoint associated with the subnet route tables",
-      "Add an inbound rule on port 443 to the security group used by the training job"
+      "Create a NAT gateway in a new public subnet and add a default route for the private subnets.",
+      "Remove the VPC configuration from the training jobs so that they use the SageMaker AI managed network.",
+      "Create an S3 gateway VPC endpoint and associate it with the route tables of the private subnets.",
+      "Add an outbound HTTPS rule for the Amazon S3 IP address ranges to the security group of the jobs."
     ],
     "answer": 2,
-    "explain": "An S3 gateway endpoint adds routes that keep S3 traffic inside the VPC, which lets the private job reach its data. Public IPs and VPC removal change the security posture, and inbound rules do not give outbound S3 access.",
+    "explain": "An S3 gateway endpoint adds routes to the subnet route tables that keep S3 traffic inside the AWS network, so the private jobs reach their data without any internet path. A NAT gateway needs the internet gateway and public subnet that the policy forbids, and removing the VPC configuration takes the jobs out of the VPC. A security group rule permits traffic but does not create a route to S3.",
     "difficulty": "facile",
     "tags": [
       "vpc",
@@ -1771,15 +1771,15 @@
   {
     "id": "ch11-q053",
     "chapter": "ch11-cost-security",
-    "q": "In distributed training inside a VPC, training nodes must communicate with each other. Which security group rule enables this?",
+    "q": "A team runs a distributed Amazon SageMaker AI training job on four instances inside its VPC. All instances use one security group, whose only rules allow outbound HTTPS to an S3 gateway endpoint. The job starts but then hangs, because the training nodes cannot connect to each other. The security team allows only the minimum network access that the job needs.\n\nWhich solution will meet these requirements?",
     "options": [
-      "An inbound rule from 0.0.0.0/0 on all ports for every training instance in the job",
-      "A rule that allows only the S3 prefix list, so training nodes can reach the bucket",
-      "No rule at all, because training nodes communicate through IAM role credentials",
-      "A self-referencing rule that allows traffic from the same security group"
+      "Add an inbound rule that allows all traffic from the CIDR range of the VPC.",
+      "Launch all four training instances in the same private subnet of the VPC.",
+      "Set EnableInterContainerTrafficEncryption to True for the training job.",
+      "Add inbound and outbound rules that allow traffic from the same security group."
     ],
     "answer": 3,
-    "explain": "A self-referencing rule lets members of the same security group reach each other, which distributed training requires. Open-to-the-world rules are not needed and IAM does not carry node traffic.",
+    "explain": "A self-referencing rule lets the members of the same security group reach each other, which distributed training requires, and it opens nothing to other resources. A rule for the whole VPC CIDR range is broader than the job needs. Instances in the same subnet are still filtered by their security group, and inter-container encryption protects node traffic but does not permit it.",
     "difficulty": "media",
     "tags": [
       "security-group",
@@ -1804,15 +1804,15 @@
   {
     "id": "ch11-q054",
     "chapter": "ch11-cost-security",
-    "q": "A team needs private connectivity from a VPC to the SageMaker API without using the internet. Which endpoint type is used for most AWS services, based on AWS PrivateLink?",
+    "q": "A team runs Amazon SageMaker AI notebooks and training jobs in private subnets with no internet access. An S3 gateway endpoint already serves the data access. Code in the subnets that calls the SageMaker API, such as CreateTrainingJob, and the SageMaker Runtime InvokeEndpoint operation times out. The security team forbids internet gateways in the VPC and requires private connectivity from the subnets to these APIs.\n\nWhich solution will meet these requirements?",
     "options": [
-      "Interface endpoint, based on AWS PrivateLink for most services",
-      "Gateway endpoint, used for S3 and DynamoDB in the VPC route tables",
-      "NAT gateway, which sends outbound traffic to the internet",
-      "Internet gateway, which attaches the VPC to the public internet"
+      "Create interface VPC endpoints for the SageMaker API and SageMaker Runtime.",
+      "Create gateway VPC endpoints for the SageMaker API and SageMaker Runtime.",
+      "Create a NAT gateway in a public subnet and route the private subnets to it.",
+      "Add the SageMaker service prefix to the route of the existing S3 gateway endpoint."
     ],
     "answer": 0,
-    "explain": "Interface endpoints use AWS PrivateLink for most services, including the SageMaker API. Gateway endpoints are used for S3 and DynamoDB, and NAT or internet gateways send traffic out to the internet.",
+    "explain": "Interface endpoints use AWS PrivateLink and are the endpoint type for most services, including the SageMaker API and Runtime, so the calls stay private. Gateway endpoints exist only for S3 and DynamoDB, so one cannot be created for SageMaker and the S3 endpoint cannot carry SageMaker traffic. A NAT gateway sends traffic out through an internet gateway, which the security team forbids.",
     "difficulty": "media",
     "tags": [
       "vpc-endpoint",
@@ -1837,19 +1837,19 @@
   {
     "id": "ch11-q055",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO should the team configure so the job reaches S3 privately and access is restricted to the VPC? (Select TWO.)",
+    "q": "An insurance company runs Amazon SageMaker AI training jobs in two private subnets of a VPC that has no internet gateway and no NAT gateway. The jobs must read claims data from an S3 bucket without traffic leaving the AWS network, and the bucket must reject every request that does not arrive from this VPC. The network team will not approve connectivity that adds hourly or per-gigabyte charges.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
     "options": [
-      "A public IP address on each training instance",
-      "An internet gateway attached to the subnet",
-      "An S3 gateway endpoint associated with the subnet route tables",
-      "A bucket policy or endpoint policy that restricts access to the VPC",
-      "A Savings Plans commitment for the training instances"
+      "Create a NAT gateway in a new public subnet and route the S3 traffic of the training subnets through it.",
+      "Create an S3 interface endpoint with an elastic network interface in each of the two training subnets.",
+      "Create an S3 gateway endpoint and associate it with the route tables of the two training subnets.",
+      "Add a bucket policy that denies requests unless aws:SourceVpce matches the ID of the VPC endpoint.",
+      "Add a bucket policy that denies requests unless aws:SourceIp is inside the CIDR ranges of the two subnets."
     ],
     "answer": [
       2,
       3
     ],
-    "explain": "The gateway endpoint provides the route to S3, and a bucket or endpoint policy can restrict access to the VPC. Public IPs and internet gateways give internet access the requirement excludes.",
+    "explain": "An S3 gateway endpoint adds a private route to S3 in the subnet route tables at no charge, and a bucket policy that denies requests without the matching aws:SourceVpce restricts the bucket to that endpoint. A NAT gateway and an interface endpoint both add hourly and per-gigabyte charges, and the NAT gateway also needs an internet gateway. The aws:SourceIp key does not match the private addresses of requests that arrive through a VPC endpoint.",
     "difficulty": "difficile",
     "tags": [
       "vpc",
@@ -1874,15 +1874,15 @@
   {
     "id": "ch11-q056",
     "chapter": "ch11-cost-security",
-    "q": "An IAM principal in a member account has the required action in its identity policy but still gets AccessDenied. Which layer could be blocking it?",
+    "q": "A company in AWS Organizations deploys the same IAM role from one CloudFormation template to a sandbox account and to a production account in a different OU. The role has no permissions boundary, and its identity policy allows sagemaker:CreateEndpoint. An ML engineer assumes the role in each account from AWS CloudShell and calls CreateEndpoint with identical parameters. The call succeeds in the sandbox account and returns AccessDenied in the production account.\n\nWhat is the MOST likely cause of the error?",
     "options": [
-      "The bucket name is longer than the allowed length for an S3 request path",
-      "A service control policy in the organization that does not allow the action",
-      "The instance type selected for the job is larger than the default instance size",
-      "The training image in the container registry uses a newer tag than expected"
+      "The quota for endpoint instances of that type is lower in the production account than in the sandbox account.",
+      "A service control policy that applies to the production OU does not allow the action.",
+      "The endpoint policy of the SageMaker API interface endpoint in the production VPC omits the action.",
+      "The trust policy of the role in the production account does not name the SageMaker AI service principal."
     ],
     "answer": 1,
-    "explain": "Identity policies grant permissions, but an SCP can deny an action for member accounts even when the identity policy allows it. The other options do not produce AccessDenied.",
+    "explain": "An SCP sets the maximum permissions of every principal in a member account, so an action that the identity policy allows is still denied when the SCP on the production OU does not allow it. A quota problem returns a resource limit error, not AccessDenied. The calls come from CloudShell and not through a VPC endpoint, so no endpoint policy is evaluated, and a trust policy decides who can assume the role, which already works.",
     "difficulty": "facile",
     "tags": [
       "accessdenied",
@@ -1907,19 +1907,19 @@
   {
     "id": "ch11-q057",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO causes can produce AccessDenied when an ML engineer creates a training job? (Select TWO.)",
+    "q": "An ML engineer starts an Amazon SageMaker AI training job with a role that allows sagemaker:CreateTrainingJob. The request names a separate execution role for the job and fails with AccessDenied before the job is created. The input data in Amazon S3 is encrypted with a customer managed KMS key. The key policy grants use of the key only to roles that it lists by name, and the execution role is not listed, although its identity policy allows kms:Decrypt.\n\nWhich combination of changes will let the job start and read the data? (Select TWO.)",
     "options": [
-      "The caller lacks iam:PassRole on the execution role",
-      "The notebook kernel version is outdated",
-      "The Logs Insights query uses too many fields",
-      "The instance family has more GPUs than the job needs",
-      "The KMS key policy does not allow the execution role to use the key"
+      "Allow iam:PassRole on the execution role in the identity policy of the engineer's role.",
+      "Allow iam:PassRole on the engineer's role in the identity policy of the execution role.",
+      "Add the engineer's role as a trusted principal in the trust policy of the execution role.",
+      "Allow kms:Decrypt on the customer managed key in the identity policy of the engineer's role.",
+      "Add a statement to the KMS key policy that allows the execution role to use the key."
     ],
     "answer": [
       0,
       4
     ],
-    "explain": "Passing the execution role requires iam:PassRole, and a customer managed KMS key requires its key policy to allow the role. Kernel versions, query fields, and GPU counts do not cause AccessDenied.",
+    "explain": "The caller of CreateTrainingJob needs iam:PassRole on the execution role, and without it the request fails with AccessDenied. The job reads the data as the execution role, and a key policy that lists roles by name must also list that role, because an identity policy alone is not enough for this key. PassRole on the execution role's own policy and KMS permissions on the engineer's role are granted to the wrong principal, and SageMaker AI, not the engineer, must be trusted to assume the execution role.",
     "difficulty": "difficile",
     "tags": [
       "accessdenied",
@@ -1945,21 +1945,21 @@
   {
     "id": "ch11-q058",
     "chapter": "ch11-cost-security",
-    "q": "Which THREE are evaluated when investigating an AccessDenied error on an AWS API call? (Select THREE.)",
+    "q": "An Amazon SageMaker AI training job in a member account of an organization fails with AccessDenied when its execution role calls s3:GetObject on a bucket in the same account. The job has no VPC configuration. The bucket uses SSE-S3 encryption. The execution role has no permissions boundary, and SageMaker AI assumed the role without a session policy. The ML engineer wants to review only the policies that take part in this authorization decision.\n\nWhich policies should the ML engineer review? (Select THREE.)",
     "options": [
-      "The notebook kernel name",
-      "The identity policy of the calling principal",
-      "The resource policy on the target resource",
-      "The CPU count of the instance",
-      "The Logs Insights query language",
-      "The service control policies of the organization"
+      "The trust policy of the execution role that the training job uses.",
+      "The identity-based policies that are attached to the execution role.",
+      "The bucket policy of the S3 bucket that holds the training data.",
+      "The key policy of the KMS key that encrypts the objects in the bucket.",
+      "The endpoint policy of the S3 gateway endpoint in the account's VPC.",
+      "The service control policies that apply to the member account and its OUs."
     ],
     "answer": [
       1,
       2,
       5
     ],
-    "explain": "Identity policies, resource policies, and SCPs all take part in the authorization decision. Kernel names, CPU counts, and query languages do not.",
+    "explain": "For a request inside one member account, the identity-based policies of the role, the resource-based policy of the bucket, and the SCP of the organization are all evaluated. The trust policy only controls who can assume the role, and the job already runs with it. SSE-S3 does not use a customer KMS key policy, and a job without a VPC configuration does not send its requests through a gateway endpoint.",
     "difficulty": "difficile",
     "tags": [
       "accessdenied",
@@ -1984,15 +1984,15 @@
   {
     "id": "ch11-q059",
     "chapter": "ch11-cost-security",
-    "q": "A role's identity policy allows s3:GetObject, but a permissions boundary attached to the role does not include it. What happens when the role calls GetObject?",
+    "q": "A platform team lets project leads create IAM roles for Amazon SageMaker AI Processing jobs, on the condition that each role carries a permissions boundary that the platform team maintains. One role has an identity policy that allows s3:GetObject on a feature bucket in the same account, but the boundary does not include that action. The bucket has no bucket policy, and no SCP restricts Amazon S3. The Processing job fails with AccessDenied when it reads the features.\n\nWhich change will let the Processing job read the objects?",
     "options": [
-      "The call is allowed, because the identity policy takes precedence over any permissions boundary attached",
-      "The call is allowed only when the request originates from the management account of the organization",
-      "The call is denied, because effective permissions are the intersection of the identity policy and the boundary",
-      "The call is retried by the service until the permissions boundary is updated by an administrator"
+      "Attach the AmazonS3ReadOnlyAccess managed policy to the role in addition to its current identity policy.",
+      "Attach an SCP that allows s3:GetObject on the feature bucket to the account that owns the role.",
+      "Add s3:GetObject on the feature bucket to the permissions boundary policy of the role.",
+      "Pass a session policy that allows s3:GetObject on the feature bucket when the role is assumed."
     ],
     "answer": 2,
-    "explain": "A permissions boundary limits the maximum permissions, so the action must be allowed by both the identity policy and the boundary. The call is denied.",
+    "explain": "A permissions boundary sets the maximum permissions of the role, so the effective permissions are the intersection of the identity policy and the boundary, and the call is denied until the boundary also allows s3:GetObject. Another identity policy only repeats an Allow that the boundary still filters out. An SCP and a session policy can only limit permissions and never grant them.",
     "difficulty": "facile",
     "tags": [
       "permissions-boundary"
@@ -2016,15 +2016,15 @@
   {
     "id": "ch11-q060",
     "chapter": "ch11-cost-security",
-    "q": "A security lead wants guardrails across all member accounts of an organization. Which statement about service control policies is correct?",
+    "q": "A company in AWS Organizations has 14 member accounts for its ML teams, grouped in one OU. The security lead must make sure that no principal in those accounts, including the administrators of each account, can create Amazon SageMaker AI resources outside two approved Regions. The data scientists must keep the access that their IAM roles give them today in the approved Regions.\n\nWhich solution will meet these requirements?",
     "options": [
-      "They grant permissions to every IAM user and role that exists in the management account of the organization",
-      "They apply to the root user of the management account and override every other policy type",
-      "They replace identity-based policies for member accounts, so those policies are no longer evaluated",
-      "They limit the maximum permissions for member accounts and do not grant permissions by themselves"
+      "Attach an SCP that allows SageMaker AI actions in the two Regions, and remove the data scientists' identity policies.",
+      "Attach an identity policy that denies SageMaker AI actions outside the two Regions to every data scientist role.",
+      "Attach an SCP that denies SageMaker AI actions outside the two Regions to the management account of the organization.",
+      "Attach an SCP that denies SageMaker AI actions outside the two Regions to the OU, and keep the identity policies."
     ],
     "answer": 3,
-    "explain": "SCPs set the maximum permissions for member accounts and never grant permissions. They do not apply to the management account, and identity policies are still needed.",
+    "explain": "A service control policy limits the maximum permissions of every principal in the member accounts under the OU, administrators included, and it does not grant anything, so the existing identity policies must stay. Removing the identity policies leaves the data scientists with no access, because an SCP never grants permissions. A deny in the identity policies of the data scientists does not bind account administrators, and an SCP attached to the management account does not reach the member accounts.",
     "difficulty": "media",
     "tags": [
       "scp",
@@ -2049,15 +2049,15 @@
   {
     "id": "ch11-q061",
     "chapter": "ch11-cost-security",
-    "q": "An SCP denies s3:DeleteObject for member accounts. An administrator attaches AdministratorAccess to a role in a member account. Can the role delete objects?",
+    "q": "An SCP attached to the data OU of an organization denies s3:DeleteObject, to protect training datasets in every member account. A dataset with personal data was uploaded by mistake to a bucket in one member account, and a data engineer must delete it this week with a dedicated cleanup role in that account. The guardrail must keep applying to every other principal in the OU.\n\nWhich action will allow the deletion?",
     "options": [
-      "No, the SCP denial still applies to the role",
-      "Yes, AdministratorAccess overrides SCPs",
-      "Yes, but only in the management account",
-      "Only after the SCP is detached from the account"
+      "Have the organization's administrators exempt the cleanup role in the SCP with an aws:PrincipalArn condition.",
+      "Attach the AdministratorAccess managed policy to the cleanup role in the member account for the cleanup.",
+      "Add a bucket policy statement that allows s3:DeleteObject on the dataset prefix for the cleanup role.",
+      "Sign in as the root user of the member account and delete the dataset from the S3 console."
     ],
     "answer": 0,
-    "explain": "An SCP is a guardrail that applies to all principals in the member account, and an identity policy cannot override it. The role is denied.",
+    "explain": "An SCP denial applies to every principal in a member account and cannot be overridden from inside the account, so only a change to the SCP itself, such as an exception for one role ARN, allows the deletion and keeps the guardrail for everyone else. AdministratorAccess is an identity policy, and an Allow in an identity policy or in a bucket policy does not override the SCP. The root user of a member account is also subject to the SCP.",
     "difficulty": "difficile",
     "tags": [
       "scp"
@@ -2081,15 +2081,15 @@
   {
     "id": "ch11-q062",
     "chapter": "ch11-cost-security",
-    "q": "A company wants persona-based SageMaker execution roles with preconfigured permissions for data scientists and MLOps engineers. Which SageMaker feature was designed for this?",
+    "q": "A company has used Amazon SageMaker AI for years and already creates its execution roles with SageMaker Role Manager. A new business unit starts next week with two groups: data scientists and MLOps engineers. Each group needs its own role with permissions that match its typical ML activities, limited to the unit's VPC and KMS key. The groups have no activity history in the account, and the platform team wants the LEAST effort.\n\nWhich approach should the platform team use?",
     "options": [
-      "SageMaker Pipelines for orchestrating model build steps",
-      "SageMaker Role Manager",
-      "SageMaker Clarify for bias and explainability reports",
-      "SageMaker Feature Store for reusing features across teams"
+      "Attach the AmazonSageMakerFullAccess managed policy to one shared role, and add a deny for other VPCs.",
+      "Create one role for each group in SageMaker Role Manager from its persona templates.",
+      "Generate one policy for each group with IAM Access Analyzer from the CloudTrail events of the account.",
+      "Write one customer managed policy for each group by hand in the IAM policy editor."
     ],
     "answer": 1,
-    "explain": "Role Manager creates persona-based IAM roles with suggested permissions. It closed to new customers on 30 July 2026, and existing customers continue to use it.",
+    "explain": "SageMaker Role Manager builds persona-based roles, such as data scientist and MLOps, with preconfigured permissions for ML activities and optional network and encryption settings, so it needs the least work. It closed to new customers on 30 July 2026, and existing customers such as this company keep using it. A shared full-access role is not separated by group, IAM Access Analyzer policy generation needs past CloudTrail activity that the new groups do not have, and hand-written policies take the most effort.",
     "difficulty": "media",
     "tags": [
       "role-manager"
@@ -2113,15 +2113,15 @@
   {
     "id": "ch11-q063",
     "chapter": "ch11-cost-security",
-    "q": "A team wants least-privilege policies generated from the actual CloudTrail activity of its SageMaker execution role. Which IAM capability fits best?",
+    "q": "A SageMaker AI execution role has run a production training pipeline for 60 days. It still carries the AmazonSageMakerFullAccess and AmazonS3FullAccess managed policies from the prototype phase. A CloudTrail trail has logged the account for the whole period. The security team wants a least-privilege policy document that is derived from the actions the role really performed, so that engineers do not write the policy from scratch.\n\nWhich capability should the team use?",
     "options": [
-      "AWS Budgets forecast for IAM role usage",
-      "AWS Config rules that evaluate role configuration",
-      "IAM Access Analyzer policy generation",
-      "Amazon Inspector scan of IAM role permissions"
+      "Review the last accessed information of the role in IAM and keep the two managed policies.",
+      "Run IAM Access Analyzer policy validation on the two managed policies that are attached to the role.",
+      "Use IAM Access Analyzer policy generation for the role over the 60 days of CloudTrail events.",
+      "Create an IAM Access Analyzer external access analyzer for the account and review its findings."
     ],
     "answer": 2,
-    "explain": "IAM Access Analyzer generates least-privilege policies from CloudTrail access activity, and AWS names it as the alternative to Role Manager.",
+    "explain": "IAM Access Analyzer policy generation reads the CloudTrail activity of a role and produces a policy with the actions the role used, and AWS names it as the alternative to SageMaker Role Manager. Last accessed information shows what was used but does not produce a policy document. Policy validation checks policy grammar and best practices without looking at activity, and an external access analyzer reports resources that are shared outside the account.",
     "difficulty": "media",
     "tags": [
       "iam-access-analyzer"
@@ -2145,15 +2145,15 @@
   {
     "id": "ch11-q064",
     "chapter": "ch11-cost-security",
-    "q": "A developer must store an API key in Parameter Store so that the value is encrypted with AWS KMS. Which Parameter Store type provides this encryption?",
+    "q": "A custom inference container on Amazon SageMaker AI calls a third-party geocoding API with one static API key. The team keeps all its configuration in Systems Manager Parameter Store and wants the key there too. The security policy requires the stored value to be encrypted with a customer managed AWS KMS key. The key never rotates, and the team will not accept a monthly charge for storing it.\n\nWhich solution will meet these requirements?",
     "options": [
-      "StringList",
-      "String",
-      "Standard tier parameter",
-      "SecureString"
+      "Store the key as a String parameter in the advanced tier, and restrict ssm:GetParameter to the execution role.",
+      "Store the key as a StringList parameter in the standard tier, and restrict ssm:GetParameter to the execution role.",
+      "Store the key as a secret in AWS Secrets Manager that is encrypted with the customer managed key.",
+      "Store the key as a SecureString parameter in the standard tier with the customer managed key."
     ],
     "answer": 3,
-    "explain": "SecureString parameters are encrypted with AWS KMS. StringList and String store plain text, and the tier is a capacity setting, not an encryption type.",
+    "explain": "A SecureString parameter is encrypted with AWS KMS, with the key the team chooses, and standard parameters have no additional charge. String and StringList parameters store plain text, and the tier is a capacity setting, not an encryption type, while advanced parameters are also charged. A Secrets Manager secret is encrypted with KMS, but it is billed for each stored secret and is outside Parameter Store.",
     "difficulty": "media",
     "tags": [
       "parameter-store"
@@ -2177,15 +2177,15 @@
   {
     "id": "ch11-q065",
     "chapter": "ch11-cost-security",
-    "q": "A team stores a database password and needs automatic rotation every 30 days. Which service fits?",
+    "q": "A nightly Amazon SageMaker AI Processing job reads training data from an Amazon RDS for MySQL database. The job fetches the database password from a Systems Manager Parameter Store SecureString parameter, which an engineer updates by hand a few times a year. A new policy requires the password to change every 30 days without human action. The team wants the LEAST operational overhead.\n\nWhich solution will meet these requirements?",
     "options": [
-      "AWS Secrets Manager, with automatic rotation for credentials",
-      "Systems Manager Parameter Store SecureString",
-      "AWS Config",
-      "Amazon Inspector"
+      "Move the password to an AWS Secrets Manager secret and turn on automatic rotation every 30 days.",
+      "Keep the SecureString parameter and add a scheduled custom Lambda function that changes the password in both places.",
+      "Move the SecureString parameter to the advanced tier and attach an Expiration parameter policy of 30 days.",
+      "Keep the SecureString parameter and turn on automatic key rotation for the KMS key that encrypts it."
     ],
     "answer": 0,
-    "explain": "Secrets Manager is designed for credentials and supports automatic rotation. Parameter Store SecureString encrypts values but does not rotate them automatically.",
+    "explain": "Secrets Manager is designed for credentials and rotates a database password automatically on a schedule. Parameter Store SecureString encrypts the value but does not rotate it, so a custom scheduled function is extra code to build and operate. An Expiration policy deletes the parameter instead of changing the password, and KMS key rotation changes the encryption key, not the password.",
     "difficulty": "media",
     "tags": [
       "secrets-manager"
@@ -2210,19 +2210,19 @@
   {
     "id": "ch11-q066",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO statements about Systems Manager Parameter Store are correct? (Select TWO.)",
+    "q": "A platform team keeps endpoint configuration in Systems Manager Parameter Store. One Region already holds 9,800 standard parameters, and a new product line needs 2,000 more in the same Region. One of the existing parameters is a vendor token that must be deleted automatically 90 days after it is created, with a notification 15 days earlier.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
     "options": [
-      "SecureString values are rotated automatically",
-      "Values are limited to 512 characters on all tiers",
-      "Parameter Store keeps only the last 10 versions of a parameter",
-      "The standard tier supports up to 10000 parameters per account and Region",
-      "The advanced tier supports parameter policies"
+      "Keep the token parameter in the standard tier and attach Expiration and ExpirationNotification policies to it.",
+      "Create the 2,000 new parameters in the standard tier of the same Region next to the existing ones.",
+      "Store the token as a SecureString parameter and rely on Parameter Store to rotate it after 90 days.",
+      "Create the 2,000 new parameters of the product line in the advanced tier of Parameter Store.",
+      "Change the token parameter to the advanced tier and attach Expiration and ExpirationNotification policies to it."
     ],
     "answer": [
       3,
       4
     ],
-    "explain": "The standard tier allows 10000 parameters and the advanced tier supports policies. SecureString is not rotated automatically, and Parameter Store keeps up to 100 versions, not 10.",
+    "explain": "The standard tier supports up to 10000 parameters per account and Region, so 2,000 more on top of 9,800 do not fit and the new ones go to the advanced tier. Parameter policies, such as Expiration and ExpirationNotification, are supported only in the advanced tier, so the token parameter must be changed to that tier. SecureString values are encrypted but are not rotated automatically, unlike secrets in AWS Secrets Manager.",
     "difficulty": "difficile",
     "tags": [
       "parameter-store"
@@ -2247,15 +2247,15 @@
   {
     "id": "ch11-q067",
     "chapter": "ch11-cost-security",
-    "q": "A team wants container images in Amazon ECR scanned for software vulnerabilities at each push, and rescanned when new CVEs appear. Which service provides this?",
+    "q": "An automotive company stores its PyTorch inference images in private Amazon ECR repositories, and each image stays in production for months. A recent incident involved a vulnerable Python library that the current scan of operating system packages did not report. The security team requires images to be scanned for vulnerabilities in operating system and Python packages at each push, and again when new CVEs are published, without a new push.\n\nWhich solution will meet these requirements?",
     "options": [
-      "AWS Config",
-      "Amazon Inspector",
-      "Secrets Manager",
-      "Quick Sight"
+      "Keep Amazon ECR basic scanning with scan on push, and start a manual scan of every image each night.",
+      "Activate Amazon Inspector scanning for Amazon ECR and set enhanced scanning to continuous for the repositories.",
+      "Activate Amazon Inspector scanning for Amazon ECR and set enhanced scanning to scan on push for the repositories.",
+      "Add an AWS Config rule that checks that scan on push is turned on for every repository."
     ],
     "answer": 1,
-    "explain": "Amazon Inspector scans ECR images for software vulnerabilities, on push or continuously with enhanced scanning. The other services do not scan images for vulnerabilities.",
+    "explain": "Amazon Inspector enhanced scanning covers operating system and programming language packages, and with continuous scanning it scans each image at push and again when a relevant CVE is added. Basic scanning in Amazon ECR looks for operating system vulnerabilities only, so nightly manual scans still miss the Python library. Enhanced scanning that is set to scan on push scans an image only when it is pushed, and an AWS Config rule checks the repository setting without scanning anything.",
     "difficulty": "media",
     "tags": [
       "inspector",
@@ -2279,19 +2279,19 @@
   {
     "id": "ch11-q068",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO statements about Amazon Inspector scanning are correct? (Select TWO.)",
+    "q": "A fintech company activates Amazon Inspector for its ML platform. The plan is to use enhanced scanning for the Amazon ECR repositories that hold Python-based training images, to keep basic scanning for the registry of a separate sandbox account, and to archive old images in ECR. The preprocessing Lambda functions are encrypted with a customer managed KMS key, and the team wants to pay only for Lambda code scanning. An ML engineer reviews the plan.\n\nWhich statements about this plan are correct? (Select TWO.)",
     "options": [
-      "Enhanced scanning of ECR images covers operating system and programming language packages",
-      "Inspector does not scan Lambda functions encrypted with customer managed keys",
-      "Basic ECR scanning is billed through Amazon Inspector",
-      "Archived ECR images keep being scanned continuously while they stay archived",
-      "Lambda code scanning can be enabled without standard scanning"
+      "Enhanced scanning will cover operating system packages and the Python packages in the training images.",
+      "Amazon Inspector will not scan the Lambda functions that are encrypted with the customer managed key.",
+      "The sandbox registry that stays on basic scanning will be billed through Amazon Inspector.",
+      "The archived images will still be scanned again whenever a relevant new CVE is published.",
+      "Lambda code scanning can be activated for the account without Lambda standard scanning."
     ],
     "answer": [
       0,
       1
     ],
-    "explain": "Enhanced scanning covers OS and language packages and is billed by Inspector. Inspector does not scan Lambda functions encrypted with customer managed keys. Basic scanning is billed by ECR, archived images are not scanned, and code scanning requires standard scanning first.",
+    "explain": "Enhanced scanning of ECR images covers operating system and programming language packages and is billed by Amazon Inspector, and Inspector does not scan Lambda functions encrypted with customer managed keys. Basic scanning is provided and billed through Amazon ECR. Images with archived status are not scanned, and Lambda code scanning requires Lambda standard scanning to be active first.",
     "difficulty": "difficile",
     "tags": [
       "inspector",
@@ -2317,19 +2317,19 @@
   {
     "id": "ch11-q069",
     "chapter": "ch11-cost-security",
-    "q": "A pipeline deploys container images to a SageMaker endpoint. Which design best ensures that a vulnerable image never reaches production? (Select TWO.)",
+    "q": "A CI/CD pipeline in AWS CodePipeline builds an inference container, pushes it to Amazon ECR, and deploys it to an Amazon SageMaker AI endpoint. The security team has two requirements. An image with a critical vulnerability must never reach the production endpoint. If the pipeline is compromised, the attacker must not be able to act on resources that the pipeline does not need.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
     "options": [
-      "Give the pipeline role AdministratorAccess so that deployments never fail",
-      "Scan the image only after it has been deployed to production",
-      "Scan each image in ECR on push and gate the deployment on the scan result",
-      "Give the pipeline role only the actions needed to build, scan, and deploy",
-      "Disable image scanning to speed up builds"
+      "Use the administrator role of the platform team as the service role of the pipeline and of its build project.",
+      "Deploy each image first, and review the Amazon Inspector findings for the production image every week.",
+      "Scan each image in Amazon ECR on push, and block the deploy stage when the scan reports critical findings.",
+      "Limit the IAM role of the pipeline to the build, scan, and deploy actions that it performs.",
+      "Send the Amazon Inspector findings to an Amazon SNS topic while the deploy stage continues."
     ],
     "answer": [
       2,
       3
     ],
-    "explain": "Gating deployment on a scan blocks vulnerable images before release, and a least-privilege pipeline role limits the damage from a compromised pipeline. Scanning after deployment or disabling scans does not prevent exposure, and administrator access is excessive.",
+    "explain": "A deploy stage that is gated on the scan result stops a vulnerable image before release, and a least-privilege pipeline role limits what a compromised pipeline can do. A scan that is reviewed after deployment, or a notification that does not stop the deploy stage, lets the vulnerable image reach production first. An administrator role gives an attacker access to every resource in the account.",
     "difficulty": "difficile",
     "tags": [
       "ci-cd",
@@ -2354,15 +2354,15 @@
   {
     "id": "ch11-q070",
     "chapter": "ch11-cost-security",
-    "q": "The MLA-C02 exam guide skill for securing CI/CD pipelines names two services for checking code and image vulnerabilities. Which pair is named?",
+    "q": "A lending company reviews the CI/CD security checks for its fraud model. The Python inference code lives in a GitHub repository that has been associated with Amazon CodeGuru Reviewer since 2024, and the pipeline packages the code in a container image for a SageMaker AI endpoint. Each pull request must receive automated recommendations about defects such as resource leaks and hardcoded secrets. Each image must be scanned for vulnerabilities in operating system and Python packages.\n\nWhich combination of services will meet these requirements?",
     "options": [
-      "Amazon Macie and AWS Config for pipeline security",
-      "AWS Trusted Advisor and AWS Budgets for pipeline cost",
-      "Amazon CodeGuru and Amazon Inspector",
-      "Amazon Cognito and AWS Shield for pipeline access"
+      "Amazon CodeGuru Profiler for the inference code and Amazon Inspector enhanced scanning for the images",
+      "Amazon CodeGuru Reviewer for the pull requests and Amazon ECR basic scanning for the images",
+      "Amazon CodeGuru Reviewer for the pull requests and Amazon Inspector enhanced scanning for the images",
+      "Amazon Inspector Lambda code scanning for the inference code and Amazon Inspector enhanced scanning for the images"
     ],
     "answer": 2,
-    "explain": "Skill 4.3.1 of the MLA-C02 guide names Amazon CodeGuru and Amazon Inspector for securing CI/CD pipelines. The other pairs are not named in that skill.",
+    "explain": "Amazon CodeGuru and Amazon Inspector are the pair that skill 4.3.1 of the MLA-C02 guide names for securing CI/CD pipelines: CodeGuru Reviewer comments on pull requests, and Inspector enhanced scanning covers operating system and language packages in images. CodeGuru Profiler analyzes the runtime behavior of a running application, not pull requests. ECR basic scanning does not cover the Python packages, and Lambda code scanning applies only to Lambda functions, not to code in a container. New CodeGuru Reviewer repository associations closed on 7 November 2025, so the scenario uses an existing one.",
     "difficulty": "media",
     "tags": [
       "ci-cd",
@@ -2387,15 +2387,15 @@
   {
     "id": "ch11-q071",
     "chapter": "ch11-cost-security",
-    "q": "A DevSecOps lead reads the MLA-C02 CI/CD security skill and wants the code-review service it names, as opposed to the image scanner. Which service is it?",
+    "q": "A DevSecOps lead reviews the checks in the CI/CD pipeline of a recommendation service. Amazon Inspector already scans the container images in Amazon ECR, and the Python repository has an existing Amazon CodeGuru Reviewer association. Last month a merged pull request left Amazon S3 client connections open in the inference handler, which runs in a SageMaker AI container. The lead wants defects of this kind to be flagged in the pull request, before the merge.\n\nWhich check should the lead make mandatory?",
     "options": [
-      "Amazon Inspector for image and code scanning",
-      "AWS Config for resource compliance evaluation",
-      "AWS CloudTrail for API call auditing",
-      "Amazon CodeGuru"
+      "A clean Amazon Inspector enhanced scanning result for the image that is built from the pull request",
+      "A clean Amazon Inspector Lambda code scanning result for the account that runs the pipeline",
+      "A review of Amazon CodeGuru Profiler recommendations for the endpoint container after each release",
+      "A resolution of the Amazon CodeGuru Reviewer recommendations on each pull request"
     ],
     "answer": 3,
-    "explain": "CodeGuru is named in skill 4.3.1 for code review, while Inspector is named for vulnerability scanning of images and code. Config and CloudTrail are not CI/CD code tools.",
+    "explain": "CodeGuru Reviewer is the code review service that skill 4.3.1 names next to Amazon Inspector: it analyzes Java and Python code and posts recommendations, such as resource leak prevention, inside the pull request. Inspector enhanced scanning finds vulnerable packages in the image, not a defect in first-party handler code. Lambda code scanning covers only Lambda functions, and CodeGuru Profiler looks at a running application after the merge.",
     "difficulty": "difficile",
     "tags": [
       "codeguru",
@@ -2419,15 +2419,15 @@
   {
     "id": "ch11-q072",
     "chapter": "ch11-cost-security",
-    "q": "A team uses Savings Plans and must be alerted when the share of its eligible usage covered by Savings Plans drops below a target. Which budget type fits?",
+    "q": "A media company bought SageMaker AI Savings Plans last quarter, and they cover most of its inference usage. The ML teams keep launching new endpoints, so a growing part of the eligible usage is billed at On-Demand rates. The FinOps lead wants an alert when the share of eligible usage that the Savings Plans cover drops below 80 percent, so that the company can buy an additional commitment.\n\nWhich AWS Budgets configuration will meet these requirements?",
     "options": [
-      "Savings Plans coverage budget",
-      "Cost budget for the whole account",
-      "Usage budget for Lambda invocations",
-      "RI utilization budget"
+      "A Savings Plans coverage budget with an alert threshold of 80 percent",
+      "A Savings Plans utilization budget with an alert threshold of 80 percent",
+      "A cost budget filtered to SageMaker AI with an alert at 80 percent of the amount",
+      "A usage budget for SageMaker AI instance hours with an alert at 80 percent"
     ],
     "answer": 0,
-    "explain": "A Savings Plans coverage budget alerts when coverage falls below a threshold. A cost budget tracks spend, a usage budget tracks consumption, and an RI utilization budget applies to Reserved Instances.",
+    "explain": "A Savings Plans coverage budget alerts when the share of eligible usage covered by Savings Plans falls below the threshold. A utilization budget measures how much of the purchased commitment is being used, which stays high when usage grows beyond the commitment. A cost budget tracks spend and a usage budget tracks consumption, and neither reports the covered share.",
     "difficulty": "media",
     "tags": [
       "budgets",
@@ -2452,15 +2452,15 @@
   {
     "id": "ch11-q073",
     "chapter": "ch11-cost-security",
-    "q": "An administrator of the management account of an AWS organization must turn on cost allocation tags and request backfills. Which console is used?",
+    "q": "A company with 20 accounts in AWS Organizations has tagged its Amazon SageMaker AI training jobs and endpoints with a Project tag since February. Nobody activated the tag for cost reporting. In August, finance asks for Cost Explorer reports by Project that include every month since February. The ML platform team works in a member account and has full administrator access to that account only.\n\nWhich action will meet these requirements?",
     "options": [
-      "AWS Trusted Advisor checks console",
-      "AWS Billing and Cost Management",
-      "Amazon CloudWatch metrics console",
-      "AWS Config resource inventory console"
+      "From the ML member account, activate the Project tag in Billing and Cost Management and request a backfill.",
+      "From the management account, activate the Project tag in Billing and Cost Management and request a backfill.",
+      "From the management account, activate the Project tag in Billing and Cost Management and wait 24 hours.",
+      "From the management account, apply the Project tag again to all resources with Tag Editor."
     ],
     "answer": 1,
-    "explain": "Cost allocation tag activation and backfill are managed from Billing and Cost Management, by the management account. The other consoles do not manage tags for cost reporting.",
+    "explain": "Cost allocation tags are activated in AWS Billing and Cost Management by the management account, and a management account user can request a backfill of up to twelve months so that the earlier months show the tag. A member account cannot activate the tag or request the backfill for the organization. Activation alone applies only from that moment on, and tagging the resources again does not change past cost data.",
     "difficulty": "media",
     "tags": [
       "billing",
@@ -2486,15 +2486,15 @@
   {
     "id": "ch11-q074",
     "chapter": "ch11-cost-security",
-    "q": "A stakeholder asks how the QuickSight name relates to the current AWS console naming. How is Amazon QuickSight related to Amazon Quick?",
+    "q": "A retail company publishes its ML cost dashboards with Amazon QuickSight and refreshes the datasets every night with scripts that call the QuickSight APIs. After a console update, the analysts see the name Amazon Quick and a different navigation. The FinOps lead asks the ML engineer whether the dashboards and the nightly scripts need to be migrated before the next monthly close.\n\nWhat should the ML engineer do?",
     "options": [
-      "QuickSight replaced Amazon Quick and is now a standalone chatbot service for chat channels",
-      "Amazon Quick is the new name of the data pipeline service",
-      "QuickSight is now Amazon Quick Sight, a feature within Amazon Quick, and its APIs keep working",
-      "QuickSight and Amazon Quick are unrelated services that were launched in different AWS Regions"
+      "Rebuild the dashboards as new Amazon Quick dashboards before the next monthly close.",
+      "Rewrite the nightly scripts to call a new Amazon Quick API in place of the QuickSight APIs.",
+      "Keep the dashboards and the nightly scripts as they are, and continue to call the QuickSight APIs.",
+      "Subscribe to Amazon Quick as a separate service and export the QuickSight datasets to it by hand."
     ],
     "answer": 2,
-    "explain": "QuickSight became Amazon Quick Sight, a feature within Amazon Quick, and existing QuickSight APIs and integrations continue to work.",
+    "explain": "QuickSight became Amazon Quick Sight, a feature within Amazon Quick, and existing QuickSight APIs and integrations continue to work. The dashboards and the nightly scripts therefore need no rebuild, no rewrite, and no manual export to another service.",
     "difficulty": "media",
     "tags": [
       "quicksight",
@@ -2519,15 +2519,15 @@
   {
     "id": "ch11-q075",
     "chapter": "ch11-cost-security",
-    "q": "A company wants monthly cost reports per project for all training jobs and endpoints. Which tagging approach best supports this?",
+    "q": "A company runs Amazon SageMaker AI training jobs and endpoints for six projects in one shared AWS account. The department that requests a training run or an endpoint pays for it, so one project is often charged to several cost centers. Many training jobs finish within an hour. Finance needs a monthly report of compute cost by project and by cost center, and the chosen tag keys will be activated as cost allocation tags.\n\nWhich approach will meet these requirements?",
     "options": [
-      "One catch-all tag named misc applied to every resource",
-      "Tags applied only to S3 buckets, not to training jobs or endpoints",
-      "Tag values changed at random every week so that each report shows a different breakdown",
-      "Project and CostCenter tags applied consistently to training jobs and endpoints at creation"
+      "Run a nightly AWS Lambda function that adds Project and CostCenter tags to the jobs and endpoints created that day.",
+      "Add Project and CostCenter tags to one SageMaker AI execution role per project, and use that role for its resources.",
+      "Require a Project tag on every job and endpoint at creation, and map projects to cost centers with AWS Cost Categories.",
+      "Require Project and CostCenter tags on every training job and endpoint as part of the request that creates it."
     ],
     "answer": 3,
-    "explain": "Consistent project and cost-center tags at creation let cost reports group spend by project. A single catch-all tag or tags on only one resource type cannot attribute cost.",
+    "explain": "Cost reports attribute usage through the tags on the resource that incurs it, so both keys must be on each training job and endpoint from the moment it is created. A nightly function tags too late for jobs that have already run. Tags on an execution role are not inherited by the jobs and endpoints that use the role. A Cost Categories mapping from project to cost center cannot work when one project is paid by several cost centers.",
     "difficulty": "media",
     "tags": [
       "tagging-strategy"
@@ -2551,15 +2551,15 @@
   {
     "id": "ch11-q076",
     "chapter": "ch11-cost-security",
-    "q": "A web team needs balanced compute, memory, and networking for its API servers. Which EC2 family is described as general purpose?",
+    "q": "A logistics company will host a scikit-learn routing model on a SageMaker AI real-time endpoint with steady traffic all day. A load test shows that each instance needs 4 vCPUs and about 12 GB of memory at peak, and that the model does not use a GPU.\n\nWhich instance type will meet these requirements MOST cost-effectively?",
     "options": [
-      "M general purpose, balancing compute, memory, and networking",
-      "R memory optimized for large in-memory data sets",
-      "G accelerated for graphics and floating-point work",
-      "P high-performance GPU instances for deep learning"
+      "The general purpose ml.m5.xlarge instance type, with 4 vCPUs and 16 GiB of memory",
+      "The memory optimized ml.r5.xlarge instance type, with 4 vCPUs and 32 GiB of memory",
+      "The compute optimized ml.c5.xlarge instance type, with 4 vCPUs and 8 GiB of memory",
+      "The accelerated computing ml.g4dn.xlarge instance type, with 4 vCPUs, 16 GiB of memory, and one GPU"
     ],
     "answer": 0,
-    "explain": "The M family is general purpose, balancing compute, memory, and networking. R is memory optimized, G is for graphics and accelerated work, and P is for high-performance GPU work.",
+    "explain": "The M family is general purpose, balancing compute, memory, and networking, and ml.m5.xlarge covers 4 vCPUs and 12 GB without paying for unused capacity. The compute optimized instance has only 8 GiB of memory, which is below the measured peak. The memory optimized instance doubles the memory the model needs at a higher price, and the accelerated instance adds a GPU that the model never uses.",
     "difficulty": "media",
     "tags": [
       "instance-families"
@@ -2583,21 +2583,21 @@
   {
     "id": "ch11-q077",
     "chapter": "ch11-cost-security",
-    "q": "Which THREE statements about SageMaker instance right-sizing are correct? (Select THREE.)",
+    "q": "A team has registered a new ranking model as a model package in SageMaker Model Registry. No endpoint exists yet. The team first wants instance recommendations with as little input as possible. It then wants to test the shortlisted instance types against its expected production traffic, with a latency limit. Finally, it needs a starting instance count for the auto scaling policy of the endpoint.\n\nWhich actions will right-size the endpoint? (Select THREE.)",
     "options": [
-      "Inference Recommender Default jobs need only a model package ARN",
-      "Compute Optimizer gives rightsizing recommendations for SageMaker endpoints from their CPU metrics",
-      "Compute Optimizer creates new endpoints after each recommendation",
-      "Inference Recommender analyzes existing CloudTrail logs to size endpoints",
-      "Inference Recommender Advanced jobs run a custom load test with a traffic pattern",
-      "Both Inference Recommender job types return an initial instance count for autoscaling"
+      "Start an Inference Recommender Default job and provide only the ARN of the model package.",
+      "Use the AWS Compute Optimizer rightsizing recommendation for the endpoint, based on its CPU metrics.",
+      "Let AWS Compute Optimizer create a test endpoint for each instance type that it recommends.",
+      "Start an Inference Recommender job that sizes the endpoint from the CloudTrail logs of the account.",
+      "Start an Inference Recommender Advanced job with a custom traffic pattern for the load test.",
+      "Take the initial instance count that the Inference Recommender job returns with its recommendations."
     ],
     "answer": [
       0,
       4,
       5
     ],
-    "explain": "Default jobs need only the model package, Advanced jobs run custom load tests, and both return an initial instance count for autoscaling. Compute Optimizer gives only idle recommendations for SageMaker endpoints, while Inference Recommender does not analyze CloudTrail or create endpoints.",
+    "explain": "An Inference Recommender Default job needs only the model package ARN, an Advanced job runs a custom load test with a traffic pattern, and both job types return an initial instance count for auto scaling. Compute Optimizer gives only idle recommendations for SageMaker AI endpoints, needs an endpoint that already exists, and does not create endpoints. Inference Recommender runs load tests and does not analyze CloudTrail logs.",
     "difficulty": "difficile",
     "tags": [
       "rightsizing",
@@ -2623,15 +2623,15 @@
   {
     "id": "ch11-q078",
     "chapter": "ch11-cost-security",
-    "q": "A team runs agents on Amazon Bedrock AgentCore and wants built-in dashboards for session count, latency, token usage, and errors. Which feature gives these detailed trace and metric dashboards?",
+    "q": "A travel company runs customer support agents on Amazon Bedrock AgentCore Runtime. The operations team needs dashboards that show session count, latency, token usage, and error rates, and it wants to follow the trace of each step that an agent takes in a session. The team has no time to write instrumentation code or to maintain custom queries.\n\nWhich solution will meet these requirements?",
     "options": [
-      "AWS Trusted Advisor cost and security checks",
-      "AgentCore Observability",
-      "AWS Budgets monthly cost and usage alerts",
-      "Amazon Inspector vulnerability findings for images"
+      "Write CloudWatch Logs Insights queries on the agent logs and pin the results to a custom dashboard.",
+      "Turn on AgentCore Observability and use the dashboards that it provides in Amazon CloudWatch.",
+      "Instrument the agent code with the AWS X-Ray SDK and read the latency of each segment in the trace map.",
+      "Turn on Amazon Bedrock model invocation logging to Amazon S3 and query the token counts with Amazon Athena."
     ],
     "answer": 1,
-    "explain": "AgentCore Observability provides session, latency, token, and error metrics in CloudWatch dashboards. The other services do not monitor agent sessions.",
+    "explain": "AgentCore Observability provides session, latency, token usage, and error metrics, with traces of the agent steps, in ready-made CloudWatch dashboards. Logs Insights queries and Athena queries on invocation logs are custom queries that the team must write and maintain, and invocation logs describe model calls, not agent sessions. Manual X-Ray instrumentation requires code changes and does not report token usage.",
     "difficulty": "media",
     "tags": [
       "agentcore"
@@ -2656,19 +2656,19 @@
   {
     "id": "ch11-q079",
     "chapter": "ch11-cost-security",
-    "q": "Which TWO statements about Lambda provisioned concurrency are correct? (Select TWO.)",
+    "q": "A Lambda function enriches each request of an interactive pricing API before it calls a SageMaker AI endpoint. The API invokes the unqualified function ARN, so it runs the $LATEST version, and cold starts add 3 seconds at the start of business hours. The team plans 50 provisioned concurrency environments. Traffic stops completely at night, and the company does not want to pay for initialized environments during those hours.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
     "options": [
-      "It is the right choice for asynchronous batch pipelines, which are the main beneficiaries",
-      "The configuration cannot be applied to the $LATEST version",
-      "Initialization cost is billed even when no requests arrive",
-      "Reserved concurrency and provisioned concurrency are the same setting",
-      "Provisioned concurrency costs nothing at all when the traffic on the function is low or idle"
+      "Configure provisioned concurrency of 50 directly on the $LATEST version that the API invokes today.",
+      "Publish a version, point an alias to it, configure provisioned concurrency on the alias, and invoke the alias.",
+      "Use scheduled scaling to remove the provisioned concurrency at night and to add it before business hours.",
+      "Set the reserved concurrency of the function to 50 to keep 50 execution environments initialized.",
+      "Keep the provisioned concurrency of 50 at all hours, and rely on per-request billing during the night."
     ],
     "answer": [
       1,
       2
     ],
-    "explain": "Provisioned concurrency must target a published version or alias, and it is billed continuously, including initialization. It mainly helps latency-sensitive interactive workloads, and it is not the same as reserved concurrency.",
+    "explain": "Provisioned concurrency cannot be applied to $LATEST, so it must target a published version or an alias, and it is billed for as long as it is configured, even when no requests arrive, which is why it must be scaled down at night. Reserved concurrency only caps and guarantees the concurrency of a function and does not initialize environments, and a configuration that stays in place at all hours is billed through the night.",
     "difficulty": "difficile",
     "tags": [
       "provisioned-concurrency"
@@ -2693,15 +2693,15 @@
   {
     "id": "ch11-q080",
     "chapter": "ch11-cost-security",
-    "q": "A training team uses Managed Spot Training with MaxRuntimeInSeconds set to 7200. Which value of MaxWaitTimeInSeconds is valid?",
+    "q": "A genomics startup trains a model with Managed Spot Training on Amazon SageMaker AI and writes checkpoints to Amazon S3. The training needs up to 2 hours of compute, and billing for compute must be capped at that amount. Spot capacity for the GPU instance type is often missing when the job starts, so the job must be allowed to spend up to 1 additional hour waiting for capacity.\n\nWhich stopping condition will meet these requirements?",
     "options": [
-      "3600, because it must be smaller than MaxRuntimeInSeconds",
-      "7200, because it must equal MaxRuntimeInSeconds",
-      "10800, because it is greater than MaxRuntimeInSeconds",
-      "0, because the wait time is ignored for Spot"
+      "Set MaxRuntimeInSeconds to 7200 and MaxWaitTimeInSeconds to 3600.",
+      "Set MaxRuntimeInSeconds to 7200 and MaxWaitTimeInSeconds to 7200.",
+      "Set MaxRuntimeInSeconds to 7200 and MaxWaitTimeInSeconds to 10800.",
+      "Set MaxRuntimeInSeconds to 3600 and MaxWaitTimeInSeconds to 10800."
     ],
     "answer": 2,
-    "explain": "MaxWaitTimeInSeconds must be larger than MaxRuntimeInSeconds, because it covers the runtime plus the time spent waiting for Spot capacity. Equal or smaller values are invalid.",
+    "explain": "MaxWaitTimeInSeconds is the time spent waiting for Spot capacity plus the time the job can run, so 2 hours of runtime and 1 hour of waiting need 7200 and 10800. A wait time below MaxRuntimeInSeconds is invalid. A wait time equal to the runtime is accepted but leaves no room for waiting, and a runtime of 3600 stops the training after 1 hour of compute.",
     "difficulty": "difficile",
     "tags": [
       "spot",
@@ -2726,15 +2726,15 @@
   {
     "id": "ch11-q081",
     "chapter": "ch11-cost-security",
-    "q": "A data science team must ensure that every training job it creates runs inside a VPC. Which IAM approach enforces this at job creation?",
+    "q": "A bank lets its data science team launch Amazon SageMaker AI training jobs with any approved container. An internal audit found jobs that ran without a VPC configuration and therefore outside the bank's monitored subnets. The security team wants every CreateTrainingJob request that does not specify the subnets of a VPC to be rejected at the moment of the call, and the jobs must still download public packages through the VPC's NAT gateway.\n\nWhich solution will meet these requirements?",
     "options": [
-      "A deny policy on sagemaker:CreateTrainingJob with a Null condition on sagemaker:VpcSubnets",
-      "An allow policy on sagemaker:CreateTrainingJob with no conditions, plus a Budgets alert",
-      "A Trusted Advisor check that blocks training jobs started outside a VPC",
-      "A bucket policy on the training data bucket, with no condition on job creation"
+      "Add an IAM policy that denies sagemaker:CreateTrainingJob when a Null condition on sagemaker:VpcSubnets is true.",
+      "Add an IAM policy that denies sagemaker:CreateTrainingJob unless network isolation is enabled for the job.",
+      "Add an AWS Config custom rule that marks training jobs without a VPC configuration as noncompliant resources.",
+      "Add a bucket policy that denies access to the training data unless aws:SourceVpc matches the bank's VPC."
     ],
     "answer": 0,
-    "explain": "A deny statement with a Null condition on sagemaker:VpcSubnets blocks CreateTrainingJob when no subnet is supplied, so the job cannot start outside a VPC. Budgets and Trusted Advisor do not block job creation, and a bucket policy does not control where the job runs.",
+    "explain": "A deny statement with a Null condition on sagemaker:VpcSubnets blocks CreateTrainingJob when no subnet is supplied, so a job cannot start outside a VPC. Network isolation removes all outbound network access from the container, which breaks the package downloads, and it does not place the job in a VPC. An AWS Config rule reports the job after it exists, and a bucket policy protects the data but does not reject the job creation request.",
     "difficulty": "media",
     "tags": [
       "iam",
