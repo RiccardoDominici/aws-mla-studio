@@ -2111,5 +2111,185 @@
       "chapter": "ch1-exam-guide",
       "slide": 4
     }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch1-exam-guide",
+    "difficulty": "media",
+    "explain": "AWS Glue DataBrew lets analysts profile data and save cleaning steps as a recipe that a job reruns on each file and writes to Amazon S3, and SageMaker Data Wrangler has a Data Quality and Insights Report that flags target leakage. QuickSight data preparation keeps the result in a QuickSight dataset for analysis instead of writing cleaned files to Amazon S3. DataBrew recipe and profile jobs can transform and profile the data without code, but they do not provide a target leakage report.",
+    "id": "ch1-q22-uc",
+    "options": [
+      "AWS Glue DataBrew for the analysts and Amazon SageMaker Data Wrangler for the ML engineers.",
+      "Amazon QuickSight data preparation for the analysts and Amazon SageMaker Data Wrangler for the ML engineers.",
+      "AWS Glue DataBrew for the analysts and AWS Glue DataBrew recipe and profile jobs for the ML engineers.",
+      "Amazon QuickSight data preparation for the analysts and AWS Glue DataBrew recipe and profile jobs for the ML engineers."
+    ],
+    "q": "A retail company receives point-of-sale records every month as CSV files in Amazon S3. Business analysts, who know only spreadsheets, must profile and clean each file with the same saved sequence of steps and write the cleaned files back to Amazon S3. ML engineers must then engineer features from those files and get an automated report that flags features that leak the target label. Neither group will write code or SQL.\n\nWhich combination of tools will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "question-types",
+      "data-preparation"
+    ],
+    "origin": "ai",
+    "domain": "1",
+    "task": "1.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch2-data-prep",
+      "slide": 9
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch1-exam-guide",
+    "difficulty": "media",
+    "explain": "A SageMaker AI training job with an instance count greater than one distributes the run on managed infrastructure, and Automatic Model Tuning with the Bayesian strategy uses the results of completed trials to choose the next hyperparameter values. Keeping one instance for each job leaves every run at three days. The random strategy picks values independently of earlier results. An Amazon EMR cluster with a hand-written grid loop is a cluster that the team would have to manage.",
+    "id": "ch1-q23-uc",
+    "options": [
+      "Keep one instance for each training job, and run a hyperparameter tuning job with the Bayesian strategy.",
+      "Set the training job instance count to four, and run a hyperparameter tuning job with the Bayesian strategy.",
+      "Set the training job instance count to four, and run a hyperparameter tuning job with the random strategy.",
+      "Run the training script on an Amazon EMR cluster of GPU nodes, and loop over a grid of candidate values."
+    ],
+    "q": "A media company trains a PyTorch recommendation model in an Amazon SageMaker AI training job on one GPU instance. A run over the 2 TB dataset takes three days. The company already uses the largest instance type that its quota allows, so each run must be spread across several instances, and the script already supports distributed training. The team must also find good values for the learning rate and the batch size, and each new trial must be chosen from the results of completed trials. The team will not manage clusters.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "question-types",
+      "model-development"
+    ],
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch3-model-dev",
+      "slide": 13
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch1-exam-guide",
+    "difficulty": "media",
+    "explain": "Amazon ECR is the registry that stores, versions, and scans the container image, and a SageMaker AI real-time endpoint is what hosts the model on managed GPU instances and splits traffic by weight between production variants. An Amazon ECS service on EC2 instances is a container cluster that the team would manage. SageMaker AI Serverless Inference does not support GPUs. A versioned Amazon S3 bucket is not a container registry and does not scan images on push.",
+    "id": "ch1-q27-uc",
+    "options": [
+      "Push the image to Amazon ECR, and run it as an Amazon ECS service on GPU-based EC2 instances.",
+      "Push the image to Amazon ECR, and deploy it to a SageMaker AI real-time endpoint on GPU instances.",
+      "Push the image to Amazon ECR, and deploy it to a SageMaker AI Serverless Inference endpoint.",
+      "Store the image archive in a versioned Amazon S3 bucket, and deploy it to a SageMaker AI real-time endpoint."
+    ],
+    "q": "A company packages a computer vision model and its custom inference code in a Docker image that AWS CodeBuild builds for every release. The image must be kept in a private, versioned registry that scans it for vulnerabilities on push. The model needs a GPU to return real-time predictions. The team must split traffic by weight between two model versions behind one endpoint, and it does not want to manage a container cluster.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "scope",
+      "services"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 4
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch1-exam-guide",
+    "difficulty": "media",
+    "explain": "SageMaker Pipelines orchestrates the steps as one workflow and its step caching skips steps whose inputs did not change, and SageMaker Model Registry versions each model with its metrics and an approval status whose change emits an Amazon EventBridge event that can start the deployment. SageMaker Experiments tracks runs and metrics but has no approval status. Separately scheduled notebook jobs are not one workflow with step caching, and tags on S3 objects would need custom code to act as an approval catalog.",
+    "id": "ch1-q30-uc",
+    "options": [
+      "Build the workflow in SageMaker Pipelines, and register each model version in a SageMaker Model Registry model group.",
+      "Build the workflow in SageMaker Pipelines, and log each trained model as a run in SageMaker Experiments.",
+      "Schedule the notebooks as SageMaker notebook jobs, and register each model version in a SageMaker Model Registry model group.",
+      "Schedule the notebooks as SageMaker notebook jobs, and tag each model artifact in a versioned Amazon S3 bucket."
+    ],
+    "q": "A logistics company retrains a delivery-time model every month. An engineer runs the processing, training, and evaluation notebooks by hand and copies each model artifact to a dated Amazon S3 folder. The company wants one automated workflow in which a rerun skips the steps whose inputs did not change. Every model version must be cataloged with its evaluation metrics and an approval status, and a change of that status to approved must start the deployment.\n\nWhich solution will meet these requirements with the LEAST custom development?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "question-types",
+      "deployment"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 18
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch1-exam-guide",
+    "difficulty": "difficile",
+    "explain": "A customer managed AWS KMS key gives the company control of the key policy and rotation, and a least-privilege IAM policy on the execution role limits the training job to the one prefix. The AWS managed key aws/s3 and Amazon S3 managed keys (SSE-S3) encrypt the data, but the company cannot edit their key policy or rotation schedule. The AmazonS3ReadOnlyAccess managed policy lets the role read every prefix, including those of the other teams.",
+    "id": "ch1-q37-uc",
+    "options": [
+      "Encrypt the records with the AWS managed key aws/s3, and scope the execution role's read permissions to that prefix.",
+      "Encrypt the records with a customer managed KMS key, and attach the AmazonS3ReadOnlyAccess managed policy to the execution role.",
+      "Encrypt the records with Amazon S3 managed keys (SSE-S3), and attach the AmazonS3ReadOnlyAccess managed policy to the execution role.",
+      "Encrypt the records with a customer managed KMS key, and scope the execution role's read permissions to that prefix."
+    ],
+    "q": "An insurance company keeps policyholder claim records for model training under one prefix of an Amazon S3 bucket that several teams share. Auditors require that the records be encrypted at rest with a key whose key policy and rotation schedule the company controls. Only the Amazon SageMaker AI training job may read the records, and its execution role must not be able to read the prefixes of the other teams.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "question-types",
+      "security"
+    ],
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch5-monitor-security",
+      "slide": 12
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch1-exam-guide",
+    "difficulty": "difficile",
+    "explain": "A data quality schedule compares the statistics of captured inputs with the training baseline, and a bias drift schedule tracks bias metrics, such as the difference in positive prediction rates between groups, in production. A model quality schedule measures accuracy against the labels and does not report changes in the input statistics. A feature attribution drift schedule tracks changes in SHAP feature importance, which is not a fairness comparison between customer groups.",
+    "id": "ch1-q41-uc",
+    "options": [
+      "Create a model quality monitoring schedule and a feature attribution drift monitoring schedule.",
+      "Create a data quality monitoring schedule and a feature attribution drift monitoring schedule.",
+      "Create a model quality monitoring schedule and a bias drift monitoring schedule.",
+      "Create a data quality monitoring schedule and a bias drift monitoring schedule."
+    ],
+    "q": "A telecom company serves a model that pre-approves customers for device financing from an Amazon SageMaker AI real-time endpoint with data capture enabled. Baselines were created from the training dataset, and ground truth labels arrive every day. A consumer protection audit requires an alert when the statistics of the incoming features deviate from the training baseline. A second alert is required when the pre-approval rate that the model predicts for customers over 60 diverges from the rate for other customers.\n\nWhich combination of SageMaker Model Monitor schedules will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "question-types",
+      "monitoring"
+    ],
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch5-monitor-security",
+      "slide": 4
+    }
   }
 ]

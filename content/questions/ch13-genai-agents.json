@@ -2241,5 +2241,2248 @@
       "chapter": "ch13-genai-agents",
       "slide": 10
     }
+  },
+  {
+    "id": "ch13-q001-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A retail company generates 40,000 product descriptions each week with a foundation model in Amazon Bedrock. The company wants a helpfulness score and a written explanation of the score for a weekly sample of 1,000 descriptions. No reference descriptions exist for these products, and the company has no staff available to read or label the sample.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+    "options": [
+      "Create an Amazon Bedrock model evaluation job that uses a judge model with built-in quality metrics.",
+      "Create an automatic Amazon Bedrock model evaluation job that computes BERTScore against reference descriptions for the sample.",
+      "Create an Amazon Bedrock model evaluation job that sends the sample to a human work team for rating.",
+      "Train a text classifier in Amazon SageMaker AI on labeled descriptions and score the weekly sample with it."
+    ],
+    "answer": 0,
+    "explain": "An LLM-as-a-judge evaluation job scores each output with built-in metrics such as helpfulness and returns an explanation for every score, with no references and no labeling. BERTScore needs a reference description for every product, and none exist. A human work team and a trained classifier both need people to read or label descriptions, which the company cannot staff.",
+    "difficulty": "media",
+    "tags": [
+      "llm-as-a-judge",
+      "bedrock-evaluations"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch13-q002-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A localization company translates 5,000 user-interface strings from English to German with a foundation model. Human translators have already produced reference translations for every string. The product glossary is mandatory, so a translation must be rewarded only when it reuses the exact word sequences of the references, and a paraphrase with the same meaning must not receive credit. The metric must run automatically.\n\nWhich evaluation approach will meet these requirements?",
+    "options": [
+      "Compute BERTScore between each model output and its reference translations.",
+      "Compute the BLEU score of each model output against its reference translations.",
+      "Compute the cosine similarity between embeddings of each output and its reference.",
+      "Compute the perplexity that the translation model assigns to each of its outputs."
+    ],
+    "answer": 1,
+    "explain": "BLEU was designed for machine translation and scores the n-gram overlap between the output and the reference translations, so only matching word sequences earn credit. BERTScore and embedding similarity compare meaning and would reward paraphrases that ignore the glossary. Perplexity measures how well a model predicts text and does not use the references at all.",
+    "difficulty": "facile",
+    "tags": [
+      "bleu",
+      "nlp-metrics"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.8"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch13-q003-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A media company evaluates two generative AI features against human-written references. For news summaries, editors want to know how much of the content of each reference summary appears in the generated summary. For reader support answers, the generated text is often a correct rewording of the reference answer, and the team wants these rewordings to receive a high score.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
+    "options": [
+      "Score the summaries with ROUGE to measure recall of the reference content.",
+      "Score the summaries with BLEU to measure the precision of the generated n-grams.",
+      "Score the support answers with BERTScore against the reference answers.",
+      "Score the support answers with ROUGE-L against the reference answers.",
+      "Score the support answers with exact-match accuracy against the reference answers."
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explain": "ROUGE is recall oriented: it measures how much of the reference text is found in the generated summary, which is what the editors ask for. BERTScore compares contextual token embeddings, so a correct rewording still scores high. BLEU measures precision of the generated n-grams and was designed for translation, and ROUGE-L and exact match are lexical, so they penalize rewording.",
+    "difficulty": "media",
+    "tags": [
+      "rouge",
+      "bertscore"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.8"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch13-q004-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A telecom support team evaluates a foundation model on 2,000 customer questions. Each question has exactly one reference answer, and the team cannot write more. Spot checks show that the generated answers are correct but use different wording, so BLEU and ROUGE scores are low. The evaluation must still use the reference answers and must run unattended in a nightly pipeline.\n\nWhich change will meet these requirements?",
+    "options": [
+      "Raise BLEU to 4-grams and average the scores over several reference answers for each question.",
+      "Send each generated answer to a human work team that rates correctness with a rubric.",
+      "Score each generated answer with BERTScore against its reference answer.",
+      "Replace ROUGE-1 with ROUGE-L so that the longest common subsequence is scored."
+    ],
+    "answer": 2,
+    "explain": "BERTScore compares contextual embeddings of the generated and reference text, so answers with the same meaning and different words score well, and it runs automatically with one reference. Multi-reference BLEU needs additional references that the team cannot write, and it stays lexical. A human work team cannot run unattended every night. ROUGE-L is still a lexical overlap metric and keeps penalizing rewording.",
+    "difficulty": "difficile",
+    "tags": [
+      "bertscore",
+      "semantic-similarity"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.8"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch13-q005-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A health-information app answers about 30,000 patient questions each week with a chatbot. A compliance rule requires a human-in-the-loop process in which clinicians judge whether answers are clear and safe. Three clinicians can spend a total of 6 hours each week on reviews. The scores must be comparable between clinicians and from one week to the next.\n\nWhich review process will meet these requirements?",
+    "options": [
+      "Have the clinicians score every production answer each week by using a written rubric.",
+      "Have the clinicians score a random weekly sample with free-form comments instead of a rubric.",
+      "Run a weekly LLM-as-a-judge evaluation job with harmfulness metrics on a random sample of answers.",
+      "Have the clinicians score a random weekly sample with a written rubric and track inter-rater agreement."
+    ],
+    "answer": 3,
+    "explain": "Scoring a random sample fits the 6 hours of clinician time, and a written rubric with inter-rater agreement checks makes the human evaluation comparable across reviewers and weeks. Reviewing all 30,000 answers exceeds the available time. Free-form comments without a rubric cannot be compared. A judge model alone does not satisfy the rule that clinicians must judge the answers.",
+    "difficulty": "media",
+    "tags": [
+      "human-in-the-loop",
+      "human-evaluation"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.7"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch13-q006-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "An equipment manufacturer runs a RAG assistant over 12,000 maintenance manuals in an Amazon Bedrock knowledge base. Technicians report wrong answers. An evaluation shows that the answers stay faithful to the retrieved chunks, but the chunks often describe a different machine than the one in the question. The team will change the chunking strategy and needs one metric that isolates the step that causes the problem.\n\nWhich approach will meet these requirements?",
+    "options": [
+      "Monitor context relevance in a retrieve-only RAG evaluation job.",
+      "Monitor faithfulness in a retrieve-and-generate RAG evaluation job.",
+      "Monitor helpfulness in a retrieve-and-generate RAG evaluation job.",
+      "Monitor logical coherence in a retrieve-and-generate RAG evaluation job."
+    ],
+    "answer": 0,
+    "explain": "Faithfulness is already high, so generation follows the chunks and the fault is in retrieval. Context relevance is the retrieval accuracy metric that measures whether the retrieved chunks match the question, and it isolates the retrieval step. Faithfulness would stay high and show nothing. Helpfulness and logical coherence score the generated answer, so they mix retrieval with generation.",
+    "difficulty": "difficile",
+    "tags": [
+      "rag",
+      "retrieval-accuracy"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch13-q007-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A law firm tests a new embedding model for an Amazon Bedrock knowledge base that holds 80,000 contracts. The firm wants to evaluate only the retrieval step. The prompt dataset contains 300 questions written by paralegals, with no reference answers and no reference passages. The firm must know whether the text chunks returned for each question are on topic.\n\nWhich metric should the firm select for the RAG evaluation job?",
+    "options": [
+      "Context coverage in a retrieve-only evaluation job",
+      "Context relevance in a retrieve-only evaluation job",
+      "Correctness in a retrieve-and-generate evaluation job",
+      "Citation precision in a retrieve-and-generate evaluation job"
+    ],
+    "answer": 1,
+    "explain": "Context relevance is a retrieve-only metric that judges whether the retrieved chunks are relevant to the question, and it needs no ground truth. Context coverage requires ground truth text in the prompt dataset, which the firm does not have. Correctness and citation precision score generated responses, so they do not evaluate the retrieval step alone.",
+    "difficulty": "facile",
+    "tags": [
+      "rag",
+      "context-relevance"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch13-q008-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "An insurance company maintains a gold dataset of 500 underwriting questions, each with a reference answer written by a senior underwriter. The company increases the number of chunks that its Amazon Bedrock knowledge base retrieves from 5 to 10. It must verify that the retrieved chunks contain all the information in the reference answers. The check must cover the retrieval step only, before any response is generated.\n\nWhich metric will meet these requirements?",
+    "options": [
+      "Context relevance in a retrieve-only RAG evaluation job",
+      "Faithfulness in a retrieve-and-generate RAG evaluation job",
+      "Context coverage in a retrieve-only RAG evaluation job",
+      "Completeness in a retrieve-and-generate RAG evaluation job"
+    ],
+    "answer": 2,
+    "explain": "Context coverage measures how much of the information in the ground truth is covered by the retrieved chunks, so it uses the reference answers and evaluates retrieval alone. Context relevance only checks that the chunks are on topic and ignores the references. Faithfulness and completeness are computed on generated responses, which is outside the retrieval-only check.",
+    "difficulty": "difficile",
+    "tags": [
+      "rag",
+      "context-coverage"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch13-q009-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A data scientist compares two foundation models for insurance claim summaries in two evaluation rounds, one month apart. Between the rounds, claims in the dataset are corrected and colleagues keep editing the prompt. The company requires that score differences be attributable only to the model under test, and that every past run stay available with its settings for side-by-side comparison.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
+    "options": [
+      "Keep the prompt in Prompt management, and use its latest draft in every evaluation round.",
+      "Log the parameters and metrics of every run to an MLflow tracking server on SageMaker AI.",
+      "Keep the dataset at one Amazon S3 key, and correct the claims in that file between rounds.",
+      "Write the scores to one shared results table that holds the latest score of each model.",
+      "Run every model evaluation with a fixed dataset version, prompt version, and temperature."
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "explain": "Fixing the dataset version, prompt version, and temperature keeps everything except the model constant, and MLflow tracking keeps each run with its parameters and metrics. The latest prompt draft and a file corrected in place change the inputs between rounds. A table that holds only the latest score loses past runs and their settings.",
+    "difficulty": "media",
+    "tags": [
+      "reproducibility",
+      "mlflow"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.1",
+      "G-2.3.6"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch13-q010-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A bank operates two models. The first is an XGBoost fraud classifier on labeled tabular transactions, of which about 0.5 percent are fraudulent. The second is a foundation model that summarizes customer dispute letters, for which no reference summaries exist. The bank needs an evaluation plan that reflects the class imbalance of the first model and the missing references of the second model.\n\nWhich evaluation plan will meet these requirements?",
+    "options": [
+      "Use accuracy on a holdout set for the classifier, and ROUGE scores for the summarizer.",
+      "Use AUC and a confusion matrix for the classifier, and ROUGE scores for the summarizer.",
+      "Use accuracy on a holdout set for the classifier, and an LLM-as-a-judge evaluation for the summarizer.",
+      "Use AUC and a confusion matrix for the classifier, and an LLM-as-a-judge evaluation for the summarizer."
+    ],
+    "answer": 3,
+    "explain": "A classifier on imbalanced data is evaluated with classification metrics such as AUC and the confusion matrix, while generated summaries without references need judge-based or human quality metrics. Accuracy is misleading with 0.5 percent positives, because a model that never predicts fraud scores 99.5 percent. ROUGE compares the summary with a reference summary, and none exist.",
+    "difficulty": "media",
+    "tags": [
+      "model-evaluation",
+      "classic-ml"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.6"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 1
+    }
+  },
+  {
+    "id": "ch13-q011-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A data science team fine-tunes models in Amazon SageMaker AI and runs about 200 experiments each month. The training scripts already call the MLflow SDK to log parameters and metrics, but the results end up in local folders. The team wants to compare runs side by side and register the best model without rewriting the logging code. The team does not want to operate any server.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create a managed MLflow tracking server in SageMaker AI and point the training scripts to it.",
+      "Install open source MLflow on an Amazon EC2 instance with an Amazon RDS backend store.",
+      "Publish the metrics of every run as Amazon CloudWatch custom metrics and compare them on a dashboard.",
+      "Write the parameters and metrics of every run to an Amazon DynamoDB table and query the table."
+    ],
+    "answer": 0,
+    "explain": "MLflow on SageMaker AI is a managed tracking server: the existing MLflow calls log to it, runs can be compared, and models can be registered, with no server to operate. MLflow on Amazon EC2 keeps the code but adds a server to patch and scale. CloudWatch custom metrics and a DynamoDB table both require rewriting the logging code and do not register models.",
+    "difficulty": "facile",
+    "tags": [
+      "mlflow",
+      "experiment-tracking"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.1"
+    ],
+    "lesson": {
+      "chapter": "ch3-model-dev",
+      "slide": 15
+    }
+  },
+  {
+    "id": "ch13-q012-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A bank releases a new build of its chat assistant every week. Within hours of each build, the ML team needs a quality signal on 2,000 test prompts that have no reference answers. In addition, a brand team of three people must personally sign off on the tone of the assistant once each quarter. The brand team has no capacity for weekly reviews.\n\nWhich evaluation plan will meet these requirements?",
+    "options": [
+      "Run a human evaluation job with the brand team each week on all 2,000 test prompts.",
+      "Run an LLM-as-a-judge evaluation job each week, and schedule a human evaluation of tone each quarter.",
+      "Run an automatic evaluation job that computes BERTScore each week, and schedule a human evaluation each quarter.",
+      "Run an LLM-as-a-judge evaluation job each week, and use its tone score as the quarterly sign-off."
+    ],
+    "answer": 1,
+    "explain": "A judge-based model evaluation gives a fast, scalable weekly signal without reference answers, and a quarterly human review covers the tone sign-off that people must give. Weekly human review of 2,000 prompts exceeds the capacity of the brand team. BERTScore needs reference answers that do not exist. A judge score cannot replace the sign-off that the brand team must give personally.",
+    "difficulty": "difficile",
+    "tags": [
+      "model-evaluation",
+      "llm-as-a-judge"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.6"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch13-q013-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A payments company calls a foundation model in Amazon Bedrock to explain declined transactions to merchants. Traffic is steady 24 hours a day at a token rate that is known in advance. With on-demand inference, the application is throttled during busy periods. Each response must return synchronously within 2 seconds. The company needs dedicated capacity with a guaranteed level of throughput and accepts a long-term commitment.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Keep on-demand inference and route requests through a cross-Region inference profile.",
+      "Submit the requests as batch inference jobs that write results to Amazon S3.",
+      "Purchase Provisioned Throughput with model units sized for the steady rate.",
+      "Keep on-demand inference and request an increase of the tokens-per-minute quota."
+    ],
+    "answer": 2,
+    "explain": "Provisioned Throughput reserves model units that deliver a fixed level of throughput at a fixed hourly cost, which fits steady, predictable traffic and a commitment term. Cross-Region inference spreads on-demand requests across Regions and a quota increase raises a limit, but neither reserves dedicated capacity. Batch inference is asynchronous and cannot answer within 2 seconds.",
+    "difficulty": "media",
+    "tags": [
+      "provisioned-throughput",
+      "deployment"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.1.4"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch13-q014-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A publisher must classify 2 million archived articles with a foundation model in Amazon Bedrock. The results are needed within one week and are not shown to users in real time. The publisher wants the lowest inference cost. The company already owns a Provisioned Throughput for the same model, which serves its public chatbot and has no spare capacity. An ML engineer plans the workload as a batch inference job.\n\nWhich combination of planning decisions is correct for this workload? (Select TWO.)",
+    "options": [
+      "Budget the job at about half of the on-demand price of the supported model.",
+      "Send the 2 million requests one at a time through on-demand InvokeModel calls.",
+      "Have the application wait for the response to each record within a few seconds.",
+      "Upload the requests as files to Amazon S3 and read the outputs from Amazon S3.",
+      "Run the batch inference job on the model units of the existing Provisioned Throughput."
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explain": "Batch inference takes its input from files in Amazon S3, writes the outputs to Amazon S3, and is priced at about half of the on-demand token price for supported models. One on-demand call per article pays the full on-demand price. Batch jobs are asynchronous, so no record is answered within seconds, and batch inference is not supported for provisioned models.",
+    "difficulty": "media",
+    "tags": [
+      "batch-inference",
+      "cost"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.1.4",
+      "G-4.2.7"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch13-q015-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A biotech company fine-tuned an open source Llama model on its own GPU servers outside AWS. The weights are stored in Hugging Face safetensors format in Amazon S3. The company's applications already call other models through the Amazon Bedrock InvokeModel API and must call this model in the same way. The existing weights must be used without retraining, and the company will not manage endpoints or instances.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Deploy the weights to an Amazon SageMaker AI real-time endpoint with a large model inference container.",
+      "Run an Amazon Bedrock fine-tuning job on a base Llama model to reproduce the customization.",
+      "Deploy the weights to an Amazon SageMaker AI asynchronous endpoint that scales to zero instances.",
+      "Import the weights from Amazon S3 with Amazon Bedrock Custom Model Import."
+    ],
+    "answer": 3,
+    "explain": "Custom Model Import brings weights that were customized outside Amazon Bedrock into the service from Amazon S3, and the imported model is called on demand with InvokeModel, with no endpoint to manage. SageMaker AI endpoints, real-time or asynchronous, are invoked through a different API and must be configured and managed by the company. A new fine-tuning job retrains a model instead of reusing the existing weights.",
+    "difficulty": "facile",
+    "tags": [
+      "custom-model-import",
+      "deployment"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.1.5"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch13-q016-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A company fine-tuned an open source embedding model with a training job in Amazon SageMaker AI. The model files are in Hugging Face format in Amazon S3. A search application needs embeddings synchronously, and the company must use its own model because of domain vocabulary. A colleague proposes Amazon Bedrock Custom Model Import, which the company already uses to serve a fine-tuned Llama model.\n\nWhich solution will work for the embedding model?",
+    "options": [
+      "Deploy the embedding model to an Amazon SageMaker AI real-time endpoint.",
+      "Import the model with Custom Model Import and call it through the InvokeModel API.",
+      "Import the model with Custom Model Import and select it as the embeddings model of a knowledge base.",
+      "Replace the model with an Amazon Titan Text Embeddings model in Amazon Bedrock."
+    ],
+    "answer": 0,
+    "explain": "The documentation states that Custom Model Import does not support embedding models, so the import path fails for this model no matter how it would be used afterwards. A SageMaker AI real-time endpoint serves the company's own model synchronously. An Amazon Titan embeddings model is available in Amazon Bedrock, but it is not the fine-tuned model that the company must use.",
+    "difficulty": "difficile",
+    "tags": [
+      "custom-model-import",
+      "embeddings"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.1.5"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch13-q017-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A logistics company has 12 AWS Lambda functions and an internal REST API that is described by an OpenAPI specification. Agents that are built with an open source framework must use them as tools through the Model Context Protocol (MCP) from a single managed endpoint. The endpoint must authenticate the calling agents and must present credentials to the REST API. The company does not want to write or host MCP server code.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Write an MCP server that wraps the functions and the API, and host it on Amazon Bedrock AgentCore Runtime.",
+      "Create an Amazon Bedrock AgentCore Gateway and add the Lambda functions and the OpenAPI specification as targets.",
+      "Store the API credentials in Amazon Bedrock AgentCore Identity and have every agent call the functions and the API directly.",
+      "Create an agent in Amazon Bedrock Agents and define action groups for the Lambda functions and the OpenAPI schema."
+    ],
+    "answer": 1,
+    "explain": "AgentCore Gateway converts Lambda functions and APIs into MCP-compatible tools behind one managed endpoint and handles inbound and outbound authentication. An MCP server on AgentCore Runtime works but is code the company must write and maintain. Direct calls with stored credentials give no MCP endpoint. Action groups belong to Amazon Bedrock Agents and do not expose MCP tools to agents built with another framework.",
+    "difficulty": "media",
+    "tags": [
+      "agentcore",
+      "mcp"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.1.6"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch13-q018-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A team designs an agent platform on Amazon Bedrock AgentCore. The agents are written with the LangGraph framework and need serverless hosting in which every user session is isolated. The agents must remember each user's preferences across sessions. The agents must also call the company's existing REST APIs as Model Context Protocol (MCP) tools, without changes to those APIs.\n\nWhich combination of actions will meet these requirements? (Select THREE.)",
+    "options": [
+      "Use AgentCore Browser to reach the REST APIs from the agents.",
+      "Use AgentCore Code Interpreter to host the LangGraph agents.",
+      "Use AgentCore Observability to persist the preferences of each user.",
+      "Use AgentCore Runtime to host the LangGraph agents.",
+      "Use AgentCore Memory to persist the preferences of each user.",
+      "Use AgentCore Gateway to expose the REST APIs as tools."
+    ],
+    "answer": [
+      3,
+      4,
+      5
+    ],
+    "explain": "AgentCore Runtime hosts agents from any framework with session isolation, AgentCore Memory keeps long-term information such as preferences across sessions, and AgentCore Gateway turns existing APIs into MCP tools. Browser automates web pages and does not expose APIs as MCP tools. Code Interpreter is a sandbox for code that an agent generates, not a host for the agent. Observability records traces and metrics, not user preferences.",
+    "difficulty": "media",
+    "tags": [
+      "agentcore",
+      "components"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "V53",
+      "G-3.1.6"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 11
+    }
+  },
+  {
+    "id": "ch13-q019-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A travel company runs an orchestrator agent on Amazon Bedrock AgentCore Runtime. The orchestrator must delegate fare research to a specialist agent that another team built with a different framework and hosts separately. That team will not repackage its agent as a set of tools. It publishes an agent card that describes the agent's skills, and it expects to receive tasks in a standard, framework-independent way.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Expose the functions of the specialist agent as MCP tools through AgentCore Gateway.",
+      "Call the HTTP endpoint of the specialist agent with a JSON contract that the two teams define.",
+      "Have the two agents communicate over the Agent2Agent (A2A) protocol.",
+      "Have the two agents exchange tasks as events in a shared AgentCore Memory resource."
+    ],
+    "answer": 2,
+    "explain": "A2A is the agent-to-agent protocol: an agent advertises its skills and other agents send it tasks in a standard way, whatever framework each one uses. MCP connects an agent to tools and data sources, which is the repackaging that the other team refuses. A private JSON contract is not a standard, and AgentCore Memory stores context rather than carrying tasks between agents.",
+    "difficulty": "facile",
+    "tags": [
+      "a2a",
+      "mcp",
+      "protocols"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "V53",
+      "G-3.1.6"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 11
+    }
+  },
+  {
+    "id": "ch13-q020-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "An insurance company needs a managed platform for a claims agent. A single claim review can run for several hours, and the session of each adjuster must be isolated from all other sessions. During a review, the agent must call the company's policy and claims APIs as tools over the Model Context Protocol (MCP). The company does not want to manage servers.\n\nWhich combination of Amazon Bedrock AgentCore components will meet these requirements?",
+    "options": [
+      "AgentCore Runtime to host the agent, and AgentCore Browser to reach the company APIs",
+      "AgentCore Code Interpreter to run the agent, and AgentCore Gateway to expose the company APIs",
+      "AgentCore Runtime to host the agent, and AgentCore Identity to expose the company APIs",
+      "AgentCore Runtime to host the agent, and AgentCore Gateway to expose the company APIs"
+    ],
+    "answer": 3,
+    "explain": "AgentCore Runtime hosts agents serverlessly with session isolation and supports long-running work, and AgentCore Gateway exposes the company APIs as MCP tools. Browser drives web pages instead of serving MCP tools. Code Interpreter is a sandbox for running generated code, not a host for the agent. Identity manages agent identities and credentials and does not turn APIs into tools.",
+    "difficulty": "difficile",
+    "tags": [
+      "agentcore",
+      "bedrock-agents-classic"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "V53"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch13-q021-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A team operates an Amazon SageMaker HyperPod cluster with Amazon EKS orchestration and reserved GPU capacity. The HyperPod inference operator is installed. The team wants to host a public open-weights LLM from the SageMaker JumpStart catalog on this cluster. The team has no model artifacts in Amazon S3 and no container image of its own, and it wants to deploy with kubectl and minimal configuration.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Apply a JumpStartModel custom resource that names the model ID and the instance type.",
+      "Apply an InferenceEndpointConfig custom resource that points to model artifacts in Amazon S3.",
+      "Deploy the JumpStart model to a new SageMaker AI real-time endpoint from SageMaker Studio.",
+      "Apply a Kubernetes Deployment that runs a model server image that the team builds."
+    ],
+    "answer": 0,
+    "explain": "JumpStartModel is the custom resource that the HyperPod inference operator uses to deploy a JumpStart model from its model ID, with no artifacts or image to prepare. InferenceEndpointConfig is for custom models whose artifacts are in Amazon S3 or Amazon FSx, which the team does not have. A separate real-time endpoint does not use the cluster's GPU capacity, and a hand-built Deployment requires an image and far more configuration.",
+    "difficulty": "media",
+    "tags": [
+      "jumpstart",
+      "hyperpod"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.1.7"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 10
+    }
+  },
+  {
+    "id": "ch13-q022-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A company serves a fine-tuned model in Amazon Bedrock through a Provisioned Throughput of two model units. The company purchased it two months ago with a six-month commitment term. Traffic has dropped sharply, and the finance team asks an ML engineer to stop the charges next week.\n\nWhich outcome should the ML engineer plan for?",
+    "options": [
+      "Delete the Provisioned Throughput next week, which stops the hourly charges immediately.",
+      "Keep paying for the Provisioned Throughput until the commitment term ends, and then delete it.",
+      "Change the Provisioned Throughput to a one-month commitment, and delete it at the end of that month.",
+      "Stop sending requests next week, so that the idle Provisioned Throughput accrues no charges."
+    ],
+    "answer": 1,
+    "explain": "A Provisioned Throughput with a six-month commitment cannot be deleted until the term is over, and billing continues until it is deleted, so the company pays for four more months. Only a Provisioned Throughput with no commitment can be deleted at any time. The charge is hourly for the reserved model units, whether or not requests are sent.",
+    "difficulty": "difficile",
+    "tags": [
+      "provisioned-throughput",
+      "commitment"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.1.7"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch13-q023-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "An airline runs a travel assistant on Amazon Bedrock AgentCore Runtime. Within a conversation, the assistant must keep track of earlier turns. When the same traveler returns weeks later in a new session, the assistant must still know the traveler's seat preference. The team does not want to build and operate its own storage and extraction logic.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Write every conversation turn to an Amazon DynamoDB table, and extract preferences with a scheduled job that the team builds.",
+      "Use AgentCore Memory with short-term memory, and read the stored turns in later sessions.",
+      "Use AgentCore Memory with short-term memory and a long-term strategy for user preferences.",
+      "Rely on the AgentCore Runtime session of each traveler to keep the turns and the seat preference."
+    ],
+    "answer": 2,
+    "explain": "AgentCore Memory provides short-term memory for the turns of a session and long-term memory that extracts and keeps insights such as user preferences across sessions, as a managed service. A DynamoDB table with a custom job is storage and extraction logic that the team would build. Short-term memory alone covers a single session, and a runtime session does not persist for weeks.",
+    "difficulty": "media",
+    "tags": [
+      "agentcore-memory",
+      "state"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 12
+    }
+  },
+  {
+    "id": "ch13-q024-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A telecom company builds a support agent with Amazon Bedrock AgentCore Memory. Within a session, the agent must resolve a follow-up such as \"and the second one?\" that arrives seconds after the previous turn. In sessions weeks later, it must know each customer's preferred contact channel. Order status changes hourly, and the order database is the system of record.\n\nWhich combination of design decisions will meet these requirements? (Select TWO.)",
+    "options": [
+      "Save each order status to long-term memory after a lookup, and answer later questions from it.",
+      "Store the turns of each session as events in short-term memory, and load them for follow-ups.",
+      "Configure a user preference strategy in long-term memory for the preferred contact channel.",
+      "Replay earlier session events from short-term memory, with event retention set to seven days.",
+      "Configure a summary strategy in long-term memory, and resolve follow-ups from its summaries."
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explain": "Short-term memory holds the exact turns of the session and makes them available at once, and a long-term user preference strategy keeps the contact channel across sessions. A copy of the order status in memory goes stale and replaces the system of record. Seven days of event retention does not cover sessions weeks later, and summaries are extracted asynchronously, so they can miss the previous turn.",
+    "difficulty": "media",
+    "tags": [
+      "agentcore-memory",
+      "short-term",
+      "long-term"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 12
+    }
+  },
+  {
+    "id": "ch13-q025-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A team serves a GPU model on Amazon SageMaker HyperPod with the HyperPod inference operator. The deployment receives no requests at night. To release the GPU capacity, the team sets minReplicaCount to 0 in a KEDA ScaledObject that has only a CPU trigger and a memory trigger. Every night the deployment stays at one pod.\n\nWhat should the team do so that the deployment can scale to zero pods?",
+    "options": [
+      "Lower the target value of the CPU trigger and the memory trigger to 10 percent.",
+      "Shorten the cooldownPeriod of the ScaledObject so that the last pod is removed sooner.",
+      "Enable node autoscaling on the cluster so that idle GPU nodes are removed at night.",
+      "Add another trigger, such as an Amazon SQS queue or a Prometheus query, to the ScaledObject."
+    ],
+    "answer": 3,
+    "explain": "The autoscaling documentation says that CPU and memory triggers can scale to zero only when at least one additional scaler that is not CPU or memory is defined, such as SQS or Prometheus. Lower thresholds or a shorter cooldown still leave only CPU and memory triggers, so one pod remains. Node autoscaling removes empty nodes, but the remaining pod keeps its GPU node in use.",
+    "difficulty": "difficile",
+    "tags": [
+      "keda",
+      "gpu-scaling"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 10
+    }
+  },
+  {
+    "id": "ch13-q026-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A team deploys an LLM on Amazon SageMaker HyperPod through the HyperPod inference operator, which also creates a SageMaker endpoint for the deployment. Under load the GPU is saturated while CPU utilization stays low. The team wants the number of pods to follow request volume, measured as the number of invocations of the endpoint. That metric is already published to Amazon CloudWatch.\n\nWhich autoscaling configuration will meet these requirements?",
+    "options": [
+      "Configure a KEDA CloudWatch trigger on the Invocations metric in the AWS/SageMaker namespace.",
+      "Configure a KEDA CPU trigger that adds pods when CPU utilization exceeds 60 percent.",
+      "Configure a KEDA Prometheus trigger on a query that returns the GPU utilization of the pods.",
+      "Configure a KEDA memory trigger that adds pods when memory utilization exceeds 60 percent."
+    ],
+    "answer": 0,
+    "explain": "The HyperPod autoscaling documentation shows a CloudWatch trigger that reads the Invocations metric of the endpoint from the AWS/SageMaker namespace and scales the pods of the deployment. A CPU trigger would rarely fire, because CPU stays low while the GPU is saturated. GPU and memory utilization triggers scale on resource usage, not on the request volume that the team wants to follow.",
+    "difficulty": "media",
+    "tags": [
+      "keda",
+      "hyperpod",
+      "gpu"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.10",
+      "C24"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 10
+    }
+  },
+  {
+    "id": "ch13-q027-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A research firm built an agent with an open source framework and packaged it as a container. A single analysis can run for hours. The session of each user must run in its own isolated environment, and the firm does not want to build that isolation or manage servers. The existing agent code must be kept.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Run the container as an Amazon ECS service on AWS Fargate behind an Application Load Balancer.",
+      "Deploy the container to Amazon Bedrock AgentCore Runtime.",
+      "Deploy the container to an Amazon SageMaker AI real-time endpoint.",
+      "Rebuild the agent in Amazon Bedrock Agents with action groups."
+    ],
+    "answer": 1,
+    "explain": "AgentCore Runtime hosts an existing agent serverlessly, gives every session its own isolated environment, and supports long-running asynchronous work. Fargate removes server management, but the firm would have to build per-session isolation itself. A real-time endpoint is designed for short synchronous requests and times out after 60 seconds. Rebuilding in Amazon Bedrock Agents discards the existing agent code.",
+    "difficulty": "facile",
+    "tags": [
+      "agentcore-runtime"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.11"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch13-q028-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "An HR software company wants agents from three teams to use a third-party payroll REST API and an AWS Lambda function as tools. Every caller must present a token from the corporate identity provider. The payroll API does not accept corporate tokens and must be called with its own OAuth credentials, which the agents must never see.\n\nWhich solution will meet these requirements with the LEAST custom code?",
+    "options": [
+      "Run a self-managed MCP server on Amazon ECS with a custom authorizer and credentials from AWS Secrets Manager.",
+      "Use AgentCore Gateway with both targets and inbound authorization, and forward the caller's token to the payroll API.",
+      "Use AgentCore Gateway with both targets, inbound authorization, and an outbound credential provider for the payroll API.",
+      "Grant each agent's IAM role access to the Lambda function, and store the payroll credentials in each agent's configuration."
+    ],
+    "answer": 2,
+    "explain": "AgentCore Gateway exposes the API and the Lambda function as MCP tools, validates the caller's token with inbound authentication, and calls the payroll API with its own credentials through outbound authentication, with no proxy to write. Forwarding the corporate token fails because the payroll API does not accept it. A self-managed server is custom code, and credentials in agent configuration are visible to the agents.",
+    "difficulty": "difficile",
+    "tags": [
+      "agentcore-gateway",
+      "authentication"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.11"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch13-q029-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A support application calls a model in Amazon Bedrock with a prompt that is hard-coded in an AWS Lambda function. The product team rewrites the wording every week. The team must change the wording without a new deployment of the function, compare alternative wordings side by side against the model in the Amazon Bedrock console, and keep immutable past versions for rollback.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Store the prompt text in AWS Systems Manager Parameter Store and read it at every invocation.",
+      "Store the prompt text in an environment variable and publish a new Lambda version for each edit.",
+      "Keep the prompt in the code repository and release every edit through AWS CodePipeline.",
+      "Create the prompt in Amazon Bedrock Prompt management and invoke a published version."
+    ],
+    "answer": 3,
+    "explain": "Prompt management stores prompts outside the application code with variables, variants that can be compared in the console, and versions that the application invokes. Parameter Store separates the text from the code, but it offers no way to compare variants against the model. A Lambda environment variable or a pipeline release still means a new deployment for every edit.",
+    "difficulty": "facile",
+    "tags": [
+      "prompt-management"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.3.7"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch13-q030-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A team has two prompt variants for a returns assistant in Amazon Bedrock. Before any customer sees either one, the team must decide which gives better answers to the same test inputs. The application reads a prompt version ARN from a configuration parameter, and releasing a new wording must not require a code change.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Compare the variants in Prompt management on the same inputs, create a version, and update the parameter.",
+      "Create a version of each variant, split production traffic between them, and set the parameter to the winner.",
+      "Compare the variants in Prompt management on the same inputs, and save the better one as the working draft only.",
+      "Evaluate each variant with a judge model on its own random sample of recent requests, and version the winner."
+    ],
+    "answer": 0,
+    "explain": "As a prompt test, Prompt management compares variants on identical inputs, and a new version of the winner can be released by changing only the configuration parameter. A traffic split shows an unproven variant to customers. A working draft gives no new version for the application to reference, and separate random samples do not compare the variants on the same inputs.",
+    "difficulty": "media",
+    "tags": [
+      "prompt-testing",
+      "variants"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.3.7",
+      "G-3.3.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch13-q031-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A retailer runs an Amazon Bedrock agent that handles order returns. The team adds an action group for refunds. A mobile app that cannot be updated quickly calls the agent through a fixed alias ID. If answers degrade after the release, the team must restore the previous behavior within minutes.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create a new agent for the release, and update the mobile app with the new agent ID.",
+      "Point the existing alias to a new agent version, and point it back to the earlier version to roll back.",
+      "Create a new alias for the new agent version, and update the mobile app with the new alias ID.",
+      "Have the mobile app call the test alias, which always points to the working draft of the agent."
+    ],
+    "answer": 1,
+    "explain": "Applications call an alias, so repointing the existing alias to the new version releases the change without touching the app, and pointing it back to the earlier version is the rollback. A new agent or a new alias both require the mobile app to change. The test alias follows the working draft, which is mutable, so there is no stable version to return to.",
+    "difficulty": "media",
+    "tags": [
+      "alias",
+      "version"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.3.8"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 14
+    }
+  },
+  {
+    "id": "ch13-q032-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A bank already runs an assistant in Amazon Bedrock Agents with one agent for mortgages and one for credit cards, each owned by a different product team. The bank adds a supervisor agent as the single entry point. Every question concerns one product, response latency must be as low as possible, and a team's unreleased edits must never affect production.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+    "options": [
+      "Associate an alias of each released collaborator version with the supervisor agent.",
+      "Configure the supervisor agent for collaboration in supervisor with routing mode.",
+      "Configure the supervisor agent for collaboration in supervisor coordination mode.",
+      "Associate the working draft of each collaborator agent with the supervisor agent.",
+      "Have the client applications invoke the collaborator alias that matches the topic."
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "The supervisor is associated with collaborator aliases, so each team decides which released version serves production, and supervisor with routing mode sends each question straight to the matching collaborator, which reduces latency. Coordination mode adds supervisor orchestration that single-product questions do not need. A working draft carries unreleased edits, and direct client calls to collaborators remove the single entry point.",
+    "difficulty": "media",
+    "tags": [
+      "multi-agent",
+      "supervisor"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.3.8"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 14
+    }
+  },
+  {
+    "id": "ch13-q033-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A company's CI/CD pipeline for an existing Amazon Bedrock agent runs a prompt test suite of 150 cases after every merge, while further merges keep updating the working draft. The production alias must never serve a version that fails any case, the released configuration must be exactly the one that was tested, and the previous version must remain available for rollback.\n\nWhich pipeline design will meet these requirements?",
+    "options": [
+      "Move the production alias to a new version, run the suite against it, and move the alias back on failure.",
+      "Run the suite against the working draft, and then create a version for production if every case passes.",
+      "Create a version, test it through a test alias, and move the production alias to it only if every case passes.",
+      "Create a version, test it through a test alias, and promote it if its average score does not drop."
+    ],
+    "answer": 2,
+    "explain": "A version is an immutable snapshot, so testing it through a separate alias and then moving the production alias releases exactly what was tested, and the previous version remains for rollback. Moving production first exposes users to a failing version. The draft can change between the test and the version creation, and an average score can hide failing cases.",
+    "difficulty": "difficile",
+    "tags": [
+      "prompt-testing",
+      "pipeline"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.3.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 14
+    }
+  },
+  {
+    "id": "ch13-q034-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A team fine-tunes a custom model on new support tickets every week and evaluates it on a fixed test set. Auditors must be able to trace every production release to its training run and evaluation results. A model that scores below the current release must never serve customers, and the team must be able to restore the previous release within minutes.\n\nWhich pipeline design will meet these requirements?",
+    "options": [
+      "Register each model version with its lineage, and promote it if it passes a fixed minimum score.",
+      "Register each model version with its lineage, canary it on live traffic, and roll back if it scores lower.",
+      "Register each model version with its lineage, promote it if it scores no lower, and delete older ones.",
+      "Register each model version with its lineage, and promote it only if it scores no lower than production."
+    ],
+    "answer": 3,
+    "explain": "Versions registered with their lineage give traceability, a gate that compares with the current release blocks regressions, and the retained earlier versions allow a fast rollback. A fixed minimum score can pass a model that is worse than production. A canary lets that model serve customers, and deleting older versions removes the rollback target and the audit history.",
+    "difficulty": "media",
+    "tags": [
+      "fine-tuning",
+      "model-versioning"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.3.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch13-q035-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A startup fine-tuned an open-weight text generation model with PyTorch on GPU servers at another cloud provider. The team wants to serve the model through Amazon Bedrock Custom Model Import and call it on demand with InvokeModel. The team does not want to build serving containers or commit to capacity in advance.\n\nWhich combination of steps will prepare the model for a successful import? (Select THREE.)",
+    "options": [
+      "Export the model as a TensorFlow SavedModel and upload it to Amazon S3.",
+      "Package the weights in a model.tar.gz archive with a custom inference script.",
+      "Purchase Provisioned Throughput for the imported model before the first request.",
+      "Save the weights in Hugging Face format as safetensors files.",
+      "Confirm that the model uses a supported architecture, such as Llama, Mistral, or Qwen.",
+      "Include the config.json file and the tokenizer files with the weights."
+    ],
+    "answer": [
+      3,
+      4,
+      5
+    ],
+    "explain": "Custom Model Import requires Hugging Face weights in safetensors format, a supported architecture, and the config.json and tokenizer files next to the weights. A TensorFlow SavedModel is not an accepted format, and a model.tar.gz with an inference script is the packaging for a SageMaker AI serving container, which the team does not want to build. The imported model is called on demand with InvokeModel, so no capacity purchase is needed.",
+    "difficulty": "media",
+    "tags": [
+      "custom-model-import",
+      "requirements"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.1.5"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch13-q036-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A platform team operates four applications that call foundation models on Amazon Bedrock. The team wants one view of invocation counts, token counts, latency, and errors across all models in the account. The team does not want to build dashboards, write log queries, or maintain widgets when new models are added.\n\nWhich solution will meet these requirements with the LEAST effort?",
+    "options": [
+      "Open the Model Invocations dashboard in Amazon CloudWatch generative AI observability.",
+      "Enable model invocation logging to Amazon S3 and aggregate the log records with Amazon Athena.",
+      "Build a custom CloudWatch dashboard with one widget for each Amazon Bedrock metric and model.",
+      "Group the Amazon Bedrock spend of the account by usage type in AWS Cost Explorer."
+    ],
+    "answer": 0,
+    "explain": "The Model Invocations dashboard in CloudWatch generative AI observability is prebuilt and shows invocations, token counts, latency, and errors for the models in the account. Invocation logs queried with Athena and a custom dashboard can show the same numbers, but they require the queries and widgets that the team wants to avoid. Cost Explorer reports spend, not latency or errors.",
+    "difficulty": "facile",
+    "tags": [
+      "cloudwatch",
+      "observability"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.1.1"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 15
+    }
+  },
+  {
+    "id": "ch13-q037-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A bank runs a customer chatbot on Amazon Bedrock. After a prompt template change, the quality of the answers declined for two weeks before customers complained. During that time, the latency and error metrics stayed normal. The team needs an automatic alert within one day when answer quality drops on production traffic.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Run an Amazon Bedrock model evaluation job on a fixed test dataset before every prompt release.",
+      "Enable model invocation logging, evaluate a daily sample of the logs, and alarm on the score in CloudWatch.",
+      "Create CloudWatch alarms on the InvocationLatency and InvocationServerErrors metrics of the chatbot's model.",
+      "Enable model invocation logging and have a reviewer read a sample of the conversations every month."
+    ],
+    "answer": 1,
+    "explain": "Model invocation logging captures production prompts and responses, a scheduled evaluation job on a sample turns them into a quality score, and a CloudWatch alarm on that score produces the alert. A pre-release evaluation on a fixed dataset never sees production traffic. Latency and error alarms stayed silent during the incident, and a monthly manual review is neither automatic nor within one day.",
+    "difficulty": "difficile",
+    "tags": [
+      "monitoring",
+      "drift"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.1.1",
+      "G-4.1.6"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 15
+    }
+  },
+  {
+    "id": "ch13-q038-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "An insurance company's claims application sends prompts to Amazon Bedrock through the Converse API. A regulator now requires the company to keep the full text of every prompt and every model response for 12 months and to hand the records to auditors on request. Today the team has only CloudWatch metrics and AWS CloudTrail.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create a CloudTrail trail that delivers the Amazon Bedrock API events to an Amazon S3 bucket.",
+      "Publish the InputTokenCount and OutputTokenCount metrics to a CloudWatch dashboard that the auditors can open.",
+      "Enable model invocation logging with an Amazon S3 bucket as the destination.",
+      "Attach a guardrail with content filters and enable the guardrail trace on every Converse request."
+    ],
+    "answer": 2,
+    "explain": "Model invocation logging records the request and response bodies to Amazon S3 or CloudWatch Logs once it is turned on. CloudTrail records that the API call happened but not the prompt and response text. Token metrics contain counts only, and a guardrail trace reports the assessment of one request without keeping a record of the conversation.",
+    "difficulty": "media",
+    "tags": [
+      "invocation-logging",
+      "audit"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.1.6"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 15
+    }
+  },
+  {
+    "id": "ch13-q039-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A company runs two applications in one AWS account and Region. The first calls the Converse API on the bedrock-runtime endpoint. The second calls an OpenAI-compatible API on the bedrock-mantle endpoint. A compliance team needs prompt and response records from both applications for future audits and finds that the account has never stored any.\n\nWhich combination of actions will produce the required records? (Select TWO.)",
+    "options": [
+      "Query the CloudTrail event history for the request and response bodies of both applications.",
+      "Attach a guardrail to both applications so that every assessed prompt is stored.",
+      "Turn on model invocation logging in the Amazon Bedrock settings for the account and Region.",
+      "Move the second application to the Converse or InvokeModel operation on the bedrock-runtime endpoint.",
+      "Keep the second application on the bedrock-mantle endpoint under the same logging configuration."
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explain": "Model invocation logging is disabled by default, so it must be turned on in the Bedrock settings before any record exists. It captures calls made through the bedrock-runtime endpoint, such as Converse and InvokeModel, and calls on other endpoints are not captured, so the second application must move. CloudTrail does not hold the bodies, and a guardrail does not store prompts.",
+    "difficulty": "difficile",
+    "tags": [
+      "invocation-logging"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.1.6"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 15
+    }
+  },
+  {
+    "id": "ch13-q040-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A travel company runs a booking agent that streams its answers to a web client through a proxy. After a release, some users see answers that stop in the middle of a sentence. For these requests, the model invocation logs show a stop reason of end_turn, and response text that ends with a complete closing sentence.\n\nWhat should the team investigate first?",
+    "options": [
+      "Whether the model reaches its output token limit, by raising that limit and replaying requests.",
+      "Whether a tool call times out and leaves partial data, by reviewing the duration of every tool span.",
+      "Whether model requests are throttled during streaming, by reviewing throttling and error metrics.",
+      "Whether the stream is truncated after the model, by tracing it through the agent and proxy to the client."
+    ],
+    "answer": 3,
+    "explain": "The log shows that the model finished and produced the whole text, so the loss happens between the model and the client: truncated streaming must be traced end to end through the agent and the proxy. A stop reason of end_turn rules out the output limit. A tool timeout or throttling would not leave a complete answer in the invocation log while the user sees half a sentence.",
+    "difficulty": "media",
+    "tags": [
+      "truncated-streaming",
+      "agent-failures"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.1.5"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch13-q041-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "An insurer uses a supervisor agent that delegates work to a claims agent and a billing agent on Amazon Bedrock AgentCore. Some customers receive two refunds because both collaborators completed the same task. The logs of each agent report success. The team must find the step at which the supervisor delegated twice, without correlating separate log streams by hand.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Inspect the supervisor and collaborator spans of an affected session in AgentCore Observability traces.",
+      "Enable model invocation logging and compare the prompts that each of the three agents sent to the model.",
+      "Create CloudWatch alarms on the invocation count and the error rate of each collaborator agent.",
+      "Search the CloudWatch Logs log group of each collaborator's tool Lambda function for errors."
+    ],
+    "answer": 0,
+    "explain": "An AgentCore Observability trace links the spans of each supervisor decision and each collaborator call in one session, so the duplicated delegation is visible in the coordination path. Invocation logs hold the prompts as separate records that must be correlated by hand. Alarms on counts and errors, and the per-agent logs, show only that each collaborator succeeded, not where the coordination failed.",
+    "difficulty": "difficile",
+    "tags": [
+      "agent-coordination",
+      "traces"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.1.5",
+      "G-4.2.2"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch13-q042-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "An on-call engineer builds alarms for a support agent that streams answers and calls three external tools. In some past incidents, the agent chose an action and then made no further progress, and no next model call followed. In others, users saw only the first part of an answer, although the agent's logs show that it produced the whole response.\n\nWhich signals should the engineer monitor to detect these failures? (Select TWO.)",
+    "options": [
+      "Errors, timeouts, and duration of the tool call in each agent step.",
+      "Response streams that are truncated before the client gets the last chunk.",
+      "Model responses that end with the max_tokens stop reason.",
+      "Time to the first token of each model invocation in a session.",
+      "Errors and throttling of the model invocations in a session."
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "A step that stops after the agent chose an action points to a tool failure or timeout, and a complete response that arrives only in part points to truncated streaming. A max_tokens stop reason would mean that the response was never complete. Time to first token measures how fast an answer starts, and model errors or throttling concern a model call, which in the stalled sessions was never made.",
+    "difficulty": "media",
+    "tags": [
+      "agent-failures",
+      "tool-failures"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.1.5"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch13-q043-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A retail company's checkout request passes through Amazon API Gateway, three AWS Lambda microservices, and an Amazon SageMaker AI endpoint. The p95 latency of the request has doubled. The team needs to follow individual slow requests across all the services on a map and identify which downstream call adds the delay.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create a CloudWatch dashboard that charts the Duration metric of every Lambda function.",
+      "Enable AWS X-Ray tracing on the services and inspect the trace map and the segment timelines.",
+      "Query the logs of the functions with CloudWatch Logs Insights and sort the entries by duration.",
+      "Enable AWS CloudTrail data events for the Lambda functions and review the invocation records."
+    ],
+    "answer": 1,
+    "explain": "AWS X-Ray collects trace data for each request, builds a trace map of the services, and shows how much time each downstream call takes. A dashboard of Duration metrics is an aggregate per function and does not follow one request. Logs Insights returns separate log entries per service, and CloudTrail records who invoked a function, not the latency path.",
+    "difficulty": "facile",
+    "tags": [
+      "xray",
+      "tracing"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.2"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch13-q044-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "An operations team investigates slow runs of an agent that is hosted on Amazon Bedrock AgentCore and calls AWS Lambda tools, which in turn call other services. The team needs to see what the agent did step by step in a session, follow a request across the downstream services, and be notified when model latency or errors rise.\n\nWhich combination of tools should the team use? (Select THREE.)",
+    "options": [
+      "AWS X-Ray trace maps for the requests across the downstream services.",
+      "AWS CloudTrail event history for the model and Lambda API calls.",
+      "Amazon Bedrock model invocation logs that are queried with Amazon Athena.",
+      "Amazon CloudWatch Lambda Insights for the functions that serve as tools.",
+      "Amazon CloudWatch metrics and alarms for the model invocations.",
+      "Amazon Bedrock AgentCore Observability traces for the agent sessions."
+    ],
+    "answer": [
+      0,
+      4,
+      5
+    ],
+    "explain": "AgentCore Observability traces show the agent steps in a session, AWS X-Ray trace maps follow a request across downstream services, and CloudWatch alarms notify on model latency and errors. CloudTrail records API activity for auditing, invocation logs show model calls but not the tool steps or the service path, and Lambda Insights reports on each function's resources rather than the end-to-end request.",
+    "difficulty": "media",
+    "tags": [
+      "troubleshooting",
+      "observability"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.2"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch13-q045-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A SaaS company hosts a research agent on Amazon Bedrock AgentCore for free-tier and enterprise users. The monthly model bill grew by 40 percent. The team wants to monitor agent resource consumption: how many tokens each agent session consumes, compared across the two user cohorts, so that the most expensive sessions can be found the same day.\n\nWhich source provides this view?",
+    "options": [
+      "AWS Cost Explorer, with the Amazon Bedrock cost grouped by model and usage type.",
+      "The CloudWatch InputTokenCount and OutputTokenCount metrics, charted by model ID.",
+      "AgentCore Observability session metrics, with the token usage of each session.",
+      "A tagged application inference profile per cohort, read in the cost allocation report."
+    ],
+    "answer": 2,
+    "explain": "AgentCore Observability provides session-level metrics that include token usage, which is the granularity needed to find expensive sessions. Cost Explorer and the token metrics by model ID aggregate all sessions of a model. Tagged inference profiles separate the cost of the two cohorts but still do not show the consumption of a single session.",
+    "difficulty": "media",
+    "tags": [
+      "agent-consumption",
+      "tokens"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.8"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch13-q046-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "After a release, the token consumption of a support agent spikes. One session called the same search tool dozens of times and never returned an answer. The team must put a hard limit on what any future runaway session can consume, be alerted while that session is still running, and keep evidence that shows where the agent loop starts.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Cap tool-call iterations per session, set a daily AWS Budgets alert for Amazon Bedrock, and keep traces.",
+      "Cap output tokens per model call, alarm on per-session token and tool-call metrics, and keep traces.",
+      "Cap tool-call iterations per session, alarm on per-session token and tool-call metrics, and keep totals only.",
+      "Cap tool-call iterations per session, alarm on per-session token and tool-call metrics, and keep traces."
+    ],
+    "answer": 3,
+    "explain": "A cap on tool-call iterations bounds a runaway loop, per-session alarms fire while it runs, and traces show the step where it begins. A daily budget alert reacts too late and is not tied to a session. A limit on output tokens per call does not limit the number of calls, and totals without traces do not show where the loop starts.",
+    "difficulty": "difficile",
+    "tags": [
+      "agent-loops",
+      "consumption"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.8",
+      "G-4.1.5"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch13-q047-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A customer-support bot on Amazon Bedrock answers users interactively 24 hours a day at a high, steady token volume. The company pays on-demand token prices today and forecasts the same volume for at least the next six months. The company wants the lowest inference cost for this workload.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+    "options": [
+      "Purchase Provisioned Throughput with a six-month commitment sized for the steady load.",
+      "Purchase Provisioned Throughput with no commitment and delete it whenever the volume changes.",
+      "Stay on on-demand pricing and request an increase of the tokens-per-minute quota.",
+      "Send the user requests through batch inference to pay the discounted batch token price."
+    ],
+    "answer": 0,
+    "explain": "At a high, steady volume, the fixed hourly rate of Provisioned Throughput can cost less than paying on demand for every token, and the hourly rate falls with a longer commitment. Without a commitment the hourly rate is the highest, which wastes money on a load that is known for six months. A quota increase does not change the token price, and batch inference is asynchronous, so it cannot serve an interactive bot.",
+    "difficulty": "media",
+    "tags": [
+      "cost",
+      "provisioned-throughput"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.7"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 17
+    }
+  },
+  {
+    "id": "ch13-q048-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A finance analyst reviews the Amazon Bedrock bill of a chatbot that runs in on-demand mode. Each request is a single turn with about 200 input tokens and produces an answer of about 1,500 output tokens. The team must keep the same model and wants the change that lowers the bill the most.\n\nWhich change should the team make?",
+    "options": [
+      "Enable prompt caching for the short system prompt at the start of each request.",
+      "Instruct the model to answer concisely and lower the maximum output tokens.",
+      "Rewrite the user questions to cut the input tokens of each request by half.",
+      "Combine the questions of several users into fewer requests to lower the request count."
+    ],
+    "answer": 1,
+    "explain": "Input and output tokens are priced separately, and output tokens usually cost more, so answers of 1,500 tokens dominate this bill and shorter answers save the most. Prompt caching and shorter questions act only on the 200 input tokens. On-demand pricing is based on tokens, not on the number of requests, so merging requests does not lower the charge.",
+    "difficulty": "facile",
+    "tags": [
+      "cost",
+      "tokens"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.7"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 17
+    }
+  },
+  {
+    "id": "ch13-q049-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "An HR assistant on Amazon Bedrock sends the same 20-page policy document at the start of every request, followed by one employee question. The application runs in on-demand mode, receives several requests each minute during the day, and must answer within seconds. The model must read the whole document for every answer. The team wants to reduce the input cost.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Place the employee question before the policy document and enable prompt caching for the request.",
+      "Submit the questions as a batch inference job to pay the discounted batch token price.",
+      "Enable prompt caching with a cache checkpoint after the policy document and before the question.",
+      "Split the document into 20 one-page requests for each question and merge the partial answers."
+    ],
+    "answer": 2,
+    "explain": "Prompt caching reuses a stable prefix that comes before the variable part of the prompt, and it applies to on-demand calls, so the document must come first with the checkpoint after it. If the question comes first, the prefix changes on every request and nothing is reused. Batch inference cannot answer within seconds and does not support caching, and splitting the document sends the same tokens in more calls without letting the model read the whole document.",
+    "difficulty": "media",
+    "tags": [
+      "prompt-caching",
+      "cost"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 17
+    }
+  },
+  {
+    "id": "ch13-q050-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A support assistant sends every request to the largest model of one model family on Amazon Bedrock. About 70 percent of the requests are simple questions that a smaller model answers well. The team wants each real-time request to go to a suitable model automatically, without training or hosting its own classifier.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create a prompt router that pairs an Anthropic Claude model with a Meta Llama model.",
+      "Train a classifier on Amazon SageMaker AI that labels each prompt and selects one of two models.",
+      "Move all the requests to batch inference on the largest model for the discounted price.",
+      "Create a prompt router for two models of the same family and tune the response quality difference."
+    ],
+    "answer": 3,
+    "explain": "Intelligent prompt routing chooses between two models of the same family for each request, based on the predicted response quality and on the criteria that the team sets, so the saving depends on that configuration and is not guaranteed. A router cannot mix model families from different providers. A custom classifier is what the team wants to avoid, and batch inference does not serve real-time requests.",
+    "difficulty": "difficile",
+    "tags": [
+      "intelligent-prompt-routing",
+      "cost"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 17
+    }
+  },
+  {
+    "id": "ch13-q051-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A chat application on Amazon Bedrock repeats the same long system prompt in every on-demand call. Users usually send messages a few minutes apart, but some sessions pause for about 30 minutes. A nightly batch inference job reuses the same system prompt. An ML engineer prepares a cost estimate for prompt caching.\n\nWhich statements should the engineer rely on? (Select TWO.)",
+    "options": [
+      "Cached prefix tokens are free on every request that follows the first one.",
+      "A cached prefix stays valid for 24 hours by default after it is written.",
+      "The default cache TTL is five minutes, and some Claude models accept a one-hour TTL.",
+      "Tokens read from the cache are billed at a lower rate than standard input tokens.",
+      "The nightly batch inference job is billed at the cached rate for the repeated prefix."
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explain": "The default cache TTL is five minutes, with a one-hour option on supported Claude models, which matters for the sessions that pause for 30 minutes. Cache reads are billed at a lower rate than standard input tokens, not at zero. Prompt caching is not supported for batch inference, so the nightly job gets no cached rate.",
+    "difficulty": "media",
+    "tags": [
+      "prompt-caching",
+      "ttl"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.9",
+      "G-4.2.7"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 17
+    }
+  },
+  {
+    "id": "ch13-q052-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A RAG team uses an Amazon Bedrock knowledge base over 400,000 documents in Amazon S3. A nightly job deletes the data source and vector index and then ingests the whole corpus again. Only about 2 percent of the documents are added or changed each day, and the rest stay the same. The token charges of the embedding model dominate the bill.\n\nWhich solution will reduce the embedding cost the MOST?",
+    "options": [
+      "Keep the data source and vector index, and run a sync of the data source after each day's document upload.",
+      "Keep the data source and vector index, and submit all documents nightly with IngestKnowledgeBaseDocuments.",
+      "Keep the nightly rebuild, and increase the chunk size while removing the overlap between chunks.",
+      "Keep the nightly rebuild, and move the vector index of the knowledge base to Amazon S3 Vectors."
+    ],
+    "answer": 0,
+    "explain": "A sync of an existing data source processes only added, changed, and deleted documents, so about 2 percent of the corpus is embedded each day. Submitting all documents directly embeds the whole corpus again. Larger chunks without overlap save only a small part of the tokens, and S3 Vectors lowers vector storage cost, not the embedding charges of a nightly rebuild.",
+    "difficulty": "media",
+    "tags": [
+      "embeddings",
+      "incremental-sync"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch13-q053-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A company stores 50 million vectors for a RAG assistant that is built on an Amazon Bedrock knowledge base. The assistant runs a few hundred semantic queries each day and can tolerate about one second of latency on cold queries. Vector storage cost is the main concern, and the team does not want to size or operate a cluster.\n\nWhich vector store fits these requirements best?",
+    "options": [
+      "An Amazon OpenSearch Serverless vector search collection with standby replicas enabled.",
+      "An Amazon S3 Vectors vector bucket and index as the knowledge base vector store.",
+      "An Amazon Aurora PostgreSQL cluster with pgvector on memory-optimized instances.",
+      "An Amazon OpenSearch Service managed cluster with hybrid search enabled."
+    ],
+    "answer": 1,
+    "explain": "S3 Vectors is designed to lower vector storage cost, has no cluster to provision, and answers cold queries in under a second, which this workload tolerates. OpenSearch Serverless with replicas bills for capacity that stays on for only a few hundred queries a day. Aurora and an OpenSearch managed cluster must be sized and operated, and hybrid search is not needed for semantic-only queries.",
+    "difficulty": "difficile",
+    "tags": [
+      "s3-vectors",
+      "vector-storage"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch13-q054-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A RAG team plans to move an Amazon Bedrock knowledge base from Amazon OpenSearch Serverless to Amazon S3 Vectors to cut storage cost. Today the knowledge base uses hybrid search and binary embeddings, and it attaches about 20 custom metadata fields to each chunk. The team reviews what the knowledge base will support after the move.\n\nWhich statements about a knowledge base that uses S3 Vectors are correct? (Select TWO.)",
+    "options": [
+      "Hybrid search can be kept if the chunk text is stored as non-filterable metadata.",
+      "Retrieval is semantic only, so the keyword part of hybrid queries is lost.",
+      "Custom metadata is limited to 1 KB and 35 metadata keys for each vector.",
+      "Binary embeddings can be kept if the new index uses the same number of dimensions.",
+      "Custom metadata can reach 40 KB and 50 metadata keys for each vector."
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explain": "The Amazon Bedrock Knowledge Bases integration with S3 Vectors supports semantic search only, and it allows up to 1 KB of custom metadata and 35 metadata keys per vector, so the team must check its 20 fields against these limits. No metadata setting restores hybrid search in the knowledge base. The integration accepts floating-point vectors only, and the larger metadata figures do not apply to a knowledge base.",
+    "difficulty": "media",
+    "tags": [
+      "s3-vectors",
+      "limits"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.2.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch13-q055-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A production backend runs as an Amazon ECS service in a company VPC and calls Amazon Bedrock. It still uses a long-term Bedrock API key from the prototype, stored in an environment variable. The security team requires that no credential for Bedrock stays valid for more than a few hours and that IAM controls the access.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Store the long-term Bedrock API key in AWS Secrets Manager and rotate it automatically every 90 days.",
+      "Create an IAM user for the service and store its access key in AWS Secrets Manager.",
+      "Attach an IAM role to the ECS task and sign the requests with its temporary credentials.",
+      "Keep the long-term API key and attach an IAM policy that allows only one model."
+    ],
+    "answer": 2,
+    "explain": "Temporary credentials from an IAM role expire automatically within hours and are the standard choice for a production workload; a short-term Bedrock API key derived from such a session would also satisfy the rule. A long-term API key and an IAM user access key remain valid for months even when they are stored in Secrets Manager, rotated every 90 days, or limited by a policy.",
+    "difficulty": "media",
+    "tags": [
+      "api-keys",
+      "iam"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.3.8"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch13-q056-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A developer assumes an IAM role with a session duration of 4 hours and generates a short-term Amazon Bedrock API key from that session. The developer plans to use the key in a regression test script that calls Bedrock for about 6 hours. The team needs to know how long the API key will work.\n\nWhat should the team expect?",
+    "options": [
+      "The key stays valid for 90 days, and Amazon Bedrock renews it while the script is running.",
+      "The key stays valid until the developer deletes it, because the service sets no time limit.",
+      "The key stays valid for 12 hours from the time of generation, independently of the IAM session.",
+      "The key is valid for up to 12 hours or until the IAM session ends, whichever comes first."
+    ],
+    "answer": 3,
+    "explain": "A short-term Bedrock API key lasts up to 12 hours or for the remaining length of the session that generated it, whichever is shorter, so here it stops working when the 4-hour session ends and the 6-hour test fails. Lifetimes of many days, or no expiration, belong to long-term keys, and Bedrock never renews a key automatically.",
+    "difficulty": "facile",
+    "tags": [
+      "api-keys",
+      "short-term"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.3.8"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch13-q057-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A telecom company runs a customer-support chatbot on Amazon Bedrock with a guardrail. The application adds the customer's account record to the system prompt, and some answers repeat the name and phone number from that record. Customers must not see these values in responses, but they must still receive the rest of each answer.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Add a sensitive information filter for names and phone numbers that masks them in model responses.",
+      "Add a sensitive information filter for names and phone numbers that blocks model responses.",
+      "Add a sensitive information filter for names and phone numbers that masks them in user input.",
+      "Add a CloudWatch Logs data protection policy that masks names and phone numbers in logs."
+    ],
+    "answer": 0,
+    "explain": "A sensitive information filter with the mask action on responses replaces only the detected entities, so the rest of the answer reaches the customer. The block action withholds the whole response. Masking user input does not change what the model writes from the system prompt, and a log data protection policy protects the logs, not the answer shown to the customer.",
+    "difficulty": "media",
+    "tags": [
+      "guardrails",
+      "pii"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.3.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch13-q058-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A RAG assistant answers questions about product manuals that change every week. Some responses contain facts that are not in the passages retrieved for the request. The team wants Amazon Bedrock Guardrails to block a response when the retrieved passages do not support it, without writing and maintaining formal rules for the manuals.\n\nWhich guardrail configuration will meet these requirements?",
+    "options": [
+      "Create an Automated Reasoning policy from the current manuals and attach the policy to the guardrail.",
+      "Enable the contextual grounding check and pass the retrieved passages as the grounding source.",
+      "Enable content filters at high strength for every category, including prompt attacks.",
+      "Add denied topics that describe each subject that the manuals do not cover."
+    ],
+    "answer": 1,
+    "explain": "The contextual grounding check compares each response with the source passages and with the query, and blocks responses that are not grounded or not relevant, which is the RAG hallucination case. Automated Reasoning validates responses against a formal policy that must be built and maintained as the manuals change. Content filters detect harmful categories, and denied topics block subjects, not unsupported facts.",
+    "difficulty": "difficile",
+    "tags": [
+      "guardrails",
+      "contextual-grounding"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.3.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch13-q059-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A bank deploys a chatbot on Amazon Bedrock. Responses must reach customers with account numbers hidden and the rest of the text intact. The chatbot must block hateful or insulting text and attempts to override its instructions. It must refuse to give investment advice but still answer questions about the balance of a customer's investment funds. One Amazon Bedrock guardrail must enforce these safeguards.\n\nWhich combination of guardrail policies will meet these requirements? (Select THREE.)",
+    "options": [
+      "A sensitive information filter with a regex for account numbers, set to mask.",
+      "A sensitive information filter with a regex for account numbers, set to block.",
+      "A word filter that lists investment terms such as stocks, bonds, and funds.",
+      "Content filters for the Hate, Insults, and Misconduct categories.",
+      "Content filters for the Hate, Insults, and Prompt Attack categories.",
+      "A denied topic that defines requests for investment advice."
+    ],
+    "answer": [
+      0,
+      4,
+      5
+    ],
+    "explain": "A sensitive information filter with the mask action hides only the account numbers, content filters with the Prompt Attack category cover hate, insults, and attempts to override instructions, and a denied topic refuses advice by meaning. The block action withholds the whole response. A contextual grounding check measures support in source text, which no requirement asks for. A word filter on investment terms would also reject balance questions, and the Misconduct category does not replace the Prompt Attack filter.",
+    "difficulty": "media",
+    "tags": [
+      "guardrails",
+      "safeguards"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.3.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch13-q060-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A platform team serves some applications with models on Amazon Bedrock and others with a model on an Amazon SageMaker AI endpoint and with a third-party model API. The team wants one guardrail policy for all of them. User input must be validated before any model is called, and the text from every provider must be checked.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
+    "options": [
+      "Pass the guardrail identifier in each InvokeEndpoint request to the SageMaker AI endpoint.",
+      "Send the traffic of every provider through the Converse API with the guardrail attached.",
+      "Import the external models with Custom Model Import and attach the guardrail in InvokeModel.",
+      "Call the ApplyGuardrail API on the user input before any model is invoked.",
+      "Call the ApplyGuardrail API on the text returned by the models outside Amazon Bedrock."
+    ],
+    "answer": [
+      3,
+      4
+    ],
+    "explain": "The ApplyGuardrail API evaluates text against a guardrail without invoking a foundation model, so it can validate user input first and can check text produced by models that are not hosted on Amazon Bedrock. InvokeEndpoint has no guardrail parameter, the Converse API reaches only Bedrock models, and a third-party API model cannot be brought in with Custom Model Import.",
+    "difficulty": "difficile",
+    "tags": [
+      "guardrails",
+      "applyguardrail"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.3.9",
+      "G-4.3.8"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch13-q061-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A research group trains and deploys foundation models on GPU instances. The group already works with kubectl and Helm charts and wants to keep Kubernetes-based deployments. The group needs persistent GPU clusters that Amazon SageMaker AI manages, including the replacement of faulty nodes, instead of operating the cluster nodes itself.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create SageMaker AI real-time endpoints on GPU instances and deploy the models as inference components.",
+      "Run a self-managed Amazon EKS cluster with GPU node groups and the NVIDIA device plugin.",
+      "Create a SageMaker HyperPod cluster that is orchestrated by Amazon EKS.",
+      "Create a SageMaker HyperPod cluster that is orchestrated by Slurm."
+    ],
+    "answer": 2,
+    "explain": "SageMaker HyperPod provides managed, persistent GPU clusters with node health recovery, and with Amazon EKS orchestration it runs Kubernetes-based deployments. HyperPod with Slurm is the same managed cluster but does not offer the Kubernetes interface. A self-managed EKS cluster leaves the nodes to the group, and real-time endpoints are not Kubernetes-based.",
+    "difficulty": "media",
+    "tags": [
+      "hyperpod",
+      "gpu"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C24"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 10
+    }
+  },
+  {
+    "id": "ch13-q062-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A product team runs a human evaluation of generated summaries with a work team of six reviewers. In a pilot, scores for the same summary varied widely, and reviewers interpreted the word quality in different ways. Before the team compares two models, it must make the scores consistent and be able to show how consistent they are.\n\nWhich combination of practices will meet these requirements? (Select THREE.)",
+    "options": [
+      "Have several reviewers score each sample, and measure the agreement between them.",
+      "Provide reference summaries and explicit criteria for judging each sample.",
+      "Give each sample to one reviewer, and adjust scores by that reviewer's average.",
+      "Drop the reviewer who differs most, and report the average of the other scores.",
+      "Discard the samples with disagreement, and report agreement on the remaining ones.",
+      "Give the reviewers a written rubric with a defined scale and scored examples."
+    ],
+    "answer": [
+      0,
+      1,
+      5
+    ],
+    "explain": "A rubric with a scale and examples and shared references or criteria align how reviewers judge, and several reviewers per sample with measured agreement show how consistent the scores are. One reviewer per sample makes agreement impossible to measure, even with adjusted averages. Dropping an outlying reviewer or the disputed samples hides the disagreement instead of fixing its cause.",
+    "difficulty": "media",
+    "tags": [
+      "human-evaluation",
+      "rubric"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.7"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch13-q063-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A team replaces weekly manual grading of 2,000 summaries with an LLM-as-a-judge evaluation job in Amazon Bedrock. The grade must be independent of the model that wrote the summary. The team must be able to explain each low score to the product owner, and a policy requires that people continue to verify the automatic scores.\n\nWhich design decisions will meet these requirements? (Select TWO.)",
+    "options": [
+      "Replace the human spot checks with a second judge that reviews the first judge's scores.",
+      "Select the summarization model under test as the evaluator model of the job as well.",
+      "Select an evaluator model for the job that differs from the model that generates summaries.",
+      "Keep the judge's explanation for each score, and have reviewers spot-check a sample.",
+      "Run a BERTScore evaluation instead, and send the lowest-scoring summaries to reviewers."
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explain": "A separate evaluator model keeps the grade independent of the model that wrote the summary, and the judge's explanations justify low scores while human spot checks satisfy the policy. A second judge is not verification by people, and a model that grades its own output is not independent. BERTScore needs reference texts and returns a similarity score without a written explanation.",
+    "difficulty": "media",
+    "tags": [
+      "llm-as-a-judge",
+      "bedrock-evaluations"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.9"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch13-q064-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A team fine-tunes a custom model every week and deploys it with an automated pipeline. Validation loss has not predicted answer quality well. Last month a version with worse answers reached production, and restoring the earlier version took a full day. No version may serve users before it passes an evaluation, and a rollback must take minutes.\n\nWhich combination of actions belongs in the deployment pipeline? (Select TWO.)",
+    "options": [
+      "Release each new version to a share of users, and evaluate it from their feedback.",
+      "Register each model version, and require a passing answer evaluation before promotion.",
+      "Keep the previous version's deployment running until the new version is accepted.",
+      "Keep the previous training data and settings, and retrain that version for a rollback.",
+      "Register each model version, and promote it when its validation loss is lower."
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explain": "An evaluation of the answers before promotion keeps weak versions away from users, and a previous deployment that is still running can take the traffic back within minutes. Releasing to a share of users exposes them to an unevaluated version. Retraining takes far longer than a switch, and validation loss has not predicted answer quality.",
+    "difficulty": "difficile",
+    "tags": [
+      "fine-tuning",
+      "pipeline"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.3.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch13-q065-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A security team reviews an Amazon Bedrock integration. A prototype uses a long-term Bedrock API key. For production in the us-east-1 and eu-west-1 Regions, the developers plan to use short-term API keys that the application generates from its IAM role. The security team writes down how each key type behaves.\n\nWhich statements about Amazon Bedrock API keys are correct? (Select TWO.)",
+    "options": [
+      "Long-term keys are recommended mainly for exploring Amazon Bedrock, not for production.",
+      "A short-term key that is generated in us-east-1 also works for requests in eu-west-1.",
+      "A long-term key is not associated with any IAM identity or policy.",
+      "Both key types stay valid for 365 days by default unless someone revokes them.",
+      "A short-term key inherits the permissions of the principal that generated it."
+    ],
+    "answer": [
+      0,
+      4
+    ],
+    "explain": "Short-term keys inherit the permissions of the IAM principal that generated them and give temporary access, while long-term keys are recommended for exploration. A short-term key is bound to the Region where it was generated, so each Region needs its own key. A long-term key is tied to an IAM user, and short-term keys last hours, not 365 days.",
+    "difficulty": "media",
+    "tags": [
+      "api-keys",
+      "iam"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-4.3.8"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch13-q066-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A team hosts three GPU models on one Amazon SageMaker AI real-time endpoint so that the models share the same instances. Each model needs its own number of CPU cores and accelerators and its own minimum memory. Each model must scale independently with its traffic, including down to zero copies.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create one inference component for each model with its own compute requirements and copy count.",
+      "Create one production variant for each model and scale the instance count of each variant.",
+      "Host the models on a GPU multi-model endpoint and scale the instance count of the endpoint.",
+      "Deploy a separate real-time endpoint for each model, each with its own target tracking scaling policy."
+    ],
+    "answer": 0,
+    "explain": "Inference components assign CPU cores, accelerators, and memory to each model on a shared endpoint and scale the number of copies of each model independently, down to zero. Production variants and separate endpoints give every model its own instances, so nothing is shared. A multi-model endpoint shares the instances but scales them as a whole, with no per-model resources or copy count.",
+    "difficulty": "media",
+    "tags": [
+      "inference-components",
+      "gpu-scaling"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 10
+    }
+  },
+  {
+    "id": "ch13-q067-uc",
+    "chapter": "ch13-genai-agents",
+    "q": "A GPU model on an Amazon SageMaker AI real-time endpoint serves an internal tool that is used only during office hours. The team wants the endpoint to scale to zero instances when it is idle and to add instances again when a request arrives. The client application can retry failed requests.\n\nWhich combination of configuration steps will meet these requirements? (Select TWO.)",
+    "options": [
+      "Host the model as an inference component, with a minimum of zero instances in managed instance scaling.",
+      "Keep the model in a standard production variant and set the variant's minimum instance count to zero.",
+      "Add a step scaling policy that is triggered by a CloudWatch alarm on NoCapacityInvocationFailures.",
+      "Remove the client retries, because requests that arrive at zero instances are queued and served.",
+      "Add a step scaling policy that is triggered by a CloudWatch alarm on endpoint CPUUtilization."
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explain": "Scale to zero requires an endpoint that hosts inference components with a minimum of zero instances in managed instance scaling, and the way back from zero is a step scaling policy on an alarm for the NoCapacityInvocationFailures metric. A variant that hosts a model without inference components cannot go to zero. Requests that arrive during provisioning fail, so the retries stay, and CPU utilization is not the trigger that the documentation describes.",
+    "difficulty": "difficile",
+    "tags": [
+      "inference-components",
+      "scale-to-zero"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 10
+    }
   }
 ]

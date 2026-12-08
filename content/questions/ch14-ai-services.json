@@ -2676,5 +2676,2069 @@
       "chapter": "ch14-ai-services",
       "slide": 8
     }
+  },
+  {
+    "id": "ch14-q001-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An online furniture store receives about 50,000 English product reviews each day in Amazon S3. The reviews are free text without star ratings, and none of them has been labeled. The company wants a sentiment result for every review. It has no ML engineers and does not want to train, deploy, or size any model.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Run Amazon Comprehend sentiment analysis jobs on the review files in Amazon S3.",
+      "Deploy a pretrained sentiment model from SageMaker JumpStart and run batch transform on the files.",
+      "Train an Amazon Comprehend custom classifier with positive and negative classes, then classify the files.",
+      "Label a sample of reviews, then build a text classification model in SageMaker Canvas."
+    ],
+    "answer": 0,
+    "explain": "Amazon Comprehend sentiment analysis is pretrained, so it needs no labels, model, or infrastructure. The JumpStart model still has to be deployed and sized for batch transform, while the Comprehend custom classifier and the Canvas model both need labeled reviews and training.",
+    "difficulty": "facile",
+    "tags": [
+      "comprehend",
+      "sentiment",
+      "managed-ai"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch14-q002-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A wholesale distributor has 4 million scanned invoices from thousands of suppliers, each with its own layout and field labels. The company must load the vendor name and invoice total of each one into Amazon Aurora. The team has no ML expertise and does not want to annotate documents or maintain extraction rules for each supplier.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Run Amazon Textract AnalyzeDocument with forms and tables, then map each supplier's labels in AWS Lambda.",
+      "Process each invoice with Amazon Textract AnalyzeExpense and load the returned summary fields into Aurora.",
+      "Extract text with Amazon Textract, then train an Amazon Comprehend custom entity recognizer for both fields.",
+      "Train Amazon Rekognition Custom Labels with bounding boxes around the vendor name and total on invoices."
+    ],
+    "answer": 1,
+    "explain": "AnalyzeExpense is pretrained for invoices and returns normalized fields such as the vendor name and total across layouts. Forms and tables output would need per-supplier mapping rules, a custom entity recognizer needs annotation and training, and Custom Labels needs labeled images and locates regions rather than returning the field values.",
+    "difficulty": "media",
+    "tags": [
+      "textract",
+      "invoices"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "1",
+    "task": "1.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch14-q003-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An appliance manufacturer receives support emails that must be routed to one of 40 internal queues, such as warranty disputes or spare part orders. The company has 5,000 past emails already labeled with the correct queue. New emails must be classified automatically. The support operations team cannot write ML training code or maintain keyword rules.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Fine-tune a transformer model with a SageMaker training script on the labeled emails and host it on an endpoint.",
+      "Create an Amazon Lex bot with one intent per queue and use the labeled emails as sample utterances.",
+      "Train an Amazon Comprehend custom classification model on the labeled emails and classify new emails with it.",
+      "Extract key phrases with Amazon Comprehend and route each email with AWS Lambda rules that map phrases to queues."
+    ],
+    "answer": 2,
+    "explain": "Comprehend custom classification learns the company's own 40 categories from labeled documents without ML code. The SageMaker option requires training code, Lex is built to recognize short conversational utterances and drive a dialog rather than classify emails, and key phrase rules are exactly the maintenance the team cannot take on.",
+    "difficulty": "media",
+    "tags": [
+      "comprehend",
+      "custom-classification"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch14-q004-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A logistics company is building an HR chat assistant for employees. Answers must come from several hundred policy documents in Amazon S3 that change every week. Before answering, the assistant must call the HR system's REST API to get the employee's contract type, and use only policies for that type. The company wants a managed chat interface and the least custom code.\n\nWhich combination of steps will meet these requirements? (Select THREE.)",
+    "options": [
+      "Configure the AMAZON.QnAIntent so that the bot queries the knowledge source directly, with no code hook.",
+      "Create an Amazon Bedrock knowledge base over the policy documents, with contract type as document metadata.",
+      "Index the policies in Amazon OpenSearch Service with a custom chunking and embedding pipeline on AWS Glue.",
+      "Add an AWS Lambda fulfillment function that calls the HR API, then queries the knowledge base with a filter.",
+      "Fine-tune a foundation model in Amazon Bedrock on the policy documents and repeat the job every month.",
+      "Build an Amazon Lex bot as the conversational interface that receives each employee's question."
+    ],
+    "answer": [
+      1,
+      3,
+      5
+    ],
+    "explain": "Lex provides the managed conversation, a Bedrock knowledge base handles ingestion and retrieval, and a Lambda function is needed to call the HR API and apply the contract-type filter. AMAZON.QnAIntent without a code hook cannot call the HR API, the OpenSearch pipeline adds custom code, and monthly fine-tuning lags behind weekly policy changes.",
+    "difficulty": "difficile",
+    "tags": [
+      "bedrock",
+      "lex",
+      "rag"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q005-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A property management company collects voicemail messages from tenants. Each recording is a single-channel audio file with one speaker, stored in Amazon S3. The company wants a text transcript of every message and a positive, negative, neutral, or mixed sentiment result. It has no labeled data and does not want to train or host any model.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Run an Amazon Transcribe Call Analytics post-call job on each file and read the customer sentiment from the output.",
+      "Transcribe each file with Amazon Transcribe, then classify the text with an Amazon Comprehend custom classifier.",
+      "Transcribe each file with Amazon Transcribe, then score the text with a SageMaker JumpStart model on an endpoint.",
+      "Transcribe each file with Amazon Transcribe, then run Amazon Comprehend sentiment analysis on the text."
+    ],
+    "answer": 3,
+    "explain": "Transcribe converts the audio to text and Comprehend returns pretrained sentiment with the four values. Call Analytics supports only two-channel agent and customer audio, a custom classifier needs labeled data and training, and a JumpStart model must be hosted.",
+    "difficulty": "media",
+    "tags": [
+      "transcribe",
+      "comprehend"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2",
+      "V28"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q006-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A travel expense app receives photos of restaurant and hotel receipts from vendors in many countries, all printed in English. For each receipt, it must return the merchant name, even when no label such as \"Vendor\" is printed, and every line item with its quantity and price. The developers do not want to train a model or write parsing logic for layouts.\n\nWhich Amazon Textract approach will meet these requirements?",
+    "options": [
+      "Call AnalyzeExpense and read the summary fields and line item groups.",
+      "Call DetectDocumentText and parse the returned lines with regular expressions.",
+      "Call AnalyzeDocument with forms and tables and map the returned keys.",
+      "Call AnalyzeDocument with Queries that ask for the merchant and each item."
+    ],
+    "answer": 0,
+    "explain": "AnalyzeExpense is designed for invoices and receipts: it returns normalized fields, including a vendor name that is not labeled, plus line items. Plain text detection and forms-and-tables output require parsing logic per layout, and Queries need questions defined in advance although the number of items varies by receipt.",
+    "difficulty": "facile",
+    "tags": [
+      "textract"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch14-q007-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A hospital pharmacy team has unstructured physician notes written in US English. It needs every medication with its dosage and frequency extracted. Each medication must also carry its RxCUI identifier, because the dispensing system accepts only that coding. The team does not want to train a model or maintain its own drug-to-code mapping table.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Train an Amazon Comprehend custom entity recognizer on drug names, dosages, and frequencies.",
+      "Call the Amazon Comprehend Medical InferRxNorm operation on the text of each note.",
+      "Call the Amazon Comprehend Medical DetectEntitiesV2 operation on the text of each note.",
+      "Call the Amazon Comprehend Medical InferSNOMEDCT operation on the text of each note."
+    ],
+    "answer": 1,
+    "explain": "InferRxNorm detects medications with attributes such as dosage and links them to RxNorm concepts, whose identifiers are RxCUIs. DetectEntitiesV2 extracts medications but returns no ontology codes, InferSNOMEDCT links to a different terminology, and a custom recognizer needs training and links nothing.",
+    "difficulty": "media",
+    "tags": [
+      "comprehend-medical",
+      "rxnorm"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V18"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch14-q008-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A medical billing company processes discharge summaries written in US English. For each summary, it must identify the patient's medical conditions and attach the diagnosis codes that US health insurers require on claims. Coders will confirm the suggestions. The company does not want to train a model or maintain a table that maps condition names to codes.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Train an Amazon Comprehend custom entity recognizer with an entity list of diagnosis codes and condition names.",
+      "Call the Amazon Comprehend Medical InferSNOMEDCT operation on each summary.",
+      "Call the Amazon Comprehend Medical InferICD10CM operation on each summary.",
+      "Call the Amazon Comprehend Medical DetectEntitiesV2 operation and look up each condition in a code table."
+    ],
+    "answer": 2,
+    "explain": "Claim diagnosis codes in the United States are ICD-10-CM, and InferICD10CM links detected conditions to them. InferSNOMEDCT returns SNOMED CT concepts instead, DetectEntitiesV2 would leave the team maintaining the mapping table, and a custom recognizer needs training and does not link conditions to the ontology.",
+    "difficulty": "media",
+    "tags": [
+      "comprehend-medical",
+      "icd-10"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V18"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch14-q009-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A clinic network has physician notes in English from its US sites and notes in Spanish from its Puerto Rico sites. A data team must extract medications, dosages, and medical conditions from both sets with Amazon Comprehend Medical or other managed AWS services. The team cannot train models, and clinicians will spot-check the results.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Send both sets of notes unchanged to the Amazon Comprehend Medical DetectEntitiesV2 operation.",
+      "Detect each note's language, then call Comprehend Medical with the matching language code.",
+      "Send English notes to Comprehend Medical and Spanish notes to Amazon Comprehend entity detection.",
+      "Translate Spanish notes with Amazon Translate, then send all English text to Comprehend Medical."
+    ],
+    "answer": 3,
+    "explain": "Comprehend Medical detects medical entities only in English (US) text, so Spanish notes must be handled another way, here by translating them first. Sending Spanish text directly or passing a language code does not add Spanish support, and standard Comprehend entity detection does not return medications, dosages, or conditions.",
+    "difficulty": "media",
+    "tags": [
+      "comprehend-medical",
+      "languages"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V18"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch14-q010-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A health insurer plans to send clinical notes that contain protected health information (PHI) to Amazon Comprehend Medical. An auditor requires that the NLP service must not keep a persistent copy of the notes and that data in transit must be encrypted. The auditor asks an ML engineer to describe how the service handles the content.\n\nWhich statement should the ML engineer give the auditor?",
+    "options": [
+      "Comprehend Medical does not persistently store customer content, and it uses HTTPS over TLS by default.",
+      "Comprehend Medical retains each note until the pipeline calls a delete operation, so the pipeline must purge it.",
+      "Comprehend Medical is not HIPAA eligible, so the notes must be de-identified before every API call.",
+      "Comprehend Medical keeps an encrypted copy of each note unless the account opts out before the first request."
+    ],
+    "answer": 0,
+    "explain": "Comprehend Medical does not persistently store customer content and uses HTTPS over TLS by default. No purge step or opt-out is needed to meet the auditor's requirement, and the service is HIPAA eligible, so de-identification before the call is not a precondition.",
+    "difficulty": "media",
+    "tags": [
+      "comprehend-medical",
+      "phi",
+      "security"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V18"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch14-q011-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A bank's web chat sends each customer message, in English plain text, to a backend before the message is saved. The backend must locate names and bank account numbers and mask them synchronously, so that unmasked text is never written to storage. Amounts and dates must remain readable. The bank has no annotated messages and does not want to build or train a model.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Train an Amazon Comprehend custom entity recognizer for names and account numbers and call it in real time.",
+      "Call the Amazon Comprehend DetectPiiEntities operation and mask the returned character offsets.",
+      "Call the Amazon Comprehend DetectEntities operation and mask the returned person and quantity entities.",
+      "Write each message to Amazon S3 and run an Amazon Macie sensitive data discovery job on the bucket."
+    ],
+    "answer": 1,
+    "explain": "DetectPiiEntities is pretrained, synchronous, and returns the type and position of items such as names and bank account numbers. A custom recognizer needs annotated data, DetectEntities has no account number type (masking its quantities would also hide amounts), and Macie scans objects only after the unmasked text has been stored.",
+    "difficulty": "facile",
+    "tags": [
+      "comprehend",
+      "pii"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch14-q012-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A consumer electronics company analyzes English customer emails. One email often praises one product and complains about another, and the company needs the sentiment toward each product mentioned. It also needs to locate personal data, including bank account numbers, before the emails are shared with analysts. The company has no labeled data and wants managed, pretrained features.\n\nWhich combination of features will meet these requirements? (Select TWO.)",
+    "options": [
+      "Amazon Comprehend sentiment analysis that returns one sentiment for each whole email",
+      "Amazon Comprehend targeted sentiment on the text of each email",
+      "Amazon Comprehend entity detection to find the personal data in each email",
+      "Amazon Comprehend PII detection on the text of each email",
+      "Amazon Comprehend custom classification with a class for each product and sentiment"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explain": "Targeted sentiment scores each entity mention, and PII detection finds personal data such as account numbers. Document-level sentiment cannot separate the products, general entity detection is not designed to find account numbers or other PII types, and custom classification needs labeled data.",
+    "difficulty": "difficile",
+    "tags": [
+      "comprehend",
+      "targeted-sentiment",
+      "pii"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch14-q013-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A camera accessories retailer translates catalog descriptions from English to French with real-time Amazon Translate TranslateText calls. A vendor component sends each description exactly as stored, as plain text, and the team can change only the request parameters and Translate resources. The product name \"Amazon Photos\" is being rendered as \"Photos d'Amazon\", but it must appear unchanged.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Upload the name as parallel data and reference it in each TranslateText request.",
+      "Wrap the name in do-not-translate HTML tags in every description before the request.",
+      "Create a custom terminology that maps the name to itself and use it in each request.",
+      "Replace known French variants of the name with an AWS Lambda function after each request."
+    ],
+    "answer": 2,
+    "explain": "Custom terminology fixes how a source term is rendered and works with real-time requests. Parallel data applies to batch translation jobs, while adding tags to the text or replacing variants afterward would require changing the vendor component or adding code, which the team cannot do.",
+    "difficulty": "facile",
+    "tags": [
+      "translate",
+      "custom-terminology"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V36"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q014-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A travel company translates booking messages with real-time Amazon Translate TranslateText calls. Three teams maintain separate custom terminology files for hotel brands, airline terms, and legal wording. Every message must follow all three term lists in a single translation pass, and the response must be returned while the customer waits. The combined entries are far below the file size quota.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Pass the names of all three terminology files in each TranslateText request.",
+      "Submit each message to a StartTextTranslationJob request that lists all three files.",
+      "Translate each message three times in sequence, applying one terminology file per call.",
+      "Merge the three lists into one terminology file and pass it in each TranslateText request."
+    ],
+    "answer": 3,
+    "explain": "A TranslateText or StartTextTranslationJob request can use only one terminology file, so the lists must be merged. Passing three names exceeds that limit in either API, a batch job also does not answer while the customer waits, and chaining three calls is not a single pass.",
+    "difficulty": "media",
+    "tags": [
+      "translate",
+      "quotas"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V36"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q015-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A pharmaceutical company builds custom terminology files for Amazon Translate from an internal glossary. Some glossary entries are short brand names, and others are long regulatory phrases. An ML engineer is writing a validation script that must reject, before upload, any term whose text is longer than the Amazon Translate per-term quota, while accepting every term within it.\n\nWhich rule should the script enforce for each term?",
+    "options": [
+      "Allow at most 200 bytes of source and target text.",
+      "Allow at most 10,000 bytes of source and target text.",
+      "Allow at most 20 MB of source and target text.",
+      "Allow at most 2,000 bytes of source and target text."
+    ],
+    "answer": 0,
+    "explain": "Each custom terminology term is limited to 200 bytes of source and target text. The 10,000-byte figure is the limit for synchronous input text and 20 MB is the terminology file size, and 2,000 bytes is not the term quota.",
+    "difficulty": "media",
+    "tags": [
+      "translate",
+      "quotas"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V36"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q016-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A fashion brand translates 20,000 product stories from English to Italian every month in overnight Amazon Translate jobs. The marketing team has 500 approved sample translations and wants new output to follow their tone and phrasing, not only fixed brand names. The company does not want to train or host its own translation model.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Set the formality setting to informal on every overnight batch translation job.",
+      "Create parallel data from the approved samples and reference it in the batch translation jobs.",
+      "Create a custom terminology from the recurring words in the samples and apply it to the jobs.",
+      "Create parallel data from the approved samples and reference it in real-time TranslateText calls."
+    ],
+    "answer": 1,
+    "explain": "Parallel data (Active Custom Translation) adapts style, tone, and word choice to example translations in batch jobs. The formality setting only changes the register, custom terminology fixes individual terms rather than phrasing, and parallel data is not applied to TranslateText calls.",
+    "difficulty": "difficile",
+    "tags": [
+      "translate",
+      "parallel-data"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V36"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q017-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A localization team is designing a translation platform on Amazon Translate for 60 business units. The team plans to give units their own custom terminology files and wants to confirm service behavior before it fixes the design. The platform will use both real-time requests and batch jobs, and all resources will be in one AWS Region of one account.\n\nWhich statements about the design are correct? (Select TWO.)",
+    "options": [
+      "A single term entry can hold up to 2,000 bytes of source and target text.",
+      "One TranslateText request can combine up to five of the units' terminology files.",
+      "Each custom terminology file can be up to 20 MB in size.",
+      "Parallel data can be referenced by the platform's real-time TranslateText requests.",
+      "The account can have up to 100 custom terminology files in the Region."
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explain": "The quotas are 20 MB per terminology file and 100 terminology files per account per Region. A term is limited to 200 bytes, a request can use only one terminology file, and parallel data applies to batch translation jobs.",
+    "difficulty": "media",
+    "tags": [
+      "translate",
+      "quotas"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V36"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q018-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An insurance contact center stores two-channel call recordings in Amazon S3, with the agent on one channel and the customer on the other. Supervisors want to see how each customer's sentiment changes from the start to the end of the call, along with interruptions and non-talk time. The team wants the LEAST custom code.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Run Amazon Transcribe jobs with PII redaction, then run Amazon Comprehend sentiment analysis on each transcript.",
+      "Run Amazon Transcribe jobs with channel identification, then score each segment with Amazon Comprehend in Lambda.",
+      "Run an Amazon Transcribe Call Analytics post-call job on each recording and use its output.",
+      "Mix each call to one channel, run Transcribe with speaker partitioning, and score turns with Comprehend."
+    ],
+    "answer": 2,
+    "explain": "Call Analytics post-call is built for two-channel agent and customer audio and returns sentiment over the call, interruptions, and non-talk time. Scoring whole transcripts loses the per-speaker trend, and the segment-scoring and speaker-partitioning pipelines need custom code to aggregate sentiment and compute the call metrics.",
+    "difficulty": "facile",
+    "tags": [
+      "transcribe",
+      "call-analytics"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V28"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q019-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A utility company transcribes recorded customer calls with Amazon Transcribe batch jobs. A new policy states that the transcription output must never include an unredacted copy of the conversation, even temporarily. The original audio files are already retained in a restricted Amazon S3 bucket under a legal hold, and analysts only need text with personal data removed.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Enable PII redaction, generate redacted and unredacted transcripts, and encrypt both with an AWS KMS key.",
+      "Enable PII redaction, generate both transcripts, and expire the unredacted one with an S3 Lifecycle rule.",
+      "Run standard transcription with a vocabulary filter that masks a list of customer names and numbers.",
+      "Enable PII redaction in each transcription job and generate only the redacted transcript."
+    ],
+    "answer": 3,
+    "explain": "Generating only the redacted transcript means no unredacted text is written, and the complete conversation remains only in the retained media. Encryption or later expiry still creates the unredacted copy, and a vocabulary filter masks only listed words rather than detecting PII.",
+    "difficulty": "media",
+    "tags": [
+      "transcribe",
+      "pii"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V28"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q020-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A research hospital transcribes recorded patient interviews with Amazon Transcribe and has PII redaction enabled. The study team now wants to send the redacted transcripts to an external university, describing them as de-identified under HIPAA. The hospital's privacy officer asks the ML engineer to make the release process compliant before any transcript leaves the account.\n\nWhat should the ML engineer do?",
+    "options": [
+      "Treat the output as not de-identified and add a separate HIPAA de-identification and review step before release.",
+      "Generate only redacted transcripts, encrypt them with an AWS KMS key, and release them as de-identified.",
+      "Run Amazon Comprehend Medical PHI detection on the output, mask the results, and release automatically.",
+      "Add a vocabulary filter with every enrolled patient's name, rerun the jobs, and release the output."
+    ],
+    "answer": 0,
+    "explain": "AWS states that Transcribe redaction does not meet HIPAA de-identification requirements and that redacted output should be reviewed. Encryption and redacted-only output do not de-identify anything further, and another automatic detection pass or a name filter can still miss identifiers if the files are released without a separate de-identification review.",
+    "difficulty": "difficile",
+    "tags": [
+      "transcribe",
+      "pii",
+      "hipaa"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V28"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q021-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A podcast platform uses Amazon Transcribe batch jobs for episodes sponsored by a company called Veridian. Speakers stress the name in an unusual way, and transcripts show several misspellings of it. The transcripts must show \"Veridian\" exactly. The platform has only a short list of terms, no text corpus, and wants the simplest change to its jobs.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create a custom vocabulary table with the pronunciation in the SoundsLike column and use it in the jobs.",
+      "Create a custom vocabulary with the term and its DisplayAs form and use it in the jobs.",
+      "Train an Amazon Transcribe custom language model for the show and use it in the jobs.",
+      "Create a vocabulary filter that contains the term and apply it in tag mode to the jobs."
+    ],
+    "answer": 1,
+    "explain": "A custom vocabulary improves recognition of specific words, and DisplayAs sets how the term appears. SoundsLike values are no longer used by custom vocabularies, a custom language model needs text training data that the platform does not have, and a vocabulary filter only masks, removes, or tags words that were already recognized.",
+    "difficulty": "media",
+    "tags": [
+      "transcribe",
+      "custom-vocabulary"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V28"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q022-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A medical device distributor wants Amazon Transcribe to recognize several thousand product names in sales calls. An ML engineer is writing a script that generates custom vocabulary files in table format from the product database. Many names contain digits, and some are very long. The script must produce files that Amazon Transcribe accepts and uses as intended.\n\nWhich rules should the script apply? (Select TWO.)",
+    "options": [
+      "Limit each vocabulary entry to a maximum of 256 characters.",
+      "Write product numbers as digits directly in the Phrase column.",
+      "Supply each name's pronunciation in the IPA column of the table.",
+      "Keep each custom vocabulary file at 50 KB or smaller.",
+      "Treat 10 custom vocabulary files as the most that the account can store."
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explain": "Entries are limited to 256 characters and each vocabulary file to 50 KB. Digits must be spelled out in the Phrase column (they belong in DisplayAs), the IPA column is no longer used, and an account can have up to 100 vocabulary files, not 10.",
+    "difficulty": "media",
+    "tags": [
+      "transcribe",
+      "custom-vocabulary",
+      "limits"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V28"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q023-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A software vendor runs Amazon Transcribe Call Analytics post-call jobs on recordings in Amazon S3. A 90-minute escalation was captured as a 3 GB high-resolution WAV file, with the agent and customer on separate channels. The same call analytics insights are needed for this call by tomorrow, and the team does not want to build a streaming client.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Move the file to a bucket in the job's Region and submit it unchanged with job queueing.",
+      "Replay the original file through a real-time Call Analytics stream at its recorded speed.",
+      "Downsample the audio to under 500 MB, keep both channels, and start a post-call job.",
+      "Mix the audio down to one channel to get under 500 MB, and start a post-call job."
+    ],
+    "answer": 2,
+    "explain": "Post-call input files cannot exceed 500 MB (and must be under 4 hours), so the file has to be reduced while keeping the two channels that Call Analytics requires. Moving or queueing does not change the size limit, replaying needs a streaming client, and a mono file is not supported.",
+    "difficulty": "media",
+    "tags": [
+      "transcribe",
+      "call-analytics",
+      "limits"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V28"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q024-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A public radio station wants on-screen captions for its live phone-in show. Callers and the host are already mixed into a single audio channel by the studio desk. Words must appear within a few seconds while a person is still speaking, and the station does not need call center metrics. The station wants to use Amazon Transcribe.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Start a post-call analytics job on the recording as soon as each call ends.",
+      "Upload 30-second audio chunks to Amazon S3 and start a batch job for each chunk.",
+      "Send the mixed audio to a real-time Call Analytics streaming session.",
+      "Send the audio to an Amazon Transcribe streaming transcription session."
+    ],
+    "answer": 3,
+    "explain": "Streaming transcription returns text while audio is still arriving. Post-call and batch jobs work on stored files and add too much delay, and real-time Call Analytics requires separate agent and customer channels.",
+    "difficulty": "facile",
+    "tags": [
+      "transcribe",
+      "streaming"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V28"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q025-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A telecom contact center streams two-channel calls to Amazon Transcribe Call Analytics. While a call is still in progress, supervisors must be notified when a customer asks for a manager. The live application must also flag any mention of competitor names from a list that the company defines. Reviewing calls after they end is too late.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+    "options": [
+      "Set up a real-time alert that triggers on the manager request phrases during the stream.",
+      "Define custom categories that match the competitor names in the streaming session.",
+      "Create post-call categories with both phrase lists and evaluate each recording afterward.",
+      "Add both phrase lists to a custom vocabulary and use it on the stream without categories.",
+      "Enable generative call summarization on post-call jobs and search the summaries for both."
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "Real-time Call Analytics can raise alerts on key phrases and flag custom keyword categories while the call is running. Post-call categories and summaries arrive only after the call, and a custom vocabulary improves recognition but does not flag or notify anything by itself.",
+    "difficulty": "media",
+    "tags": [
+      "transcribe",
+      "call-analytics",
+      "real-time"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V28"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch14-q026-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An e-learning company generates lesson audio with the Amazon Polly SynthesizeSpeech operation. A developer sets the text, the output format, and a VoiceId that is offered by more than one Polly engine, but leaves the Engine parameter out of the request. Before approving the budget, a manager asks which engine is synthesizing the lessons.\n\nWhich engine does Amazon Polly use for these requests?",
+    "options": [
+      "The standard engine",
+      "The long-form engine",
+      "The neural engine",
+      "The generative engine"
+    ],
+    "answer": 0,
+    "explain": "When the Engine parameter is not specified, Amazon Polly uses the standard engine. Offering a voice in the neural, long-form, or generative engines does not change the default; the request has to ask for one of them explicitly.",
+    "difficulty": "facile",
+    "tags": [
+      "polly",
+      "engine"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V29"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q027-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A museum builds an audio guide with Amazon Polly. The developer selects a voice that Amazon Polly offers only with the neural engine. A shared configuration file in the application sets the Engine parameter to standard on every SynthesizeSpeech request, and the application contains no retry or fallback logic.\n\nWhat will happen when the application sends a request with this voice?",
+    "options": [
+      "Amazon Polly switches to the neural engine automatically and returns the audio in the selected voice.",
+      "Amazon Polly returns an EngineNotSupportedException error and does not synthesize any audio.",
+      "Amazon Polly returns audio from a standard voice that has the same language and a similar sound.",
+      "Amazon Polly returns a LanguageNotSupportedException error that refers to the language of the selected voice."
+    ],
+    "answer": 1,
+    "explain": "The engine set in the request must be compatible with the chosen voice; otherwise SynthesizeSpeech fails with EngineNotSupportedException. Amazon Polly does not change the engine or substitute another voice on its own. The problem is the voice and engine combination, not an unsupported language.",
+    "difficulty": "media",
+    "tags": [
+      "polly",
+      "engine",
+      "errors"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V29"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q028-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An e-learning company assembles each lesson request from reusable snippets before calling Amazon Polly with TextType set to ssml. Every snippet is stored inside its own speak element, with break and emphasis tags, and each one synthesizes correctly when sent alone. When the application joins several snippets into one request, Amazon Polly rejects it as invalid SSML. Each lesson must remain a single request and sound the same.\n\nWhat should the developer do?",
+    "options": [
+      "Remove the speak tags from each snippet and wrap each snippet in its own p element before joining.",
+      "Keep the speak tags in each snippet and wrap the joined text in one additional outer speak element.",
+      "Remove the speak tags from each snippet and wrap the joined text in one speak element.",
+      "Keep the speak tags in each snippet and wrap the joined text in one outer p element instead."
+    ],
+    "answer": 2,
+    "explain": "An SSML document sent to Amazon Polly must have exactly one speak element as its root, with the other tags inside it, so the per-snippet speak tags are removed and one is added around the joined text. A series of p elements has no speak root. Nesting speak inside another speak or inside a p element is not valid SSML.",
+    "difficulty": "facile",
+    "tags": [
+      "polly",
+      "ssml"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V29"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q029-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A software company uses Amazon Polly in us-east-1 and eu-west-1 to read partner articles aloud. The product name \"g3t sm4rt\" must be pronounced as \"get smart\" in every request. The article text arrives from partners as plain text, and a contract forbids the company to edit or add markup to it. All requests use English voices.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Upload a PLS lexicon in us-east-1 only, and pass its name in LexiconNames for requests in both Regions.",
+      "Add an SSML sub tag around each occurrence of the name before sending requests in both Regions.",
+      "Apply Amazon Translate custom terminology to replace the name in each article before synthesis in both Regions.",
+      "Upload a PLS lexicon in both Regions, and pass its name in the LexiconNames parameter of each request."
+    ],
+    "answer": 3,
+    "explain": "Lexicons are stored per Region and change pronunciation without any change to the input text, when their name is passed in LexiconNames. A lexicon uploaded only in us-east-1 cannot be used by requests in eu-west-1. An SSML sub tag would work technically but adds markup to the partner text, and custom terminology rewrites the text and belongs to a translation step.",
+    "difficulty": "difficile",
+    "tags": [
+      "polly",
+      "lexicon",
+      "region"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V29"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q030-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A travel company uses Amazon Polly with English and French voices in two AWS Regions. Four departments each maintain separate English and French lists of special pronunciations, and a single announcement often contains terms from all four departments. The company wants Amazon Polly to apply these pronunciations during synthesis without adding markup to the announcement text.\n\nWhich THREE actions should the company take? (Select THREE.)",
+    "options": [
+      "Set the language of each lexicon to match the language of the voice that must apply it.",
+      "Write each department's lexicon as an SSML document that contains phoneme elements.",
+      "Upload each lexicon in one Region and let Amazon Polly replicate it to the other Region.",
+      "Reference the lexicons with SSML lexicon elements instead of the LexiconNames parameter.",
+      "Keep separate department lexicons and name the four for that language in each request.",
+      "Write each lexicon as a W3C Pronunciation Lexicon Specification (PLS) document."
+    ],
+    "answer": [
+      0,
+      4,
+      5
+    ],
+    "explain": "Amazon Polly lexicons follow the PLS specification, apply only when the lexicon language matches the voice language, and up to five can be named in one request, so the four department lexicons for one language fit. SSML is not the lexicon format, and Polly does not support the SSML lexicon element. Lexicons are stored per Region and must be uploaded in each Region where they are used.",
+    "difficulty": "difficile",
+    "tags": [
+      "polly",
+      "lexicon",
+      "pls"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V29"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q031-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A publisher is designing two Amazon Polly workloads in eu-west-1. The first plays short alerts that need pauses controlled with SSML, and the audio must be returned directly to the caller. The second converts plain-text manuals of about 90,000 characters into audio files stored in Amazon S3. A developer proposes several request designs.\n\nWhich TWO request designs are valid? (Select TWO.)",
+    "options": [
+      "Call SynthesizeSpeech once with a complete 10,000-character plain-text chapter of a manual.",
+      "Call SynthesizeSpeech in eu-west-1 with a lexicon that was uploaded only to us-east-1.",
+      "Call SynthesizeSpeech with TextType set to ssml and a short, well-formed SSML alert.",
+      "Call SynthesizeSpeech with word speech marks requested and OutputFormat set to mp3.",
+      "Call StartSpeechSynthesisTask for each 90,000-character manual with an S3 output bucket."
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explain": "Short SSML input is valid in SynthesizeSpeech when TextType is ssml, and asynchronous synthesis tasks accept up to 100,000 billed characters and write the audio to Amazon S3. A synchronous request is limited to 3,000 billed characters. Lexicons can be used only in the Region where they are stored, and speech marks require the json output format.",
+    "difficulty": "media",
+    "tags": [
+      "polly",
+      "limits",
+      "ssml"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V29"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q032-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A bank is building one Amazon Lex V2 bot so that customers can block a card, check a balance, or book a branch appointment. Each task needs different information, has its own confirmation message, and calls a different backend system. Customers say what they want in their own words, and the bot must act on that first sentence without offering a menu. The team will not write code that interprets customer text.\n\nHow should the developer model the three tasks?",
+    "options": [
+      "Create one intent for each task, each with its own sample utterances, slots, and fulfillment.",
+      "Create one intent whose first slot asks which task is wanted, and use conditional branching afterward.",
+      "Create a separate bot for each task, and let the web page ask customers which bot to open.",
+      "Create one intent with all the utterances, and let a Lambda function infer the task from the transcript."
+    ],
+    "answer": 0,
+    "explain": "In Amazon Lex an intent represents an action the user wants to perform, with its own utterances, slots, confirmation, and fulfillment, and Lex recognizes which intent a sentence expresses. A single intent that first asks for the task, or separate bots chosen on the web page, puts a menu in front of the customer. Inferring the task in a Lambda function means writing code that interprets customer text.",
+    "difficulty": "facile",
+    "tags": [
+      "lex",
+      "intent"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V30"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q033-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A pizza chain has an OrderPizza intent in an Amazon Lex V2 bot. An order must never reach the kitchen without a pizza size and a number of pizzas. Customers often give neither or only one of them in their first sentence. The bot must collect whatever is still missing by itself, and the team does not want to write any code for the dialog.\n\nHow should the developer configure these two inputs?",
+    "options": [
+      "Add them as optional slots of the intent, each with its own slot type and elicitation prompt.",
+      "Add them as required slots of the intent, each with its own slot type and elicitation prompt.",
+      "Add them as optional slots of the intent, and add a confirmation prompt that reads both values back.",
+      "Add them as optional slots of the intent, and elicit missing values from a Lambda dialog code hook."
+    ],
+    "answer": 1,
+    "explain": "Amazon Lex prompts for required slots and does not fulfill the intent until they have values, without any code. Optional slots are not guaranteed to be collected, even if a prompt is defined for them. A confirmation prompt asks the customer to accept or decline and does not ensure that both values exist, and a dialog code hook requires code.",
+    "difficulty": "media",
+    "tags": [
+      "lex",
+      "slots"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V30"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q034-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A telecom company runs an Amazon Lex V2 support bot that its mobile app calls in production. Developers change the bot every week and publish numbered versions for testing. A tested version must be promoted to production, and rolled back if necessary, without changing the bot identifiers configured in the mobile app.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Point the app to the test alias for the Draft version, and promote by building the Draft.",
+      "Create a new alias for each tested version, and send the new alias ID to the app in an app update.",
+      "Point the app to one production alias, and associate that alias with each tested version.",
+      "Create a separate production bot for each release by importing an export of the tested version."
+    ],
+    "answer": 2,
+    "explain": "An alias is a pointer to a bot version, so the app keeps the same bot and alias IDs while the team repoints the alias to promote or roll back. The Draft version changes whenever developers edit it, which exposes production to untested changes. A new alias or a new bot per release changes identifiers that the app has configured.",
+    "difficulty": "facile",
+    "tags": [
+      "lex",
+      "versions",
+      "alias"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V30"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q035-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An insurer's text chatbot on Amazon Lex V2 often misreads long, paraphrased English requests, even though the team added many sample utterances. The team wants a large language model to improve intent classification and slot resolution. The bot must stay within its configured intents and slots, and the team does not want to write or review more training data.\n\nWhich action should the team take?",
+    "options": [
+      "Generate additional sample utterances with generative AI, review them, and add them to each intent.",
+      "Add the AMAZON.QnAIntent with a knowledge base so that a model answers unrecognized requests.",
+      "Create a custom vocabulary that lists insurance terms and the phrases that customers commonly use.",
+      "Enable assisted NLU for the bot locale, and give the intents and slots clear descriptions."
+    ],
+    "answer": 3,
+    "explain": "Assisted NLU uses LLMs to improve intent classification and slot resolution from the names and descriptions of the configured intents and slots, without generating bot content. Utterance generation adds training data that the team would have to review. AMAZON.QnAIntent generates answers from a knowledge base instead of resolving the configured intents and slots, and a custom vocabulary only improves speech recognition, not understanding of typed text.",
+    "difficulty": "difficile",
+    "tags": [
+      "lex",
+      "assisted-nlu"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V30"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q036-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A food delivery company wants an Amazon Lex V2 assistant that takes typed orders on its website and spoken orders by phone. The team wants as few components and duplicated definitions as possible. Order placement requires business logic that calls an internal API, must be implemented in one place, and the team does not want to host any language models.\n\nWhich TWO actions should the team take? (Select TWO.)",
+    "options": [
+      "Transcribe phone audio with Amazon Transcribe, and send the transcripts to a separate text-only bot.",
+      "Connect both the website and the phone channel to the same Lex V2 bot.",
+      "Return the collected slots to each channel, and implement order placement in each client application.",
+      "Invoke an AWS Lambda function from the bot to place the order during intent fulfillment.",
+      "Host an intent classification model on a SageMaker AI endpoint, and call it for every user turn."
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explain": "An Amazon Lex V2 bot handles both text and speech, and an AWS Lambda function is the usual way to implement fulfillment logic in one place. A Transcribe stage with a separate text bot adds components and a second conversation definition. Placing orders in each client duplicates the logic, and a custom SageMaker model means hosting a language model that Lex already provides.",
+    "difficulty": "difficile",
+    "tags": [
+      "lex",
+      "fulfillment",
+      "channels"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V30"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch14-q037-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A manufacturer photographs a conveyor belt and has several hundred images of its own proprietary machine parts that employees can annotate. The system must identify each part type and report where every part appears in the image, even when several parts are visible. The team has no machine learning experience and does not want to choose algorithms or manage training infrastructure.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Train an Amazon Rekognition Custom Labels model on images annotated with a bounding box around each part.",
+      "Train an Amazon Rekognition Custom Labels model on images that have image-level labels naming the parts present.",
+      "Call Amazon Rekognition DetectLabels on each image, and use the bounding boxes of the returned default labels.",
+      "Train the SageMaker AI built-in image classification algorithm on images grouped by the part that they show."
+    ],
+    "answer": 0,
+    "explain": "Rekognition Custom Labels trains a model on company-specific objects without ML expertise and returns object locations when the training images have bounding boxes. Image-level labels only classify the whole image, as does an image classification algorithm, which also requires managing training. DetectLabels knows common labels, not the manufacturer's proprietary parts.",
+    "difficulty": "facile",
+    "tags": [
+      "rekognition",
+      "custom-labels"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch14-q038-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A social network must screen user photos before they are published and block images that show explicit nudity or graphic violence. Most of these images contain no text. The company has no labeled examples, does not want to train or host a model, and wants a category and a confidence score for each finding.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Call Amazon Rekognition DetectLabels, and block images whose general object and scene labels look risky.",
+      "Call Amazon Rekognition DetectModerationLabels, and block images based on the returned categories and confidence.",
+      "Call Amazon Rekognition DetectText, and send the detected words to Amazon Comprehend toxicity detection.",
+      "Train an Amazon Rekognition Custom Labels model with classes for nudity and graphic violence."
+    ],
+    "answer": 1,
+    "explain": "DetectModerationLabels is the pretrained operation for unsafe content and returns moderation categories with confidence scores. DetectLabels identifies general objects and scenes, not a moderation taxonomy. Text-based toxicity detection misses images without text, and Custom Labels needs training data and is not designed to find unsafe content.",
+    "difficulty": "media",
+    "tags": [
+      "rekognition",
+      "moderation"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch14-q039-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An insurer receives thousands of scanned claim forms whose layouts vary between brokers. Each form contains labeled fields, such as policy number, and a table of damaged items. The insurer needs the field names linked to their values and the table rows preserved, without writing parsing logic and without knowing all field names in advance.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use Amazon Textract AnalyzeDocument with only the FORMS feature type enabled.",
+      "Use Amazon Textract AnalyzeExpense and read its summary fields and line items.",
+      "Use Amazon Textract AnalyzeDocument with the FORMS and TABLES feature types.",
+      "Use Amazon Textract DetectDocumentText, and rebuild fields and rows from word coordinates."
+    ],
+    "answer": 2,
+    "explain": "AnalyzeDocument with FORMS returns key-value pairs, and TABLES preserves rows and cells. FORMS alone does not return the table structure. AnalyzeExpense is built for invoices and receipts rather than claim forms, and text detection returns only words and lines, so relationships would need custom parsing.",
+    "difficulty": "media",
+    "tags": [
+      "textract",
+      "forms",
+      "tables"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "1",
+    "task": "1.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch14-q040-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A property firm processes one-page scanned contracts from many landlords. The total amount due is written inside running sentences, with different wording each time, next to other amounts such as deposits and penalties. The team wants to get this value by asking \"What is the total amount due?\" without writing extraction rules or training a model.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use Amazon Textract DetectDocumentText, and apply regular expressions to find the total in the lines.",
+      "Use Amazon Textract AnalyzeDocument with FORMS, and search the returned keys for the total amount.",
+      "Use Amazon Textract DetectDocumentText, and call Amazon Comprehend DetectEntities to pick quantity entities.",
+      "Use Amazon Textract AnalyzeDocument with the QUERIES feature and pass the question."
+    ],
+    "answer": 3,
+    "explain": "Textract Queries answers a natural-language question about a document without rules or training. Regular expressions are extraction rules that break when wording changes. FORMS depends on key-value layout, which running sentences do not have, and Comprehend entity detection returns the amounts without saying which one is the total due.",
+    "difficulty": "media",
+    "tags": [
+      "textract",
+      "queries"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "1",
+    "task": "1.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch14-q041-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A commercial real estate company stores 30-page scanned lease agreements as single PDF files in Amazon S3. It needs the key-value pairs and tables from every page with Amazon Textract. Processing can take several minutes, and the team does not want to write code that splits the files or merges per-page results.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Call StartDocumentAnalysis with FORMS and TABLES, then call GetDocumentAnalysis after the job completes.",
+      "Split each PDF into page images in AWS Lambda, call AnalyzeDocument per page, and merge the results.",
+      "Call StartDocumentTextDetection on each PDF, then call GetDocumentTextDetection after the job completes.",
+      "Call AnalyzeDocument once with FORMS and TABLES, passing the S3 location of the whole PDF."
+    ],
+    "answer": 0,
+    "explain": "Multipage documents are processed with the asynchronous operations, and StartDocumentAnalysis returns forms and tables. Splitting pages and calling the synchronous API works but requires the splitting and merging code that the team rejects. Asynchronous text detection returns no key-value pairs or tables, and synchronous AnalyzeDocument handles single-page documents only.",
+    "difficulty": "difficile",
+    "tags": [
+      "textract",
+      "async",
+      "sync"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch14-q043-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A car rental company must extract the name, date of birth, and document number from US driver's licenses and US passports. The two document types label these fields differently, and the company wants standardized field names in the output. It does not want to train a model or maintain mappings or questions for each document type.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use the Amazon Textract AnalyzeID operation on each identity document.",
+      "Use Amazon Textract AnalyzeDocument with QUERIES that ask for each of the three values.",
+      "Use Amazon Textract AnalyzeDocument with FORMS and read the detected key-value pairs.",
+      "Use Amazon Rekognition DetectText and match the detected lines to the three fields."
+    ],
+    "answer": 0,
+    "explain": "AnalyzeID is built for US government identity documents and returns standardized field names across licenses and passports without training. Queries requires the team to write and maintain questions. FORMS returns the labels as printed, which would need mapping per document type, and DetectText returns only text with no field meaning.",
+    "difficulty": "facile",
+    "tags": [
+      "textract",
+      "invoices"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch14-q053-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A video streaming service has two years of watch and rating events for 400,000 subscribers in Amazon Personalize. The home screen needs a row of titles chosen for each signed-in subscriber from the whole catalog. The application has no candidate list to send, and the row must reflect the subscriber's overall viewing history rather than one particular title.\n\nWhich recipe type will meet these requirements?",
+    "options": [
+      "USER_PERSONALIZATION, requesting recommendations with the subscriber's user ID",
+      "PERSONALIZED_RANKING, requesting a ranking with the subscriber's user ID",
+      "RELATED_ITEMS, requesting similar items for the last title the subscriber watched",
+      "POPULAR_ITEMS, requesting the titles with the most interactions overall"
+    ],
+    "answer": 0,
+    "explain": "USER_PERSONALIZATION recommends items from the catalog for a given user based on interaction data. PERSONALIZED_RANKING only re-orders a list that the application supplies, and this application has none. RELATED_ITEMS is driven by one title, and POPULAR_ITEMS does not reflect the individual viewing history.",
+    "difficulty": "facile",
+    "tags": [
+      "personalize",
+      "recipes"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V31"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch14-q054-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A news publisher uses Amazon Personalize. Most visitors are anonymous or have read only one article, and hundreds of new stories are published every day. The front page needs a single module, the same for all readers, that surfaces the articles whose readership is rising fastest right now. Long-standing articles with large total view counts must not dominate the module.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use the User-Personalization recipe and request recommendations for each visitor ID.",
+      "Use the Trending-Now recipe from the POPULAR_ITEMS recipe type.",
+      "Use the Popularity-Count recipe from the POPULAR_ITEMS recipe type.",
+      "Use the Similar-Items recipe and pass the ID of the lead article."
+    ],
+    "answer": 1,
+    "explain": "Trending-Now ranks items by how fast their interactions are increasing over recent time intervals. Popularity-Count is also a POPULAR_ITEMS recipe but ranks by total interactions, so long-standing articles would dominate. User-Personalization builds a list per user instead of one trend-based list, and Similar-Items returns articles related to one article.",
+    "difficulty": "media",
+    "tags": [
+      "personalize",
+      "popular-items"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V31"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch14-q055-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An online hardware retailer has its own search engine that returns the 50 products matching each query. The retailer wants those same products shown in an order that reflects each shopper's predicted interest, using the click and purchase history already in Amazon Personalize. All 50 matches must stay on the results page, and no other products may be added.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use a User-Personalization recipe, call GetRecommendations, and keep the returned products that matched.",
+      "Use the Popularity-Count recipe and sort the 50 matches by their position in its popular list.",
+      "Use a Personalized-Ranking recipe and call GetPersonalizedRanking with the user ID and 50 item IDs.",
+      "Use a Similar-Items recipe, call GetRecommendations with the top match, and show those results."
+    ],
+    "answer": 2,
+    "explain": "A PERSONALIZED_RANKING recipe re-orders a supplied list of items for a specific user through GetPersonalizedRanking. User-Personalization returns its own recommendations, so some of the 50 matches could be missing. Popularity order is not specific to the shopper, and Similar-Items returns products related to one item rather than ranking the given list.",
+    "difficulty": "media",
+    "tags": [
+      "personalize",
+      "ranking"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V31"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch14-q056-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A sporting goods retailer plans a weekly email campaign for eight product categories, such as running and climbing. The categories are stored as an attribute in its Amazon Personalize items dataset. For each category, the marketing team needs a file in Amazon S3 that lists the customers most likely to interact with products of that category. No real-time responses are needed.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Train a User-Personalization recipe and run a weekly batch inference job for all customers.",
+      "Train the Next-Best-Action recipe and call GetActionRecommendations for every customer.",
+      "Train the Item-Affinity recipe and run a batch segment job with a list of item IDs.",
+      "Train the Item-Attribute-Affinity recipe and run a batch segment job with the categories."
+    ],
+    "answer": 3,
+    "explain": "Item-Attribute-Affinity is a USER_SEGMENTATION recipe that creates a user segment for each item attribute with a batch segment job. Item-Affinity segments users per individual item, not per category. A User-Personalization batch job outputs items for each user rather than users for each category, and Next-Best-Action recommends actions to a user in real time.",
+    "difficulty": "difficile",
+    "tags": [
+      "personalize",
+      "segmentation",
+      "batch"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V31"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch14-q057-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A bookshop chain that is adding Amazon Personalize to its web store wants each signed-in shopper to see a home page list that reflects that shopper's own recent browsing and buying. It has a product catalog, a customer table, and timestamped logs of views and purchases.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
+    "options": [
+      "Train a solution with the Similar-Items recipe on the data.",
+      "Train a solution with the Popularity-Count recipe on the data.",
+      "Train a solution with the User-Personalization-v2 recipe on the data.",
+      "Import each view and purchase with user ID, item ID, and timestamp.",
+      "Import one total per user and item, without any event timestamps."
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explain": "User-Personalization-v2 is a predefined recipe that recommends items for each user, and it learns from item interactions that carry a user ID, item ID, and timestamp. Similar-Items returns items related to a given item, and Popularity-Count returns popular items rather than a list shaped by each shopper. Totals without timestamps do not satisfy the item interactions schema and lose the recency of behavior.",
+    "difficulty": "media",
+    "tags": [
+      "personalize",
+      "recipes",
+      "interactions"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V31"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch14-q058-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A regional clinic network receives patient records as HL7 FHIR R4 bundles from 12 hospital systems. Applications must create, read, and search individual resources with standard FHIR REST interactions, including FHIR search parameters. The service must be HIPAA eligible. The small IT team cannot patch or scale server software and cannot write code that implements FHIR behavior.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Import the bundles into an AWS HealthLake data store and have the applications call its FHIR API.",
+      "Run an open source FHIR server on Amazon ECS with AWS Fargate and an Amazon Aurora database.",
+      "Store each resource in Amazon DynamoDB and expose FHIR style paths through Amazon API Gateway.",
+      "Store the bundles in Amazon S3, catalog them with AWS Glue, and search them with Amazon Athena."
+    ],
+    "answer": 0,
+    "explain": "AWS HealthLake is a managed, HIPAA eligible FHIR R4 data store with a FHIR REST API and search. An open source server on Fargate still has to be updated, scaled, and operated by the team. DynamoDB behind API Gateway would require building the FHIR search behavior, and Athena offers SQL queries rather than FHIR interactions.",
+    "difficulty": "media",
+    "tags": [
+      "healthlake",
+      "fhir"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "1",
+    "task": "1.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V21"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch14-q059-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A diabetes research program holds several million patient, observation, and medication resources as FHIR R4 NDJSON files in Amazon S3. Its existing clinical applications must retrieve data with standard FHIR search requests, for example all observations with a given code for one patient. The program requires a HIPAA eligible managed service and will not rewrite the applications to use another query language.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Catalog the files with an AWS Glue crawler and query them by using Amazon Athena.",
+      "Import the files into AWS HealthLake and send the searches to its FHIR endpoint.",
+      "Index the resources in Amazon OpenSearch Service and query them with its query DSL.",
+      "Index the files in an Amazon Kendra index and send each search as a question."
+    ],
+    "answer": 1,
+    "explain": "HealthLake is a managed, HIPAA eligible FHIR R4 server that stores resources and answers FHIR search requests. Athena uses SQL and OpenSearch uses its own query DSL, so both would force the applications to change query language. Kendra is a document search service and does not implement FHIR search.",
+    "difficulty": "media",
+    "tags": [
+      "healthlake",
+      "fhir-search"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "1",
+    "task": "1.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "V21"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch14-q064-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A property management firm keeps 20,000 past leases in spreadsheets, including size, location, amenities, and monthly rent. A business analyst who cannot write code needs to predict a suitable rent, as a number, for new units. The predictions must come from a model trained on the firm's own lease history, and the analyst must build it without help from developers.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Run a SageMaker Autopilot job through the AutoML API from a Python script.",
+      "Build a numeric prediction model in Amazon SageMaker Canvas from the spreadsheets.",
+      "Apply an Amazon SageMaker Canvas ready-to-use model to the spreadsheets.",
+      "Train the SageMaker Linear Learner algorithm from a Studio notebook."
+    ],
+    "answer": 1,
+    "explain": "SageMaker Canvas lets an analyst build a custom numeric prediction model from tabular data without code. Canvas ready-to-use models need no training and therefore do not learn from the firm's lease history. The AutoML API and Linear Learner options both require writing code.",
+    "difficulty": "facile",
+    "tags": [
+      "canvas",
+      "no-code"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C05"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch14-q065-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A bakery chain has three years of daily unit sales for each of its 40 shops, with the date and shop ID on every row. A planner with no programming experience must forecast the units each shop will sell on each of the next 30 days, based on trends and seasonality. The planner works in Amazon SageMaker Canvas.\n\nWhich approach will meet these requirements?",
+    "options": [
+      "Build a numeric prediction model with daily units as the target column.",
+      "Build a 3+ category prediction model with sales bands as the target column.",
+      "Build a time series forecasting model with the date, shop ID, and units.",
+      "Paste the sales history into Canvas chat and ask a model for next month."
+    ],
+    "answer": 2,
+    "explain": "Time series forecasting is a Canvas custom model type that predicts future values over a horizon for each item from its history. Numeric prediction is regression on individual rows and does not model the time sequence, and category prediction returns classes instead of daily unit counts. Chatting with a foundation model does not train a forecasting model on the data.",
+    "difficulty": "media",
+    "tags": [
+      "canvas",
+      "time-series"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C05"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch14-q066-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An online grocer used Amazon Forecast and is moving demand forecasting to Amazon SageMaker AI. A weekly AWS Step Functions workflow must build the forecasts programmatically, with no console clicks. As with the predictor automation the team relied on before, SageMaker must try several forecasting algorithms and combine them, without the team selecting or tuning any algorithm.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Have an analyst rebuild and run a SageMaker Canvas time series model in the console each week.",
+      "Start a SageMaker training job that uses the built-in DeepAR algorithm with fixed hyperparameters.",
+      "Fine-tune a Chronos forecasting model from SageMaker JumpStart and deploy it for inference.",
+      "Start a SageMaker Autopilot time series forecasting job with the AutoML API, CreateAutoMLJobV2."
+    ],
+    "answer": 3,
+    "explain": "The AutoML API (Autopilot) supports time series forecasting programmatically, trains several algorithms, and combines them in an ensemble. Canvas covers the same need without code but this process must run without console work. DeepAR and Chronos each commit the team to one chosen model instead of automatic selection.",
+    "difficulty": "media",
+    "tags": [
+      "forecast",
+      "autopilot",
+      "time-series"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C22"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch14-q067-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A spare parts distributor wants its demand planners to forecast monthly demand for each part from five years of order history and the planned promotions. The planners cannot write Python or SQL or call APIs. They must build and rebuild the model themselves without waiting for engineers, and must check its accuracy metrics before they use a new version.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Have the planners build a time series forecasting model themselves in Amazon SageMaker Canvas.",
+      "Have the planners add an ML-powered forecast to a line chart in Amazon QuickSight.",
+      "Have the planners train the DeepAR algorithm from a prepared SageMaker Studio notebook.",
+      "Have engineers run Autopilot forecasting jobs and publish the results to the planners."
+    ],
+    "answer": 0,
+    "explain": "SageMaker Canvas lets analysts build time series forecasting models in a visual interface, include related data, and review accuracy metrics without code. A QuickSight chart forecast does not give the planners a model with accuracy metrics to evaluate before use. A DeepAR notebook requires programming, and Autopilot jobs run by engineers leave the planners waiting for them.",
+    "difficulty": "difficile",
+    "tags": [
+      "canvas",
+      "forecast",
+      "no-code"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C05",
+      "C22"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch14-q068-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An insurance claims team has no programmers and has been given Amazon SageMaker Canvas. The team wants to forecast monthly claim volume from six years of its own records. It also wants to ask for summaries of long adjuster reports and have each report sorted into categories, by typing instructions in natural language and without training a model for that work.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
+    "options": [
+      "Build a time series forecasting model in Canvas from the monthly claim history.",
+      "Prompt a foundation model in Canvas chat to summarize and categorize the reports.",
+      "Run the Canvas ready-to-use sentiment analysis model to summarize each report.",
+      "Write a DeepAR training script in a notebook to forecast the monthly claim volume.",
+      "Build a custom text prediction model in Canvas to write the report summaries."
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "Canvas builds time series forecasting models without code, and Canvas chat lets users prompt foundation models to summarize or categorize documents. Sentiment analysis scores tone and does not summarize, and a custom text prediction model assigns categories and requires training. A DeepAR script requires programming.",
+    "difficulty": "difficile",
+    "tags": [
+      "canvas",
+      "chat",
+      "foundation-models"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C05"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch14-q069-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A logistics company plans to let analysts use Amazon SageMaker Canvas ready-to-use models to detect objects in parcel photos, extract fields from delivery forms, and score the sentiment of customer comments, without training any model. Before approval, the security team must list the AWS AI services that power these capabilities so that their data handling can be reviewed.\n\nWhich set of services should the security team review?",
+    "options": [
+      "Amazon Rekognition, Amazon Textract, and Amazon Kendra",
+      "Amazon Rekognition, Amazon Textract, and Amazon Comprehend",
+      "Amazon Rekognition, Amazon Translate, and Amazon Comprehend",
+      "Amazon Bedrock Data Automation, Amazon Textract, and Amazon Comprehend"
+    ],
+    "answer": 1,
+    "explain": "The Canvas documentation states that ready-to-use models are powered by Amazon AI services including Rekognition for images, Textract for documents, and Comprehend for text. Kendra is a search service and does not score sentiment, and Translate does not extract form fields. Bedrock Data Automation is not the service behind the ready-to-use object detection models.",
+    "difficulty": "difficile",
+    "tags": [
+      "canvas",
+      "ready-to-use"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C05"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch14-q072-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A travel startup's chat application calls foundation models in Amazon Bedrock and sends the conversation history with each turn. Every month the team compares models from different providers. Switching models must require changing only the model ID, without rewriting the request or response handling for each provider's native format. The application does not retrieve any documents.\n\nWhich Amazon Bedrock API operation should the team use?",
+    "options": [
+      "Converse, with the conversation passed as a list of messages",
+      "InvokeModel, with a JSON body built for the selected model",
+      "InvokeModelWithResponseStream, with a native JSON body",
+      "RetrieveAndGenerate, with a knowledge base and model ARN"
+    ],
+    "answer": 0,
+    "explain": "The Converse API uses one message format across the models that support it, so the application can switch models without rewriting its calls. InvokeModel and InvokeModelWithResponseStream use each model's native request format. RetrieveAndGenerate queries a knowledge base, which this application does not need.",
+    "difficulty": "media",
+    "tags": [
+      "bedrock",
+      "converse"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch14-q073-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An appliance maker wants a chatbot that answers technicians' questions from thousands of service manuals in Amazon S3. Manuals are revised every week, and answers must reflect the current versions and point to the source passages. The company wants to choose among several foundation models and does not want to provision or manage any servers or clusters.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Run an open model and a self-managed vector database on Amazon EC2 GPU instances.",
+      "Use an Amazon Bedrock knowledge base over the manuals and sync it after each revision.",
+      "Fine-tune a model in Amazon Bedrock on the manuals and repeat the job after revisions.",
+      "Deploy a JumpStart model endpoint and run retrieval on an OpenSearch Service domain."
+    ],
+    "answer": 1,
+    "explain": "Amazon Bedrock offers a choice of foundation models, and Knowledge Bases provide managed retrieval-augmented generation with citations over the company's documents. Fine-tuning does not retrieve current passages or cite them. The EC2 and JumpStart with OpenSearch domain designs require the company to manage instances or clusters.",
+    "difficulty": "difficile",
+    "tags": [
+      "bedrock",
+      "rag",
+      "knowledge-bases"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "1",
+    "task": "1.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch14-q074-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A bank has three Amazon Bedrock projects, and each must produce a custom model. The first has thousands of labeled prompt and ideal-response pairs. The second has prompts but no ideal answers, although code can score how good each response is. The third must give a smaller, cheaper model quality close to that of a large model, starting from prompts alone.\n\nWhich combination of customization methods meets these needs? (Select THREE.)",
+    "options": [
+      "Create a knowledge base that retrieves the labeled pairs at request time.",
+      "Purchase Provisioned Throughput for the large model that is already in use.",
+      "Use reinforcement fine-tuning with a reward function that scores responses.",
+      "Use distillation with the large model as teacher and a smaller student.",
+      "Save a few-shot prompt template with examples in Prompt Management.",
+      "Use supervised fine-tuning on the labeled prompt and response pairs."
+    ],
+    "answer": [
+      2,
+      3,
+      5
+    ],
+    "explain": "Amazon Bedrock documents supervised fine-tuning for labeled examples, reinforcement fine-tuning driven by reward functions, and distillation from a teacher model into a smaller student model. A knowledge base and a prompt template change what is sent to a model but do not produce a custom model. Provisioned Throughput reserves capacity and does not customize anything.",
+    "difficulty": "difficile",
+    "tags": [
+      "bedrock",
+      "fine-tuning",
+      "distillation"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch14-q075-uc",
+    "chapter": "ch14-ai-services",
+    "q": "A travel community app launches next month. It must tag everyday things in user photos, such as beaches, bicycles, and dogs, and label each written comment as positive, negative, or neutral. The team has no labeled data and cannot collect any before launch. It wants to call AWS AI services and does not want to train models or manage endpoints.\n\nWhich combination of solutions will meet these requirements? (Select TWO.)",
+    "options": [
+      "Call Amazon Rekognition DetectLabels on each photo that users upload.",
+      "Call Amazon Comprehend toxicity detection on each comment that users post.",
+      "Call Amazon Comprehend sentiment detection on each comment that users post.",
+      "Call Amazon Rekognition DetectModerationLabels on each photo that users upload.",
+      "Train an Amazon Rekognition Custom Labels model to tag objects in the photos."
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explain": "Rekognition DetectLabels recognizes common objects and scenes, and Comprehend sentiment detection returns positive, negative, neutral, or mixed, both without customer training data. Toxicity detection looks for harmful language and DetectModerationLabels looks for inappropriate content, so neither meets the tagging or sentiment need. Rekognition Custom Labels requires training images and a trained model.",
+    "difficulty": "media",
+    "tags": [
+      "pre-trained",
+      "managed-ai"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 1
+    }
+  },
+  {
+    "id": "ch14-q076-uc",
+    "chapter": "ch14-ai-services",
+    "q": "An accounts team is automating three document tasks with Amazon Textract. It must extract vendor, line items, and totals from single-page supplier invoices. It must find the renewal date on single-page contract summaries whose layouts vary. A mobile app must also return text from one photographed page while the user waits. No task may depend on hand-written extraction rules or on training a model.\n\nWhich combination of actions will meet these requirements? (Select THREE.)",
+    "options": [
+      "Run DetectDocumentText on invoices and locate each field with regular expressions.",
+      "Train a Comprehend custom entity recognizer to find renewal dates in the summaries.",
+      "Process the supplier invoices with the AnalyzeExpense operation.",
+      "Start an asynchronous text detection job for each mobile photo and poll for it.",
+      "Use Textract Queries to ask each contract summary for its renewal date.",
+      "Call a synchronous Textract operation for the page sent by the mobile app."
+    ],
+    "answer": [
+      2,
+      4,
+      5
+    ],
+    "explain": "AnalyzeExpense is designed for invoices and receipts, Queries answers natural-language questions about a document, and synchronous operations suit single-page documents where latency matters. Regular expressions require extraction rules, and a custom entity recognizer requires training. An asynchronous job with polling adds delay for a single page that a user is waiting for.",
+    "difficulty": "difficile",
+    "tags": [
+      "textract",
+      "multi-select"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "1",
+    "task": "1.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K2"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 5
+    }
   }
 ]

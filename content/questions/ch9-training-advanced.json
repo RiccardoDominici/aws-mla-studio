@@ -2793,5 +2793,2500 @@
       "chapter": "ch9-training-advanced",
       "slide": 7
     }
+  },
+  {
+    "id": "ch9-q001-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A logistics company wants to predict whether each shipment will arrive late. The labeled history is a 200-column tabular dataset of 3 million rows, all numeric, stored in Amazon S3 as CSV files without headers and with the label in the first column. Data exploration shows that lateness depends on nonlinear interactions among columns such as distance, parcel weight and temperature. The two engineers on the team cannot write training scripts and will not engineer interaction features. The model must be retrained every month.\n\nWhich approach will meet these requirements with the LEAST operational overhead?",
+    "options": [
+      "Train in the prebuilt SageMaker scikit-learn container in script mode with a gradient boosting script.",
+      "Run a SageMaker training job with the built-in Linear Learner algorithm on the CSV data in S3.",
+      "Convert the CSV files to Parquet with an AWS Glue job, then train the built-in XGBoost algorithm.",
+      "Run a SageMaker training job with the built-in XGBoost algorithm on the CSV data in S3."
+    ],
+    "answer": 3,
+    "explain": "The built-in XGBoost algorithm trains boosted trees, which capture nonlinear feature interactions, and it reads headerless CSV with the label in the first column, so no code, container or conversion is needed. Linear Learner is just as easy to run but learns a linear function, so it misses the interactions unless someone engineers them. Script mode in the scikit-learn container still needs a training script, and a Glue conversion to Parquet adds a job to operate without any benefit.",
+    "difficulty": "facile",
+    "tags": [
+      "algorithm-choice",
+      "xgboost",
+      "least-overhead"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K4",
+      "C13"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch9-q002-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A factory collects vibration readings from 500 sensors, about 2 million numeric records each day, and stores them in Amazon S3. No failure has ever been labeled. The sensors report only while a machine runs, so the readings arrive at irregular intervals. The team wants a built-in Amazon SageMaker AI algorithm that returns a numeric anomaly score for each new reading, so that operators can tune the alert threshold.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Train K-Means with k set to 2, and report the readings in the smaller cluster as anomalies.",
+      "Train DeepAR on one time series per sensor, and flag the readings outside the forecast quantiles.",
+      "Train Random Cut Forest on the historical readings, and score each new reading.",
+      "Train a k-NN classifier on the historical readings, with past failures as the positive class."
+    ],
+    "answer": 2,
+    "explain": "Random Cut Forest is the unsupervised anomaly detector for numeric records and returns an anomaly score for each one, so it needs no labels and leaves the threshold to the operators. K-Means with two clusters returns a cluster assignment, not a tunable score, and nothing makes rare anomalies form their own cluster. DeepAR is a supervised forecaster that expects every series at one fixed frequency, which irregular readings do not have, and the k-NN classifier needs failure labels that do not exist.",
+    "difficulty": "media",
+    "tags": [
+      "anomaly-detection",
+      "random-cut-forest"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K4",
+      "C13"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch9-q003-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A retailer stores 18 months of purchase features, such as order frequency, basket size and category mix, for 2 million customers in Amazon S3. No segment labels exist. Each month, the marketing team needs every customer assigned to exactly one of six behavior groups so that it can run six campaigns. The ML engineer wants a built-in Amazon SageMaker AI algorithm.\n\nWhich algorithm should the ML engineer choose?",
+    "options": [
+      "PCA, to project the purchase features onto six principal components each month.",
+      "Random Cut Forest, to score how unusual each customer's purchasing behavior is each month.",
+      "XGBoost multiclass classification, with the customer's monthly spending tier as the target.",
+      "K-Means with k set to 6, trained on the purchase features each month."
+    ],
+    "answer": 3,
+    "explain": "K-Means is the unsupervised clustering algorithm: it assigns each record to one of k clusters of similar records, which gives six groups without labels. PCA reduces the number of dimensions but does not assign customers to groups, and Random Cut Forest returns an anomaly score, not a group. XGBoost is supervised, and no segment labels exist; a spending tier is not a behavior group.",
+    "difficulty": "facile",
+    "tags": [
+      "clustering",
+      "k-means"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch9-q004-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A research team stores 200,000 support documents as plain text in Amazon S3. No document has a category label, and no pairs of related documents are marked. The team wants to discover the main themes without defining them in advance, and each document must receive a set of weights over the discovered themes. The team will use built-in Amazon SageMaker AI algorithms.\n\nWhich algorithms meet these requirements? (Select TWO.)",
+    "options": [
+      "Latent Dirichlet Allocation (LDA), trained on bag-of-words vectors of the documents.",
+      "Object2Vec, trained on pairs of support documents to learn document embeddings.",
+      "BlazingText in Word2vec mode, trained on the full text of all the documents.",
+      "BlazingText in supervised mode, trained to assign one category to each document.",
+      "Neural Topic Model (NTM), trained on bag-of-words vectors of the documents."
+    ],
+    "answer": [
+      0,
+      4
+    ],
+    "explain": "LDA and NTM are the unsupervised topic modeling algorithms: both describe each document as a mixture of topics learned from word counts, without labels. BlazingText in supervised mode needs a category label for every document, and Object2Vec needs pairs of related documents, which do not exist. BlazingText in Word2vec mode produces embeddings of words, not topic weights for documents.",
+    "difficulty": "media",
+    "tags": [
+      "topic-modeling",
+      "lda",
+      "ntm"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K4",
+      "C13"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch9-q005-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A grocery chain must forecast daily demand for 20,000 products. Each product has three years of daily sales in Amazon S3, and many products share weekly and holiday patterns. Products that were launched last month have only a few weeks of history. The planners need P10 and P90 quantile forecasts, and the team does not want to engineer lag features by hand.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Train a Linear Learner regression model for each product on that product's own sales history.",
+      "Train one DeepAR model on the sales time series of all the products together.",
+      "Train one XGBoost regression model on calendar columns and the previous day's sales.",
+      "Run Random Cut Forest on each product's sales history and use the scores as the forecast."
+    ],
+    "answer": 1,
+    "explain": "DeepAR is the built-in supervised forecasting algorithm based on recurrent neural networks: it trains one model jointly on many related time series, produces probabilistic (quantile) forecasts, and can forecast series with little history from the patterns of similar ones. One Linear Learner model per product cannot share seasonality across products and leaves the new products with too little data. The XGBoost option depends on hand-built lag features, and Random Cut Forest scores anomalies instead of forecasting.",
+    "difficulty": "media",
+    "tags": [
+      "forecasting",
+      "deepar"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K4",
+      "C13"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch9-q006-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A media company owns 2 million English subtitles that professional translators have paired with Italian versions. The text is full of show-specific slang. The company wants to train its own model with a built-in Amazon SageMaker AI algorithm that reads an English subtitle and generates the Italian subtitle, which often has a different number of words.\n\nWhich algorithm should the company choose?",
+    "options": [
+      "Object2Vec, trained on the English and Italian subtitle pairs to embed both sentences.",
+      "Sequence-to-Sequence, trained on the tokenized English and Italian subtitle pairs.",
+      "BlazingText in Word2vec mode, trained on the English and Italian subtitles together.",
+      "BlazingText in supervised mode, trained with each Italian subtitle as the label."
+    ],
+    "answer": 1,
+    "explain": "Sequence-to-Sequence (seq2seq) is the built-in supervised algorithm for neural machine translation: it takes a sequence of tokens and generates another sequence, which can have a different length. Object2Vec and BlazingText Word2vec only produce embeddings and generate no text. BlazingText in supervised mode is a text classifier that picks one label from a fixed set, so it cannot write a new sentence.",
+    "difficulty": "facile",
+    "tags": [
+      "translation",
+      "seq2seq"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K4",
+      "C13"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch9-q007-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A bank stores 90 days of login history, about 40 million events, in Amazon S3. Each event contains an account ID and the IPv4 address of the client. Only 30 logins were ever confirmed as fraud. The security team wants to score each new login by how unusual the address is for that specific account.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Convert each IPv4 address to an integer and train Random Cut Forest on those values.",
+      "Train an XGBoost binary classifier on the logins that were confirmed as fraud.",
+      "Train IP Insights on the historical pairs of account ID and IPv4 address.",
+      "Train K-Means on the IPv4 addresses and flag the logins that are far from every centroid."
+    ],
+    "answer": 2,
+    "explain": "IP Insights is the unsupervised built-in algorithm that learns the usage patterns of IPv4 addresses from (entity, IPv4 address) pairs, such as account IDs, and scores how unlikely a new pair is. Random Cut Forest and K-Means on the addresses alone look for globally unusual addresses and ignore which account uses them. Thirty confirmed frauds are far too few labels for a supervised XGBoost classifier.",
+    "difficulty": "media",
+    "tags": [
+      "ip-insights",
+      "anomaly"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K4",
+      "C13"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch9-q008-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A manufacturer photographs metal parts on a production line. Quality engineers must compute the scratched area of each part in square millimeters from the number of scratched pixels, and the scratches are thin and irregular. The team has 40,000 images with pixel-level masks that were created in Amazon SageMaker Ground Truth, and it wants to use a built-in SageMaker algorithm.\n\nWhich algorithm should the team choose?",
+    "options": [
+      "Object Detection, trained to return a bounding box and a class for each scratch.",
+      "Semantic Segmentation, trained on the images and their pixel-level mask annotations.",
+      "Image Classification, trained to assign one defect category to each whole image.",
+      "Image Classification, trained on 64 x 64 pixel tiles that are cut from each image."
+    ],
+    "answer": 1,
+    "explain": "Semantic Segmentation assigns a class to every pixel, so the count of scratch pixels gives the exact area and shape. Object Detection returns bounding boxes, which overestimate the area of a thin, irregular scratch. Image Classification gives one label for a whole image, and classifying tiles only locates a scratch to the nearest tile, not to the pixel.",
+    "difficulty": "media",
+    "tags": [
+      "semantic-segmentation",
+      "vision"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K4",
+      "C13"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch9-q009-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A bank predicts loan default from an 80-column tabular dataset in Amazon S3 that mixes numeric and categorical columns, with a default label for every loan. To replace its current Factorization Machines baseline, the data science lead wants to benchmark three gradient boosted decision tree implementations against each other. Each candidate must be a built-in Amazon SageMaker AI algorithm that trains a single boosted tree model, so that the comparison stays between tree boosting libraries.\n\nWhich candidates meet these requirements? (Select THREE.)",
+    "options": [
+      "The built-in XGBoost algorithm, with the booster hyperparameter set to gblinear",
+      "The built-in XGBoost algorithm, with the booster hyperparameter set to gbtree",
+      "The built-in LightGBM algorithm, trained as a binary classifier",
+      "The built-in CatBoost algorithm, trained as a binary classifier",
+      "The built-in TabTransformer algorithm, trained as a binary classifier",
+      "The built-in AutoGluon-Tabular algorithm, trained as a binary classifier"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explain": "XGBoost with the gbtree booster, LightGBM and CatBoost are the built-in implementations of gradient boosted trees. With the gblinear booster XGBoost fits a linear function instead of trees. TabTransformer is a deep network based on self-attention, and AutoGluon-Tabular is an AutoML framework that ensembles and stacks several models, so neither is a single boosted tree model.",
+    "difficulty": "facile",
+    "tags": [
+      "tabular",
+      "built-in"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K4",
+      "C13"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 2
+    }
+  },
+  {
+    "id": "ch9-q010-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A subscription startup wants to use ML to \"improve customer retention\". The team proposes a model that predicts which customers will cancel, but nobody has defined how success will be measured or which action a prediction will trigger. Two interns labeled 300 customers as churned or retained, and nobody has checked the labels. The total ML budget is 500 USD per month. The ML engineer must assess feasibility before the company commits to a model.\n\nWhich actions should the ML engineer take first? (Select TWO.)",
+    "options": [
+      "Train the built-in AutoGluon-Tabular algorithm on the 300 examples as they are, and report its accuracy to management.",
+      "Pay for 30,000 more labeled customers through SageMaker Ground Truth so that a deep model can be trained.",
+      "Agree on the business metric and the decision that the model supports, and audit the existing labels.",
+      "Train a simple baseline, such as a linear model, on the audited labels, and compare its accuracy and cost with larger models.",
+      "Run a SageMaker automatic model tuning job on XGBoost with the 300 examples to estimate the best achievable accuracy."
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explain": "Feasibility depends first on a clear business metric and reliable labels, and a simple baseline on the audited labels then shows whether extra model complexity is cost-effective. An AutoML ensemble or a tuning job on the unchecked labels reports an accuracy that nobody can interpret, because the labels may be wrong and no success metric exists. Buying 30,000 more labels before the goal is defined spends the 500 USD budget on data that may answer the wrong question.",
+    "difficulty": "media",
+    "tags": [
+      "feasibility",
+      "baseline"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1S1",
+      "K-2.1S4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 1
+    }
+  },
+  {
+    "id": "ch9-q011-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A B2B software company wants to predict customer churn. Its CRM export contains 60 features for 2,000 accounts, but only 40 accounts carry a churned or retained label, entered by hand by sales reps who do not share a definition of churn. The billing system holds the cancellation date of every account. Management asks for a deep neural network on Amazon SageMaker AI and wants a feasibility assessment first.\n\nWhat should the ML engineer recommend?",
+    "options": [
+      "Pseudo-label the 1,960 unlabeled accounts with a model trained on the 40 labels, then train the deep network.",
+      "Train the built-in XGBoost algorithm on the 40 labeled accounts with cross-validation, and report the result.",
+      "Rebuild the labels for all accounts from the billing records, then train a simple baseline.",
+      "Train the deep network on the 40 labels with dropout, early stopping and a hyperparameter tuning job."
+    ],
+    "answer": 2,
+    "explain": "A feasibility check looks at data volume, label quality and a baseline before model complexity: 40 inconsistent hand-entered labels cannot support or validate any supervised model, while the billing records can give a consistent label for all 2,000 accounts. Pseudo-labeling spreads the errors of the 40 labels to the other accounts. A simpler model on the same 40 rows, or dropout, early stopping and tuning on the deep network, does not add the missing information or a reliable validation set.",
+    "difficulty": "media",
+    "tags": [
+      "feasibility",
+      "data-volume"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1S1"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 1
+    }
+  },
+  {
+    "id": "ch9-q012-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A retailer must choose one of two models that predict product returns during checkout, where each prediction is needed in less than 200 ms. A deep learning ensemble reaches an F1 score of 0.916 and an XGBoost model reaches 0.912; repeated training runs of either model vary by about 0.005. The business requires an F1 score of at least 0.90. The ensemble meets the latency target only on GPU instances, at about 4,200 USD per month, and XGBoost costs 1,400 USD on CPU instances. The monthly hosting budget is 2,500 USD.\n\nWhich choice is MOST cost-effective?",
+    "options": [
+      "Select the ensemble, and host it on a SageMaker Serverless Inference endpoint to pay per request.",
+      "Deploy both models as production variants for a month, then keep the one with the higher F1 score.",
+      "Select the ensemble, and host it on smaller CPU instances that fit the monthly budget.",
+      "Select the XGBoost model, and document the F1 difference and the cost comparison."
+    ],
+    "answer": 3,
+    "explain": "Both models meet the required F1 score and the 0.004 gap is smaller than the variation between runs, so cost decides: only XGBoost fits the 2,500 USD budget. Serverless Inference does not support GPUs and smaller CPU instances miss the 200 ms target that the ensemble reaches only on GPUs. Running both models as production variants costs 5,600 USD in the month and does not make the ensemble affordable afterward.",
+    "difficulty": "media",
+    "tags": [
+      "cost",
+      "selection"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1S4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 1
+    }
+  },
+  {
+    "id": "ch9-q013-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A lender trains an XGBoost credit model on Amazon SageMaker AI. After training, auditors pick individual loan applications and ask which applicant features pushed that specific decision toward approval or rejection, and by how much. The team must produce this information for every prediction in a 50,000-row audit dataset that is stored in Amazon S3.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Export the feature importance scores of the trained XGBoost model and attach them to each decision.",
+      "Run a SageMaker Clarify explainability job that computes SHAP values for each prediction.",
+      "Run a SageMaker Clarify post-training bias job and report the bias metrics for each facet.",
+      "Run a SageMaker Clarify job that produces partial dependence plots for the top features."
+    ],
+    "answer": 1,
+    "explain": "SHAP values attribute each individual prediction to the input features of that record, which is exactly what a per-decision explanation requires. XGBoost feature importance and partial dependence plots are global views of the model: they are the same for every applicant and do not explain one decision. Post-training bias metrics compare outcomes between groups and do not attribute a prediction to features.",
+    "difficulty": "difficile",
+    "tags": [
+      "explainability",
+      "shap"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K3",
+      "K-2.3S5"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 17
+    }
+  },
+  {
+    "id": "ch9-q014-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An insurer plans a premium pricing model on Amazon SageMaker AI. The regulator requires a report that shows how much each input feature contributes to the model's predictions, and the report must be approved before the model serves any customer. The team has not yet chosen an algorithm and is comparing a linear model, XGBoost and a deep network on validation data.\n\nWhich actions should the team take? (Select TWO.)",
+    "options": [
+      "Choose the candidate with the best validation accuracy, and send the regulator a SageMaker Clarify post-training bias report.",
+      "After training, run a SageMaker Clarify explainability job that computes SHAP values on a validation dataset.",
+      "Deploy the chosen model with data capture, and build the report from a Model Monitor feature attribution drift schedule.",
+      "Create a SageMaker Model Card with the intended use and the training details, and submit it as the report.",
+      "Record the interpretability requirement as a selection criterion before the candidate algorithms are compared."
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "explain": "Interpretability is a requirement to state before the algorithm is chosen, and it is then verified after training with SHAP feature attributions, which Clarify computes from the trained model over a dataset without any production traffic. A post-training bias report compares outcomes between groups and does not attribute predictions to features, and choosing on accuracy alone ignores the stated constraint. Deploying the model with data capture puts it in front of customers before the report is approved, and a Model Card with intended use and training details does not show how features drive the predictions.",
+    "difficulty": "difficile",
+    "tags": [
+      "interpretability",
+      "explainability"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1K3",
+      "K-2.3S5"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 1
+    }
+  },
+  {
+    "id": "ch9-q015-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An ML engineer trains an image classifier on a single GPU instance. The training dataset has 50,000 records, the batch size is 500, and the job runs for 10 epochs. The engineer configures a learning rate warmup that must last for exactly the first epoch, and the scheduler expects the warmup length as a number of iterations (steps).\n\nHow many iterations should the engineer configure for the warmup?",
+    "options": [
+      "500",
+      "100",
+      "10",
+      "1000"
+    ],
+    "answer": 1,
+    "explain": "One epoch is a full pass over the dataset, and each iteration processes one batch. With 50,000 records and a batch size of 500, one epoch takes 50,000 divided by 500, that is 100 iterations. The value 500 is the batch size, 10 is the number of epochs, and 1,000 is the number of iterations of the whole 10-epoch run.",
+    "difficulty": "facile",
+    "tags": [
+      "epoch",
+      "batch-size"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K1"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch9-q016-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A junior engineer writes a training plan for an image model: 1.2 million training images, a batch size of 256, and 30 epochs of mini-batch gradient descent on one GPU instance. An ML engineer reviews the statements in the plan before the job is approved, because the checkpoint and logging intervals are derived from them.\n\nWhich statements in the plan are correct? (Select TWO.)",
+    "options": [
+      "Each epoch is one full pass over the 1.2 million images and contains many iterations.",
+      "Doubling the batch size to 512 doubles the number of iterations in each epoch.",
+      "The model weights are updated once at the end of each epoch, 30 times in total.",
+      "Raising the number of epochs to 60 halves the number of iterations in each epoch.",
+      "Each iteration runs a forward and a backward pass on one mini-batch, then updates the weights."
+    ],
+    "answer": [
+      0,
+      4
+    ],
+    "explain": "An epoch is a full pass over the training data, and an iteration processes one mini-batch with a forward pass, a backward pass and a weight update. The weights are therefore updated at every iteration, not once per epoch. Iterations per epoch equal the dataset size divided by the batch size, so a larger batch size means fewer iterations, and the number of epochs does not change them.",
+    "difficulty": "media",
+    "tags": [
+      "epoch",
+      "iteration",
+      "mini-batch"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K1"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch9-q017-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An ML engineer trains a regression model with the Amazon SageMaker AI Linear Learner algorithm and provides a validation channel. All hyperparameters keep their default values. The engineer sees that the validation loss stops improving early in the run and must estimate when the job will end, to decide whether to override the early stopping settings.\n\nWith the defaults, after how many epochs without improvement does early stopping end the training?",
+    "options": [
+      "15 epochs",
+      "3 epochs",
+      "100 epochs",
+      "1 epoch"
+    ],
+    "answer": 1,
+    "explain": "The early_stopping_patience hyperparameter of Linear Learner defaults to 3, so training ends after 3 epochs without improvement. The value 15 is the default maximum number of epochs, not the patience.",
+    "difficulty": "facile",
+    "tags": [
+      "early-stopping",
+      "linear-learner"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K2"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 12
+    }
+  },
+  {
+    "id": "ch9-q018-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team trains a language model with PyTorch on eight multi-GPU instances in one Amazon SageMaker AI training job. The model fits in the memory of a single GPU. Throughput stopped improving after the fourth instance, and profiling shows that the GPUs wait on gradient synchronization between the nodes while data loading is fast. The job needs the capacity of all eight instances to finish before a deadline.\n\nWhich change should the team make?",
+    "options": [
+      "Switch to the SageMaker model parallelism library and partition the model across the eight instances.",
+      "Move the training job to a single multi-GPU instance and raise the maximum runtime.",
+      "Set the S3 data distribution type to ShardedByS3Key so that each instance reads a different shard.",
+      "Enable the SageMaker distributed data parallelism library in the distribution setting of the estimator."
+    ],
+    "answer": 3,
+    "explain": "Scaling out is limited here by gradient synchronization, and the SageMaker distributed data parallelism library optimizes the collective communication operations (AllReduce and AllGather) for the AWS network infrastructure. Model parallelism is for models that do not fit on one GPU, which is not the case. A single instance gives up the capacity that the deadline needs, and sharding the S3 input changes data loading, which is already fast.",
+    "difficulty": "media",
+    "tags": [
+      "distributed-training",
+      "smddp"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K2"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 12
+    }
+  },
+  {
+    "id": "ch9-q019-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A research team fine-tunes a transformer on Amazon SageMaker AI. The model weights need about 110 GB of GPU memory, and each GPU in the cluster has 40 GB. The training job fails with an out-of-memory error while the model is loaded, even with a batch size of 1. The training data is small and loads quickly from Amazon S3.\n\nWhich distributed training strategy will resolve the error?",
+    "options": [
+      "Keep the batch size at 1 and add gradient accumulation over 32 steps.",
+      "Use data parallelism to replicate the model on eight GPUs and split each batch among them.",
+      "Switch the training input from File mode to fast file mode to stream the data from S3.",
+      "Use model parallelism to partition the layers of the model across several GPUs."
+    ],
+    "answer": 3,
+    "explain": "Model parallelism splits the model itself across devices, so no single GPU has to hold all the weights. Data parallelism needs a full copy of the model on each GPU, which is exactly what does not fit. Gradient accumulation only reduces the memory used by the batch, and the job already fails at batch size 1; the input mode affects how data reaches the instance, not GPU memory.",
+    "difficulty": "media",
+    "tags": [
+      "model-parallelism"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K2"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 12
+    }
+  },
+  {
+    "id": "ch9-q020-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An ML engineer trains a churn model with the Amazon SageMaker AI XGBoost algorithm. With max_depth at 10, lambda at 1, min_child_weight at 6, eta at 0.3 and num_round at 200, the training AUC is 0.99 and the validation AUC is 0.74. The company cannot collect more data, and the engineer wants to change hyperparameters only.\n\nWhich changes are MOST likely to reduce the overfitting? (Select TWO.)",
+    "options": [
+      "Raise eta from 0.3 to 1.0 and keep num_round at 200 boosting rounds.",
+      "Lower max_depth from 10 to 4 so that each tree has fewer levels.",
+      "Set max_depth to 0 so that the depth of the trees has no limit.",
+      "Increase lambda, the L2 regularization term on the weights, from 1 to 10.",
+      "Lower min_child_weight from 6 to 1 and keep the other values."
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explain": "Shallower trees and a stronger L2 penalty (lambda) both make XGBoost more conservative, which narrows the gap between training and validation AUC. Raising eta, removing the depth limit with max_depth 0, or lowering min_child_weight all let the model fit the training records more closely and move it toward more overfitting.",
+    "difficulty": "difficile",
+    "tags": [
+      "xgboost",
+      "overfitting",
+      "regularization"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K7",
+      "K-2.2K5"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch9-q021-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An ML engineer tunes an Amazon SageMaker AI XGBoost model that overfit. The engineer lowers eta from 0.3 to 0.05 and keeps num_round at 100. The validation curve is now smooth, but the training and validation errors are both higher than before, and the validation error was still falling at round 100. The engineer wants to keep the smaller eta.\n\nWhat should the engineer do next?",
+    "options": [
+      "Raise eta back to 0.3 and reduce num_round from 100 to 50 rounds.",
+      "Keep eta at 0.05 and lower max_depth of the trees from 6 to 3.",
+      "Keep eta at 0.05 and raise num_round from 100 to 600 rounds.",
+      "Keep eta at 0.05 and lower subsample of the rows from 1.0 to 0.5."
+    ],
+    "answer": 2,
+    "explain": "eta shrinks the contribution of each boosting step, so a smaller eta makes the model more conservative and it usually needs more boosting rounds to reach the same level of fit; the error that was still falling at round 100 confirms it. Raising eta again discards the setting that the engineer wants to keep. A lower max_depth or a lower subsample makes the model even more conservative and deepens the underfitting.",
+    "difficulty": "media",
+    "tags": [
+      "xgboost",
+      "eta"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K7"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch9-q022-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team trains a neural network with two hidden layers of 16 units each on 2 million records with 300 features. After 50 epochs, the training loss and the validation loss are both high and almost equal, and several learning rate values ended on the same plateau. The network uses no dropout and no weight decay.\n\nWhich change is MOST likely to help, and what should the team monitor afterward?",
+    "options": [
+      "Add hidden layers and units per layer, then monitor the validation loss for a growing gap to the training loss.",
+      "Add dropout of 0.5 after each hidden layer, then monitor the training loss for a faster decrease.",
+      "Add L2 weight decay to the optimizer, then monitor the gap between the training and the validation loss.",
+      "Collect twice as many training records, then monitor the validation loss for a lower plateau than before."
+    ],
+    "answer": 0,
+    "explain": "High and nearly equal training and validation losses mean underfitting: the network has too little capacity, so more layers or units help, and the validation loss then shows when the extra capacity starts to overfit. Dropout and weight decay are regularization and reduce capacity further. More data does not fix a model that cannot even fit the data it already has.",
+    "difficulty": "difficile",
+    "tags": [
+      "underfitting",
+      "capacity"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K7"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch9-q023-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A company trains a regression model with the Amazon SageMaker AI Linear Learner algorithm on 3,000 features, most of which come from paid third-party data feeds. Many features are suspected to be irrelevant. The company wants to cancel the feeds whose features the model does not use, so the coefficients of unused features must be exactly zero and the original features must stay identifiable.\n\nWhich change will meet these requirements?",
+    "options": [
+      "Apply PCA to the features and train the model on the top 50 principal components.",
+      "Lower the learning rate and enable early stopping on the validation loss of the job.",
+      "Increase the L2 penalty of the model through the wd hyperparameter.",
+      "Increase the L1 penalty of the model through the l1 hyperparameter."
+    ],
+    "answer": 3,
+    "explain": "The L1 penalty drives some coefficients to exactly zero, as in Lasso, so it performs feature selection and shows which feeds can be cancelled. The L2 penalty shrinks coefficients without zeroing them, so every feature stays in use. Each principal component mixes all the original features, so every feed is still needed, and a lower learning rate with early stopping does not zero any coefficient.",
+    "difficulty": "facile",
+    "tags": [
+      "l1",
+      "l2",
+      "lasso"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K5"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch9-q024-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An ML engineer trains a price model with the Amazon SageMaker AI Linear Learner algorithm on 400 correlated features. The training error is far below the validation error, and several correlated features have very large coefficients with opposite signs. A compliance rule states that every feature must keep a nonzero coefficient in the final model. The engineer currently trains with l1 and wd both set to 0 and wants to add regularization on the feature weights.\n\nWhich hyperparameter change will meet these requirements?",
+    "options": [
+      "Increase l1, and keep wd at 0",
+      "Increase wd, and keep l1 at 0",
+      "Increase bias_wd_mult, and keep wd at 0",
+      "Increase l1 and wd by the same amount"
+    ],
+    "answer": 1,
+    "explain": "wd is the weight decay hyperparameter of Linear Learner, also known as the L2 regularization parameter: it shrinks all the feature weights without setting any of them to zero. l1 is the L1 term, which can drive coefficients to exactly zero, alone or together with wd, and would break the compliance rule. bias_wd_mult only multiplies wd for the bias term, so with wd at 0 it adds no penalty and never touches the feature weights.",
+    "difficulty": "media",
+    "tags": [
+      "linear-learner",
+      "weight-decay"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K5"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch9-q025-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team deploys a PyTorch model with dropout layers (p = 0.3) to an Amazon SageMaker AI real-time endpoint with a custom inference script. The same request returns a different score on each call, and accuracy measured through the endpoint is lower than during validation. A compliance rule requires identical outputs for identical inputs. The model must not be retrained.\n\nWhich change will meet these requirements?",
+    "options": [
+      "Call model.eval() in the inference script after the model weights are loaded.",
+      "Wrap the prediction call of the inference script in a torch.no_grad() block.",
+      "Call torch.manual_seed with a fixed value once when the inference container starts.",
+      "Reduce the endpoint to one instance so that every request reaches the same container."
+    ],
+    "answer": 0,
+    "explain": "Dropout is active only in training mode. In evaluation mode the dropout module is an identity function that passes its input through unchanged, so model.eval() makes inference deterministic and restores the validation accuracy. torch.no_grad() only disables gradient tracking and leaves dropout active. A seed set once at startup does not make two successive calls equal, and the randomness comes from the model, not from the number of instances.",
+    "difficulty": "media",
+    "tags": [
+      "dropout",
+      "inference"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K5"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch9-q026-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team trains a deep network for document classification. The training loss keeps falling, while the validation loss has been rising since epoch 8. The team cannot collect more data and wants to keep the architecture depth and the number of epochs. The team decides to add regularization techniques to the training configuration.\n\nWhich changes are regularization techniques? (Select THREE.)",
+    "options": [
+      "Add an L1 penalty on the model weights to the loss function.",
+      "Standardize the input features to zero mean and unit variance before training.",
+      "Add dropout layers that randomly zero activations during training.",
+      "Add a learning rate warmup over the first five epochs of training.",
+      "Switch the optimizer from SGD to Adam with the same learning rate.",
+      "Add weight decay so that the optimizer applies an L2 penalty."
+    ],
+    "answer": [
+      0,
+      2,
+      5
+    ],
+    "explain": "An L1 penalty, dropout and weight decay (an L2 penalty) all constrain the model and are regularization techniques. Feature standardization, learning rate warmup and the choice of optimizer are training choices that help optimization, not regularization.",
+    "difficulty": "media",
+    "tags": [
+      "regularization"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K5"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch9-q027-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A company fine-tunes a pretrained language model on 20,000 insurance claim documents. The fine-tuned model writes good claim summaries, but its quality on the general email and meeting summaries that it handled well before has dropped sharply. Both kinds of task must be served by one model on a single endpoint to control cost.\n\nWhich mitigation is MOST appropriate?",
+    "options": [
+      "Host the original model on a second endpoint, and route the general summary tasks to it.",
+      "Repeat the fine-tuning on the claim documents with more epochs and a higher learning rate.",
+      "Repeat the fine-tuning on the claim documents mixed with representative examples of the original tasks.",
+      "Repeat the fine-tuning on the claim documents only, with a higher dropout rate and weight decay."
+    ],
+    "answer": 2,
+    "explain": "The model shows catastrophic forgetting, and replaying representative examples of the original tasks in the fine-tuning data keeps the earlier behavior while the model learns the new domain. More epochs and a higher learning rate overwrite the old knowledge even faster. Dropout and weight decay are general regularization that never shows the model the old tasks, and a second endpoint breaks the single-model cost constraint.",
+    "difficulty": "difficile",
+    "tags": [
+      "catastrophic-forgetting",
+      "fine-tuning"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K5"
+    ],
+    "lesson": {
+      "chapter": "ch12-genai-rag",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch9-q028-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team predicts energy consumption with one deep decision tree. The training error is close to zero, but the validation error changes widely each time the tree is retrained on a different sample of the data. The team wants to keep deep trees as the only base learner and to train the base learners independently, in parallel, on a 32-vCPU cluster.\n\nWhich ensembling technique should the team use?",
+    "options": [
+      "Stacking, with a meta-model trained on the predictions of several different algorithms",
+      "Boosting, with shallow trees that are fitted in sequence to the residual errors",
+      "Bagging, with deep trees trained on bootstrap samples and averaged predictions",
+      "Voting, which combines a linear model, a k-NN model and the existing tree"
+    ],
+    "answer": 2,
+    "explain": "Bagging trains many models independently on bootstrap samples and aggregates them, which reduces the variance of high-variance learners such as deep trees. Boosting trains its trees in sequence, each one on the errors of the previous ones, so they cannot be trained independently. Stacking and voting combine different algorithms, which breaks the requirement to keep deep trees as the only base learner.",
+    "difficulty": "media",
+    "tags": [
+      "bagging"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2S7"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch9-q029-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A data scientist at an insurance company has trained three fraud classifiers on the same claims data: a gradient boosted tree model, a logistic regression, and a neural network. Each model is strongest on a different customer segment. The data scientist wants an ensemble that keeps all three model types and learns from the data how much to trust each one. The combiner must not be fitted on predictions for records that the base models saw during their own training.\n\nWhich ensemble technique will meet these requirements?",
+    "options": [
+      "Hard voting: take the majority class that the three models predict for each claim.",
+      "Bagging: train copies of the strongest model on bootstrap samples and average their outputs.",
+      "Boosting: train a sequence of shallow trees, each one fitted to the errors of the previous trees.",
+      "Stacking: train a final estimator on the out-of-fold predictions of the three models."
+    ],
+    "answer": 3,
+    "explain": "Stacking uses the base model predictions as input features for a final estimator, and training that estimator on out-of-fold predictions avoids leaking records the base models have already fit. Hard voting keeps the three models but applies a fixed majority rule, so nothing is learned about how much to trust each one. Bagging and boosting build an ensemble from one model type, which drops the requirement to keep all three.",
+    "difficulty": "media",
+    "tags": [
+      "stacking"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2S7",
+      "K-2.2K4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch9-q030-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A retail company trains a churn model with the SageMaker AI built-in XGBoost algorithm. After 50 rounds, both the training error and the validation error are still high. An ML engineer proposes to raise num_round and lower eta. In the design review, the engineer must explain how the algorithm builds its ensemble of trees, because the effect of more rounds depends on it.\n\nWhich description of the algorithm should the ML engineer give?",
+    "options": [
+      "Trees are added one at a time, and each new tree fits the gradient of the loss of the current ensemble.",
+      "Trees are trained independently on bootstrap samples of the records, and their predictions are averaged.",
+      "Different base estimators are trained in parallel, and a meta-model learns how to combine their predictions.",
+      "Trees are trained independently on random subsets of the feature columns, and their votes are counted."
+    ],
+    "answer": 0,
+    "explain": "XGBoost implements gradient boosting over decision trees: each new tree fits the negative gradient of the loss of the ensemble built so far, so more rounds keep reducing the remaining error. Independent trees on bootstrap samples describe bagging, and independent trees on random column subsets describe random subspaces, where extra trees mainly reduce variance. A meta-model over different base estimators is stacking, which XGBoost does not do.",
+    "difficulty": "facile",
+    "tags": [
+      "xgboost",
+      "boosting"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2S7"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch9-q031-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A manufacturer trains an image classifier to detect defects on six product lines. The validation F1 score has stopped at 0.81. Error analysis shows that most errors come from one product line that has few labeled images, and that several metadata features are almost constant. The labeling budget covers only 2,000 more images. The team wants each change to be measured in a way that stays comparable with earlier experiments.\n\nWhich combination of actions will MOST likely improve the model? (Select TWO.)",
+    "options": [
+      "Rank the candidate models by their F1 score on the training set from now on.",
+      "Spend the labeling budget on a random sample drawn evenly from all six product lines, then retrain.",
+      "Label more data from the product line with the most errors, retrain, and compare on the same validation set.",
+      "Merge the validation set into the training set so that the model learns from every labeled image.",
+      "Engineer new features, use feature selection to drop the noisy ones, and compare on the same validation set."
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explain": "Systematic improvement works on data and features where the errors are, and measures every change on the same held-out validation set. Targeting the product line with the most errors uses the limited labeling budget where it matters, while an even random sample spends most of it on lines the model already handles. Ranking by the training score or merging the validation set into training removes the comparable measurement and hides overfitting.",
+    "difficulty": "media",
+    "tags": [
+      "model-improvement",
+      "feature-engineering"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 10
+    }
+  },
+  {
+    "id": "ch9-q032-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A company hosts a text classification model on a SageMaker AI real-time endpoint. The model stores its weights in FP32, and the container now fails with out-of-memory errors when it loads the model. The budget does not allow a larger instance type, there is no time to train a new model, and the accuracy must stay within 1% of the current level.\n\nWhich change will reduce the memory footprint of the model within these constraints?",
+    "options": [
+      "Distill the model into a student model with half the layers, and deploy the student model.",
+      "Add a second instance behind the endpoint and enable auto scaling on memory utilization.",
+      "Repackage the model.tar.gz archive with a higher compression level to reduce the model size in Amazon S3.",
+      "Convert the weights from FP32 to FP16, and validate that the accuracy stays within the tolerance."
+    ],
+    "answer": 3,
+    "explain": "Lower-precision weights take fewer bytes per parameter, so FP16 roughly halves the memory needed for the weights without any training, and a validation run confirms the 1% tolerance. Distillation also shrinks the model but requires training a new student, which the schedule excludes. A second instance loads the full model again, and stronger archive compression changes the size in Amazon S3 but not the memory used once the weights are loaded.",
+    "difficulty": "media",
+    "tags": [
+      "model-size",
+      "precision"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K3",
+      "K-2.2S8"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 11
+    }
+  },
+  {
+    "id": "ch9-q033-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A mobile app team has a convolutional image classifier whose saved model is 480 MB. The app store limit requires the model that ships inside the app to be under 150 MB. The model must keep solving the same task with the same classes. The team has the training data and can retrain or fine-tune the model.\n\nWhich techniques will reduce the size of the deployed model? (Select TWO.)",
+    "options": [
+      "Prune low-importance weights and channels, remove them permanently from the model, and fine-tune.",
+      "Distill the model into a smaller student network that is trained on the original model's outputs.",
+      "Add dropout layers with a rate of 0.5 after each convolutional block, and retrain the model.",
+      "Apply L2 regularization (weight decay) so that the weights shrink toward zero, and retrain.",
+      "Enable early stopping so that training ends when the validation loss stops improving."
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explain": "Pruning removes weights or channels from the model, and distillation trains a smaller student to imitate the larger model on the same task, so both reduce the model that is shipped. Dropout is active only during training and leaves every parameter in the saved model. L2 regularization makes weights smaller in value, not fewer, and early stopping changes how long the model trains, not how many parameters it stores.",
+    "difficulty": "difficile",
+    "tags": [
+      "pruning",
+      "distillation"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2S8"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 11
+    }
+  },
+  {
+    "id": "ch9-q034-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A company trained a large vision model that reaches the target accuracy, but its model size is 1.2 GB with FP32 weights. The model must run locally on inspection cameras that have 256 MB of memory, an ARM processor, and no network connection on the factory floor. A drop of two accuracy points is acceptable, and the labeled training data is still available.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Compile the large model with SageMaker Neo for the camera hardware, and deploy the compiled model as it is.",
+      "Host the large model on a SageMaker AI real-time endpoint, and call the endpoint from each camera.",
+      "Convert the weights of the large model from FP32 to FP16, and deploy the converted model to the cameras.",
+      "Distill the large model into a smaller student model, then compile the student for the camera hardware."
+    ],
+    "answer": 3,
+    "explain": "Distillation trains a much smaller student that keeps most of the teacher's behavior, and compiling the student adapts it to the ARM hardware of the cameras. Compiling the teacher alone optimizes execution but leaves a model far larger than 256 MB. FP16 halves 1.2 GB to about 600 MB, which still does not fit. A hosted endpoint is ruled out because the cameras have no network connection.",
+    "difficulty": "difficile",
+    "tags": [
+      "distillation",
+      "edge"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2S8",
+      "K-2.2K3"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 11
+    }
+  },
+  {
+    "id": "ch9-q036-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team has a PyTorch training script, train.py, with a custom loss function and two extra Python libraries from PyPI. Today the script runs on a GPU workstation. The team wants to run it unchanged as Amazon SageMaker AI training jobs so that compute is released when each run ends. The team does not want to build or maintain any container image.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use the SageMaker PyTorch estimator in script mode with entry_point set to train.py and a requirements.txt file in source_dir.",
+      "Extend the prebuilt PyTorch image with a Dockerfile that installs the two libraries, and push the image to Amazon ECR.",
+      "Use the SageMaker built-in image classification algorithm, and pass the team's settings to the training job as hyperparameters.",
+      "Run train.py on a GPU-based SageMaker notebook instance, and copy the trained model from the notebook to Amazon S3."
+    ],
+    "answer": 0,
+    "explain": "Script mode runs the team's own training code inside the managed PyTorch container: the estimator takes the script as entry_point and installs the extra libraries from requirements.txt, so no image is built. Extending the prebuilt image works but creates an image to maintain. A built-in algorithm cannot run the custom script and loss function, and a notebook instance is not a training job and keeps running until someone stops it.",
+    "difficulty": "facile",
+    "tags": [
+      "script-mode",
+      "pytorch"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2S2"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch9-q037-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team's TensorFlow training code lives in one folder: train.py, three helper modules that it imports, and a requirements.txt file. The team wants to run the code without changes on Amazon SageMaker AI and to launch it later from automatic model tuning, which starts training jobs. The team does not want to build a container image.\n\nWhich configuration will meet these requirements?",
+    "options": [
+      "Use the TensorFlow estimator with entry_point set to train.py, and upload the folder to Amazon S3 as an extra input channel.",
+      "Use the TensorFlow estimator with image_uri set to a custom image that contains the folder, pushed to Amazon ECR.",
+      "Use the TensorFlow estimator in script mode with entry_point set to train.py and source_dir set to the folder.",
+      "Use a SageMaker Processing job with ScriptProcessor and a TensorFlow image, and pass train.py as the code to run."
+    ],
+    "answer": 2,
+    "explain": "In script mode the framework estimator takes the entry point script and a source_dir: SageMaker uploads the whole folder, makes the helper modules importable, and installs the dependency file in the managed TensorFlow container. Passing the folder as a data channel does not put the modules on the import path or install the dependencies without code changes. A custom image is what the team wants to avoid, and a processing job is not a training job that automatic model tuning can launch.",
+    "difficulty": "facile",
+    "tags": [
+      "script-mode",
+      "tensorflow"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2S2"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch9-q038-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A research team trains models with a proprietary framework that is distributed as compiled binaries and needs operating system libraries that no prebuilt SageMaker container includes. The team wants to run the training as Amazon SageMaker AI training jobs. The framework license forbids publishing the binaries anywhere outside the company's AWS account.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use script mode with the PyTorch estimator, and list the proprietary framework in the requirements.txt file.",
+      "Package the framework in a Docker image, push the image to a public container registry, and reference it in the training job.",
+      "Package the framework in a Docker image, push the image to a private Amazon ECR repository, and reference it in the training job.",
+      "Upload the binaries to Amazon S3 as an input channel of a prebuilt scikit-learn container, and call them from the entry point script."
+    ],
+    "answer": 2,
+    "explain": "With no prebuilt container for the framework, the team must bring its own container (BYOC): a Docker image with the framework and its system libraries, stored in Amazon ECR and referenced by the training job. A public registry runs the same image but breaks the license restriction. Script mode and a prebuilt container with the binaries in a channel are tied to the framework container's own environment, which lacks the required operating system libraries.",
+    "difficulty": "media",
+    "tags": [
+      "byoc",
+      "ecr"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K8"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch9-q039-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A logistics company trained an XGBoost model on-premises, outside SageMaker. The training data is not allowed to leave the data center, so the model cannot be trained again in the cloud. The company standardizes on Amazon SageMaker AI real-time endpoints for all models, and it wants this model online with as little custom serving code as possible.\n\nWhich solution will meet these requirements with the LEAST development effort?",
+    "options": [
+      "Package the saved model as model.tar.gz, upload it to Amazon S3, and create a SageMaker model with the prebuilt XGBoost container.",
+      "Upload the training data to Amazon S3, train again with the SageMaker built-in XGBoost algorithm, and deploy the new model.",
+      "Write a custom inference container with its own web server, push the image to Amazon ECR, and deploy it to an endpoint.",
+      "Load the saved model in an AWS Lambda function with an XGBoost layer, and expose the function through Amazon API Gateway."
+    ],
+    "answer": 0,
+    "explain": "SageMaker can host a model trained elsewhere when its artifacts are packaged as model.tar.gz in Amazon S3 with the structure the serving container expects, so the prebuilt XGBoost container needs no serving code. Training again in SageMaker requires data that cannot leave the data center. A custom inference container also works but adds serving code and an image to maintain, and a Lambda function is not the SageMaker real-time endpoint the company standardizes on.",
+    "difficulty": "media",
+    "tags": [
+      "model-import",
+      "model-tar-gz"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K8"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch9-q040-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An ML engineer deploys a PyTorch model that was trained outside SageMaker to a real-time endpoint with a prebuilt container. The engineer built model.tar.gz on a laptop from a folder that holds symbolic links to the weight files and notebook checkpoint folders. The inference script loads the weights from a hard-coded /home/model path. The archive is in Amazon S3, and the endpoint fails its health check at startup.\n\nWhich changes should the ML engineer make to the packaging? (Select TWO.)",
+    "options": [
+      "Change the inference script to load the weights from /opt/ml/model, where SageMaker extracts the archive.",
+      "Move the archive from Amazon S3 to an Amazon EFS file system that the endpoint mounts at startup.",
+      "Repackage the artifacts as a ZIP file, keep the model.tar.gz name, and upload it to the same S3 prefix.",
+      "Rebuild the archive with real files only, no symbolic links or extra folders, in the layout the container expects.",
+      "Raise the container startup health check timeout of the endpoint, and deploy the same archive again."
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explain": "SageMaker downloads model.tar.gz from Amazon S3 and extracts it into /opt/ml/model inside the serving container, so the code must read the model from there. The archive must be a clean gzip-compressed tar file whose structure matches the framework container, without symbolic links or unnecessary files. Amazon EFS and a ZIP file are not what hosting expects, and a longer startup timeout does not help when the files are never found.",
+    "difficulty": "media",
+    "tags": [
+      "model-tar-gz",
+      "hosting"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K8"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch9-q041-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team tunes a neural network with SageMaker AI automatic model tuning. The search space has two categorical hyperparameters, optimizer (sgd, adam, rmsprop) and activation (relu, tanh), and a continuous learning rate between 0.0001 and 0.1. For an ablation report, every one of the six combinations of the categorical values must be trained exactly once. The team also wants to find a good learning rate.\n\nWhich tuning approach will meet these requirements?",
+    "options": [
+      "Run one tuning job with the Random strategy over all three hyperparameters, and limit it to six training jobs.",
+      "Run the Grid strategy over the two categorical hyperparameters with a static learning rate, and tune the learning rate in a separate Bayesian job.",
+      "Run one tuning job with the Grid strategy, and define the learning rate as a continuous range from 0.0001 to 0.1.",
+      "Run one tuning job with the Hyperband strategy over all three hyperparameters, and limit it to six training jobs."
+    ],
+    "answer": 1,
+    "explain": "Grid search enumerates every combination of the categorical values, which gives the six required runs, but it accepts categorical parameters only: a continuous range cannot be part of the grid, so the learning rate needs another strategy such as Bayesian or random search. Random search and Hyperband can sample continuous and categorical values together, but six jobs drawn that way are not guaranteed to cover each combination exactly once.",
+    "difficulty": "media",
+    "tags": [
+      "amt",
+      "grid-search"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 14
+    }
+  },
+  {
+    "id": "ch9-q042-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team tunes a convolutional neural network with SageMaker AI automatic model tuning. Each training job runs for up to 50 epochs and publishes the validation accuracy after every epoch. Most configurations are clearly poor after a few epochs. The team wants the tuning strategy itself to move training epochs from weak configurations to promising ones, not only to stop the weak jobs.\n\nWhich configuration will meet these requirements?",
+    "options": [
+      "Use the Bayesian strategy, and set TrainingJobEarlyStoppingType to AUTO.",
+      "Use the Random strategy, and set TrainingJobEarlyStoppingType to AUTO.",
+      "Use the Hyperband strategy, and set TrainingJobEarlyStoppingType to AUTO.",
+      "Use the Hyperband strategy, and set TrainingJobEarlyStoppingType to OFF."
+    ],
+    "answer": 3,
+    "explain": "Hyperband is the multi-fidelity strategy that reallocates epochs toward promising configurations, and it relies on the per-epoch metric the jobs already publish. It applies its own internal early stopping, so TrainingJobEarlyStoppingType must be OFF rather than AUTO. Bayesian or random search with AUTO early stopping can stop weak jobs, but neither reallocates the saved epochs to the promising ones.",
+    "difficulty": "difficile",
+    "tags": [
+      "hyperband",
+      "early-stopping"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 14
+    }
+  },
+  {
+    "id": "ch9-q043-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "Every quarter, a lender tunes a credit risk model with SageMaker AI automatic model tuning. Last quarter's tuning job completed 200 training jobs. This quarter the team has a new dataset with the same features, and it will use a newer version of the same training algorithm image. The new tuning job must use the results of the earlier training jobs as prior knowledge.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Start a warm start tuning job with last quarter's job as the parent and the type TRANSFER_LEARNING.",
+      "Start a warm start tuning job with last quarter's job as the parent and the type IDENTICAL_DATA_AND_ALGORITHM.",
+      "Start a new tuning job with the Bayesian strategy, and set TrainingJobEarlyStoppingType to AUTO.",
+      "Start a new tuning job, and narrow each hyperparameter range around the values of last quarter's best job."
+    ],
+    "answer": 0,
+    "explain": "A warm start of type TRANSFER_LEARNING accepts input data, hyperparameter ranges and an algorithm image version that differ from the parent jobs, which matches the new dataset and the newer image. IDENTICAL_DATA_AND_ALGORITHM requires the same data and the same algorithm as the parent. A new tuning job without a parent, with early stopping or with manually narrowed ranges, does not give the search the earlier training jobs as prior knowledge.",
+    "difficulty": "media",
+    "tags": [
+      "warm-start",
+      "transfer-learning"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 14
+    }
+  },
+  {
+    "id": "ch9-q044-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A tuning job in SageMaker AI automatic model tuning completed 100 training jobs. The best values of max_depth sit at the upper edge of its range. The team wants to widen that range and run 50 more training jobs on the same input data with the same training image. The search must start from the earlier results, and the tuning job must report the overall best training job across the old and the new runs.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Start a new tuning job without a parent, with the wider range and a limit of 150 training jobs.",
+      "Update the hyperparameter range and the training job limit of the completed tuning job, and restart it.",
+      "Start a warm start tuning job with the completed job as the parent and the type TRANSFER_LEARNING.",
+      "Start a warm start tuning job with the completed job as the parent and the type IDENTICAL_DATA_AND_ALGORITHM."
+    ],
+    "answer": 3,
+    "explain": "IDENTICAL_DATA_AND_ALGORITHM keeps the same data and algorithm, permits new hyperparameter ranges and a higher number of training jobs, and lets the overall best training job come from the parent as well as from the new job. TRANSFER_LEARNING is meant for changed data or algorithm versions, and it does not compare the parent's training jobs directly with the new ones. A job without a parent discards the earlier results, and a completed tuning job cannot be reconfigured and restarted.",
+    "difficulty": "difficile",
+    "tags": [
+      "warm-start"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 14
+    }
+  },
+  {
+    "id": "ch9-q045-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team plans a warm start tuning job in SageMaker AI automatic model tuning and wants to reuse seven earlier tuning jobs as parents. Two of them are still running. One optimized validation:auc, while the others optimized validation:logloss. One is itself a warm start child of an older job, and one was created in September 2018. The team also wants to turn one tunable hyperparameter into a static one.\n\nWhich rules must the plan follow? (Select THREE.)",
+    "options": [
+      "Keep the parent that optimized a different objective metric, and let the new job combine the two metrics.",
+      "Select at most five parent jobs, and wait until every selected parent is in a terminal state.",
+      "Include the tuning job that was created in September 2018 among the parents of the new job.",
+      "Use the same objective metric in the new tuning job as in each of its parent jobs.",
+      "List only the child job as a parent, and count on it to carry over the results of its own parent.",
+      "Keep the total number of static plus tunable hyperparameters the same as in the parent jobs."
+    ],
+    "answer": [
+      1,
+      3,
+      5
+    ],
+    "explain": "The documented limits of warm start are at most five parents, every parent in a terminal state, the same objective metric as the parents, and a fixed total of static plus tunable hyperparameters, although a tunable hyperparameter can become static. Warm start is not recursive, so a child job does not carry over the results of its own parents. Tuning jobs created before October 1, 2018 cannot be used as parents.",
+    "difficulty": "difficile",
+    "tags": [
+      "warm-start",
+      "limits"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 14
+    }
+  },
+  {
+    "id": "ch9-q046-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A company retrains a PyTorch recommendation model every night with a SageMaker AI training job that takes about six hours on GPU instances. The job starts at 20:00, and the model is needed by 10:00 the next morning. The job can tolerate interruptions, but an interruption must not lose more than 30 minutes of training progress.\n\nWhich configuration will meet these requirements MOST cost-effectively?",
+    "options": [
+      "Enable managed spot training together with a managed warm pool, so that the instances are retained between the nightly runs.",
+      "Enable managed spot training with checkpoints saved to Amazon S3, and set MaxWaitTimeInSeconds lower than MaxRuntimeInSeconds.",
+      "Enable managed spot training without checkpoints, and set MaxWaitTimeInSeconds greater than MaxRuntimeInSeconds.",
+      "Enable managed spot training with checkpoints saved to Amazon S3, and set MaxWaitTimeInSeconds greater than MaxRuntimeInSeconds."
+    ],
+    "answer": 3,
+    "explain": "Managed spot training is the cost lever for an interruptible job, and checkpoints in Amazon S3 let an interrupted job resume from the last saved state instead of losing hours of work. MaxWaitTimeInSeconds cannot be lower than MaxRuntimeInSeconds, so the configuration with a lower wait time is not valid. Without checkpoints an interruption restarts the training from the beginning, and managed warm pools cannot be combined with spot instances.",
+    "difficulty": "media",
+    "tags": [
+      "spot",
+      "cost"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C11",
+      "K-2.1S4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch9-q047-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team moves its SageMaker AI training jobs to managed spot training. The jobs include a five-hour PyTorch job and a job that uses a built-in algorithm without checkpoint support. Before the change is approved, a reviewer checks the assumptions written in the migration plan.\n\nWhich assumptions in the plan are correct? (Select TWO.)",
+    "options": [
+      "If spot capacity is not available, SageMaker completes the job on on-demand instances automatically.",
+      "The built-in algorithm that does not checkpoint can run as a spot job for longer than 3600 seconds.",
+      "Checkpoints saved to Amazon S3 let an interrupted job resume from the last saved state.",
+      "A managed warm pool must be configured so that spot instances are kept between interruptions.",
+      "MaxWaitTimeInSeconds must be at least as large as MaxRuntimeInSeconds for each job."
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explain": "With checkpoints in Amazon S3 an interrupted spot job resumes from the last saved state, and MaxWaitTimeInSeconds must be equal to or greater than MaxRuntimeInSeconds because it covers the time spent waiting for spot capacity plus the run time. There is no automatic fallback to on-demand instances. Built-in algorithms that do not checkpoint are limited to a MaxWaitTimeInSeconds of 3600 seconds, and warm pools are neither required for spot training nor supported with it.",
+    "difficulty": "media",
+    "tags": [
+      "spot",
+      "checkpoint"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C11"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch9-q048-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A data scientist runs about 20 short experiments in a row as SageMaker AI training jobs on on-demand ml.g5.12xlarge instances, always with the same instance type and count. Each job trains for four minutes on a 50 MB dataset, but it first waits several minutes while the infrastructure is provisioned. The experiments must keep running as training jobs on this instance type.\n\nWhich solution will reduce the startup latency between the jobs?",
+    "options": [
+      "Set KeepAlivePeriodInSeconds on the training jobs so that they reuse a managed warm pool.",
+      "Enable managed spot training on the training jobs, with checkpoints saved to Amazon S3.",
+      "Run the experiments in SageMaker local mode on the notebook instance of the data scientist.",
+      "Change the input mode of the training channel from File mode to fast file mode."
+    ],
+    "answer": 0,
+    "explain": "A managed warm pool keeps the provisioned infrastructure alive for KeepAlivePeriodInSeconds after a job ends, so the next matching job starts without provisioning again. Spot training lowers cost, not startup time. Local mode avoids provisioning but does not run the experiments as training jobs on the required instance type, and a different input mode does not help because the 50 MB dataset is not what the jobs wait for.",
+    "difficulty": "facile",
+    "tags": [
+      "warm-pool",
+      "latency"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C07"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch9-q049-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team iterates on a model with many consecutive SageMaker AI training jobs. To reduce both the startup latency and the cost, four engineers each propose a configuration for the next sprint. Before the sprint starts, an ML engineer must remove any proposal that SageMaker AI does not support.\n\nWhich proposal must the ML engineer remove?",
+    "options": [
+      "Managed spot training with checkpoints, plus a managed warm pool with KeepAlivePeriodInSeconds set to 1800.",
+      "On-demand training jobs with KeepAlivePeriodInSeconds set to 1800 and the same instance type and count.",
+      "On-demand training jobs with KeepAlivePeriodInSeconds set to 3600 and the same instance type and count.",
+      "Managed spot training with checkpoints saved to Amazon S3, and no warm pool on the training jobs."
+    ],
+    "answer": 0,
+    "explain": "Managed warm pools cannot be used with spot instances, so the proposal that combines spot training with a keep-alive period is the one to remove. A warm pool with on-demand instances and a matching job configuration is supported, with a keep-alive period of up to 3600 seconds. Managed spot training with checkpoints and no warm pool is also a supported configuration.",
+    "difficulty": "difficile",
+    "tags": [
+      "warm-pool",
+      "spot"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C07",
+      "C11"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch9-q050-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team wants to use SageMaker AI managed warm pools for its experiments. The plan keeps the pool alive for two hours between jobs, alternates between ml.g5.xlarge and ml.g5.2xlarge jobs, and includes some heterogeneous cluster training jobs. The finance team asks how the pool is billed. An ML engineer reviews the plan against the documented behavior of warm pools.\n\nWhich statements should the ML engineer use to correct the plan? (Select TWO.)",
+    "options": [
+      "The retained instances are not billed during the time in which no training job runs on them.",
+      "KeepAlivePeriodInSeconds can be at most 3600 seconds, which is 60 minutes, for a training job.",
+      "A warm pool is a billable resource, and the retained instances are charged while the pool is kept.",
+      "A following job that requests a different instance type can still reuse the retained pool.",
+      "A warm pool can be used with heterogeneous cluster training jobs in the same way as other jobs."
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explain": "The keep-alive period has a documented maximum of 3600 seconds, so a two-hour pool is not possible, and a warm pool is a billable resource whose retained instances are charged while they wait. A following job reuses the pool only when its configuration matches, which includes the instance type. Warm pools cannot be used with heterogeneous cluster training.",
+    "difficulty": "media",
+    "tags": [
+      "warm-pool",
+      "billing"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C07"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch9-q054-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A research group works in an Amazon SageMaker AI domain and runs PyTorch and Hugging Face Transformers training jobs. The group considers TensorBoard in SageMaker AI to inspect the training runs, and a team lead writes a short proposal for the budget owner and the platform team. An ML engineer reviews the claims in the proposal before it is sent.\n\nWhich claims about TensorBoard in SageMaker AI are correct? (Select TWO.)",
+    "options": [
+      "It visualizes output tensors from PyTorch, TensorFlow and Hugging Face Transformers training jobs.",
+      "It reads tensors from TensorFlow training jobs only, so PyTorch jobs must be converted first.",
+      "It adds no cost, because the application runs on the instances of the training jobs.",
+      "It lets domain users compare several training jobs in one place with its visualization plugins.",
+      "It lets reviewers approve model versions and promote them to production from the application."
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explain": "TensorBoard in SageMaker AI visualizes the output tensors of PyTorch, TensorFlow and Hugging Face Transformers training jobs, and domain users can compare several jobs in one application. It is not limited to TensorFlow, and the application is billed as its own resource. Model versions and their approval status are managed in SageMaker Model Registry, which TensorBoard does not replace.",
+    "difficulty": "media",
+    "tags": [
+      "tensorboard"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C08"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 15
+    }
+  },
+  {
+    "id": "ch9-q055-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "Four ML engineers in an Amazon SageMaker AI domain fine-tune PyTorch and Hugging Face models in separate training jobs. They want to overlay the loss curves of several runs and to inspect histograms of weights and gradients for each run in one place. They do not want to operate a visualization server of their own.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Define metric definitions on the training jobs, and chart the loss metrics of each job on an Amazon CloudWatch dashboard.",
+      "Write TensorBoard logs from the training jobs to Amazon S3, and open them with TensorBoard in SageMaker AI.",
+      "Run the open source TensorBoard server on an Amazon EC2 instance that reads the training logs from Amazon S3.",
+      "Register each trained model in SageMaker Model Registry with its final metrics, and compare the model versions."
+    ],
+    "answer": 1,
+    "explain": "TensorBoard in SageMaker AI is a managed application that visualizes tensors from PyTorch, TensorFlow and Hugging Face training jobs, including loss curves and histograms, and compares multiple jobs in one place. CloudWatch can chart scalar metrics such as the loss but not histograms of weights and gradients. A TensorBoard server on Amazon EC2 is infrastructure the team would operate, and Model Registry stores model versions and final metrics, not training curves.",
+    "difficulty": "facile",
+    "tags": [
+      "tensorboard",
+      "visualization"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C08"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 15
+    }
+  },
+  {
+    "id": "ch9-q056-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A bank scores loan applications with an XGBoost model on Amazon SageMaker AI. For explainability, a regulator requires that every declined applicant can be told which features pushed that applicant's own score up or down, and by how much. A report on how the model behaves on average across all applicants is not sufficient.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use SageMaker Clarify to produce partial dependence plots for the most important features.",
+      "Use SageMaker Clarify to compute SHAP values for each individual prediction.",
+      "Use SageMaker Clarify to report the mean absolute SHAP value of each feature across the dataset.",
+      "Export the gain-based feature importance scores from the trained XGBoost model."
+    ],
+    "answer": 1,
+    "explain": "SHAP values attribute each individual prediction to its input features, so the contributions can be read per applicant with their sign and size. Partial dependence plots show the average effect of a feature across the dataset. Mean absolute SHAP values and gain-based importance scores are global rankings of the features: they describe the model on average, not one applicant's score.",
+    "difficulty": "media",
+    "tags": [
+      "shap",
+      "explainability"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.3S5",
+      "C10"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 17
+    }
+  },
+  {
+    "id": "ch9-q062-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A payments company compares two fraud classifiers on a holdout set in which 0.2 percent of the transactions are fraudulent. Both models reach 99.8 percent accuracy and a ROC AUC of about 0.98, so these figures do not separate them. The risk team will choose the decision threshold later. The company needs one number that summarizes how well each model identifies the fraudulent class.\n\nWhich metric should the ML engineer report?",
+    "options": [
+      "Accuracy on the holdout set, computed after oversampling the fraud records in the training set",
+      "F1 score on the holdout set, computed at the default decision threshold of 0.5",
+      "Area under the precision-recall curve (PR-AUC) on the holdout set",
+      "ROC AUC on the holdout set, computed separately for each week of transactions"
+    ],
+    "answer": 2,
+    "explain": "With rare positives, PR-AUC summarizes precision and recall for the positive class across all thresholds, so it separates models that look identical on accuracy and ROC AUC. Accuracy stays near 99.8 percent whenever the negatives dominate the holdout set, and ROC AUC stays high for the same reason, however it is sliced. F1 at 0.5 depends on a threshold that has not been chosen yet.",
+    "difficulty": "difficile",
+    "tags": [
+      "pr-auc",
+      "imbalance"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C04"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch9-q063-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A grocery chain forecasts weekly sales in kilograms for every store and fresh product. Many slow-moving products have actual sales close to zero, often a few grams in a week. The forecasts for those products are off by less than one kilogram, yet one metric in the evaluation report reaches several thousand percent and jumps from week to week. The team wants to drop the metric that is unstable for this data.\n\nWhich metric should the team remove from the report?",
+    "options": [
+      "Weighted absolute percentage error (WAPE), computed over all stores and products together",
+      "Mean absolute percentage error (MAPE), averaged over every store, product and week",
+      "Root mean squared error (RMSE), computed in kilograms over all the forecasts",
+      "Mean absolute error (MAE), computed in kilograms over all the forecasts"
+    ],
+    "answer": 1,
+    "explain": "MAPE divides each error by the actual value of that record, so actuals close to zero produce huge terms that dominate the average. WAPE divides the total absolute error by the total of the actuals, so single near-zero records do not inflate it. RMSE and MAE do not divide by the actual value and stay in kilograms.",
+    "difficulty": "media",
+    "tags": [
+      "mape",
+      "regression"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C04"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch9-q064-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An energy provider forecasts monthly consumption for 4,000 business sites, from small shops to large factories. Every site consumes well above zero in each month. Managers want one error figure per site that can be compared between a shop and a factory, so the average error must be expressed as a percentage of what the site actually consumed and not in kilowatt-hours.\n\nWhich metric should the ML engineer report?",
+    "options": [
+      "Root mean squared error (RMSE) of the monthly forecasts for each site",
+      "Coefficient of determination (R squared) of the monthly forecasts for each site",
+      "Mean absolute percentage error (MAPE) of the monthly forecasts for each site",
+      "Mean absolute error (MAE) of the monthly forecasts for each site"
+    ],
+    "answer": 2,
+    "explain": "MAPE measures the relative error averaged over the samples: each absolute error is expressed as a fraction of the actual value, so a shop and a factory are comparable. RMSE and MAE are absolute errors in kilowatt-hours and grow with the size of the site. R squared has no unit, but it compares the model with a constant mean prediction and is not an error relative to the actual consumption.",
+    "difficulty": "facile",
+    "tags": [
+      "mape"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C04"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch9-q065-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A retailer evaluates a revenue forecast with MAPE and a product-return classifier with average precision (the area under the precision-recall curve). Finance will soon report revenue in thousands of dollars instead of dollars, and some products have weeks with zero revenue. The classifier is evaluated in two regions, where 1 percent and 10 percent of the orders are returns.\n\nWhich conclusions are correct? (Select TWO.)",
+    "options": [
+      "The MAPE of the forecast stays the same after revenue is converted to thousands of dollars",
+      "The RMSE of the forecast stays the same after revenue is converted to thousands of dollars",
+      "MAPE can be computed without any special handling for the weeks with zero actual revenue",
+      "A random classifier would score an average precision of about 0.5 in both of the regions",
+      "A random classifier would score an average precision of about 0.01 and 0.10 in the two regions"
+    ],
+    "answer": [
+      0,
+      4
+    ],
+    "explain": "MAPE is scale-invariant: multiplying the target by a constant changes errors and actuals by the same factor, so the ratio is unchanged. For random predictions, average precision equals the fraction of positive samples, so the baseline is about 0.01 in one region and 0.10 in the other; 0.5 is the random baseline of ROC AUC. RMSE is expressed in the unit of the target and changes with it, and MAPE divides by the actual value, so it is undefined when the actual is zero.",
+    "difficulty": "difficile",
+    "tags": [
+      "mape",
+      "pr-auc"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C04"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch9-q066-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A supply chain analyst with no programming experience must produce a weekly demand forecast for 300 products. Three years of sales history are stored as a CSV file in Amazon S3. The forecast must come from a model trained on the company's own history, and the analyst wants to review the accuracy metrics of the model before sharing the results. No data scientist is available to help.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Start a SageMaker Autopilot time series job on the CSV file with the SageMaker Python SDK",
+      "Train the SageMaker DeepAR built-in algorithm on the CSV file from a Studio notebook",
+      "Open SageMaker Canvas and apply one of the Ready-to-use models to the CSV file",
+      "Open SageMaker Canvas and build a custom time series forecasting model on the CSV file"
+    ],
+    "answer": 3,
+    "explain": "SageMaker Canvas is the no-code interface for building custom models from tabular data, including time series forecasting, and it shows accuracy metrics for the trained model. Starting an AutoML job with the SDK or training DeepAR from a notebook requires code. The Ready-to-use models in Canvas are pretrained for tasks such as text and document analysis; they are not trained on the company's history and do not forecast demand.",
+    "difficulty": "facile",
+    "tags": [
+      "canvas",
+      "no-code"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C05"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch9-q067-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An operations team without data scientists wants to build its own models in SageMaker Canvas from tabular data in Amazon S3. The team has listed five projects. Any project that Canvas custom models cannot cover will be handed to the central ML group, which writes code with the SageMaker built-in algorithms.\n\nWhich projects can the team build as custom models in SageMaker Canvas? (Select TWO.)",
+    "options": [
+      "Detect unusual sensor readings in unlabeled machine data with an unsupervised anomaly detection model",
+      "Predict the weekly order volume of each warehouse for the next eight weeks with a time series forecast",
+      "Assign each support ticket to one of six predefined categories with a multi-class classification model",
+      "Recommend products to each shopper with a model trained on a sparse matrix of user-item interactions",
+      "Group customers into segments with a clustering model when the dataset has no target column"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explain": "Canvas custom models include time series forecasting and multi-class classification (prediction of three or more categories), next to binary classification and numeric prediction. Unsupervised anomaly detection, recommendations from a user-item matrix and clustering are outside the Canvas custom model types; they map to built-in algorithms such as Random Cut Forest, Factorization Machines and k-means.",
+    "difficulty": "media",
+    "tags": [
+      "canvas"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C05"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch9-q068-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A logistics company retrains a delivery-delay classifier every week because routes change quickly. Each training job must finish within a two-hour maintenance window, and the monthly training budget is fixed at the cost of the current runs. Model B trains in 90 minutes within the budget and exceeds the accuracy target. Model A is 0.5 points more accurate, but it takes four times as long and costs four times as much to train.\n\nWhich option should the team choose?",
+    "options": [
+      "Select model B and keep the weekly retraining schedule in the two-hour window",
+      "Select model A and retrain it once every four weeks to keep the monthly cost unchanged",
+      "Select model A and train it on four times as many instances with distributed training",
+      "Select model A and use managed spot training to bring the cost back within the budget"
+    ],
+    "answer": 0,
+    "explain": "The time window and the budget are hard constraints, and a 0.5-point accuracy gap on a model that already exceeds the target does not justify breaking them, so the trade-off favors model B. Retraining model A every four weeks gives up the weekly refresh and each run still lasts six hours. More instances may shorten the run but keep the cost at four times the budget. Spot training lowers the cost but not the six-hour duration, which interruptions can make even longer.",
+    "difficulty": "difficile",
+    "tags": [
+      "tradeoff",
+      "cost",
+      "time"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.3S2",
+      "K-2.1S4"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch9-q069-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A travel site calls a SageMaker real-time endpoint while a search results page loads, and the page needs each ranking response in less than 100 ms within the same request. Model Y answers in 60 ms. Model X is one point more accurate, but load tests measure about 360 ms for a single request, even on the largest instance type that the account can use.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Deploy model X on an asynchronous endpoint and deliver each result through Amazon SNS",
+      "Deploy model X on a real-time endpoint and add a target tracking auto scaling policy",
+      "Deploy model Y on a real-time endpoint and accept the slightly lower accuracy",
+      "Deploy model X on a serverless endpoint and configure provisioned concurrency"
+    ],
+    "answer": 2,
+    "explain": "The latency requirement is a hard constraint, so the right trade-off is the faster model that meets it, even if it is slightly less accurate. Auto scaling adds instances for throughput but does not shorten the 360 ms that one request takes. Provisioned concurrency removes cold starts, not the model's own compute time. Asynchronous inference does not return the result in the same request.",
+    "difficulty": "media",
+    "tags": [
+      "tradeoff",
+      "latency"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.3S2"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch9-q070-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A data science team trains models in SageMaker training jobs and in Studio notebooks. The team must log the parameters, metrics and artifacts of every run from code, compare runs side by side in a web UI, and reproduce any experiment months later. The artifacts must stay in the team's own Amazon S3 bucket. The team does not want to operate servers or databases for the tracking tool.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Install open source MLflow on an Amazon EC2 instance with an Amazon RDS backend store",
+      "Register the model from every run as a new version in SageMaker Model Registry",
+      "Create an MLflow tracking server on SageMaker AI with the S3 bucket as the artifact store",
+      "Publish the metrics of every run to Amazon CloudWatch and build a comparison dashboard"
+    ],
+    "answer": 2,
+    "explain": "MLflow on SageMaker AI is a managed tracking server that records the parameters, metrics and artifacts of each run, stores the artifacts in the team's S3 bucket and offers the MLflow UI to compare runs. Self-hosted MLflow has the same features but the team would operate the instance and the database. Model Registry catalogs versions of models for approval and deployment, not every exploratory run. CloudWatch keeps metrics but not the parameters and artifacts of each run.",
+    "difficulty": "media",
+    "tags": [
+      "mlflow",
+      "reproducibility"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.1"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch9-q071-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A generative AI team builds a claims summarizer on Amazon Bedrock and edits its prompt several times a week. The team needs a managed place to keep immutable versions of each prompt variant, and a repeatable way to score and compare the outputs of the variants on the same 500-record dataset. The team does not want to write or host any scoring code.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Keep the prompt variants in a versioned S3 bucket and score the outputs with an AWS Lambda function",
+      "Create versions in Bedrock Prompt Management and inspect the outputs in the model invocation logs",
+      "Create versions in Bedrock Prompt Management and run Bedrock Evaluations jobs on the dataset",
+      "Log the prompt variants as runs in MLflow on SageMaker AI and score the outputs in a processing job"
+    ],
+    "answer": 2,
+    "explain": "Bedrock Prompt Management stores and versions prompt variants, and Bedrock Evaluations scores their outputs on a fixed dataset with managed evaluation jobs, so the comparison is repeatable without custom code. Invocation logs only record requests and responses and do not score them. A Lambda function or a processing job means writing and hosting the scoring code that the team wants to avoid.",
+    "difficulty": "difficile",
+    "tags": [
+      "prompt-management",
+      "bedrock"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.1"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch9-q072-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A company develops a churn model on Amazon SageMaker AI and a support assistant on an Amazon Bedrock foundation model. Neither is deployed yet. Experiments must be reproducible: months later, the team must see which hyperparameters produced which validation metrics in every training run, restore any earlier wording of the assistant's instructions, and measure answer quality on a fixed dataset of test questions in the same way after each change. The team will not write its own scoring code.\n\nWhich services or features should the team use? (Select THREE.)",
+    "options": [
+      "Amazon Bedrock model invocation logging, with delivery to Amazon S3",
+      "Amazon SageMaker Model Monitor, with a model quality monitoring schedule",
+      "Amazon Bedrock prompt caching, enabled on the instructions of the assistant",
+      "MLflow on SageMaker AI, as the tracking server of the training jobs",
+      "Amazon Bedrock Prompt Management, for the instructions of the assistant",
+      "Amazon Bedrock Evaluations, with an automatic model evaluation job"
+    ],
+    "answer": [
+      3,
+      4,
+      5
+    ],
+    "explain": "MLflow on SageMaker AI records each run with its parameters and metrics, Prompt Management keeps versions of a prompt that can be restored, and Bedrock Evaluations scores model outputs on a fixed dataset in repeatable jobs. Invocation logging only stores raw requests and responses, so scoring would be custom code. A Model Monitor schedule watches a deployed model, and nothing is deployed yet. Prompt caching lowers latency and token cost for repeated prompt prefixes and keeps no versions.",
+    "difficulty": "media",
+    "tags": [
+      "reproducibility",
+      "mlflow",
+      "bedrock"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-2.3.1"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch9-q073-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A financial auditor asks an ML team which model version was serving production traffic last quarter, whether it had been approved, and which training data and evaluation metrics produced it. The company retrains the model every month with SageMaker Pipelines. It wants to answer such questions from a managed catalog of models, without building custom tracking.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Store each model artifact in a versioned S3 bucket and tag the objects with the training date",
+      "Register each model in a SageMaker Model Registry model group with approval status and lineage",
+      "Create an AWS CloudTrail trail and query the endpoint update calls with Amazon Athena",
+      "Keep the training job logs in Amazon CloudWatch Logs with a retention period of ten years"
+    ],
+    "answer": 1,
+    "explain": "Model Registry organizes models in model groups with numbered versions, an approval status and lineage that links each version to the data, training job and metrics behind it, which is what the audit asks for. A versioned bucket keeps the files but not approvals, metrics or lineage. CloudTrail shows who called the endpoint APIs, not what produced the model. Training logs are unstructured text and do not say which version was approved and deployed.",
+    "difficulty": "media",
+    "tags": [
+      "model-registry",
+      "audit"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.3.6"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch9-q074-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A healthcare company retrains a triage model every week on Amazon SageMaker AI. A regulator can ask the company to reproduce any past model version, including versions that were never deployed, and to show the training run, parameters and data that produced it. The process must not depend on manual record keeping, and no past version may be lost.\n\nWhich actions will meet these requirements? (Select TWO.)",
+    "options": [
+      "Register each trained model as a new version in a SageMaker Model Registry model group",
+      "Enable S3 Versioning on the artifact bucket, and write each new model artifact to the same key",
+      "Track the runs in MLflow on SageMaker AI and link them to the registered model versions",
+      "Store each artifact under a dated S3 prefix, and record its parameters in the release ticket",
+      "Register only the models that pass approval, and delete the training outputs of the rejected ones"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explain": "Registering every model as a new version in a Model Registry model group, and linking the tracked MLflow runs to those versions, gives a traceable history from each version back to its run, parameters and data. S3 Versioning keeps the old files but does not tie an object version to the run and data that produced it. Parameters written in a release ticket are manual record keeping, and deleting the outputs of rejected models loses versions that the regulator can still ask for.",
+    "difficulty": "difficile",
+    "tags": [
+      "model-registry",
+      "mlflow"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.3.6",
+      "G-2.3.1"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch9-q075-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A company trains a pricing model with SageMaker Pipelines. A supplier uploads a new data file to an Amazon S3 bucket at unpredictable times, a few times each month. The pipeline must start within minutes of each upload and must not run when no new file exists. The team does not want to write or operate any polling code.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Turn on Amazon EventBridge notifications for the bucket and add a rule that targets the pipeline",
+      "Create an Amazon EventBridge Scheduler schedule that starts the pipeline once every hour",
+      "Schedule an AWS Lambda function every five minutes to list the bucket and start the pipeline",
+      "Send S3 event notifications to an Amazon SQS queue that an EC2 worker reads to start the pipeline"
+    ],
+    "answer": 0,
+    "explain": "An EventBridge rule on the object-created event starts the pipeline execution only when new data arrives, with no polling loop in custom code. An hourly schedule runs the pipeline even when no new file exists and can start up to an hour late. A scheduled Lambda function that lists the bucket and a worker that reads a queue are both polling code that the team would have to write and operate.",
+    "difficulty": "media",
+    "tags": [
+      "eventbridge",
+      "pipelines"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.1S4"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch9-q076-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An ML engineer runs a 14-hour PyTorch training job with managed spot training on Amazon SageMaker AI. The job configuration sets a checkpoint S3 URI. After a spot interruption at hour 9, SageMaker restarts the job, but training begins again at epoch 0. The engineer then finds that the checkpoint prefix in Amazon S3 is empty.\n\nWhat is the MOST likely cause?",
+    "options": [
+      "The job sets MaxWaitTimeInSeconds to a larger value than MaxRuntimeInSeconds",
+      "The job has no SageMaker Debugger hook configured to save tensors during training",
+      "The script never writes checkpoints to the local path that SageMaker syncs to S3",
+      "The checkpoint S3 URI and the output path of the job point to different S3 prefixes"
+    ],
+    "answer": 2,
+    "explain": "SageMaker syncs the local checkpoint directory of the container (by default /opt/ml/checkpoints) with the S3 checkpoint location; if the training script never writes checkpoints there, the prefix stays empty and nothing can be resumed. MaxWaitTimeInSeconds is expected to be at least MaxRuntimeInSeconds for spot jobs. Debugger tensors are for analysis, not for resuming, and the checkpoint location does not have to match the output path.",
+    "difficulty": "difficile",
+    "tags": [
+      "checkpoint",
+      "spot"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "C11"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch9-q077-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team trains an image classifier in a SageMaker training job with stochastic gradient descent, a batch size of 64 and a constant learning rate. In the first three epochs, the training loss oscillates by large amounts and then diverges until it becomes NaN. The same script and data converge when a colleague runs them with different hyperparameter values.\n\nWhich change should the team try FIRST?",
+    "options": [
+      "Lower the weight decay (L2) coefficient by a factor of 10",
+      "Lower the dropout rate of the fully connected layers by half",
+      "Lower the batch size from 64 to 8 records for each update",
+      "Lower the learning rate by a factor of 10"
+    ],
+    "answer": 3,
+    "explain": "A loss that oscillates and diverges in the first epochs means the updates overshoot, so the first hyperparameter to lower is the learning rate: each update then moves the weights by a smaller step. A smaller batch makes the gradient noisier and does not reduce the step size. Weight decay and dropout are regularization settings that act on overfitting, not on a diverging training loss.",
+    "difficulty": "facile",
+    "tags": [
+      "learning-rate"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K1"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch9-q078-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team trains the SageMaker Image Classification built-in algorithm on GPU instances in a single training job, not a tuning job. The job is configured for 200 epochs, but the validation accuracy usually stops improving much earlier, at a point that changes with every data refresh. The team wants the job to end by itself when the validation metric has not improved for several epochs.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Turn on early stopping in the hyperparameters of the algorithm and set a patience value",
+      "Set the MaxRuntimeInSeconds stopping condition to the duration of a typical good run",
+      "Move the run into a hyperparameter tuning job with the early stopping type set to Auto",
+      "Lower the epochs hyperparameter to the epoch at which the previous run stopped improving"
+    ],
+    "answer": 0,
+    "explain": "Early stopping in the built-in algorithm ends training when the validation metric no longer improves, and the patience hyperparameter sets how many epochs to wait. A runtime limit or a lower fixed number of epochs stops at a preset point, not on the metric, and that point changes with every data refresh. Early stopping in automatic model tuning stops trials that do worse than earlier trials of the tuning job, which is not the plateau of a single run.",
+    "difficulty": "facile",
+    "tags": [
+      "early-stopping"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2K2"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 12
+    }
+  },
+  {
+    "id": "ch9-q079-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A data scientist has a PyTorch training script that imports a small open source package from PyPI. The package is not installed in the SageMaker prebuilt PyTorch container. The team wants to run the script as a SageMaker training job with the least effort and does not want to build or maintain container images.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use the PyTorch estimator in script mode with a requirements.txt file in the source directory",
+      "Extend the prebuilt PyTorch image with the package and push the new image to Amazon ECR",
+      "Install the package with a lifecycle configuration on the notebook that starts the job",
+      "Upload the package to Amazon S3 and pass it to the job as an additional input channel"
+    ],
+    "answer": 0,
+    "explain": "In script mode the PyTorch framework estimator runs the script in the prebuilt container and installs the extra dependencies listed in a requirements file shipped with the source directory. Extending the image also works, but the team would build and maintain a container image. A lifecycle configuration installs the package on the notebook, not in the training container, and an input channel only copies files into the container without installing them.",
+    "difficulty": "facile",
+    "tags": [
+      "script-mode",
+      "pytorch"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-2.2S2"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch9-ext01-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "An online marketplace wants to order the items on each search results page by how likely a shopper is to click them. The team already trains the SageMaker XGBoost built-in algorithm on tabular features for each query-item pair, and the catalog of several thousand items changes every day. The new model must be trained to optimize the order of the items within each query, with the fewest changes to the existing training setup.\n\nWhich approach will meet these requirements?",
+    "options": [
+      "Train the XGBoost built-in algorithm with a learning-to-rank objective and query groups",
+      "Train the k-NN built-in algorithm on the item features and return the nearest items",
+      "Train the Factorization Machines built-in algorithm on a sparse user-item matrix",
+      "Train the XGBoost built-in algorithm with a multiclass objective and one class per item"
+    ],
+    "answer": 0,
+    "difficulty": "media",
+    "domain": "2",
+    "task": "2.1",
+    "tags": [
+      "xgboost",
+      "learning-to-rank",
+      "ctr"
+    ],
+    "explain": "AWS documents XGBoost for regression, binary and multiclass classification, and ranking, so the team can keep its algorithm and tabular features and switch to a learning-to-rank objective. A multiclass model with one class per item breaks every time the catalog changes and does not optimize an order. k-NN returns similar items, not items ordered by click likelihood, and Factorization Machines would require rebuilding the data as a sparse user-item matrix.",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "origin": "ai",
+    "source": "AI-generated for MLA-C02 Studio",
+    "lesson": {
+      "chapter": "ch3-model-dev",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch9-ext02-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team trains a network in PyTorch with a standard dropout layer (p = 0.4) and then reimplements the forward pass in a custom low-latency inference library. In production, the predictions must be deterministic, and the activations that leave the dropout layer must have the same expected magnitude that the following layers saw during training.\n\nHow should the inference code implement the dropout layer?",
+    "options": [
+      "Keep every activation and apply no scaling",
+      "Keep every activation and multiply each one by 1 - p",
+      "Keep every activation and multiply each one by 1/(1 - p)",
+      "Zero each activation with probability p and multiply the survivors by 1/(1 - p)"
+    ],
+    "answer": 0,
+    "difficulty": "difficile",
+    "domain": "2",
+    "task": "2.2",
+    "tags": [
+      "dropout",
+      "regularization",
+      "neural-networks"
+    ],
+    "explain": "With inverted dropout, which is what the framework layer applies, the surviving activations are scaled by 1/(1-p) during training so the expected magnitude is unchanged; inference therefore runs with every neuron active and no rescaling, and the result is deterministic. Multiplying by 1 - p belongs to the older scheme that does not scale during training, and here it would shrink the activations. Scaling by 1/(1-p) without dropping inflates them, and dropping at inference makes the output random.",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "origin": "ai",
+    "source": "AI-generated for MLA-C02 Studio",
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 8
+    }
+  },
+  {
+    "id": "ch9-ext03-uc",
+    "chapter": "ch9-training-advanced",
+    "q": "A team increases a plain convolutional network from 20 to 56 layers to improve an image classifier. The deeper network ends with a higher training loss than the 20-layer network, and the gradient norms in its first layers are close to zero. A wider 20-layer version of the same network converges without problems. The team wants to keep the 56-layer depth.\n\nWhich change should the team make?",
+    "options": [
+      "Add skip connections so that each block outputs x + F(x)",
+      "Add dropout after each block and increase the weight decay",
+      "Add gradient clipping with a lower maximum gradient norm",
+      "Add augmented training images and keep the same number of epochs"
+    ],
+    "answer": 0,
+    "difficulty": "difficile",
+    "domain": "2",
+    "task": "2.2",
+    "tags": [
+      "deep-learning",
+      "vanishing-gradient",
+      "residual-connections"
+    ],
+    "explain": "Backpropagating through many layers multiplies the weight matrices and the gradient decays exponentially; residual connections of the form x + F(x) give the gradient a direct path to the early layers. Dropout, weight decay and augmentation fight overfitting, but here the training loss itself is worse. Gradient clipping limits exploding gradients and does nothing for gradients that vanish. Wide networks show a smoother loss surface, which is why the wider version converges.",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "origin": "ai",
+    "source": "AI-generated for MLA-C02 Studio",
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 7
+    }
   }
 ]

@@ -3914,5 +3914,3596 @@
       "chapter": "ch4-deploy",
       "slide": 13
     }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "A real-time endpoint keeps provisioned instances warm behind an HTTPS endpoint, so steady traffic gets consistent low-latency responses. On-demand Serverless Inference adds cold starts whenever it adds capacity, and memory size does not remove them. Asynchronous inference queues requests, so it cannot answer inside the 100 ms authorization flow. Amazon ECS could serve the model but moves it off SageMaker managed hosting.",
+    "id": "ch4-q01-uc",
+    "options": [
+      "Deploy a real-time endpoint on provisioned instances with a target-tracking auto scaling policy.",
+      "Deploy an on-demand Serverless Inference endpoint that is configured with the maximum memory size.",
+      "Deploy an asynchronous endpoint and return each score to the authorization flow through Amazon SNS.",
+      "Run the model in containers on Amazon ECS with AWS Fargate behind an Application Load Balancer."
+    ],
+    "q": "A payment processor scores every card authorization with an XGBoost fraud model on Amazon SageMaker AI. Authorizations arrive around the clock at a steady rate of about 250 requests per second. The authorization flow waits for each score and must receive it in less than 100 ms on every request, with no warm-up delays when capacity is added. The company wants to keep the model on SageMaker managed hosting.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "real-time",
+      "endpoints"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 2
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "On-demand Serverless Inference scales to zero and bills only for the compute that requests use, which fits sporadic traffic that tolerates cold starts. A provisioned real-time endpoint keeps at least one instance billing through the idle gaps. An asynchronous endpoint can scale to zero, but it returns results to Amazon S3 instead of in the same HTTP call. Provisioned concurrency removes cold starts that are acceptable here and is billed while idle.",
+    "id": "ch4-q02-uc",
+    "options": [
+      "Deploy a real-time endpoint on one ml.m5.large instance with a target-tracking auto scaling policy.",
+      "Deploy an on-demand Serverless Inference endpoint and invoke it synchronously from the application.",
+      "Deploy an asynchronous endpoint with a minimum instance count of zero and poll Amazon S3 for results.",
+      "Deploy a Serverless Inference endpoint with provisioned concurrency and invoke it synchronously."
+    ],
+    "q": "A startup hosts a scikit-learn document classifier on Amazon SageMaker AI. The model receives a few hundred requests per day at unpredictable times, with idle gaps of several hours. Each request is a JSON payload under 1 MB, and the web application waits for the prediction in the same HTTP call. A delay of a few seconds on the first request after an idle gap is acceptable. The startup must not pay for capacity while no requests arrive.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "serverless",
+      "cost"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 3
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "Batch transform is built for large offline datasets in Amazon S3: it starts instances for the job, splits the files into records, writes the results to S3, and stops, so no endpoint persists. A real-time endpoint with auto scaling keeps instances running all day. An asynchronous endpoint accepts payloads of up to 1 GB, so a 5 GB file cannot be one request. Creating and deleting an endpoint every night works but adds scripts and orchestration that the batch job makes unnecessary.",
+    "id": "ch4-q04-uc",
+    "options": [
+      "Deploy a real-time endpoint with auto scaling and send the rows to it from a nightly script.",
+      "Deploy an asynchronous endpoint with a minimum instance count of zero and submit one request per file.",
+      "Create a real-time endpoint every night, send the rows from a script, and then delete the endpoint.",
+      "Schedule a nightly batch transform job that reads the S3 prefix and splits each file by line."
+    ],
+    "q": "A retailer stores about 40 million customer rows in Amazon S3 as 20 CSV files of roughly 5 GB each. Every night, a propensity model on Amazon SageMaker AI must score all rows, and the results must be in S3 by 6 AM. Nobody calls the model during the day. No inference compute may run between the nightly runs, and the team wants the LEAST operational overhead.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "batch-transform",
+      "cost"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 6
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "A multi-model endpoint hosts many models on shared containers and loads each one on demand, and a new model becomes available as soon as its artifact is in the S3 prefix. One serverless endpoint per store means 1,200 endpoints to operate instead of one. A single archive with every model must be rebuilt and redeployed for each new store. Precomputed batch predictions cannot use promotion data that is entered at request time.",
+    "id": "ch4-q05-uc",
+    "options": [
+      "Deploy one multi-model endpoint and copy each store's model artifact to the endpoint's S3 prefix.",
+      "Deploy one Serverless Inference endpoint for each store and route the requests by store ID.",
+      "Package all store models in one model archive that the container loads completely at startup.",
+      "Run a nightly batch transform job for each store model and cache the predictions in Amazon DynamoDB."
+    ],
+    "q": "A grocery chain trains one scikit-learn demand model for each of its 1,200 stores. All models use the same serving container, and each model is invoked only a few times per day. Predictions depend on promotion data that store managers enter at request time. New store models are added every week and must become available without an endpoint update. The company wants one endpoint to operate at the lowest hosting cost.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "multi-model",
+      "cost"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 9
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "The Model Registry versions models and tracks an approval status such as PendingManualApproval and Approved, so the officer's decision is stored on the version and the status change can start the deployment. A ConditionStep only compares metrics and involves no reviewer. Registering as Approved and rejecting later puts unreviewed versions in production first. A deployment script that the officer runs is neither automatic nor recorded on the model version.",
+    "id": "ch4-q07-uc",
+    "options": [
+      "Add a ConditionStep that deploys the model when the evaluation metrics exceed fixed thresholds.",
+      "Register each version as Approved, deploy it, and have the officer set Rejected for poor versions.",
+      "Register each version in SageMaker Model Registry and deploy on the change to Approved.",
+      "Write the metrics to Amazon S3 and have the officer run the deployment script after the review."
+    ],
+    "q": "A bank retrains a credit scoring model every week with Amazon SageMaker Pipelines. Internal policy requires a risk officer to review the evaluation metrics of every new model version before it reaches production. The decision must be recorded on the model version itself, and the deployment must start automatically as soon as the officer accepts a version.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "model-registry",
+      "governance"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 17
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "SageMaker Projects provide templates that provision the repositories and the CodePipeline and CodeBuild resources for build, test, and deploy stages, and other teams can create projects from the same template. A SageMaker pipeline alone orchestrates ML steps but does not provision source control or CI/CD stages. Hand-written CloudFormation for CodePipeline and CodeBuild, or a custom Step Functions workflow, can reach the same result but with far more setup work.",
+    "id": "ch4-q08-uc",
+    "options": [
+      "Define a SageMaker pipeline in a notebook and start it on a schedule with Amazon EventBridge.",
+      "Author AWS CloudFormation templates that create an AWS CodePipeline pipeline and AWS CodeBuild projects.",
+      "Build an AWS Step Functions workflow with AWS Lambda functions that test and deploy the model.",
+      "Create a SageMaker project from an MLOps template for model building, training, and deployment."
+    ],
+    "q": "A team of data scientists trains a churn model from notebooks in Amazon SageMaker Studio. The team must move to a versioned workflow in which every commit to a Git repository builds the model, runs tests, and deploys to an endpoint through separate stages. The team has no DevOps engineers and wants the same setup to be reusable by other teams.\n\nWhich solution will meet these requirements with the LEAST setup effort?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "projects",
+      "cicd"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 18
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "Step Functions orchestrates multi-step workflows across services with retries, branching, and error handling, and shows every execution in one place. EventBridge routes events, so chained rules give no central state, retry policy, or failure branch. MWAA schedules Airflow DAGs, which needs Airflow skills and an environment that is not serverless. A single Lambda function runs one short task and cannot wait through a training job that lasts several hours.",
+    "id": "ch4-q09-uc",
+    "options": [
+      "Create an AWS Step Functions state machine that uses service integrations with Retry and Catch fields.",
+      "Create Amazon EventBridge rules that start each step when the previous job reports a state change.",
+      "Create an Amazon MWAA environment and define the workflow as a DAG with AWS operators.",
+      "Create one AWS Lambda function that calls each service in sequence and waits for each job."
+    ],
+    "q": "A logistics company retrains a routing model every week. The workflow runs an AWS Glue preprocessing job, a SageMaker training job that takes several hours, an evaluation job, and an endpoint update. Each step must be retried with backoff on transient errors, and a cleanup branch must run if training fails. The company wants a serverless service with a single view of each execution and has no Apache Airflow experience.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "step-functions",
+      "orchestration",
+      "cicd"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "Bring Your Own Container packages the Julia runtime and the system libraries that the prebuilt images lack into an image that Amazon ECR can scan, and the resulting SageMaker model can run as a shadow variant. A requirements.txt file adds only pip packages, and it installs them when the container starts, as does code in model_fn, so that software is never scanned in the registry. The same image served from Amazon ECS is not a SageMaker model, so it cannot be a shadow variant on the endpoint.",
+    "id": "ch4-q10-uc",
+    "options": [
+      "Use a prebuilt PyTorch inference container, and list the framework's dependencies in a requirements.txt file.",
+      "Build a custom inference image with the runtime and libraries, push it to Amazon ECR, and create a SageMaker model.",
+      "Use a prebuilt PyTorch inference container, and install the runtime and libraries in model_fn when the model loads.",
+      "Build a custom image with the runtime and libraries, push it to Amazon ECR, and serve it from Amazon ECS."
+    ],
+    "q": "A research team built a forecasting model with a niche probabilistic programming framework that is written in Julia and depends on native libraries installed with the operating system's package manager. No prebuilt SageMaker image includes them. Security policy requires all software that runs in production to be scanned in the image registry before deployment. The team will first validate the model as a shadow variant on the existing production SageMaker endpoint.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "byoc",
+      "containers"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 12
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "Endpoint auto scaling with a target-tracking policy adds instances as invocations per instance grow and removes them when traffic drops, which holds latency steady without paying for the peak all day. A fixed fleet either over-provisions at night or saturates during an unusual peak. Scheduled actions assume fixed peak times, but the peaks move from day to day. Serverless Inference does not support GPU instances and adds cold starts.",
+    "id": "ch4-q11-uc",
+    "options": [
+      "Provision a fixed number of instances that is sized for the highest peak observed so far.",
+      "Add scheduled scaling actions that increase the instance count before lunch and dinner every day.",
+      "Add a target-tracking scaling policy on the invocations-per-instance metric of the variant.",
+      "Move the model to a Serverless Inference endpoint with the maximum concurrency setting."
+    ],
+    "q": "A food delivery company hosts a deep learning ranking model on a SageMaker real-time endpoint with ml.g5.xlarge GPU instances. Traffic rises about tenfold around meal times and falls at night, but the timing and size of the peaks change from day to day with promotions. P95 latency must stay under 200 ms, and the company does not want to pay for peak capacity during quiet hours.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "autoscaling",
+      "real-time"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 13
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "Data capture is an endpoint configuration setting that logs request and response payloads to Amazon S3 for later monitoring, bias, and drift analysis, with no change to the container or the client. An asynchronous endpoint keeps payloads in Amazon S3, but the client must upload each request and call InvokeEndpointAsync. A monitoring schedule analyzes captured data and records nothing by itself. Logging the payloads from the container requires a container change.",
+    "id": "ch4-q12-uc",
+    "options": [
+      "Convert the endpoint to an asynchronous endpoint that reads each request from Amazon S3 and writes each response there.",
+      "Create a SageMaker Model Monitor data quality schedule on the endpoint with a baseline from the training data.",
+      "Have the container log each request and response, and deliver the logs to Amazon S3 with Amazon Data Firehose.",
+      "Update the endpoint with a new endpoint configuration that enables data capture to Amazon S3."
+    ],
+    "q": "An insurer serves a claims model from a SageMaker real-time endpoint. In a few months, the data science team wants to compare the production requests and predictions with the training data to check for drift and bias, so the payloads must be stored in Amazon S3 from now on. A partner owns the client application, which calls InvokeEndpoint, and the inference container is a vendor image. The team can change neither of them.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "data-capture",
+      "monitoring"
+    ],
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch5-monitor-security",
+      "slide": 3
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "EventBridge reacts to events such as new S3 objects and can start a SageMaker pipeline directly as a rule target, so nothing polls and no code is needed. An hourly schedule runs when no data arrived and can start up to an hour late. A Lambda function that lists the prefix every minute is polling compute plus custom code. An S3 notification to Lambda is event-driven, but the function is custom code that the team must maintain.",
+    "id": "ch4-q13-uc",
+    "options": [
+      "Turn on Amazon EventBridge notifications for the bucket and add a rule that targets the pipeline.",
+      "Create an Amazon EventBridge Scheduler schedule that starts the pipeline once every hour.",
+      "Schedule an AWS Lambda function every minute that lists the prefix and starts the pipeline.",
+      "Configure an S3 event notification that invokes an AWS Lambda function to start the pipeline."
+    ],
+    "q": "A labeling vendor uploads batches of newly labeled images to an Amazon S3 prefix at irregular times, sometimes several times a week and sometimes not at all. A SageMaker pipeline that retrains the model must start within minutes of each upload. The team does not want any compute to poll the bucket and does not want to write or maintain custom code.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "eventbridge",
+      "retraining",
+      "automation"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "Lambda suits lightweight glue such as notifications, approvals, and triggers: the function posts the message, starts the pipeline execution, and ends in seconds while SageMaker does the long work. Lambda has a short maximum execution time and no GPUs, so it can neither run a 5-hour fine-tuning job nor stay alive to poll one until it finishes. A polling EC2 instance is always-on infrastructure.",
+    "id": "ch4-q14-uc",
+    "options": [
+      "Run the fine-tuning script inside an AWS Lambda function that has the maximum memory size.",
+      "Invoke an AWS Lambda function that posts the message, starts the pipeline, and returns.",
+      "Invoke an AWS Lambda function that starts the pipeline and polls it until deployment completes.",
+      "Run an Amazon EC2 instance that polls the Model Registry for newly approved versions."
+    ],
+    "q": "A team registers model versions in SageMaker Model Registry. When a version is approved, the team must post a message to a chat webhook within seconds and start a SageMaker pipeline that fine-tunes and deploys the model on GPU instances for about 5 hours. An Amazon EventBridge rule already matches the approval event. The team wants no always-on infrastructure.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "lambda",
+      "orchestration",
+      "serverless"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "A provisioned MWAA environment runs managed Apache Airflow, so the Python DAGs, custom operators, and plugins move over directly while AWS operates the scheduler, workers, and metadata database. Step Functions uses a different authoring model, so it means rewriting 60 DAGs. Self-managed Airflow on Amazon EKS keeps the DAG code but leaves the company operating the Airflow components. MWAA Serverless takes YAML workflow definitions instead of Python DAG files, so the dynamic DAGs would have to be converted.",
+    "id": "ch4-q15-uc",
+    "options": [
+      "Rewrite each DAG as an AWS Step Functions state machine with one task state per operator.",
+      "Deploy Apache Airflow on Amazon EKS with the official Helm chart and an Amazon RDS metadata database.",
+      "Create an Amazon MWAA environment, and upload the DAGs and plugins to its S3 bucket.",
+      "Create Amazon MWAA Serverless workflows for the DAGs, and supply the custom operators in a code package."
+    ],
+    "q": "A company orchestrates its ML workflows on premises with about 60 Apache Airflow DAGs. Many of the DAGs are Python files that generate their tasks dynamically, and they rely on custom operators and Airflow plugins. The company is moving the workflows to AWS. It wants to run the existing DAG files unchanged, and it does not want to operate the Airflow scheduler, workers, or metadata database.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "mwaa",
+      "airflow",
+      "orchestration"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Serverless Inference scales to zero and bills per use, but a request that arrives after an idle gap pays a cold start. A provisioned real-time endpoint is the opposite: it costs continuously and holds steady latency because its instances stay warm. The choice therefore hinges on how steady the traffic is and how much latency the callers tolerate.",
+    "id": "ch4-q16-uc",
+    "options": [
+      "Hourly billing for the configured memory size, with cold-start delays after the idle gaps.",
+      "Billing only for the compute that requests use, with the same warm latency on every request.",
+      "Hourly billing for the configured memory size, with the same warm latency on every request.",
+      "Billing only for the compute that requests use, with cold-start delays after the idle gaps."
+    ],
+    "q": "A media company hosts a caption model on a SageMaker real-time endpoint with one ml.m5.xlarge instance that runs all day. The model is called in about 20 short bursts per day, with idle gaps of hours between bursts. To lower cost, an ML engineer plans to move the model to an on-demand Serverless Inference endpoint without provisioned concurrency.\n\nWhich change in billing and latency should the engineer expect?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "serverless",
+      "real-time",
+      "cost"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 3
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Hard limits come first because they remove options outright: a 50 MB payload exceeds the real-time limit of 25 MB and the serverless limit of 4 MB, and a 10-minute run exceeds their 60-second cap. Asynchronous inference supports payloads up to 1 GB and processing times up to one hour. Price, concurrency, and scaling matter only among the options that can run the request at all, and latency measured on short clips does not transfer to 50 MB inputs.",
+    "id": "ch4-q17-uc",
+    "options": [
+      "The maximum payload size and the invocation timeout of each inference option.",
+      "The hourly price of the GPU and CPU instance types in the Region.",
+      "The average latency of each inference option, measured with short sample clips.",
+      "The maximum concurrency and the auto scaling limits of each inference option."
+    ],
+    "q": "A media company must deploy a video moderation model on Amazon SageMaker AI. Each request carries a video clip of about 50 MB, and one inference takes about 10 minutes on a GPU instance. A few clips arrive per hour, and each result is needed within 30 minutes. The team has shortlisted real-time, serverless, and asynchronous inference with the same container.\n\nWhat should the ML engineer evaluate FIRST to narrow down the deployment options?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "asynchronous",
+      "limits",
+      "batch-transform"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 8
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "A shadow variant receives a mirrored copy of live traffic while the current variant keeps serving every response, so the new version is measured without affecting users. An A/B split and a canary shift both return the new version's predictions to a share of real users. A batch replay of old requests has no user impact but does not show latency and errors under current production traffic.",
+    "id": "ch4-q18-uc",
+    "options": [
+      "Add the new version as a second production variant that receives 5% of the traffic.",
+      "Add the new version as a shadow variant of the current production variant.",
+      "Start a blue/green deployment with canary traffic shifting and automatic rollback alarms.",
+      "Replay the requests captured last month against the new version with a batch transform job."
+    ],
+    "q": "A travel company serves a ranking model from a SageMaker real-time endpoint. A new model version is ready. Before any rollout, the team must measure the latency and error rate of the new version under current production traffic on the endpoint and compare its predictions offline. No user may receive a response that the new version produced.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "shadow",
+      "testing",
+      "endpoints"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 11
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Canary and linear traffic shifting move a small percentage to the new fleet first and roll back automatically when a CloudWatch alarm fires. All-at-once shifting can also roll back on an alarm, but it exposes every user immediately. A manually weighted variant limits exposure but depends on an engineer to react. Switching the application to a second endpoint is again an all-at-once change with a manual rollback.",
+    "id": "ch4-q19-uc",
+    "options": [
+      "Use a blue/green deployment with all-at-once traffic shifting and CloudWatch alarms for automatic rollback.",
+      "Add the new model as a variant with a 10% weight and have an engineer adjust the weights.",
+      "Use a blue/green deployment with canary traffic shifting and CloudWatch alarms for automatic rollback.",
+      "Create a second endpoint for the new model and switch the application to the new endpoint name."
+    ],
+    "q": "A streaming service updates the model behind a SageMaker real-time endpoint every week. The last update switched all traffic at once, and a faulty model returned errors to every user for 20 minutes. For future updates, only a small share of requests may reach the new model during a baking period, the endpoint must revert without human action if errors rise, and there must be no downtime.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "deployment",
+      "canary",
+      "safety"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 17
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Multi-model endpoints host all their models in one shared serving container, so a group that is split across two framework containers cannot be consolidated unless a container changes. A combined size above the instance memory is fine, because models are loaded on demand and unused models are unloaded. New models are added by copying their artifacts to the endpoint's S3 prefix, with no redeployment. Multi-model endpoints also support GPU-backed models, and those users tolerate cold loads.",
+    "id": "ch4-q20-uc",
+    "options": [
+      "Three hundred rarely invoked scikit-learn models in one container, whose combined size exceeds the instance memory.",
+      "Forty XGBoost variants in one container version, with new variants added every week without a redeployment.",
+      "Sixty small PyTorch models in one NVIDIA Triton container on a GPU instance, whose users accept first-request delays.",
+      "Eight rarely invoked small models, four in a TensorFlow container and four in an XGBoost container."
+    ],
+    "q": "A platform team wants to cut hosting costs by consolidating models on SageMaker multi-model endpoints. The team is reviewing four groups of models that currently run on dedicated real-time endpoints. The team will not change any model's serving container, and it will keep dedicated endpoints only for a group that a multi-model endpoint cannot host as it is.\n\nWhich group of models is NOT suited to a multi-model endpoint?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "multi-model",
+      "endpoints"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 9
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "An inference pipeline chains preprocessing, prediction, and postprocessing containers behind one endpoint, so one request passes through all three with no extra hops. Three endpoints called by the client, or a multi-container endpoint with direct invocation, need three client calls. A Step Functions workflow gives the client one call but still leaves three endpoints to scale and monitor and adds latency.",
+    "id": "ch4-q21-uc",
+    "options": [
+      "Create a pipeline model that chains the three containers and deploy it to one real-time endpoint.",
+      "Deploy three real-time endpoints and have the client application call them in sequence.",
+      "Deploy a multi-container endpoint with direct invocation and have the client call each container.",
+      "Deploy three endpoints and chain them in an AWS Step Functions Express workflow behind Amazon API Gateway."
+    ],
+    "q": "A support platform classifies incoming tickets in real time. Each request needs tokenization with the scikit-learn preprocessor that was fitted during training, a prediction from an XGBoost model, and a postprocessing step that maps scores to business labels. Each stage runs in its own container image. The client must make a single call, and the team wants only one endpoint to scale and monitor.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "inference-pipeline",
+      "containers"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 10
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "A BYOC image must implement the SageMaker serving contract: a web server on port 8080 that answers health checks on /ping and inference requests on /invocations. SageMaker does not use a Docker HEALTHCHECK instruction to probe the container. A longer startup timeout does not help a server that starts in 5 seconds but never answers /ping. SAGEMAKER_PROGRAM is read by the SageMaker framework toolkits, not by a custom server.",
+    "id": "ch4-q22-uc",
+    "options": [
+      "Add a HEALTHCHECK instruction to the Dockerfile that calls the /predict route every 30 seconds.",
+      "Change the server to listen on port 8080 and respond to GET /ping and POST /invocations.",
+      "Increase the container startup health check timeout in the endpoint configuration.",
+      "Set the SAGEMAKER_PROGRAM environment variable to the path of the server's entry script."
+    ],
+    "q": "A team packaged a model in a custom container image with an inference server written in Rust. The server starts in 5 seconds, listens on port 5000, and exposes a single POST /predict route. When the team deploys the image to a SageMaker real-time endpoint, the endpoint creation fails because the container does not pass the health check.\n\nWhat should the team do to serve the model on the endpoint?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "byoc",
+      "containers"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 2
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "A ProcessingStep runs scripts such as Spark or scikit-learn jobs on a transient managed cluster and writes its outputs to Amazon S3, while a TrainingStep fits models. Feature code inside a TrainingStep produces no separate output that both training steps can reuse. A TransformStep runs batch inference with a trained model, not arbitrary scripts. An EMRStep needs an EMR cluster, which the company does not want to operate.",
+    "id": "ch4-q23-uc",
+    "options": [
+      "A TrainingStep whose entry point runs the PySpark script before it fits the model.",
+      "A TransformStep that applies the PySpark script to the files as a batch transform job.",
+      "A ProcessingStep that runs the script with a PySparkProcessor on several instances.",
+      "An EMRStep that submits the PySpark script to a long-running Amazon EMR cluster."
+    ],
+    "q": "A company builds a SageMaker pipeline for a click-through model. Before training, a PySpark script must engineer features from 800 GB of Parquet files on a distributed cluster. The features must be written to Amazon S3 as a separate, cacheable step output that two training steps reuse. The company has no Amazon EMR cluster and does not want to operate one.\n\nWhich pipeline step should run the feature engineering?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "pipelines",
+      "processing"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 15
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "A Model Monitor baseline captures data statistics and constraints at training time, and the schedule compares the captured production data with it. Data capture supplies the production side and is already enabled, so it does not replace the baseline. Evaluation metrics in the Model Registry describe model quality, not feature distributions. The schedule compares against baseline statistics and constraints files, not against a raw copy of the dataset.",
+    "id": "ch4-q25-uc",
+    "options": [
+      "A baseline of statistics and constraints that a baselining job computes from the training data.",
+      "A data capture configuration that samples 100% of the endpoint requests and responses.",
+      "A model version in SageMaker Model Registry with accuracy and F1 metrics from the evaluation step.",
+      "A versioned copy of the raw training dataset in Amazon S3 for the monitoring schedule to read."
+    ],
+    "q": "A team deploys a pricing model to a SageMaker real-time endpoint with data capture already enabled. The deployment stage must create an Amazon SageMaker Model Monitor data quality schedule that detects drift between the features seen in production and the features used for training. The team wants the training pipeline to produce whatever the schedule needs as its reference.\n\nWhat should the training pipeline produce?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "model-monitor",
+      "pipelines",
+      "drift"
+    ],
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch5-monitor-security",
+      "slide": 5
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "PendingManualApproval blocks the deployment until a reviewer changes the status to Approved, which creates the human gate. A ConditionStep is an automated metric check and does not involve a reviewer. A fixed wait or a notification gives reviewers a chance to look, but the version is still deployed if nobody acts.",
+    "id": "ch4-q26-uc",
+    "options": [
+      "Keep the Approved status and add a ConditionStep that checks an accuracy threshold before registration.",
+      "Register each version as PendingManualApproval and have the reviewer change the status after review.",
+      "Keep the Approved status and add a 48-hour wait between the approval event and the deployment.",
+      "Keep the Approved status and send an Amazon SNS notification to the reviewers on each registration."
+    ],
+    "q": "A company registers every new model version from a SageMaker pipeline with the Approved status. An Amazon EventBridge rule starts a deployment whenever a version becomes Approved. Last month, a version with a labeling error reached production because nobody had looked at it. The company now requires that a reviewer explicitly accept each version before it is deployed.\n\nWhich change will meet this requirement?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "model-registry",
+      "governance"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 17
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "SageMaker Projects standardize templates that deploy to staging first and promote to production through an approval step, all provisioned as code. A ConditionStep that deploys straight to production has neither a staging environment nor a human approval. Two variants on one endpoint are not separate environments. A CodeBuild project that updates production after its tests skips both staging and the team lead.",
+    "id": "ch4-q27-uc",
+    "options": [
+      "Create a SageMaker pipeline with a ConditionStep that deploys to production when the metrics pass.",
+      "Create one endpoint with a staging variant and a production variant, and shift weights after testing.",
+      "Create a SageMaker project from a deployment template with staging, manual approval, and production stages.",
+      "Create an AWS CodeBuild project that runs the tests and then updates the production endpoint."
+    ],
+    "q": "A fintech company deploys models to production directly from notebooks. A new policy requires that every model version is first deployed to a separate staging environment and tested there, and that a team lead approves the promotion before the version is deployed to the production environment. The company wants a ready-made, repeatable setup that is defined as code.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "projects",
+      "cicd",
+      "governance"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 18
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "CodePipeline stages can run CodeBuild for the tests and then require a manual approval action before the production deployment. Testing after the production stage exposes users to an untested build. Promoting automatically when the tests pass leaves out the release manager. Local tests and a pull request approval happen before the build, so they neither test the staging endpoint nor gate the tested build.",
+    "id": "ch4-q28-uc",
+    "options": [
+      "Add an AWS CodeBuild test action after the production stage and roll back when the tests fail.",
+      "Add an AWS CodeBuild test action after the staging stage and deploy to production when the tests pass.",
+      "Have developers run the tests locally and require a pull request approval in the repository.",
+      "Add an AWS CodeBuild test action after the staging stage, followed by a manual approval action."
+    ],
+    "q": "A team releases models through AWS CodePipeline. The pipeline has a source stage, a build stage that packages the model, a stage that deploys to a staging endpoint, and a stage that deploys to production. The team must add integration tests that run against the staging endpoint, and a release manager must sign off on each tested build immediately before the production deployment.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "codepipeline",
+      "codebuild",
+      "cicd",
+      "testing"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 15
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Step Functions integrates with SageMaker jobs through the run-a-job pattern, which pauses the state until the job completes and raises an error that a Catch field can route when the job fails. A fixed 6-hour wait delays every short job and still does not detect a failed one. A callback with a task token works but needs an extra function and event wiring. Retrying the deployment task only guesses when training ends and never sees a training failure.",
+    "id": "ch4-q29-uc",
+    "options": [
+      "Change the training task to the SageMaker run-a-job (.sync) integration and add a Catch field.",
+      "Add a Wait state with a fixed duration of 6 hours between the training and deployment tasks.",
+      "Change the training task to a callback pattern with a task token that a new Lambda function returns.",
+      "Add a Retry field with exponential backoff to the deployment task and keep the training task."
+    ],
+    "q": "An AWS Step Functions state machine starts a SageMaker training job and then runs a task that deploys the model. The deployment task fails because the training task returns as soon as the job is created. Training takes from 20 minutes to 6 hours, and a failed training job must route the execution to a notification state.\n\nWhich solution will meet these requirements with the LEAST development effort?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "step-functions",
+      "sagemaker",
+      "orchestration"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "GPU instances cut latency for deep learning but cost far more per hour, and with 135 ms of unused latency budget and a GPU below 10% utilization, cheaper CPU or Inferentia hardware is the right trade without any commitment. A Savings Plan lowers the hourly rate but requires a one-year or three-year commitment. Serverless Inference allows at most 6 GB of memory, less than the 8 GB that the model needs. An asynchronous endpoint queues requests instead of answering the synchronous call, and steady traffic never lets it scale in to zero.",
+    "id": "ch4-q30-uc",
+    "options": [
+      "Keep the ml.g5.xlarge instance, and buy a one-year SageMaker Savings Plan that covers its usage.",
+      "Move the endpoint to a CPU or AWS Inferentia instance type that has at least 8 GB of memory.",
+      "Move the model to a serverless endpoint with provisioned concurrency sized for the steady traffic.",
+      "Move the model to an asynchronous endpoint on ml.g5.xlarge that scales in to zero instances when idle."
+    ],
+    "q": "A company serves a text classification model from a SageMaker real-time endpoint on one ml.g5.xlarge GPU instance. The application calls the endpoint synchronously and needs each response within 150 ms. P99 latency is 15 ms, and GPU utilization stays below 10%. The model needs 8 GB of memory. Traffic is steady around the clock. The company will not sign a term commitment, because the product may be retired within months.\n\nWhich solution will reduce the hosting cost while still meeting these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "cost",
+      "instances",
+      "latency"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 1
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Inference Recommender runs managed load tests across instance types against latency and cost targets and recommends configurations. Deploying every candidate and load testing it by hand gives the same data, but with the custom tooling the team wants to avoid. Compute Optimizer does not benchmark a model on SageMaker endpoint instance types. Starting on the largest type is guessing, and auto scaling does not show which type is cheapest for the target.",
+    "id": "ch4-q31-uc",
+    "options": [
+      "Deploy the model on each candidate type and run load test scripts from Amazon EC2 instances.",
+      "Request rightsizing recommendations for the new endpoint from AWS Compute Optimizer.",
+      "Run a SageMaker Inference Recommender job with the traffic pattern and the latency threshold.",
+      "Deploy the model on the largest candidate type, enable auto scaling, and review the cost later."
+    ],
+    "q": "A team will deploy a new recommendation model to a SageMaker real-time endpoint next week. The endpoint must serve 500 requests per second with a P95 latency under 150 ms at the lowest possible cost. The team has candidate instance types from eight families and does not want to build or run its own load testing tools.\n\nWhich solution will meet these requirements with the LEAST effort?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "inference-recommender",
+      "cost"
+    ],
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch11-cost-security",
+      "slide": 6
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Full 100 percent capture on a high-traffic endpoint inflates S3 storage and processing costs, so a lower sampling rate plus a retention limit keeps monitoring affordable. Turning capture off removes the production data that drift monitoring needs. A cheaper storage class still keeps old data and does nothing for the monitoring job's run time. Capturing only responses drops the input features that data quality monitoring analyzes.",
+    "id": "ch4-q32-uc",
+    "options": [
+      "Turn off data capture and point the monitoring schedule at the training dataset in Amazon S3.",
+      "Keep 100% capture and add a lifecycle rule that moves the objects to S3 Standard-IA.",
+      "Keep 100% capture, but configure it to capture only the endpoint responses and not the requests.",
+      "Lower the capture sampling percentage and add a lifecycle rule that expires objects after 30 days."
+    ],
+    "q": "A retailer's SageMaker real-time endpoint serves about 2,000 requests per second with data capture set to 100%. The S3 storage cost of the captured data and the run time of the hourly Model Monitor data quality job keep growing. The data quality monitoring must continue, and captured data that is older than 30 days is never used.\n\nWhich solution will reduce the cost and meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "data-capture",
+      "cost",
+      "monitoring"
+    ],
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch5-monitor-security",
+      "slide": 3
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "An asynchronous endpoint accepts large payloads from Amazon S3, queues them, tolerates runs of up to an hour, writes results to S3, and sends SNS notifications on completion. Real-time and serverless endpoints cap payload size and processing time far below 400 MB and 30 minutes, whatever the client timeout or memory size. An hourly batch transform job delivers transcripts on its own schedule, not as soon as each one is ready.",
+    "id": "ch4-q33-uc",
+    "options": [
+      "Deploy an asynchronous endpoint, upload each recording to Amazon S3, and subscribe to its SNS topics.",
+      "Deploy a real-time endpoint and raise the client read timeout to 30 minutes for each call.",
+      "Deploy a Serverless Inference endpoint with the maximum memory size and maximum concurrency.",
+      "Start a batch transform job every hour for the recordings that were uploaded since the last run."
+    ],
+    "q": "A legal services company transcribes recorded hearings with a speech model on Amazon SageMaker AI. Recordings are up to 400 MB each and take up to 30 minutes to process. Users upload recordings at unpredictable times from a web application. The application must not hold a connection open while a recording is processed, and it must be notified as soon as each transcript is ready.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "asynchronous",
+      "endpoints"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 5
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "MaxConcurrentTransforms and the instance count parallelize the work across the S3 objects, while the MultiRecord batch strategy groups several records into each request. A larger payload limit changes nothing while one instance still sends one record per request. A real-time endpoint is the persistent endpoint the company wants to avoid. Batch transform distributes whole S3 objects across instances, so a single merged object is processed by only one instance.",
+    "id": "ch4-q34-uc",
+    "options": [
+      "Increase MaxPayloadInMB and keep one instance with the SingleRecord batch strategy.",
+      "Increase the instance count and MaxConcurrentTransforms, and use the MultiRecord batch strategy.",
+      "Deploy a real-time endpoint with auto scaling and send the records from AWS Lambda functions.",
+      "Merge the records into a single S3 object and increase the instance count of the job."
+    ],
+    "q": "A company scores 3 TB of JSON Lines records, stored as 6,000 Amazon S3 objects, with a SageMaker batch transform job. The job uses one ml.m5.xlarge instance and default settings, sends one record per request, and takes 30 hours. The job must finish in under 8 hours. The inference container can process several records per request and several requests in parallel. The company does not want a persistent endpoint.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "batch-transform",
+      "performance"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 6
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Secrets Manager rotates database passwords with its managed rotation, and a container that reads the secret at run time keeps one portable image and picks up each new password without a rebuild or redeployment. Parameter Store SecureString parameters supply values at run time too, but Parameter Store has no built-in rotation. Resolving the secret into environment variables puts the password in the model configuration and requires a new model after every rotation. Writing the secret into the image at build time creates one image per environment and stores the credentials in the image.",
+    "id": "ch4-q35-uc",
+    "options": [
+      "Store the credentials as Parameter Store SecureString parameters, and have the container read them at run time.",
+      "Store the credentials in AWS Secrets Manager, and resolve them into model environment variables at deployment.",
+      "Store the credentials in AWS Secrets Manager, and have the container read them at run time.",
+      "Store the credentials in AWS Secrets Manager, and have the build pipeline write them into each environment's image."
+    ],
+    "q": "A team's custom inference container reads customer features from an Amazon RDS database before each prediction. Staging and production use different database credentials. The same image digest must be promoted from staging to production. Credentials must not appear in the image, in source code, or in the SageMaker model configuration. A managed rotation feature must rotate the passwords automatically every 30 days, and rotation must not require a new image, model, or endpoint update.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "byoc",
+      "security",
+      "cicd",
+      "containers"
+    ],
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch11-cost-security",
+      "slide": 18
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Asynchronous inference scales from zero, accepts large payloads from Amazon S3, and absorbs the startup delay inside the 45-minute window, so the insurer pays only while a burst is processed. A real-time endpoint sized for the bursts idles expensively for hours and cannot accept 300 MB payloads. Serverless Inference caps payload size and duration and has no GPU. An hourly batch job can leave a bundle waiting longer than 45 minutes.",
+    "id": "ch4-q36-uc",
+    "options": [
+      "Deploy a real-time endpoint with auto scaling and a minimum instance count sized for the bursts.",
+      "Deploy a Serverless Inference endpoint with the maximum concurrency and invoke it for each bundle.",
+      "Run a batch transform job on an hourly schedule over the bundles that arrived since the last run.",
+      "Deploy an asynchronous endpoint that scales on queue backlog from a minimum of zero instances."
+    ],
+    "q": "An insurer extracts fields from scanned claim bundles with a GPU model on Amazon SageMaker AI. A partner uploads about 200 bundles of up to 300 MB each in bursts that last about 15 minutes, a few times per day, with nothing for hours in between. Each bundle takes up to 2 minutes to process, and each result is needed within 45 minutes of upload. The insurer wants the lowest cost.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "asynchronous",
+      "cost",
+      "architecture"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 5
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "SageMaker Model Registry with cross-account resource policies plus CodePipeline promotion stages gives one versioned record and enforces a review gate for each environment. Separate registries in each account split the approval history into three records. Retraining in each account produces artifacts that differ from the one that was reviewed. Direct deployment through an assumed role bypasses the approvals.",
+    "id": "ch4-q37-uc",
+    "options": [
+      "Share one Model Registry group with a cross-account resource policy and deploy from gated pipeline stages.",
+      "Replicate the model artifacts to a bucket in each account and register them in each account's registry.",
+      "Run the same training pipeline in each account and register the resulting model in that account.",
+      "Let data scientists assume a role in the production account and deploy from SageMaker Studio when ready."
+    ],
+    "q": "A regulated insurer uses separate AWS accounts for development, staging, and production. Models are trained in the development account. Auditors require one versioned record of every model with its approval history, and the exact artifact that was reviewed must be the one deployed to staging and production. A reviewer must approve each promotion, and no artifacts may be copied by hand.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "model-registry",
+      "cicd",
+      "governance"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 18
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Batch transform with multi-record mini-batches packs many records into each request and spreads the S3 objects across instances in parallel, then releases the compute. A real-time endpoint keeps billing between runs, and auto scaling cannot match offline bulk economics. One instance with single-record requests keeps the per-record overhead that makes the current run slow. An asynchronous endpoint still handles one record per invocation.",
+    "id": "ch4-q38-uc",
+    "options": [
+      "Keep the real-time endpoint and add a target-tracking auto scaling policy to it for the nightly run.",
+      "Run a batch transform job on several instances with the MultiRecord strategy and line splitting.",
+      "Run a batch transform job on one instance with the SingleRecord strategy and line splitting.",
+      "Send each record to an asynchronous endpoint that has a minimum instance count of zero."
+    ],
+    "q": "A genomics lab scores about 100 GB of sequence records every night. The records are stored as JSON Lines in 400 Amazon S3 objects. Today a script sends the records one at a time to a real-time endpoint that runs all day, and a run takes 14 hours. Nobody needs interactive predictions. The lab wants the highest throughput for each dollar spent, a run that finishes in under 3 hours, and no compute between runs.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "batch-transform",
+      "cost",
+      "performance"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 6
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Low invocation counts with high tail latency point to cold loading on a multi-model endpoint: a model that is not in memory is downloaded and loaded before its first request is served. A scaling event is excluded because the instance count never changes, and saturation is excluded by the low CPU utilization. An undersized instance type would slow every request, but warm calls take about 30 ms.",
+    "id": "ch4-q39-uc",
+    "options": [
+      "Auto scaling adds instances during the spikes, and requests wait for the new capacity.",
+      "The instances are saturated, so requests queue behind inferences that are still running.",
+      "Requested models are not in memory, so the endpoint loads them from Amazon S3 first.",
+      "The instance type is too slow for the models, so every inference takes several seconds."
+    ],
+    "q": "A SaaS company hosts 900 customer models on a SageMaker multi-model endpoint with two ml.m5.xlarge instances. Total invocations are low, CPU utilization stays under 20%, the instance count never changes, and no errors are returned. However, P99 latency reaches several seconds. The slow requests are the first calls to models that have not been used for hours, and later calls to the same model take about 30 ms.\n\nWhat is the MOST likely cause of the latency spikes?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "multi-model",
+      "troubleshooting",
+      "latency"
+    ],
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 9
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Warm pools keep the training cluster ready between jobs, and provisioned concurrency on a serverless endpoint keeps inference capacity warm, which cuts the startup delay on both sides. Spot instances add waiting for capacity, and a higher maximum concurrency or a larger memory size does not prevent cold starts. A larger training instance type computes faster but still has to be provisioned for each job.",
+    "id": "ch4-q41-uc",
+    "options": [
+      "Enable SageMaker managed warm pools for the training jobs, and add provisioned concurrency to the endpoint.",
+      "Use managed Spot training for the training jobs, and raise the maximum concurrency of the endpoint.",
+      "Enable SageMaker managed warm pools for the training jobs, and raise the memory size of the endpoint.",
+      "Use a larger instance type for the training jobs, and add provisioned concurrency to the endpoint."
+    ],
+    "q": "A retailer retrains a flash-sale recommender every hour. Each training job computes for 6 minutes, but instance provisioning adds about 4 minutes before it starts. The model is served from a Serverless Inference endpoint, and the first requests of each sale wait several seconds for cold starts. The retailer must remove the startup delays for both training and inference.\n\nWhich combination of changes will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "latency",
+      "warm-pools",
+      "cost"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 3
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "The Airflow SageMaker operator submits a managed training job on GPU instances, and the sensor holds the downstream tasks until the job reaches a terminal state. Training on the MWAA workers fails because they have no GPUs. A bare create_training_job call returns as soon as the job is created, so evaluation would start too early, and a fixed one-hour delay breaks when training takes up to 3 hours.",
+    "id": "ch4-q42-uc",
+    "options": [
+      "Run the training script in a PythonOperator on the MWAA workers, and install the framework through requirements.txt.",
+      "Submit the job with SageMakerTrainingOperator, and gate the evaluation task with a SageMakerTrainingSensor.",
+      "Call create_training_job with boto3 in a PythonOperator, and set the evaluation task directly downstream.",
+      "Submit the job without waiting, and add a TimeDeltaSensor that delays the evaluation task by one hour."
+    ],
+    "q": "A logistics company orchestrates its nightly ML workflow with an Apache Airflow DAG on Amazon MWAA. One task must retrain a demand-forecasting model on GPU instances with Amazon SageMaker AI. Training time varies between 20 minutes and 3 hours, and the downstream evaluation task must start only after the training job has finished successfully. The MWAA environment uses small workers that have no GPUs.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "mwaa",
+      "airflow",
+      "sagemaker",
+      "orchestration"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "A SageMaker model card documents intended use, limitations, and evaluation metrics for a model version, and registry lineage links the version to the training job and data behind it. SageMaker Experiments holds run metrics but no intended-use documentation. CloudTrail shows who called which API, not what the model is for or how it scored. Tags are free text kept by hand and carry neither metrics nor intended use.",
+    "id": "ch4-q43-uc",
+    "options": [
+      "Track every training run in SageMaker Experiments, and export the logged parameters and metrics for the auditors.",
+      "Enable AWS CloudTrail for all SageMaker API calls, and give the auditors query access through Amazon Athena.",
+      "Create a model card for each registered model version, and trace it to its job and data with registry lineage.",
+      "Add tags with the dataset S3 URI and the Git commit ID to each model package version in SageMaker Model Registry."
+    ],
+    "q": "A lender runs credit-risk models on Amazon SageMaker AI. External auditors require that, for every model version in production, the company can show the documented intended use and limitations, the evaluation metrics, and the exact training job and dataset that produced the model artifact. The ML engineer wants to use SageMaker governance features and avoid a spreadsheet that is maintained by hand.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "model-registry",
+      "governance",
+      "lineage"
+    ],
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch5-monitor-security",
+      "slide": 16
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "A provisioned real-time endpoint on GPU instances returns the ranking in the same call and scales with traffic, and a blue/green update with canary shifting exposes a small share of viewers first and rolls back when a CloudWatch alarm fires. Serverless Inference does not support GPUs. Asynchronous inference queues requests and writes results to Amazon S3, so it cannot answer in under 100 ms. All-at-once shifting moves every viewer to the new version in one step.",
+    "id": "ch4-q44-uc",
+    "options": [
+      "Deploy a serverless endpoint with Provisioned Concurrency, and release new versions by updating the endpoint configuration.",
+      "Deploy an asynchronous endpoint on GPU instances with auto scaling, and release with canary traffic shifting.",
+      "Deploy a real-time endpoint on GPU instances with auto scaling, and release with all-at-once traffic shifting and a baking period.",
+      "Deploy a real-time endpoint on GPU instances with auto scaling, and release with canary traffic shifting and auto-rollback alarms."
+    ],
+    "q": "A video streaming platform ranks titles for each viewer with a deep learning model that needs a GPU. Traffic is live and volatile: it can triple within minutes when a popular show is released. The application must receive each ranking in less than 100 ms in the same call. When a new model version is released, only a small share of viewers may be exposed at first, and the release must be reverted automatically if an error alarm fires.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "real-time",
+      "latency",
+      "canary"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 7
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Image scanning plus signed images in Amazon ECR cover the supply chain, an IAM policy that grants sagemaker:InvokeEndpoint only to the application role restricts callers, and a customer managed AWS KMS key can be rotated and disabled by the company. SSE-S3 uses keys that Amazon S3 manages, so the company cannot disable them. Scanning without signing does not prove which pipeline built the image. An API key on a public API does not limit invocation to the application's IAM role.",
+    "id": "ch4-q45-uc",
+    "options": [
+      "Scan and sign the images in Amazon ECR, allow sagemaker:InvokeEndpoint only for the application role, and encrypt artifacts with a customer managed KMS key.",
+      "Scan and sign the images in Amazon ECR, allow sagemaker:InvokeEndpoint only for the application role, and encrypt artifacts with SSE-S3 managed keys.",
+      "Scan the images in Amazon ECR without signing them, allow sagemaker:InvokeEndpoint only for the application role, and encrypt artifacts with a customer managed KMS key.",
+      "Scan and sign the images in Amazon ECR, expose the endpoint through a public Amazon API Gateway API with an API key, and encrypt artifacts with a customer managed KMS key."
+    ],
+    "q": "A healthcare company serves a diagnosis-coding model from a custom (BYOC) inference container on Amazon SageMaker AI. Requests contain protected health information (PHI). The security team requires three controls: every image must be scanned for vulnerabilities and must be verifiable as built by the company's release pipeline, only the claims application's IAM role may invoke the endpoint, and model artifacts must be encrypted with a key that the company can rotate and disable.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "byoc",
+      "security",
+      "iam",
+      "kms"
+    ],
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 4
+    }
+  },
+  {
+    "id": "ch4-ext01-uc",
+    "chapter": "ch4-deploy",
+    "q": "An insurance company sends JSON claim bundles of about 8 MB each to a model on an Amazon SageMaker AI real-time endpoint. A new model version needs about 90 seconds to process one bundle on every instance type that the team has tested, and requests now fail with timeout errors. The claims application does not need the answer in the same call, but it must be notified within 5 minutes of submitting a bundle, on success and on failure.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Keep the real-time endpoint, and move the model to a larger instance type with auto scaling.",
+      "Deploy a serverless endpoint with 6144 MB of memory and Provisioned Concurrency.",
+      "Deploy an asynchronous endpoint, and configure Amazon SNS topics for success and error.",
+      "Run a batch transform job every hour over the bundles that were collected in Amazon S3."
+    ],
+    "answer": 2,
+    "explain": "The 8 MB bundles fit the real-time payload limit of 25 MB, but 90-second requests exceed the 60-second real-time timeout whatever the instance size. Asynchronous inference queues each request, accepts up to 1 GB and one hour of processing, and publishes success and error notifications to Amazon SNS. Serverless Inference has the same 60-second limit and a smaller payload cap. An hourly batch transform job misses the 5-minute notification requirement.",
+    "difficulty": "facile",
+    "tags": [
+      "sagemaker",
+      "asynchronous",
+      "limits",
+      "real-time"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch4-ext02-uc",
+    "chapter": "ch4-deploy",
+    "q": "A startup is testing a prototype image classifier with a few pilot customers. The model runs on CPU and receives about 100 requests per day at random hours. Each request carries a 2 MB payload, takes about 3 seconds, and must return the prediction in the same HTTPS call. The pilot customers accept an occasional slow first response after an idle period. The startup wants the lowest possible hosting cost.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+    "options": [
+      "Deploy a real-time endpoint on one small general purpose instance that runs all day.",
+      "Deploy a serverless endpoint that uses on-demand capacity only.",
+      "Deploy a serverless endpoint, and add a Provisioned Concurrency of 1.",
+      "Deploy an asynchronous endpoint that scales to zero instances when it is idle."
+    ],
+    "answer": 1,
+    "explain": "On-demand Serverless Inference scales to zero between requests and bills only for the compute that each short invocation uses, and the cold start is accepted here. A real-time instance is billed for 24 hours to serve about 5 minutes of work per day. Provisioned Concurrency is billed for as long as it is provisioned, which pays to remove a cold start that nobody objects to. Asynchronous inference writes the result to Amazon S3 instead of returning it in the same call.",
+    "difficulty": "facile",
+    "tags": [
+      "sagemaker",
+      "serverless",
+      "cost"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 3
+    }
+  },
+  {
+    "id": "ch4-ext03-uc",
+    "chapter": "ch4-deploy",
+    "q": "A media company runs a scene-detection model on Amazon SageMaker AI. Editors upload video files of about 600 MB to Amazon S3 in bursts after each shooting day, and each file takes about 8 minutes to process. The editing application must receive a push alert as soon as a result is ready, and it then reads the result from a known location. The application must not poll for completion.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Deploy an asynchronous endpoint with an S3 output path and an Amazon SNS success topic.",
+      "Deploy an asynchronous endpoint with an S3 output path, and have the application list the output prefix every 30 seconds.",
+      "Deploy a real-time endpoint, and pass the S3 URI of each video file in the request body.",
+      "Deploy a serverless endpoint with 6144 MB of memory, and send each video file in the request body."
+    ],
+    "answer": 0,
+    "explain": "Asynchronous inference takes its input from Amazon S3, handles payloads of this size with minute-scale runtimes, writes the result to the S3 output path, and publishes a completion message to Amazon SNS. Listing the output prefix on a timer is polling. A real-time endpoint that receives only the S3 URI must still answer within 60 seconds, which an 8-minute job cannot do. Serverless Inference cannot accept a 600 MB request body.",
+    "difficulty": "facile",
+    "tags": [
+      "sagemaker",
+      "asynchronous",
+      "payloads",
+      "sns"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch4-ext04-uc",
+    "chapter": "ch4-deploy",
+    "q": "A bank stores 5 TB of archived card transactions as CSV objects of about 2 GB each under one Amazon S3 prefix. Every Sunday night, a fraud model on Amazon SageMaker AI must score the whole archive and write the predictions back to S3. No user waits for a live reply. The bank does not want to pay for inference compute between the weekly runs or to maintain code that reads the files and calls the model.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+    "options": [
+      "Deploy a real-time endpoint with scheduled auto scaling that adds instances every Sunday night.",
+      "Deploy an asynchronous endpoint that scales to zero, and submit one invocation for each S3 object.",
+      "Run a SageMaker Processing job with a custom script that loads the model and scores each object.",
+      "Run a batch transform job over the S3 prefix every Sunday, with the output written to S3."
+    ],
+    "answer": 3,
+    "explain": "Batch transform reads the objects under the S3 prefix, starts instances only for the job, writes the predictions to S3, and stops, with no persistent endpoint and no client code. A real-time endpoint keeps instances running all week and still needs a client that sends the records. Asynchronous inference accepts payloads of up to 1 GB, so the 2 GB objects cannot be submitted as they are. A Processing job would work, but the scoring script is code that the bank has to maintain.",
+    "difficulty": "facile",
+    "tags": [
+      "sagemaker",
+      "batch-transform",
+      "s3",
+      "cost"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch4-ext05-uc",
+    "chapter": "ch4-deploy",
+    "q": "A retailer predicts basket value with a separate small scikit-learn model for each of its 300 stores. Today each model has its own Amazon SageMaker AI real-time endpoint, although each model is called only a few times per day. All models use the same serving container. Requests carry live basket contents and need a synchronous answer. A new store model is added almost every week, and the team does not want to create or update an endpoint each time.\n\nWhich solution will reduce the hosting cost and meet these requirements?",
+    "options": [
+      "Deploy one serverless endpoint for each store, configured with the smallest memory size.",
+      "Deploy one multi-model endpoint, and select each store's artifact with the TargetModel parameter.",
+      "Deploy one multi-container endpoint that runs one scikit-learn container for each store.",
+      "Run a nightly batch transform job that precomputes the predictions for every store."
+    ],
+    "answer": 1,
+    "explain": "A multi-model endpoint hosts many same-framework models on one serving stack, loads each artifact from Amazon S3 on demand, and selects it with the TargetModel parameter, so a new store needs only a new artifact under the S3 prefix. One serverless endpoint per store means creating an endpoint for every new store. A multi-container endpoint supports only a small, fixed number of containers and must be updated to add one. Batch transform cannot precompute answers for live basket contents.",
+    "difficulty": "facile",
+    "tags": [
+      "sagemaker",
+      "multi-model",
+      "cost"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 9
+    }
+  },
+  {
+    "id": "ch4-ext06-uc",
+    "chapter": "ch4-deploy",
+    "q": "A risk team serves an XGBoost model and a PyTorch model. Each model has its own container image, and each receives light traffic. To save cost, both models must run on the same instances behind a single Amazon SageMaker AI endpoint. The client application decides, request by request, which of the two models to call, and it needs only that model's prediction.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Deploy a multi-model endpoint, and select the model with the TargetModel parameter.",
+      "Deploy one endpoint with two production variants, and select the model with the TargetVariant parameter.",
+      "Deploy a multi-container endpoint in direct mode, and select the model with TargetContainerHostname.",
+      "Deploy a multi-container endpoint as a serial inference pipeline that runs both containers."
+    ],
+    "answer": 2,
+    "explain": "A multi-container endpoint with direct invocation runs distinct container images on the same instances and lets the caller address one of them with TargetContainerHostname. A multi-model endpoint requires all models to share one serving container. Each production variant runs on its own instances, so two variants do not share hardware. A serial inference pipeline sends every request through both containers in sequence.",
+    "difficulty": "facile",
+    "tags": [
+      "sagemaker",
+      "multi-container",
+      "endpoints"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 10
+    }
+  },
+  {
+    "id": "ch4-ext07-uc",
+    "chapter": "ch4-deploy",
+    "q": "A company's policy states that no model may be deployed to production until the lead data scientist has accepted it. The decision must be stored on the model version itself, so that an auditor can see the status of every version in one place. The company trains models with Amazon SageMaker Pipelines and deploys them with an automated CI/CD pipeline.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Register each version in SageMaker Model Registry as PendingManualApproval, and deploy only when its status changes to Approved.",
+      "Add a manual approval action before the deploy stage in AWS CodePipeline, and deploy the latest model artifact from Amazon S3.",
+      "Register each version in SageMaker Model Registry as Approved, and have the lead delete the versions that fail the review.",
+      "Have the lead add an approved tag to the model.tar.gz object in Amazon S3, and check the tag in an AWS Lambda function."
+    ],
+    "answer": 0,
+    "explain": "A model package version in SageMaker Model Registry carries an approval status, and CI/CD can deploy only when the lead changes it from PendingManualApproval to Approved, which keeps the decision on the version. A CodePipeline approval action is a gate, but it records the decision in the pipeline execution, not on the model version. Registering versions as Approved lets a model reach production before anyone has reviewed it. An S3 tag is outside the registry and needs custom code.",
+    "difficulty": "facile",
+    "tags": [
+      "sagemaker",
+      "model-registry",
+      "governance"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 17
+    }
+  },
+  {
+    "id": "ch4-ext08-uc",
+    "chapter": "ch4-deploy",
+    "q": "An ML team needs to automate a workflow that runs an existing AWS Lambda function for preprocessing, starts an Amazon SageMaker AI training job that runs for about 3 hours, branches on the validation metric, and then pauses until a reviewer answers an approval email that is sent through Amazon SNS. Operators must be able to see the status of every step of an execution in one diagram. The team wants a serverless service and does not want to run an always-on environment.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create an Amazon MWAA environment, and define the steps as tasks of an Apache Airflow DAG.",
+      "Create Amazon EventBridge rules that start one Lambda function for each step when the previous step ends.",
+      "Create Amazon SQS queues between Lambda functions, and send the reviewer's answer to the last queue.",
+      "Create an AWS Step Functions state machine with a Choice state and a callback task for the approval."
+    ],
+    "answer": 3,
+    "explain": "Step Functions is serverless, runs the Lambda function and the SageMaker job as states, branches with a Choice state, pauses on a callback until the reviewer answers, and shows each execution as a visual graph. Amazon MWAA can orchestrate the same steps, but its environment runs and is billed continuously. Chained EventBridge rules or SQS queues spread the workflow state over separate resources, so no single view shows where an execution stands.",
+    "difficulty": "facile",
+    "tags": [
+      "step-functions",
+      "sagemaker",
+      "orchestration"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch4-ext09-uc",
+    "chapter": "ch4-deploy",
+    "q": "A company hosts a pricing model on an Amazon SageMaker AI real-time endpoint. For the next model version, the release must move live traffic to the new fleet in steps of 10%, with a waiting period after each step. If the endpoint's 5xx error alarm in Amazon CloudWatch fires at any point, all traffic must return to the old fleet without human action.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Update the endpoint with a blue/green deployment that uses linear traffic shifting and auto-rollback alarms.",
+      "Update the endpoint with a blue/green deployment that uses all-at-once traffic shifting and auto-rollback alarms.",
+      "Add the new model as a second production variant with a weight of 0.1, and raise the weight by hand after each review.",
+      "Add the new model as a shadow variant that receives a 10% sample of the live requests."
+    ],
+    "answer": 0,
+    "explain": "A blue/green update of a real-time endpoint with linear traffic shifting moves a fixed share of traffic in equally spaced steps, waits between the steps, and rolls back to the old fleet when a specified CloudWatch alarm fires. All-at-once shifting exposes all users in a single step. Manual variant weights can reach 10%, but raising and reverting them depends on a person. A shadow variant only receives a copy of the requests and never serves live responses.",
+    "difficulty": "media",
+    "tags": [
+      "sagemaker",
+      "canary",
+      "production-variants",
+      "alarms"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 17
+    }
+  },
+  {
+    "id": "ch4-ext10-uc",
+    "chapter": "ch4-deploy",
+    "q": "A data science team has trained a challenger model for a loan pre-approval service that runs on an Amazon SageMaker AI real-time endpoint. Before any promotion, the team must measure the challenger's latency and error rate on live production requests. Every customer must continue to receive the answer from the current champion model, and no customer may ever see a challenger prediction.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Run an A/B test with two production variants that each receive 50% of the traffic.",
+      "Deploy the challenger as a shadow variant next to the champion's production variant.",
+      "Start a blue/green deployment with canary traffic shifting that sends 5% to the challenger.",
+      "Replay last week's captured requests against the challenger with a batch transform job."
+    ],
+    "answer": 1,
+    "explain": "A shadow variant receives a mirrored copy of the live requests so that its latency and errors can be compared, while only the production variant's responses go back to callers. An A/B test and a canary shift both return challenger predictions to some customers. A batch replay of captured requests keeps customers safe, but it does not measure the challenger on live traffic.",
+    "difficulty": "media",
+    "tags": [
+      "sagemaker",
+      "shadow",
+      "testing",
+      "real-time"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 11
+    }
+  },
+  {
+    "id": "ch4-ext11-uc",
+    "chapter": "ch4-deploy",
+    "q": "A team runs a nightly Amazon SageMaker AI batch transform job over 2 million small JSON records that are stored one per line in four objects of about 1.5 GB each. The job uses four instances, and every request to the container carries exactly one record. CPU utilization stays low, and the job takes 6 hours. The container accepts several records in one request. The budget does not allow more instances.\n\nWhich change will raise the throughput the MOST?",
+    "options": [
+      "Keep the SingleRecord strategy, and increase the instance count from four to eight.",
+      "Use the MultiRecord strategy with SplitType None so that each object is sent as one request.",
+      "Use the MultiRecord strategy with SplitType Line and a larger MaxPayloadInMB value.",
+      "Keep the SingleRecord strategy with SplitType Line, and raise MaxPayloadInMB to 100."
+    ],
+    "answer": 2,
+    "explain": "With SplitType Line and the MultiRecord strategy, batch transform groups as many records as fit within MaxPayloadInMB into each request, which cuts the per-call overhead. More instances are outside the budget, and with four input objects the extra instances would have nothing to process. SplitType None sends a whole 1.5 GB object in one request, far above the 100 MB maximum for MaxPayloadInMB. SingleRecord still sends one record per request, however large the payload limit is.",
+    "difficulty": "media",
+    "tags": [
+      "sagemaker",
+      "batch-transform",
+      "performance"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch4-ext12-uc",
+    "chapter": "ch4-deploy",
+    "q": "A team is about to launch a new Amazon SageMaker AI real-time endpoint for a recommendation model. The team cannot agree on the instance type: ml.g5, ml.inf2, or ml.c6i. The endpoint must keep P99 latency below 200 ms at the expected request rate, and the monthly budget is fixed. The choice must be backed by measurements before the launch, and the team has no time to build a load-testing harness.\n\nWhich solution will meet these requirements with the LEAST effort?",
+    "options": [
+      "Deploy the model on the instance family that was used for training, and tune the endpoint after the launch.",
+      "Deploy one endpoint for each instance type, and compare the three with a custom load-testing script.",
+      "Launch on ml.c6i with target tracking auto scaling, and review the P99 latency in Amazon CloudWatch after one week.",
+      "Run a SageMaker Inference Recommender job on the three instance types with the latency target."
+    ],
+    "answer": 3,
+    "explain": "Inference Recommender load-tests the model on the candidate instance types against latency and cost goals and suggests a rightsized configuration, so the team gets measurements without building a harness. Reusing the training family is a guess with no measurement behind it. Three endpoints with a custom load test would produce the numbers, but that is the harness the team has no time to build. Watching production for a week gives measurements only after the launch.",
+    "difficulty": "media",
+    "tags": [
+      "sagemaker",
+      "inference-recommender",
+      "cost",
+      "latency"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch11-cost-security",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch4-ext13-uc",
+    "chapter": "ch4-deploy",
+    "q": "A biostatistics team wrote an inference service in R and packaged it in a custom Docker image that is stored in a private Amazon ECR repository. The model artifact is a model.tar.gz file in Amazon S3. When the team creates an Amazon SageMaker AI real-time endpoint from the image, the endpoint never becomes InService because the health checks fail. The team wants to keep the R code and fix the container.\n\nWhat must the container implement?",
+    "options": [
+      "A web server on port 8080 that answers GET /ping and POST /invocations and loads the model from /opt/ml/model.",
+      "A web server on port 8080 that answers GET /health and POST /predict and loads the model from /opt/ml/model.",
+      "An executable named train that reads the data channels under /opt/ml/input and writes the model to /opt/ml/model.",
+      "A web server on port 443 that answers GET /ping and POST /invocations and downloads model.tar.gz from S3 at startup."
+    ],
+    "answer": 0,
+    "explain": "A BYOC inference container must honor the SageMaker serving contract: listen on port 8080, answer /ping for health checks and /invocations for predictions, and load the artifact that SageMaker mounts at /opt/ml/model. Routes named /health and /predict are never called, so the health check keeps failing. The train executable belongs to the training contract, not to hosting. SageMaker sends requests to port 8080, not 443, and it already places the model in the container.",
+    "difficulty": "media",
+    "tags": [
+      "sagemaker",
+      "byoc",
+      "containers",
+      "ecr"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch4-ext14-uc",
+    "chapter": "ch4-deploy",
+    "q": "A startup keeps its training code and deployment templates in a Git repository. Every push to the main branch must automatically retrain the model, run the tests, and deploy the model to a staging endpoint. The production endpoint may be updated only after the product owner has reviewed the staging results and approved the release. The startup wants one versioned release process with a history of every run.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create an AWS CodePipeline pipeline with a source stage, AWS CodeBuild training and tests, a staging deploy, and a production deploy that runs when staging succeeds.",
+      "Create an AWS CodePipeline pipeline with a source stage, AWS CodeBuild training and tests, a staging deploy, a manual approval action, and a production deploy.",
+      "Create an Amazon EventBridge schedule that runs a SageMaker pipeline every night, with a manual approval step before the production deploy.",
+      "Create an AWS CodeBuild project with a webhook on the main branch that trains, tests, and deploys to staging and production in one buildspec."
+    ],
+    "answer": 1,
+    "explain": "CodePipeline starts on each push to main, runs CodeBuild for training and tests, deploys to staging, and then waits at a manual approval action before the production stage, with a history of every execution. The same pipeline without the approval action promotes to production with no review. A nightly schedule does not react to each push. A single CodeBuild buildspec cannot pause for the product owner's decision between staging and production.",
+    "difficulty": "media",
+    "tags": [
+      "codepipeline",
+      "codebuild",
+      "cicd",
+      "staging"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 15
+    }
+  },
+  {
+    "id": "ch4-ext15-uc",
+    "chapter": "ch4-deploy",
+    "q": "A labeling vendor delivers new labeled files to s3://data/labels/ several times a week at unpredictable hours. Each delivery must start the retraining workflow, which is an AWS Step Functions state machine, within a few minutes. Objects that are written under other prefixes of the bucket must not start it. The ML engineer does not want to write or maintain any code for the trigger and does not want a polling job.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Configure an S3 event notification on the labels/ prefix with the state machine as its destination.",
+      "Create an Amazon EventBridge Scheduler schedule that starts the state machine every 5 minutes to list the prefix.",
+      "Send the bucket's events to Amazon EventBridge, and add an Object Created rule on labels/ that targets the state machine.",
+      "Configure an S3 event notification on the labels/ prefix that invokes an AWS Lambda function, which calls the StartExecution API."
+    ],
+    "answer": 2,
+    "explain": "With EventBridge notifications turned on for the bucket, a rule that matches Object Created events on the labels/ prefix starts the Step Functions execution directly, with no code. S3 event notifications can be delivered only to Amazon SNS, Amazon SQS, AWS Lambda, or EventBridge, not to a state machine. A schedule that lists the prefix every 5 minutes is a polling job. The Lambda function works, but it is trigger code that the engineer must maintain.",
+    "difficulty": "media",
+    "tags": [
+      "eventbridge",
+      "s3",
+      "step-functions",
+      "retraining"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch4-ext17-uc",
+    "chapter": "ch4-deploy",
+    "q": "A travel company serves a ranking model on an Amazon SageMaker AI real-time endpoint that runs on ml.g5 instances. Traffic swings between about 20 and 800 requests per second every day, and the start of the daily ramp-up moves by several hours depending on promotions. P99 latency must stay flat during the swings, and the company does not want to pay for peak capacity during quiet hours.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Register the variant with Application Auto Scaling, and add a target tracking policy on SageMakerVariantInvocationsPerInstance.",
+      "Register the variant with Application Auto Scaling, and add scheduled actions that scale out at 08:00 and scale in at 22:00.",
+      "Set the variant's instance count to the number that load tests show is needed for 800 requests per second.",
+      "Move the model to a serverless endpoint, and set the maximum concurrency of the endpoint to 200."
+    ],
+    "answer": 0,
+    "explain": "Target tracking on SageMakerVariantInvocationsPerInstance adds and removes instances with traffic while holding the per-instance load, and with it the latency, steady. Scheduled actions fire at fixed hours and miss a ramp-up that moves by several hours. A fixed fleet sized for 800 requests per second overpays during quiet hours. Serverless Inference does not support the GPU instances that the model runs on.",
+    "difficulty": "media",
+    "tags": [
+      "sagemaker",
+      "autoscaling",
+      "real-time",
+      "cloudwatch"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 13
+    }
+  },
+  {
+    "id": "ch4-ext18-uc",
+    "chapter": "ch4-deploy",
+    "q": "A team hosts a churn model on an Amazon SageMaker AI real-time endpoint. The team needs an automatic alert whenever the distribution of the live input features moves away from the statistics of the training dataset. The check must run every hour without anyone starting it. Ground truth labels for the predictions become available only after 60 days.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Enable data capture on the endpoint, and have an analyst compare the captured files with Amazon Athena queries.",
+      "Create Amazon CloudWatch alarms on the endpoint's Invocations, ModelLatency, and Invocation5XXErrors metrics.",
+      "Enable data capture, create a baseline from the training data, and schedule a Model Monitor data quality job.",
+      "Enable data capture on the endpoint, and schedule a Model Monitor model quality job that merges ground truth labels."
+    ],
+    "answer": 2,
+    "explain": "Data capture stores the live request and response payloads in Amazon S3, and a scheduled Model Monitor data quality job compares them every hour against the baseline computed from the training data and reports violations. Ad hoc Athena queries depend on an analyst and raise no automatic alert. The CloudWatch endpoint metrics describe traffic, latency, and errors, not feature distributions. A model quality job needs ground truth labels, which arrive only after 60 days.",
+    "difficulty": "media",
+    "tags": [
+      "sagemaker",
+      "model-monitor",
+      "data-capture",
+      "drift"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch7-practice",
+      "slide": 14
+    }
+  },
+  {
+    "id": "ch4-ext19-uc",
+    "chapter": "ch4-deploy",
+    "q": "A legal-tech company extracts clauses from scanned contract bundles with a GPU model on Amazon SageMaker AI. Bundles of about 500 MB arrive in sharp 10-minute bursts that are followed by hours of silence. Each bundle takes about 6 minutes to process, and each result is needed within 1 hour. Load tests show that the container runs out of GPU memory when one instance processes more than two bundles at once. The company must not pay for instances while no bundles are waiting.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Deploy a real-time endpoint with auto scaling, and feed it two bundles at a time from an Amazon SQS queue.",
+      "Deploy an asynchronous endpoint with a minimum capacity of zero and MaxConcurrentInvocationsPerInstance set to 2.",
+      "Deploy an asynchronous endpoint with a minimum capacity of zero and a maximum capacity of two instances.",
+      "Run a batch transform job over the bundles every night with MaxConcurrentTransforms set to 2."
+    ],
+    "answer": 1,
+    "explain": "An asynchronous endpoint takes the 500 MB bundles from Amazon S3, tolerates the 6-minute runs, scales to zero during the silent hours, and throttles each instance through MaxConcurrentInvocationsPerInstance. A real-time endpoint cannot accept a 500 MB payload or a 6-minute request, and it keeps an instance running. A maximum of two instances limits the size of the fleet, not the number of bundles that one instance processes at once. A nightly batch transform job misses the 1-hour deadline.",
+    "difficulty": "difficile",
+    "tags": [
+      "sagemaker",
+      "asynchronous",
+      "scaling",
+      "cost"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 5
+    }
+  },
+  {
+    "id": "ch4-ext20-uc",
+    "chapter": "ch4-deploy",
+    "q": "A regulated financial firm uses separate AWS accounts for development, staging, and production. Models are trained in the development account. Auditors require that the exact model version that was validated in staging is the one deployed to production, that a named reviewer signs off before each promotion, and that the history of versions and approvals is kept in one place.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Replicate the model artifacts to an S3 bucket in each account, and deploy from a script when a new object arrives.",
+      "Run the same training pipeline in each account, and register the resulting model in that account's own registry.",
+      "Share one Model Registry model package group across the accounts with a resource policy, and let pipelines deploy each new version as soon as its tests pass.",
+      "Share one Model Registry model package group across the accounts with a resource policy, and promote versions through pipeline stages with manual approval."
+    ],
+    "answer": 3,
+    "explain": "A model package group shared through a cross-account resource policy gives staging and production the same versioned ModelPackage, and pipeline stages with approval gates record the sign-off for each promotion. Replicated S3 artifacts carry no version history and no approval record. Retraining in each account produces a different model from the one validated in staging. Deploying as soon as the tests pass skips the reviewer sign-off.",
+    "difficulty": "difficile",
+    "tags": [
+      "sagemaker",
+      "model-registry",
+      "cicd",
+      "governance"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 18
+    }
+  },
+  {
+    "id": "ch4-ext21-uc",
+    "chapter": "ch4-deploy",
+    "q": "A team wants to compare a TensorFlow build and an ONNX Runtime build of the same model on live traffic. Each build needs its own container image. Both builds must run on the same instances behind one Amazon SageMaker AI endpoint, the test harness must choose which build answers each request, and the team needs separate latency metrics for each container.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Deploy a multi-container endpoint, and invoke each container directly by its container hostname.",
+      "Deploy a multi-model endpoint, and name the build's model artifact in the TargetModel parameter.",
+      "Deploy one endpoint with two production variants that each have a traffic weight of 0.5.",
+      "Deploy the ONNX Runtime build as a shadow variant of the TensorFlow production variant."
+    ],
+    "answer": 0,
+    "explain": "A multi-container endpoint with direct invocation runs both images on the same instances, routes each request to the container that the caller addresses, and reports metrics per container. A multi-model endpoint assumes one shared serving container, so it cannot run two different runtime images. Variant weights split traffic at random, and each variant runs on its own instances. A shadow variant receives copies of the requests, but its responses never go back to the harness.",
+    "difficulty": "difficile",
+    "tags": [
+      "sagemaker",
+      "multi-container",
+      "inference",
+      "testing"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 10
+    }
+  },
+  {
+    "id": "ch4-ext22-uc",
+    "chapter": "ch4-deploy",
+    "q": "A company runs a document-summarization model on an Amazon SageMaker AI serverless endpoint. Documents have grown: some payloads now reach 5 MB and are rejected, and long documents fail because processing takes up to 3 minutes. Traffic comes in bursts with idle hours in between. Users accept a delay of several minutes for a summary, and the company does not want to pay for idle instances.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Keep the serverless endpoint, raise its maximum concurrency to 200, and add Provisioned Concurrency.",
+      "Move to an asynchronous endpoint that reads payloads from Amazon S3 and scales to zero instances.",
+      "Move to a real-time endpoint on provisioned instances with target tracking auto scaling.",
+      "Keep the serverless endpoint, and raise its memory size to 6144 MB to get more compute."
+    ],
+    "answer": 1,
+    "explain": "Asynchronous inference takes payloads of up to 1 GB from Amazon S3, allows up to 60 minutes of processing, queues the bursts, and can scale to zero instances between them. More concurrency or Provisioned Concurrency helps with throttling and cold starts but leaves the serverless payload and 60-second limits in place. A real-time endpoint accepts 5 MB payloads, but it also times out at 60 seconds and keeps instances running while idle. More memory does not lift the payload limit, so the 5 MB documents are still rejected.",
+    "difficulty": "difficile",
+    "tags": [
+      "sagemaker",
+      "serverless",
+      "asynchronous",
+      "troubleshooting"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 7
+    }
+  },
+  {
+    "id": "ch4-ext23-uc",
+    "chapter": "ch4-deploy",
+    "q": "A company retrains and redeploys a demand model every week. The automation must detect a failed Amazon SageMaker AI training job and notify the model owners. It must update the endpoint only after training succeeds, the previous model must keep serving while the update runs, and the endpoint must return to the previous configuration if a CloudWatch alarm fires during the update. The company wants one workflow definition with an execution history.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use AWS Step Functions with a request-response CreateTrainingJob task and a Catch block that publishes to Amazon SNS, then call UpdateEndpoint with auto-rollback alarms.",
+      "Use AWS Step Functions with a run-a-job (.sync) CreateTrainingJob task, then delete the endpoint and create it again from the new model.",
+      "Use AWS Step Functions with a run-a-job (.sync) CreateTrainingJob task and a Catch block that publishes to Amazon SNS, then call UpdateEndpoint with auto-rollback alarms.",
+      "Use Amazon EventBridge rules on training job state changes: one publishes failures to Amazon SNS, and one invokes a Lambda function that calls UpdateEndpoint."
+    ],
+    "answer": 2,
+    "explain": "With the run-a-job (.sync) integration, Step Functions waits for the training job to complete, so a failure raises an error that the Catch block routes to Amazon SNS, and UpdateEndpoint with auto-rollback alarms keeps the prior fleet serving and reverts on an alarm. A request-response task returns as soon as the job is created, so the workflow never sees a later training failure. Deleting the endpoint takes the previous model out of service. Separate EventBridge rules and a Lambda function are not one workflow with an execution history.",
+    "difficulty": "difficile",
+    "tags": [
+      "step-functions",
+      "sagemaker",
+      "cicd",
+      "rollback"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch4-ext24-uc",
+    "chapter": "ch4-deploy",
+    "q": "A genomics lab scores about 80 GB of DNA sequence records every night with a GPU model on Amazon SageMaker AI. The records are short JSON lines stored in 160 objects under one Amazon S3 prefix, and no one needs an interactive answer. The run must finish between 02:00 and 06:00. The lab has a tight budget: no compute may be billed outside the nightly run, and the lab does not want to write code that reads the files and calls the model.\n\nWhich solution will give the BEST throughput for the cost?",
+    "options": [
+      "Deploy a real-time endpoint with scheduled auto scaling that adds GPU instances from 02:00 to 06:00.",
+      "Deploy an asynchronous endpoint that scales to zero, and submit each sequence record from an AWS Lambda function.",
+      "Deploy a serverless endpoint, and fan out the records with an AWS Step Functions Distributed Map state.",
+      "Run a batch transform job on several GPU instances with the MultiRecord strategy and SplitType Line."
+    ],
+    "answer": 3,
+    "explain": "Batch transform shards the 160 S3 objects across the job's instances, packs many records into each request with MultiRecord batches, and leaves no idle endpoint when the job ends. A real-time endpoint keeps its minimum instances billed during the day. Submitting each record to an asynchronous endpoint needs the Lambda code that the lab wants to avoid and adds queueing and invocation overhead per record. Serverless Inference does not support GPUs.",
+    "difficulty": "difficile",
+    "tags": [
+      "sagemaker",
+      "batch-transform",
+      "cost",
+      "performance"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 6
+    }
+  },
+  {
+    "id": "ch4-ext25-uc",
+    "chapter": "ch4-deploy",
+    "q": "A clinic serves a model that reads clinical notes containing PHI from a custom (BYOC) container on Amazon SageMaker AI. Compliance rules state that every image must be scanned for vulnerabilities before deployment, that no traffic from the container may travel over the public internet, including image pulls and reads from Amazon S3, and that model artifacts must be encrypted with a customer managed key.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Use a private ECR repository with image scanning, private subnets with a NAT gateway, and a customer managed KMS key.",
+      "Use a private ECR repository with image scanning, private subnets with VPC endpoints, and SSE-S3 managed keys.",
+      "Use a private ECR repository with image scanning, private subnets with VPC endpoints, and a customer managed KMS key.",
+      "Use a private ECR repository with scanning turned off, private subnets with VPC endpoints, and a customer managed KMS key."
+    ],
+    "answer": 2,
+    "explain": "Image scanning in a private Amazon ECR repository covers the supply chain, VPC endpoints for Amazon ECR and Amazon S3 keep the container's traffic off the internet, and a customer managed AWS KMS key encrypts the artifacts under the clinic's control. A NAT gateway routes the traffic through an internet gateway to the public service endpoints. SSE-S3 uses keys that Amazon S3 manages. A repository with scanning turned off lets unscanned images reach deployment.",
+    "difficulty": "difficile",
+    "tags": [
+      "byoc",
+      "ecr",
+      "kms",
+      "security"
+    ],
+    "source": "AI-generated for MLA-C02 Studio",
+    "origin": "ai",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 4
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "A real-time endpoint on a GPU instance serves synchronous calls and gives the model the processor that it requires. Serverless Inference does not support GPUs, with or without Provisioned Concurrency. An asynchronous endpoint returns the result later instead of in the same HTTP call. A compute optimized CPU instance has no NVIDIA GPU.",
+    "id": "ch4-b01-uc",
+    "options": [
+      "Deploy a real-time endpoint on a GPU instance type with auto scaling.",
+      "Deploy a serverless endpoint with Provisioned Concurrency for the two shifts.",
+      "Deploy an asynchronous endpoint on a GPU instance type with auto scaling.",
+      "Deploy a real-time endpoint on a compute optimized CPU instance type with auto scaling."
+    ],
+    "q": "A manufacturer runs a visual defect-detection model that requires an NVIDIA GPU. A quality-control application on the assembly line calls the model synchronously: each HTTPS request must return the prediction in that same call, in less than one second. Traffic is steady during the two daily shifts and drops at night. The team wants Amazon SageMaker AI to host the model.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "gpu",
+      "real-time"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S2"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 8
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Asynchronous inference accepts payloads up to 1 GB and processing up to one hour, manages the request queue, scales to zero, and can notify through SNS. A real-time variant with a minimum of one instance is always billed, and it cannot hold a 20-minute request. Amazon EKS with Amazon SQS could do the job, but the team would operate the Kubernetes cluster and the queue itself. Batch transform is built for offline datasets, not for returning each file's result as it arrives.",
+    "id": "ch4-b02-uc",
+    "options": [
+      "Deploy a real-time endpoint with a minimum of one instance, and have the client poll it for each result.",
+      "Deploy an asynchronous endpoint that reads inputs from Amazon S3 and notifies through Amazon SNS.",
+      "Run the model on Amazon EKS with an Amazon SQS queue and an autoscaler that scales the pods to zero.",
+      "Run a batch transform job every five minutes over the newly uploaded files in an S3 prefix."
+    ],
+    "q": "A media company classifies video files of up to 800 MB with a model on Amazon SageMaker AI. Each job takes about 20 minutes. The client application submits a file and disconnects, and it must be notified when that file's result is ready. No instances may run while no files are waiting. The team does not want to operate its own queue, containers, or cluster outside SageMaker.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "async",
+      "payload"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 5
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Direct invocation on a multi-container endpoint lets the caller address one container while SageMaker manages the hosting. A multi-model endpoint needs a single serving container shared by all models, which two frameworks with separate images do not have. Amazon ECS with path-based routing can route by model, but the team would operate the cluster. An inference pipeline runs the containers in sequence for every request, so it cannot send a call to a single container.",
+    "id": "ch4-b03-uc",
+    "options": [
+      "Deploy a multi-model endpoint that loads both model artifacts from Amazon S3 into one serving container.",
+      "Deploy both containers as an Amazon ECS service behind an Application Load Balancer with path-based routing.",
+      "Deploy a multi-container endpoint, and use direct invocation with the target container hostname.",
+      "Deploy an inference pipeline that runs the two containers in sequence for every request."
+    ],
+    "q": "A fraud platform runs a PyTorch model and a TensorFlow model. Each model has its own container image. The platform team wants both models behind one Amazon SageMaker AI endpoint, and the calling service must choose which container receives each request, because a transaction is scored by only one of the two models. The team wants to stay on SageMaker managed hosting and does not want to operate a container cluster.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker",
+      "multi-container",
+      "direct-invocation"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 10
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Batch Transform assigns input objects to instances by S3 key, so one object keeps only one instance busy however many instances the job has; splitting the data into many objects lets all four work. MaxConcurrentTransforms should match the number of workers, but on its own it does not spread one object across instances. MaxPayloadInMB cannot exceed 100 MB. Extra instances would stay idle like the other three.",
+    "id": "ch4-b04-uc",
+    "options": [
+      "Keep the single object, and set MaxConcurrentTransforms to 4 on the existing four-instance job.",
+      "Keep the single object, and raise the MaxPayloadInMB value of the transform job to 500.",
+      "Keep the single object, and increase the instance count of the transform job from four to eight.",
+      "Split the dataset into many S3 objects, and match MaxConcurrentTransforms to the compute workers."
+    ],
+    "q": "A genomics team runs an Amazon SageMaker AI batch transform job over 3 TB of records that are stored in one large CSV object in Amazon S3. The job runs on four instances, but the CloudWatch metrics show that only one instance is busy while the other three stay idle. The job already uses SplitType Line. The model and the instance type must stay unchanged.\n\nWhich change will reduce the completion time the MOST?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "batch-transform",
+      "parallelism",
+      "s3"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S2"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 6
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Serverless Inference scales to zero and bills per use, its cold start is acceptable here, and nothing in the scenario needs the GPU or VPC support that it lacks. A real-time endpoint, whether on a low-cost Graviton processor or with a minimum of one instance under auto scaling, is billed for every idle hour. An asynchronous endpoint can scale to zero, but it does not return the prediction in the same call.",
+    "id": "ch4-b05-uc",
+    "options": [
+      "Deploy a serverless endpoint with a memory size of 3072 MB.",
+      "Deploy a real-time endpoint on one small Graviton-based CPU instance.",
+      "Deploy a real-time endpoint with auto scaling and a minimum of one instance.",
+      "Deploy an asynchronous endpoint with a minimum capacity of zero instances."
+    ],
+    "q": "An internal finance tool calls a CPU-only anomaly model on Amazon SageMaker AI a few times per day and waits for the prediction in the same call. The model needs about 2 GB of memory. Between calls, the endpoint is idle for hours. The team accepts a slow first request after a pause, and the endpoint does not need access to resources in a VPC. The team wants the lowest hosting cost.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "serverless",
+      "cold-start",
+      "cost"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S2"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 3
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Serverless Inference does not support VPC configuration, and an endpoint can be converted from serverless to real-time but not back, so the endpoint moves to real-time, where the VPC settings apply. Adding VpcConfig to a serverless endpoint is not supported. An interface VPC endpoint for SageMaker Runtime lets clients inside the VPC call the endpoint privately; it does not let the model container reach the feature service.",
+    "id": "ch4-b06-uc",
+    "options": [
+      "Add a VpcConfig with the private subnets to the model, and keep the serverless endpoint configuration.",
+      "Update the endpoint to a real-time configuration whose model has a VpcConfig, and treat the conversion as one-way.",
+      "Keep the serverless endpoint, and create an interface VPC endpoint for SageMaker Runtime in the private subnets.",
+      "Update the endpoint to a real-time configuration with a VpcConfig, and update it back to serverless after the release."
+    ],
+    "q": "A team hosts a model on an Amazon SageMaker AI serverless endpoint. A new model version must look up features at inference time from an internal feature service that is reachable only from private subnets of the company's VPC. This dependency is permanent. The team wants to keep the existing endpoint name so that client applications do not change.\n\nWhat should the team do?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "serverless",
+      "vpc",
+      "conversion"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 4
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "A customized Bedrock model that cannot be deployed for on-demand inference is served through Provisioned Throughput, which is billed hourly and sized in model units; with no commitment it can be deleted at any time. On-demand inference is ruled out for this model by the scenario. A batch inference job cannot answer an interactive chat. A six-month commitment cannot be deleted until the term ends, so the company would keep paying after the pilot.",
+    "id": "ch4-b07-uc",
+    "options": [
+      "Invoke the customized model with on-demand inference, and pay per input and output token.",
+      "Submit the agents' prompts to the customized model as batch inference jobs that write to Amazon S3.",
+      "Purchase Provisioned Throughput for the customized model in model units with no commitment.",
+      "Purchase Provisioned Throughput for the customized model in model units with a six-month commitment."
+    ],
+    "q": "A company fine-tuned a Meta Llama 3.1 70B Instruct model in Amazon Bedrock for an internal support assistant. The Amazon Bedrock console shows that this customized model cannot be deployed for on-demand inference. Agents will chat with the assistant interactively at a steady rate during business hours. The assistant is a pilot: the company may shut it down after three weeks and wants to stop paying as soon as it does.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "bedrock",
+      "provisioned-throughput",
+      "custom-model"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.1.4"
+    ],
+    "lesson": {
+      "chapter": "ch6-genai",
+      "slide": 5
+    }
+  },
+  {
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Asynchronous inference uses S3 for input and output through a pointer in the InvokeEndpointAsync request, optional SNS notifications for success and error, and scaling to zero when no requests are pending. It does not return the prediction in the same response, SageMaker manages the request queue, and Provisioned Concurrency is a serverless feature.",
+    "id": "ch4-b08-uc",
+    "options": [
+      "Upload each audio file to Amazon S3, and pass its location in the InvokeEndpointAsync request.",
+      "Configure Amazon SNS topics for success and error notifications in the endpoint configuration.",
+      "Read the transcript from the body of the HTTP response to the InvokeEndpointAsync request.",
+      "Register the variant with Application Auto Scaling with a minimum capacity of zero instances.",
+      "Create an Amazon SQS queue for pending requests, and scale the endpoint on the queue's depth.",
+      "Set Provisioned Concurrency on the endpoint so that one worker stays warm between requests."
+    ],
+    "q": "A translation company moves a speech model from a real-time endpoint to Amazon SageMaker AI asynchronous inference because audio files reach 700 MB and take up to 15 minutes to process. The caller must learn about failures as well as successes without polling, and the company must not pay for instances while no requests are pending. The team wants to avoid building any component that SageMaker already manages.\n\nWhich combination of steps should the team include in the design? (Select THREE.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "async",
+      "s3",
+      "sns"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 5
+    }
+  },
+  {
+    "answer": [
+      1,
+      4
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Serverless memory ranges from 1024 MB to 6144 MB, with compute allocated in proportion, and Provisioned Concurrency keeps capacity initialized, which reduces cold starts at the morning peak. GPUs, VPC configuration, data capture, and Model Monitor are excluded from serverless endpoints.",
+    "id": "ch4-b09-uc",
+    "options": [
+      "Select a GPU instance type for the endpoint to speed up the transformer model.",
+      "Set the memory size to 6144 MB, the largest value, to get the most compute.",
+      "Set a VpcConfig on the model so that the endpoint joins the private subnets.",
+      "Enable data capture and a Model Monitor schedule for data quality checks.",
+      "Add Provisioned Concurrency so that capacity is initialized before the morning peak."
+    ],
+    "q": "A team plans to move a text-classification model from a real-time endpoint to Amazon SageMaker AI Serverless Inference to cut cost. During the design review, team members propose five configuration choices for the new serverless endpoint. Traffic has a predictable peak every morning, and the model needs as much memory and CPU as the service can offer.\n\nWhich proposals will work on a serverless endpoint? (Select TWO.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "serverless",
+      "memory",
+      "concurrency"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S2"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 3
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "On a multi-container endpoint with direct invocation, the sagemaker:TargetContainerHostname condition key restricts which containers a caller can invoke, and StringLike matches the hostname pattern. The sagemaker:TargetModel key filters models on a multi-model endpoint, and the inference component key applies to endpoints built with inference components. The endpoint ARN and the Region select the endpoint as a whole, so the role could still call all four containers.",
+    "id": "ch4-b11-uc",
+    "options": [
+      "Add a StringEquals condition on the sagemaker:InferenceComponentName key with the two moderation names.",
+      "Add a StringLike condition on the sagemaker:TargetModel key with the value \"moderation-*\".",
+      "Limit the Resource element to the ARN of the multi-container endpoint, and add an aws:RequestedRegion condition.",
+      "Add a StringLike condition on the sagemaker:TargetContainerHostname key with the value \"moderation-*\"."
+    ],
+    "q": "A media company hosts four containers on one Amazon SageMaker AI multi-container endpoint that uses direct invocation. Two of the containers run content moderation models, and their container hostnames start with \"moderation-\". A partner team's IAM role must be able to invoke only those two containers. Calls from that role to the other containers on the same endpoint must be denied.\n\nWhich change to the role's sagemaker:InvokeEndpoint statement will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "multi-container",
+      "iam",
+      "security"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 10
+    }
+  },
+  {
+    "answer": [
+      0,
+      1
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "An inference pipeline chains its containers in sequence on the same instances, and one request to the endpoint runs the whole chain. Calling containers one by one with TargetContainerHostname is direct invocation on a multi-container endpoint, which is a different mode. The containers do not run in parallel, and they are co-located on each instance rather than spread over one instance per container.",
+    "id": "ch4-b12-uc",
+    "options": [
+      "The containers run in sequence, and the output of each container becomes the input of the next one.",
+      "A single InvokeEndpoint request runs the whole chain and returns the response of the last container.",
+      "The client must send one request for each container and set TargetContainerHostname on each request.",
+      "The three containers receive the raw request in parallel, and the endpoint merges their three responses.",
+      "Each container runs on its own instance, so the endpoint needs a minimum of three instances."
+    ],
+    "q": "A lender deploys an Amazon SageMaker AI inference pipeline model on one real-time endpoint. The pipeline model has three containers: a SparkML feature transformer, an XGBoost model, and a script that maps scores to labels. A developer must write the client that sends raw loan applications to the endpoint, and an ML engineer must size the instances behind it.\n\nWhich statements describe how this endpoint behaves? (Select TWO.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "inference-pipeline",
+      "serial",
+      "containers"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 10
+    }
+  },
+  {
+    "answer": [
+      2,
+      3
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "A serverless endpoint removes the idle cost for a model that needs no GPU and no VPC configuration, and a right-sized CPU instance stops the team from paying for a GPU the model never uses. Both are still called with InvokeEndpoint. A scaling policy on the GPU instance keeps at least one instance running, because the minimum capacity of a variant is one, so a schedule to zero is not accepted either. An asynchronous endpoint would scale to zero, but it needs InvokeEndpointAsync and S3 input and output, which changes the test suite.",
+    "id": "ch4-b13-uc",
+    "options": [
+      "Keep the GPU instance, and add a target tracking policy on the invocations per instance metric.",
+      "Move the model to an asynchronous endpoint that scales to zero instances between test runs.",
+      "Move the model to a serverless endpoint with a memory size that fits the model.",
+      "Move the model to the smallest CPU instance type whose memory fits the model.",
+      "Keep the GPU instance, and schedule the variant to scale in to zero instances outside test hours."
+    ],
+    "q": "A team validates a scikit-learn model on an Amazon SageMaker AI staging endpoint. The model uses only CPU, needs about 2 GB of memory, and requires no VPC configuration. The staging endpoint runs on one GPU instance, as in production. A test suite sends a few synchronous InvokeEndpoint calls a day, and a delay of some seconds on a call is acceptable. The test suite code must not change.\n\nWhich options would each reduce the cost of the staging endpoint and meet these requirements? (Select TWO.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "staging",
+      "cost",
+      "compute"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1K4"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 3
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "On-demand inference in Amazon Bedrock needs no endpoint or instance management and bills per token processed. A SageMaker real-time endpoint makes the team manage instances that bill while idle, and Provisioned Throughput bills by the hour even without a commitment term. Batch inference is an offline job, so it cannot return a summary to the user within seconds.",
+    "id": "ch4-b14-uc",
+    "options": [
+      "Invoke the model from the app through Amazon Bedrock on-demand inference.",
+      "Deploy an equivalent model from SageMaker JumpStart to a real-time endpoint on a GPU instance.",
+      "Purchase Amazon Bedrock Provisioned Throughput for the model with the no-commitment option.",
+      "Write the requests to Amazon S3 and process them with Amazon Bedrock batch inference jobs."
+    ],
+    "q": "A startup is adding a summary feature to its note-taking app with a base foundation model in Amazon Bedrock. Traffic in the first months is unpredictable, from zero to a few hundred requests a day, and every summary must be returned to the user within seconds. The two-person team does not want to manage endpoints or instances. The startup wants to pay only for the tokens that are processed, with no hourly charge.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "bedrock",
+      "on-demand",
+      "managed-api"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.1.4"
+    ],
+    "lesson": {
+      "chapter": "ch6-genai",
+      "slide": 5
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Batch Transform does not support CSV input with embedded newline characters, so the files must be cleaned or re-encoded before the job runs. A larger MaxPayloadInMB and the SingleRecord strategy still split the input at every newline, so the notes stay broken. SplitType None sends a whole file in one request, and a 2 GB file is far above the 100 MB payload limit.",
+    "id": "ch4-b15-uc",
+    "options": [
+      "Raise MaxPayloadInMB to 100 MB, and keep SplitType Line with the MultiRecord batch strategy.",
+      "Clean or re-encode the files so that no record contains an embedded newline, then run the job.",
+      "Set SplitType to None so that the job sends each CSV file to the container as one request.",
+      "Keep SplitType Line, and change the batch strategy from MultiRecord to SingleRecord for the job."
+    ],
+    "q": "An insurance company scores claim exports every night with an Amazon SageMaker AI batch transform job. Each CSV file is about 2 GB. One quoted column holds adjuster notes, and some notes contain embedded newline characters. The job uses SplitType Line with the MultiRecord batch strategy, and the container receives rows that are cut in the middle of a note. Every claim must be scored correctly.\n\nWhat should the ML engineer do to meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "batch-transform",
+      "csv",
+      "split-type"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S2"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 6
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "MaxPayloadInMB must not be greater than 100 MB, and MaxConcurrentTransforms multiplied by MaxPayloadInMB must also stay within that limit, so the job has to send the records in smaller mini-batches split by line. The cap does not depend on the number of instances or on concurrency, and it is a limit of the API rather than an adjustable quota. With SplitType None each 250 MB file is still one request, which does not fit in 100 MB.",
+    "id": "ch4-b16-uc",
+    "options": [
+      "Keep MaxPayloadInMB at 250, and run the job on one instance with MaxConcurrentTransforms set to 1.",
+      "Keep MaxPayloadInMB at 250, and request a service quota increase for the transform payload size.",
+      "Set SplitType to Line, and lower MaxPayloadInMB to a value of 100 or less.",
+      "Lower MaxPayloadInMB to 100, and keep SplitType set to None for every file."
+    ],
+    "q": "A logistics company scores shipment records with an Amazon SageMaker AI batch transform job. The input is a set of JSON Lines files of about 250 MB each, and each line is one record of about 2 MB. To send every file in a single request, an ML engineer sets SplitType to None and MaxPayloadInMB to 250. The CreateTransformJob call is rejected. All records must be scored by one job.\n\nWhat should the ML engineer do to meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "batch-transform",
+      "payload",
+      "limits"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S2"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 6
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Serverless memory is capped at 6144 MB, so an 8 GB model does not fit on a serverless endpoint, with or without Provisioned Concurrency. An asynchronous endpoint writes the result to Amazon S3 instead of returning it in the same call. A real-time endpoint on a CPU instance with enough memory keeps the synchronous call and the memory the model needs.",
+    "id": "ch4-b17-uc",
+    "options": [
+      "Deploy a serverless endpoint that is configured with the largest available memory size.",
+      "Deploy a serverless endpoint with Provisioned Concurrency so that the container stays warm.",
+      "Deploy an asynchronous endpoint that scales to zero, and have the tool poll Amazon S3.",
+      "Deploy a real-time endpoint on a CPU instance type with more than 8 GB of memory."
+    ],
+    "q": "An engineering firm serves a structural simulation model on Amazon SageMaker AI. The model runs on CPU, and its container needs about 8 GB of memory to process a request. Engineers call it from a desktop tool a few times an hour, and the tool must receive the result in the response of the same call within a few seconds. The firm wants the lowest cost that meets these needs.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "serverless",
+      "memory",
+      "real-time"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S2"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 3
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "The presence of AsyncInferenceConfig in the endpoint configuration means the endpoint accepts only asynchronous invocations, so the synchronous path needs its own real-time endpoint. Warm instances or an extra variant do not change this, because the asynchronous setting belongs to the whole endpoint configuration. Polling Amazon S3 after InvokeEndpointAsync does not return the text in the response of the same call.",
+    "id": "ch4-b18-uc",
+    "options": [
+      "Deploy the model to a second, real-time endpoint for the web app, and keep the existing endpoint for scans.",
+      "Point the web app's InvokeEndpoint calls at the existing endpoint, and keep at least one instance running.",
+      "Update the existing endpoint configuration with a second production variant, and send the web app's InvokeEndpoint calls to it.",
+      "Have the web app call InvokeEndpointAsync on the existing endpoint, and poll the S3 output location."
+    ],
+    "q": "A document processing company hosts an OCR model on an Amazon SageMaker AI endpoint whose endpoint configuration contains AsyncInferenceConfig. The endpoint handles large multi-page scans, and that flow must stay as it is. A new web app sends small single-page images and must call InvokeEndpoint and receive the text in the response of the same HTTPS call, in under 2 seconds.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "async",
+      "endpoint-config",
+      "invocation"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 5
+    }
+  },
+  {
+    "answer": [
+      2,
+      3
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Serverless endpoints accept SageMaker-provided or bring-your-own containers, with an image of up to 10 GB. The documentation recommends one worker and one copy of the model per container, and the ephemeral disk is 5 GB, so the temporary files fit. Private Docker registries are excluded on serverless endpoints, so the image must move to Amazon ECR.",
+    "id": "ch4-b19-uc",
+    "options": [
+      "The container should keep one worker for each vCPU, as it does on the real-time endpoint.",
+      "The temporary files will not fit, because the ephemeral disk of a serverless endpoint is 500 MB.",
+      "The team can keep its own container, because serverless endpoints are not limited to SageMaker-provided images.",
+      "The 8 GB image is within the maximum container image size of a serverless endpoint.",
+      "The image can stay in the private Docker registry, as it can for the real-time endpoint."
+    ],
+    "q": "A team plans to move a model from a real-time endpoint to Amazon SageMaker Serverless Inference. The model runs in the team's own container image, which is 8 GB and is stored today in the company's private Docker registry outside AWS. The container starts one worker for each vCPU, and each request writes about 2 GB of temporary files to local disk.\n\nWhich statements should the team rely on when it plans the migration? (Select TWO.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "serverless",
+      "container",
+      "limits"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S2"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 4
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "The maximum concurrency for one serverless endpoint can be set up to 200, and invocations beyond that maximum are throttled rather than queued. The memory size does not raise that limit, and Provisioned Concurrency must stay at or below the maximum concurrency. A burst of 300 therefore needs more than one endpoint or a different deployment option.",
+    "id": "ch4-b20-uc",
+    "options": [
+      "The endpoint absorbs the burst once its memory size is raised to 6144 MB, which raises its concurrency.",
+      "The endpoint's maximum concurrency can be set to 200 at most, so part of the burst is throttled.",
+      "The endpoint absorbs the burst once Provisioned Concurrency is set to 300 for the sale window.",
+      "The endpoint absorbs the burst because invocations above the maximum concurrency wait in an internal queue."
+    ],
+    "q": "A ticketing company serves a seat recommendation model on one Amazon SageMaker AI serverless endpoint. During flash sales the endpoint receives bursts of about 300 concurrent invocations, and some callers get throttling errors. An ML engineer must tell the product team what this single endpoint can absorb before the team decides whether to add endpoints or change the deployment option.\n\nWhich assessment is correct?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "serverless",
+      "concurrency",
+      "limits"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.1S2"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 3
+    }
+  },
+  {
+    "answer": [
+      1,
+      2
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Target tracking is the recommended policy: the engineer picks a metric such as InvocationsPerInstance and a target value, and Application Auto Scaling creates and manages the CloudWatch alarms and adds or removes instances. It handles both scale-out and scale-in. A variant's minimum capacity must be at least one, so target tracking cannot scale it to zero.",
+    "id": "ch4-b21-uc",
+    "options": [
+      "The engineer must create the CloudWatch alarms for scale-out and scale-in before attaching the target tracking policy.",
+      "The engineer chooses a CloudWatch metric and a target value, and Application Auto Scaling changes the instance count to hold it.",
+      "The predefined metric SageMakerVariantInvocationsPerInstance can be used with a target value of 70.",
+      "Step scaling is the recommended starting policy, because a target tracking policy only handles scale-out.",
+      "With a minimum capacity of 0, the target tracking policy scales the variant in to zero instances at night."
+    ],
+    "q": "An e-commerce company hosts a ranking model on an Amazon SageMaker AI real-time endpoint with one production variant. Traffic rises and falls during the day. A load test shows that one instance stays within the latency target at about 70 invocations per minute. An ML engineer wants auto scaling for the variant with the least configuration effort and plans to use a target tracking scaling policy.\n\nWhich statements should guide the configuration? (Select TWO.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "target-tracking",
+      "scaling",
+      "cloudwatch"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2K2",
+      "K-3.2S6"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 13
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "The documentation states that scheduled scaling can be managed only from the AWS CLI or the Application Auto Scaling API, not from the console. Target tracking and step scaling policies react to a metric value, so they still add instances only after the 08:00 traffic has arrived.",
+    "id": "ch4-b22-uc",
+    "options": [
+      "Add a scheduled action for 07:45 in the endpoint's auto scaling settings in the SageMaker console.",
+      "Lower the target value of the target tracking policy so that scale-out starts at lower traffic.",
+      "Create scheduled actions with the AWS CLI or the Application Auto Scaling API to raise capacity at 07:45.",
+      "Replace the policy with a step scaling policy that adds several instances at the first alarm breach."
+    ],
+    "q": "A food delivery company hosts an ETA model on an Amazon SageMaker AI real-time endpoint with a target tracking scaling policy. Orders surge every weekday at 08:00, and latency is poor for the first minutes while new instances start. The instance count must rise at 07:45, before the traffic arrives, and peak capacity must not run all day. An ML engineer looks for this setting in the SageMaker console.\n\nWhat should the ML engineer do to meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "scheduled-scaling",
+      "cli",
+      "auto-scaling"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2K5"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 8
+    }
+  },
+  {
+    "answer": [
+      2,
+      4
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "The instance count of a variant and the copy count of an inference component are the documented scalable dimensions for these two resources. The provisioned concurrency dimension belongs to serverless endpoints, which the script does not manage. The other two names are not valid dimensions, so a scalable target registered with them would be rejected.",
+    "id": "ch4-b23-uc",
+    "options": [
+      "sagemaker:endpoint:DesiredInstanceCount",
+      "sagemaker:variant:DesiredProvisionedConcurrency",
+      "sagemaker:variant:DesiredInstanceCount",
+      "sagemaker:inference-component:DesiredInstanceCount",
+      "sagemaker:inference-component:DesiredCopyCount"
+    ],
+    "q": "A platform team writes a script that registers scalable targets with Application Auto Scaling for two Amazon SageMaker AI resources. The first is a production variant of an instance-based real-time endpoint, and the script must scale its number of instances. The second is an inference component that hosts an LLM on another endpoint, and the script must scale its number of copies. Neither endpoint is serverless.\n\nWhich ScalableDimension values should the script use? (Select TWO.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "scalable-dimension",
+      "application-auto-scaling"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2S6"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 8
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "A variant's minimum capacity must be at least one instance, so neither a target tracking policy nor a scheduled action can take this variant to zero. Scale-to-zero needs another option, such as serverless inference, asynchronous inference, or inference components. An asynchronous endpoint does scale to zero, but it does not answer synchronous calls, so the serverless endpoint is the option that fits.",
+    "id": "ch4-b24-uc",
+    "options": [
+      "Register the variant as a scalable target with MinCapacity 0, and add a target tracking policy.",
+      "Add a scheduled action that sets the variant's MinCapacity and MaxCapacity to 0 at 22:00.",
+      "Move the model to an asynchronous endpoint with a minimum capacity of zero instances.",
+      "Move the model to a serverless endpoint, and delete the instance-based endpoint."
+    ],
+    "q": "A B2B software company hosts a CPU model that needs 4 GB of memory on an Amazon SageMaker AI real-time endpoint. The endpoint has one production variant on two instances and does not use inference components. No requests arrive between 22:00 and 06:00, and the company must not pay for compute during those hours. Clients call the model synchronously, and a slower first response in the morning is acceptable.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "scale-to-zero",
+      "minimum-capacity"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2K2"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 9
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Provisioned Concurrency keeps serverless capacity warm, and its scaling can run on a schedule through Application Auto Scaling, so the warm capacity is paid for around the 09:00 window only. Holding it at the burst size all day, or running a real-time instance around the clock, pays for capacity that the sparse traffic does not need. One warm-up call per minute warms a single execution environment, which does not cover 40 concurrent requests.",
+    "id": "ch4-b25-uc",
+    "options": [
+      "Add Provisioned Concurrency, and schedule its scaling with Application Auto Scaling for the 09:00 window.",
+      "Add Provisioned Concurrency at the size of the burst, and keep that value for the whole day.",
+      "Move the model to a real-time endpoint with a target tracking policy and a minimum of one instance.",
+      "Create an Amazon EventBridge rule that sends one warm-up invocation each minute from 08:55."
+    ],
+    "q": "A fintech company serves a credit pre-check model on an Amazon SageMaker AI serverless endpoint. Every weekday at 09:00 the endpoint receives a burst of about 40 concurrent requests, and cold starts are unacceptable during that window. For the rest of the day traffic is sparse, cold starts are acceptable, and the company wants to pay for as little warm capacity as possible.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "provisioned-concurrency",
+      "serverless",
+      "schedule"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2K1",
+      "K-3.2K5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 3
+    }
+  },
+  {
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "The Endpoint resource requires EndpointConfigName, Ref returns the endpoint ARN, and EndpointName is optional. Instance settings live in ProductionVariants on the endpoint configuration, not on the endpoint. A change to EndpointName forces CloudFormation to replace the endpoint.",
+    "id": "ch4-b26-uc",
+    "options": [
+      "EndpointConfigName is required and refers to an AWS::SageMaker::EndpointConfig resource.",
+      "The instance type and instance count are set in ProductionVariants on the Endpoint resource.",
+      "Ref on the Endpoint resource returns its ARN, not the name that the second stack needs.",
+      "EndpointName is required, so the template must hard-code a name for the endpoint.",
+      "EndpointName is optional, so the template can leave it out and get a generated name.",
+      "A later change to EndpointName updates the endpoint in place, without a replacement."
+    ],
+    "q": "A platform team reviews an AWS CloudFormation template that deploys an Amazon SageMaker AI real-time endpoint. A second stack needs the name of the endpoint to call InvokeEndpoint. The team prefers generated resource names, and it wants to know which later edits would replace the endpoint instead of updating it in place.\n\nWhich statements about the AWS::SageMaker::Endpoint resource should the reviewer confirm? (Select THREE.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "cloudformation",
+      "endpoint",
+      "update"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2K3"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 1
+    }
+  },
+  {
+    "answer": [
+      2,
+      3
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "The endpoint configuration holds ProductionVariants, with the model name and the instance settings of each variant, and the endpoint points to it through EndpointConfigName. The endpoint name and the endpoint ARN belong to the Endpoint resource, not to the configuration.",
+    "id": "ch4-b27-uc",
+    "options": [
+      "EndpointName must be set on the AWS::SageMaker::EndpointConfig resource to attach it to the endpoint.",
+      "The ProductionVariants list is declared on the AWS::SageMaker::Endpoint resource, next to EndpointConfigName.",
+      "Each ProductionVariants entry in AWS::SageMaker::EndpointConfig sets the model name, instance type, and initial instance count.",
+      "The AWS::SageMaker::Endpoint resource refers to the configuration through its EndpointConfigName property.",
+      "Ref on the AWS::SageMaker::EndpointConfig resource returns the ARN of the endpoint that clients invoke."
+    ],
+    "q": "An ML engineer moves a manually created Amazon SageMaker AI endpoint into an AWS CloudFormation template. The endpoint runs an A/B test with two models: model A receives 90 percent of the traffic and model B receives 10 percent, each on its own instances. The engineer must decide which resource carries the variant settings and how the resources are linked.\n\nWhich statements about the template are correct? (Select TWO.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "cloudformation",
+      "endpoint-config",
+      "production-variants"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2K3"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 1
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "The Model resource defines the container image in PrimaryContainer and the execution role. The endpoint configuration only refers to the model by name in ProductionVariants, and the endpoint only refers to the configuration. Editing the old role changes neither the image nor the role that the container assumes.",
+    "id": "ch4-b28-uc",
+    "options": [
+      "Set the new image URI and the new role ARN as properties of the AWS::SageMaker::Endpoint resource.",
+      "Set PrimaryContainer Image and ExecutionRoleArn on the AWS::SageMaker::Model resource to the new values.",
+      "Set the new image URI and the new role ARN in each ProductionVariants entry of AWS::SageMaker::EndpointConfig.",
+      "Change the managed policies of the existing AWS::IAM::Role, and leave the three SageMaker resources unchanged."
+    ],
+    "q": "A company deploys an Amazon SageMaker AI real-time endpoint with an AWS CloudFormation template that contains an AWS::SageMaker::Model, an AWS::SageMaker::EndpointConfig, an AWS::SageMaker::Endpoint, and an AWS::IAM::Role resource. After a security review, the inference container must run a patched image from Amazon ECR and must assume a new least-privilege role instead of the existing one.\n\nWhich change to the template will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "cloudformation",
+      "model",
+      "execution-role"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2K3"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 1
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "The model must exist before the endpoint configuration names it in ProductionVariants, and the endpoint is created last from that configuration. Any order that creates the configuration or the endpoint first refers to a resource that does not exist yet. Inference components are a separate path that the scenario excludes, and it needs an endpoint already in place.",
+    "id": "ch4-b29-uc",
+    "options": [
+      "create_endpoint, then create_endpoint_config for that endpoint, then create_model with the endpoint name.",
+      "create_model, then create_inference_component that names the model, then create_endpoint.",
+      "create_model, then create_endpoint_config with a ProductionVariants entry that names the model, then create_endpoint.",
+      "create_endpoint_config with a ProductionVariants entry, then create_model, then create_endpoint from the configuration."
+    ],
+    "q": "A CI job must host a trained model on a new Amazon SageMaker AI real-time endpoint. The job uses only boto3, without the SageMaker Python SDK. The model artifact is in Amazon S3, and a prebuilt serving image is in Amazon ECR. The endpoint must run the model on dedicated instances of one production variant and must not use inference components.\n\nWhich sequence of boto3 calls will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "boto3",
+      "deploy",
+      "sequence"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2S5"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 6
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "ModelBuilder.deploy() with an instance type and an instance count creates the real-time endpoint from the builder's configuration in one call. The three boto3 operations reach the same result with more code. A serverless inference configuration creates a serverless endpoint with no dedicated ml.m5.large instance, and an asynchronous inference configuration creates an endpoint that queues each request and writes the result to Amazon S3 instead of returning it in the HTTP response.",
+    "id": "ch4-b30-uc",
+    "options": [
+      "Call the boto3 create_model, create_endpoint_config, and create_endpoint operations with the builder's settings.",
+      "Call model_builder.deploy() with endpoint_name and a ServerlessInferenceConfig as the inference_config.",
+      "Call model_builder.deploy() with endpoint_name, instance_type, and an AsyncInferenceConfig as the inference_config.",
+      "Call model_builder.deploy() with endpoint_name, instance_type, and initial_instance_count."
+    ],
+    "q": "A data scientist works in a notebook with the SageMaker Python SDK. The scientist has configured a ModelBuilder object for an XGBoost model, with a schema builder and an execution role, and has built it. An internal web application will send synchronous requests and needs each prediction in the same HTTP response. The model must run on a new real-time endpoint with a chosen name, on one ml.m5.large instance that is always running.\n\nWhich solution will meet these requirements with the LEAST code?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "sagemaker-sdk",
+      "modelbuilder",
+      "deploy"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2S5"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 6
+    }
+  },
+  {
+    "answer": [
+      1,
+      2
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "The CLI offers invoke-endpoint and invoke-endpoint-async, but it does not support streaming. invoke_endpoint_with_response_stream returns PayloadPart events only for a model that supports streaming, and a plain invoke_endpoint call returns the complete response. Endpoint testing in Studio covers real-time endpoints only.",
+    "id": "ch4-b31-uc",
+    "options": [
+      "The AWS CLI can print the streamed tokens of the first model with a streaming variant of invoke-endpoint.",
+      "The AWS CLI invoke-endpoint-async command can send a request to the asynchronous endpoint.",
+      "invoke_endpoint_with_response_stream works for the first model only because the model supports inference streaming.",
+      "invoke_endpoint on the first model returns PayloadPart events while the tokens are generated.",
+      "The Test inference tab in SageMaker Studio can send a test request to the asynchronous endpoint."
+    ],
+    "q": "A team hosts a text generation model on an Amazon SageMaker AI real-time endpoint, in a container that supports inference streaming. A second model runs on an asynchronous endpoint. An operations engineer wants to smoke-test both endpoints from shell scripts with the AWS CLI and from SageMaker Studio, and developers call both endpoints with Boto3.\n\nWhich statements about invoking these endpoints are correct? (Select TWO.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "invoke",
+      "cli",
+      "streaming"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2S5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 2
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "invoke_endpoint_with_response_stream returns PayloadPart events as the model generates them, but only when the deployed model supports inference streaming, so the container must change as well as the call. A plain invoke_endpoint call returns the complete response after generation, whatever the Accept header says. An asynchronous endpoint writes the finished result to Amazon S3 and does not stream tokens.",
+    "id": "ch4-b32-uc",
+    "options": [
+      "Deploy the model with a container that supports inference streaming, and call invoke_endpoint_with_response_stream.",
+      "Keep the container, and call invoke_endpoint with an Accept header of text/event-stream for each request.",
+      "Move the model to an asynchronous endpoint, call invoke_endpoint_async, and read the S3 object while it is written.",
+      "Keep the container, and replace the invoke_endpoint call with invoke_endpoint_with_response_stream in the front end."
+    ],
+    "q": "A company runs a support chatbot on an LLM that is hosted on an Amazon SageMaker AI real-time endpoint. The front end calls the Boto3 invoke_endpoint operation and shows the answer only when generation is complete, after about 20 seconds. The serving container returns each answer as one complete HTTP response and does not implement streaming. Users must see tokens as the model generates them.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "invoke",
+      "streaming",
+      "boto3"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2S5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 2
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "VpcConfig is set on the model through CreateModel, with subnet IDs and security group IDs, and the documentation asks for at least two subnets in different Availability Zones, even when only one instance is used. A single subnet does not survive the loss of its Availability Zone. An interface endpoint for SageMaker Runtime keeps the invocation traffic private but gives the containers no network interface in the VPC, and network isolation blocks the container's outbound calls.",
+    "id": "ch4-b33-uc",
+    "options": [
+      "Set VpcConfig on the model in CreateModel, with one private subnet and one security group.",
+      "Set VpcConfig on the model in CreateModel, with security group IDs and private subnets in two Availability Zones.",
+      "Create an interface VPC endpoint for SageMaker Runtime in the private subnets, and invoke the model through it.",
+      "Set EnableNetworkIsolation on the model in CreateModel, and allow the database port in a security group."
+    ],
+    "q": "A bank hosts a credit model on an Amazon SageMaker AI real-time endpoint. At inference time the container must query a feature database that is reachable only inside the bank's VPC. SageMaker AI must therefore attach network interfaces for the model containers in the bank's private subnets. The endpoint must keep serving if one Availability Zone fails.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "vpc",
+      "vpcconfig",
+      "subnets"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch5-monitor-security",
+      "slide": 15
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Containers in a VPC without internet access cannot reach Amazon S3 unless an S3 VPC endpoint exists and the route tables of the subnets use it. A NAT gateway adds the internet route that the policy forbids, and it is needed only for resources that have no VPC endpoint. Network isolation blocks the container's outbound access rather than opening a path, and a SageMaker Runtime endpoint carries invocations, not S3 traffic.",
+    "id": "ch4-b34-uc",
+    "options": [
+      "Add a NAT gateway in a new public subnet, and add a default route to it from the private subnets.",
+      "Enable network isolation on the model so that the container gets a private path to Amazon S3.",
+      "Create an Amazon S3 gateway VPC endpoint, and associate it with the route tables of the private subnets.",
+      "Create an interface VPC endpoint for SageMaker Runtime in the private subnets, with private DNS enabled."
+    ],
+    "q": "A healthcare company deploys a model with a VpcConfig that places its containers in private subnets. The subnets have no internet gateway and no NAT gateway. At startup the container must download the model artifacts and a tokenizer file from Amazon S3, and the download fails. The security policy says that this traffic must stay inside the AWS network and that no route to the internet may be added.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "vpc",
+      "s3",
+      "gateway-endpoint"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch11-cost-security",
+      "slide": 16
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Interface VPC endpoints reach AWS services and PrivateLink services, not a third-party host that exists only on the public internet, and an S3 gateway endpoint routes only to Amazon S3. For a resource outside AWS, the documentation points to a NAT gateway with outbound security group rules, which also keeps the containers unreachable from the internet. A route from the private subnets straight to an internet gateway does not work, because the model's network interfaces have no public IP addresses.",
+    "id": "ch4-b35-uc",
+    "options": [
+      "Create an interface VPC endpoint for the weather API hostname in the private subnets.",
+      "Add the IP ranges of the weather API as destinations that route to the existing S3 gateway endpoint.",
+      "Attach an internet gateway to the VPC, and add a default route to it from the private subnets.",
+      "Add a NAT gateway in a public subnet, and allow the outbound HTTPS connection in the security group."
+    ],
+    "q": "An agritech company hosts a crop yield model on Amazon SageMaker AI, with a VpcConfig that places the containers in private subnets. The VPC has only an Amazon S3 gateway endpoint. For each request, the inference code must now call a third-party weather API. The provider offers the API only at a public HTTPS hostname on the internet. The containers must not be reachable from the internet.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "vpc",
+      "nat",
+      "interface-endpoint"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch11-cost-security",
+      "slide": 16
+    }
+  },
+  {
+    "answer": [
+      3,
+      4
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "The S3 gateway endpoint and its route table entries give the containers a path to Amazon S3 with standard URLs, and an endpoint policy or bucket policy restricts the bucket to the VPC. A NAT gateway is not needed for S3 when the gateway endpoint exists, and it adds an internet route. Network isolation blocks outside access rather than providing a link, and a SageMaker Runtime endpoint does not carry S3 traffic.",
+    "id": "ch4-b36-uc",
+    "options": [
+      "A NAT gateway in a public subnet, with a default route from the private subnets.",
+      "An interface VPC endpoint for SageMaker Runtime in the private subnets, with private DNS enabled.",
+      "Network isolation enabled on the model, so that the bucket is reached over a private link.",
+      "An S3 VPC endpoint with default DNS settings and entries in the subnets' route tables.",
+      "An endpoint policy or bucket policy that limits access to the bucket to requests from the VPC."
+    ],
+    "q": "A pharmaceutical company hosts a model on Amazon SageMaker AI with a VpcConfig that uses private subnets. The VPC must have no route to the internet. The containers read their model artifacts from one Amazon S3 bucket with standard S3 URLs. The security team also requires that the bucket accept requests only when they come from this VPC.\n\nWhich elements will meet these requirements? (Select TWO.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "vpc",
+      "s3",
+      "bucket-policy"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch11-cost-security",
+      "slide": 16
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "CreateModel takes the container image in PrimaryContainer, and the image is an Amazon ECR URI. The endpoint configuration refers to the model by name, and CreateEndpoint refers only to the configuration. ModelDataUrl points to the model artifacts in Amazon S3, not to a Docker image.",
+    "id": "ch4-b37-uc",
+    "options": [
+      "In the PrimaryContainer Image field of the CreateModel request, as the image URI in Amazon ECR.",
+      "In the ProductionVariants entry of the CreateEndpointConfig request, next to the instance type.",
+      "In the CreateEndpoint request, as a container parameter next to the endpoint configuration name.",
+      "In the ModelDataUrl field of the CreateModel request, as the S3 path of an exported image archive."
+    ],
+    "q": "A team packages its own inference code, written in C++, in a Docker image and pushes the image to a private Amazon ECR repository. The trained weights are stored as a model.tar.gz file in Amazon S3. The team wants Amazon SageMaker AI to host the model on a real-time endpoint, and its deployment script must tell SageMaker AI which image to pull from the repository.\n\nWhere should the deployment script set the image?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "byoc",
+      "ecr",
+      "primary-container"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2S3",
+      "K-3.2K4"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 1
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Inference components let several models share the instances of one endpoint, each reserving its own CPU, accelerators, and memory per copy and scaling its copies independently. Production variants allocate whole instances to a variant rather than slicing one instance. Multi-model and multi-container endpoints share instances, but they reserve no fixed resources for a model and have no copy count for each model.",
+    "id": "ch4-b38-uc",
+    "options": [
+      "Create one production variant for each model in the endpoint configuration, each with its own instance count.",
+      "Create one inference component for each model, each with ComputeResourceRequirements and its own copy count.",
+      "Host the three models on a GPU-backed multi-model endpoint, and select a model with TargetModel.",
+      "Host the three models on a multi-container endpoint with direct invocation, one container for each model."
+    ],
+    "q": "A company hosts three fine-tuned language models on one Amazon SageMaker AI endpoint that runs GPU instances with four GPUs each. Each model must reserve one GPU and a fixed amount of CPU and memory for every copy. Each model must have its own number of copies, scaled independently of the others, and the models must share the same instances.\n\nWhich design will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "inference-component",
+      "shared-instance",
+      "gpu"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 10
+    }
+  },
+  {
+    "answer": [
+      0,
+      1,
+      5
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "The endpoint configuration carries only infrastructure, and each inference component names its model and scales its copies independently. Invocation selects the component with InferenceComponentName, while TargetModel belongs to multi-model endpoints. Components exist so that models can share the instances of an endpoint, so no dedicated instance per component is needed.",
+    "id": "ch4-b39-uc",
+    "options": [
+      "The endpoint configuration names no model, and each inference component names its own model.",
+      "The copies of each inference component scale independently through DesiredCopyCount.",
+      "Each inference component needs its own dedicated instance, so the endpoint keeps at least two instances.",
+      "The client selects a model by passing TargetModel in the InvokeEndpoint request.",
+      "The endpoint configuration must list a ModelName for every inference component in ProductionVariants.",
+      "The client selects a model by passing InferenceComponentName in the InvokeEndpoint request."
+    ],
+    "q": "A team moves two language models from dedicated Amazon SageMaker AI endpoints to one shared GPU endpoint that uses inference components. One engineer writes the infrastructure code for the endpoint configuration and the scaling, and another engineer updates the client that calls the models. Both models must fit on the same instances when traffic is low.\n\nWhich statements should the team rely on? (Select THREE.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "inference-component",
+      "copy-count",
+      "invoke"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 10
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "InferenceComponentName selects the inference component, and therefore the model, for that request. TargetContainerHostname addresses a container on a multi-container endpoint, TargetModel selects an artifact on a multi-model endpoint, and the variant name identifies a production variant, which here hosts all three models.",
+    "id": "ch4-b40-uc",
+    "options": [
+      "Set TargetVariant to the name of the production variant that hosts the three models.",
+      "Set TargetContainerHostname to the hostname of the summarization model's container.",
+      "Set InferenceComponentName to the name of the summarization component.",
+      "Set TargetModel to the S3 path of the summarization model's artifact file."
+    ],
+    "q": "A company hosts a summarization model, a translation model, and a classification model as three inference components on one shared Amazon SageMaker AI endpoint. A developer's client calls InvokeEndpoint with only the endpoint name and the request body, and the requests do not reach the summarization model. Every request from this client must be served by the summarization model.\n\nWhich change to the InvokeEndpoint request will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "inference-component",
+      "invoke",
+      "routing"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 10
+    }
+  },
+  {
+    "answer": 3,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "The DesiredCopyCount dimension in Application Auto Scaling can scale an inference component to zero copies, which frees the capacity it reserved. A minimum of one copy keeps a GPU reserved all night. Endpoint configurations do not carry copy counts, and scripts that delete and recreate the component are exactly the maintenance the team wants to avoid.",
+    "id": "ch4-b41-uc",
+    "options": [
+      "Set CopyCount to 0 in the ProductionVariants entry of the endpoint configuration.",
+      "Run a nightly script that deletes the inference component and a morning script that creates it again.",
+      "Register a scalable target on sagemaker:inference-component:DesiredCopyCount with a minimum capacity of 1.",
+      "Register a scalable target on sagemaker:inference-component:DesiredCopyCount with a minimum capacity of 0."
+    ],
+    "q": "A company hosts an LLM as an inference component on an Amazon SageMaker AI endpoint with GPU instances. Employees use the model during office hours, and no requests arrive overnight. Overnight, the inference component must hold no copies so that it reserves no GPU capacity. Copies must be removed and added again by auto scaling, without scripts that the team has to maintain.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "inference-component",
+      "scale-to-zero",
+      "copy-count"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "todo": [
+      "G-3.2.10"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 10
+    }
+  },
+  {
+    "answer": 0,
+    "chapter": "ch4-deploy",
+    "difficulty": "difficile",
+    "explain": "Provisioned Throughput cannot be deleted until its commitment term ends, and billing continues until it is deleted, so the earliest stop is a deletion at the end of the six months. A commitment cannot be converted to on-demand billing or released by deleting the model. Only the no-commitment option allows deletion at any time.",
+    "id": "ch4-b42-uc",
+    "options": [
+      "Wait for the six-month term to end, and then delete the Provisioned Throughput.",
+      "Delete the Provisioned Throughput now, so that billing stops at the end of the day.",
+      "Change the Provisioned Throughput to on-demand billing now, and delete it afterwards.",
+      "Delete the custom model now, which releases the Provisioned Throughput and ends the term."
+    ],
+    "q": "A team fine-tuned a model in Amazon Bedrock and bought Provisioned Throughput for the custom model with a six-month commitment. Two months later the product is cancelled, and the model receives no more requests. The finance department asks the team to stop the charges for the Provisioned Throughput as early as Amazon Bedrock allows.\n\nWhat should the team do?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "bedrock",
+      "provisioned-throughput",
+      "commitment"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2K1",
+      "G-3.1.7"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 8
+    }
+  },
+  {
+    "answer": [
+      1,
+      2
+    ],
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "Provisioned Throughput is billed hourly by the model units purchased, each unit sets a number of input and output tokens per minute, and the commitment terms are none, one month, or six months. It is not billed per token. A committed term cannot be cancelled early, and billing continues until the Provisioned Throughput is deleted.",
+    "id": "ch4-b43-uc",
+    "options": [
+      "It is billed for each token processed at a discounted rate, with no hourly charge.",
+      "It is billed hourly for the model units purchased, with a commitment of none, one month, or six months.",
+      "A model unit defines how many input and output tokens can be processed per minute.",
+      "A six-month commitment can be cancelled at any time before the term ends, without charge.",
+      "Billing stops automatically at the end of the commitment term, without any action by the company."
+    ],
+    "q": "A company runs a steady, high-volume document classification workload on an Amazon Bedrock model and plans to buy Provisioned Throughput instead of using on-demand inference. Before the purchase, the finance department asks an ML engineer how the capacity is sized, how it is billed, and how the company can leave the contract.\n\nWhich statements about Provisioned Throughput should the ML engineer give? (Select TWO.)",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "bedrock",
+      "provisioned-throughput",
+      "model-units"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2K1",
+      "G-3.1.7"
+    ],
+    "lesson": {
+      "chapter": "ch6-genai",
+      "slide": 5
+    }
+  },
+  {
+    "answer": 1,
+    "chapter": "ch4-deploy",
+    "difficulty": "media",
+    "explain": "The ResourceId for a variant's instance count follows the endpoint/<endpoint-name>/variant/<variant-name> form, as in the register-scalable-target example. Inference components use the inference-component/<name> form with a different scalable dimension, and an ARN is not accepted as a resource ID.",
+    "id": "ch4-b44-uc",
+    "options": [
+      "variant/AllTraffic/endpoint/churn-prod",
+      "endpoint/churn-prod/variant/AllTraffic",
+      "inference-component/churn-prod",
+      "arn:aws:sagemaker:us-east-1:111122223333:endpoint/churn-prod"
+    ],
+    "q": "An ML engineer adds auto scaling to the production variant AllTraffic of the Amazon SageMaker AI real-time endpoint churn-prod. The engineer runs the Application Auto Scaling register-scalable-target command with the scalable dimension sagemaker:variant:DesiredInstanceCount, a minimum capacity of 1, and a maximum capacity of 8. The command fails with a validation error on the resource ID.\n\nWhich value should the engineer pass as the resource ID?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "register-scalable-target",
+      "resource-id",
+      "variant"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2S6"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 13
+    }
+  },
+  {
+    "answer": 2,
+    "chapter": "ch4-deploy",
+    "difficulty": "facile",
+    "explain": "The documentation states that endpoint testing in Studio is supported only for real-time endpoints, so an asynchronous endpoint must be invoked from an SDK or the AWS CLI with the asynchronous operation. An SNS topic does not change what the Studio tab supports, and the synchronous invoke-endpoint command is not accepted by an asynchronous endpoint.",
+    "id": "ch4-b45-uc",
+    "options": [
+      "Use the Test inference tab in Studio, and enter the S3 location of the sample video as the request.",
+      "Run the AWS CLI invoke-endpoint command with a small frame of the video in the request body.",
+      "Run the AWS CLI invoke-endpoint-async command with the S3 input location, and read the output from Amazon S3.",
+      "Configure an Amazon SNS success topic on the endpoint, and then send the request from the Test inference tab."
+    ],
+    "q": "A data scientist deploys a video analysis model on an Amazon SageMaker AI asynchronous endpoint. The endpoint is in service, and a sample video is already in Amazon S3. Before handing the endpoint to the application team, the scientist wants to send one test request and check the prediction. The scientist opens the endpoint in SageMaker Studio and looks at the Test inference tab.\n\nHow should the data scientist test the endpoint?",
+    "source": "AI-generated for MLA-C02 Studio",
+    "tags": [
+      "studio",
+      "endpoint-testing",
+      "real-time"
+    ],
+    "origin": "ai",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "todo": [
+      "K-3.2S5"
+    ],
+    "lesson": {
+      "chapter": "ch4-deploy",
+      "slide": 5
+    }
   }
 ]

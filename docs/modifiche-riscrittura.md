@@ -1,6 +1,8 @@
 # Riscrittura in formato esame: domande con premessa o concetto cambiato
 
-La riscrittura mantiene id, chiave e metadati. Qui sono elencate le domande in cui è cambiato anche
+Le versioni use case sono domande **aggiuntive** con id `<id originale>-uc` e fonte
+`AI-generated for MLA-C02 Studio`: le originali non sono toccate. Gli id qui sotto sono quelli originali.
+La riscrittura mantiene chiave e metadati. Qui sono elencate le domande in cui è cambiato anche
 **cosa** viene chiesto, perché l'originale era sbagliato, superato o ambiguo. Da ricontrollare per prime.
 
 ## Capitolo 2
