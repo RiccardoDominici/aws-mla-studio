@@ -443,7 +443,7 @@
       "Deliver the raw JSON to S3 and run a nightly AWS Glue ETL job that cleans it and writes Parquet.",
       "Replace Firehose with Amazon Kinesis Data Streams and a KCL application on Amazon EC2 that writes Parquet.",
       "Attach an AWS Lambda transformation function to the Firehose stream and enable record format conversion to Parquet.",
-      "Enable record format conversion to Parquet on the Firehose stream and exclude malformed records with Athena views."
+      "Enable record format conversion to Parquet on the Firehose stream and exclude malformed records by using Athena views."
     ],
     "q": "An application sends JSON records through Amazon Data Firehose to Amazon S3. The ML team now needs each record cleaned before it lands: malformed records dropped and one free-text field removed. The delivered files must be in Parquet format for Amazon Athena. The team does not want a second pipeline that runs after delivery, and it does not want servers to manage.\n\nWhich solution will meet these requirements?",
     "source": "AI-generated for MLA-C02 Studio",
@@ -843,7 +843,7 @@
     "explain": "For a high-cardinality identifier, feature hashing bounds the input size and an embedding layer learns a small dense vector per bucket, which keeps the user signal in a compact form with no implied order. One-hot encoding on a larger instance still has two million sparse columns, so it is not compact. Dropping the column throws away the predictive signal. Ordinal encoding is compact but makes the network treat user 2,000,000 as larger than user 1.",
     "id": "ch2-q28",
     "options": [
-      "Keep the one-hot encoding and move the training job to an instance type that has more memory.",
+      "Keep the one-hot encoding and move the training job to an instance type that has much more memory.",
       "Drop the user ID column from the dataset and train the network on the remaining features.",
       "Apply ordinal encoding that maps every user ID to an integer from 1 to 2,000,000.",
       "Apply feature hashing into a fixed number of buckets and feed the result to an embedding layer."
@@ -2341,73 +2341,6 @@
     }
   },
   {
-    "id": "ch2-b06",
-    "chapter": "ch2-data-prep",
-    "q": "A computer vision team keeps 3 TB of training images on an Amazon EFS file system in us-east-1, where annotation tools update them every day. The team wants Amazon SageMaker AI training jobs to read the images directly from the file system, without first copying the dataset to Amazon S3.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Pass the file system ID as a file system data source, and run the job without a VPC configuration.",
-      "Pass the file system ID as a file system data source, and run the job in the file system's VPC.",
-      "Configure the training channel with FastFile input mode, and give the EFS DNS name as the data location.",
-      "Run the training job in us-west-2 in a VPC that is peered with the VPC of the file system."
-    ],
-    "answer": 1,
-    "explain": "To use EFS as a data source the data must already be in the file system before training, and the training job must connect to a VPC that can reach it; SageMaker AI then mounts the file system on the training instance. A job without a VPC configuration has no route to the mount targets. FastFile mode reads only from Amazon S3. The dataset must be in the same AWS Region as the training job, which rules out us-west-2.",
-    "difficulty": "media",
-    "tags": [
-      "sagemaker",
-      "efs",
-      "training-input"
-    ],
-    "source": "AWS docs: SageMaker AI — Setting up training jobs to access datasets",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.1",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.1K2",
-      "K-1.3S4"
-    ],
-    "lesson": {
-      "chapter": "ch8-data-advanced",
-      "slide": 8
-    }
-  },
-  {
-    "id": "ch2-b07",
-    "chapter": "ch2-data-prep",
-    "q": "A research team stores its training dataset on an Amazon FSx for Lustre file system that is deployed in one Availability Zone of us-east-1. The SageMaker AI training VPC has private subnets in three Availability Zones. Training jobs must mount the file system, and the team wants to avoid data transfer charges between Availability Zones without paying for more storage.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Pass all three subnets of the training VPC in the VpcConfig of the training job.",
-      "Omit the VpcConfig, and allow the SageMaker AI public IP ranges in the file system's security group.",
-      "Pass only the subnet that maps to the Availability Zone ID of the file system in the VpcConfig.",
-      "Create a file system in each of the three Availability Zones, and pass all three subnets in the VpcConfig."
-    ],
-    "answer": 2,
-    "explain": "FSx for Lustre uses a single Availability Zone, so the training job must run in a VPC subnet that maps to that same Availability Zone ID to avoid data transfer costs. With three subnets the job can land in another zone and pay cross-zone transfer. A training job must connect to a VPC to mount the file system, so omitting the VpcConfig fails. One file system per zone triples the storage cost.",
-    "difficulty": "media",
-    "tags": [
-      "sagemaker",
-      "fsx-lustre",
-      "vpc"
-    ],
-    "source": "AWS docs: SageMaker AI — Setting up training jobs to access datasets",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.1",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.1K2"
-    ],
-    "lesson": {
-      "chapter": "ch8-data-advanced",
-      "slide": 8
-    }
-  },
-  {
     "id": "ch2-b08",
     "chapter": "ch2-data-prep",
     "q": "An ML engineer runs a SageMaker AI training job in FastFile mode on a single S3 prefix. The next dataset version is defined by a manifest file that lists selected objects under several different prefixes. The training script opens the images as regular files and reads them in random order. The instance volume is large enough to hold the whole dataset.\n\nWhich solution will meet these requirements?",
@@ -2807,79 +2740,6 @@
     }
   },
   {
-    "id": "ch2-b20",
-    "chapter": "ch2-data-prep",
-    "q": "A startup opens its first AWS account and must label 50,000 product images next month. The company has never used Amazon SageMaker Ground Truth. An architect proposes a Ground Truth labeling job with a private workforce of ten employees. The ML engineer checks the current AWS documentation before the project plan is approved.\n\nWhat should the ML engineer do?",
-    "options": [
-      "Approve the plan, and create the private workforce of ten employees in the new account.",
-      "Reject the plan, and select a different labeling tool for the project.",
-      "Approve the plan with a vendor workforce from AWS Marketplace in place of the private workforce.",
-      "Approve the plan after requesting a Service Quotas increase for Ground Truth labeling jobs."
-    ],
-    "answer": 1,
-    "explain": "The current documentation states that Ground Truth is no longer open to new customers: existing customers can keep using it, and AWS does not plan new features. A company that has never used the service cannot build next month's labeling project on it. The restriction concerns the whole service, not one workforce type, and it is not a quota that can be raised.",
-    "difficulty": "facile",
-    "tags": [
-      "ground-truth",
-      "availability",
-      "labeling"
-    ],
-    "source": "AWS docs: SageMaker AI — Training data labeling with Ground Truth",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.2",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.2K6",
-      "K-1.2S3"
-    ],
-    "lesson": {
-      "chapter": "ch8-data-advanced",
-      "slide": 16
-    }
-  },
-  {
-    "id": "ch2-b21",
-    "chapter": "ch2-data-prep",
-    "q": "A hospital group that already uses Amazon SageMaker Ground Truth must label confidential clinical notes. Company policy forbids a public crowd such as Amazon Mechanical Turk. The labelers can be employees who sign in with the corporate identity provider, contractors who have no corporate account, or external specialists under a commercial contract.\n\nWhich workforce options can the company use in Ground Truth for these labeling jobs? (Select THREE.)",
-    "options": [
-      "A private workforce whose workers sign in through an Amazon Cognito user pool",
-      "A private workforce whose workers sign in through the company's own OIDC identity provider",
-      "A vendor workforce from AWS Marketplace that specializes in data labeling",
-      "An IAM user group of the company's AWS account, assigned directly to the labeling job",
-      "An Amazon Comprehend custom entity recognizer registered as a work team",
-      "An Amazon Rekognition Custom Labels project registered as a work team"
-    ],
-    "answer": [
-      0,
-      1,
-      2
-    ],
-    "explain": "Ground Truth sends tasks to a private workforce of employees or contractors, managed with Amazon Cognito or with the company's own OIDC identity provider, or to a vendor workforce subscribed through AWS Marketplace. The public Amazon Mechanical Turk crowd is excluded here by the confidentiality policy. IAM users cannot receive tasks without belonging to a work team of a workforce, and Comprehend and Rekognition are ML services, not workforces.",
-    "difficulty": "media",
-    "tags": [
-      "ground-truth",
-      "workforce",
-      "labeling"
-    ],
-    "source": "AWS docs: SageMaker AI — Training data labeling with Ground Truth",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.2",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.2S3"
-    ],
-    "lesson": {
-      "chapter": "ch8-data-advanced",
-      "slide": 16
-    }
-  },
-  {
     "id": "ch2-b22",
     "chapter": "ch2-data-prep",
     "q": "A company runs an Amazon EMR cluster with 1 primary node, 6 core nodes and 20 task nodes on On-Demand Instances. Nightly Spark jobs keep intermediate data in HDFS until 04:00. To cut cost, the team reviews four changes to apply at 22:00, while HDFS still holds that data.\n\nWhich change puts the HDFS data at risk?",
@@ -3016,205 +2876,6 @@
     "lesson": {
       "chapter": "ch2-data-prep",
       "slide": 11
-    }
-  },
-  {
-    "id": "ch2-b26",
-    "chapter": "ch2-data-prep",
-    "q": "A lender prepares a loan dataset in Amazon S3 before any model is trained. An ML engineer runs a SageMaker Clarify pre-training bias job with the applicant age group as the facet. Applicants aged 30 to 50 are facet a, and all other applicants are facet d. The report shows a Class Imbalance (CI) value of +0.8.\n\nWhat should the ML engineer conclude from this value?",
-    "options": [
-      "Facet a has a much higher proportion of approved loans than facet d.",
-      "Facet d has far more training samples in the dataset than facet a.",
-      "Facet a and facet d have nearly the same number of training samples.",
-      "Facet a has far more training samples in the dataset than facet d."
-    ],
-    "answer": 3,
-    "explain": "Class Imbalance is normalized to the range from -1 to +1, and positive values mean that facet a has more training samples. Negative values would point to facet d, and values near zero, not near one, mean balanced facets. CI counts rows only, so it says nothing about approval rates, which is what DPL measures.",
-    "difficulty": "facile",
-    "tags": [
-      "clarify",
-      "class-imbalance",
-      "pre-training"
-    ],
-    "source": "AWS docs: SageMaker Clarify — Pre-training bias metrics",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.3",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.3K1",
-      "K-1.3S2"
-    ],
-    "lesson": {
-      "chapter": "ch2-data-prep",
-      "slide": 17
-    }
-  },
-  {
-    "id": "ch2-b27",
-    "chapter": "ch2-data-prep",
-    "q": "A bank audits a historical loan dataset with SageMaker Clarify before training. Applicants who own a home are facet a, the group that the bank assumes is favored, and renters are facet d. The pre-training report shows a Difference in Proportions of Labels (DPL) of -0.2 for the approved label.\n\nWhich conclusion is correct?",
-    "options": [
-      "Renters have a higher proportion of approved loans than homeowners.",
-      "Homeowners have a higher proportion of approved loans than renters.",
-      "Renters contribute 20 percent fewer rows to the dataset than homeowners.",
-      "Renters have more rejected loans than approved loans in the dataset."
-    ],
-    "answer": 0,
-    "explain": "DPL is the proportion of positive labels in facet a minus the proportion in facet d, so a negative value means that facet d, the renters, has the higher proportion of approvals. A positive value would favor homeowners. Row counts belong to Class Imbalance, and DPL compares the two facets with each other, so it does not show whether rejections outnumber approvals inside one facet.",
-    "difficulty": "media",
-    "tags": [
-      "clarify",
-      "dpl",
-      "labels"
-    ],
-    "source": "AWS docs: SageMaker Clarify — Pre-training bias metrics",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.3",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.3K1"
-    ],
-    "lesson": {
-      "chapter": "ch2-data-prep",
-      "slide": 17
-    }
-  },
-  {
-    "id": "ch2-b28",
-    "chapter": "ch2-data-prep",
-    "q": "A company builds a hiring model from 10,000 past applications. The dataset has exactly 5,000 rows for each of two gender groups, but 60 percent of one group and 30 percent of the other carry the positive hired label. Before training, an ML engineer needs one SageMaker Clarify metric that exposes this gap and shows with its sign which group is favored.\n\nWhich metric should the ML engineer use?",
-    "options": [
-      "Class Imbalance (CI)",
-      "Difference in Proportions of Labels (DPL)",
-      "Kolmogorov-Smirnov (KS)",
-      "Total Variation Distance (TVD)"
-    ],
-    "answer": 1,
-    "explain": "DPL compares the proportion of positive labels between the two facets, and its sign shows which facet is favored. Equal row counts give Class Imbalance a value of zero, so it hides the gap. KS and TVD do detect the gap for a binary label, but they are never negative, so they cannot show the direction.",
-    "difficulty": "difficile",
-    "tags": [
-      "clarify",
-      "dpl",
-      "class-imbalance"
-    ],
-    "source": "AWS docs: SageMaker Clarify — Pre-training bias metrics",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.3",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.3K1"
-    ],
-    "lesson": {
-      "chapter": "ch2-data-prep",
-      "slide": 17
-    }
-  },
-  {
-    "id": "ch2-b29",
-    "chapter": "ch2-data-prep",
-    "q": "A university reviews an applications dataset with SageMaker Clarify before training. The outcome label has three categories: admitted, waitlisted, and rejected. The compliance team wants one pre-training metric that reports the largest gap between two facets for any single outcome category. The metric must run from 0 to 1, where a value near 1 means that one category sits almost entirely in one facet.\n\nWhich metric meets these requirements?",
-    "options": [
-      "Total Variation Distance (TVD)",
-      "Conditional Demographic Disparity (CDD)",
-      "Kolmogorov-Smirnov (KS)",
-      "Lp-norm (LP)"
-    ],
-    "answer": 2,
-    "explain": "Kolmogorov-Smirnov is the maximum divergence between the two facets in any one outcome category, with a range from 0 to 1, and values near 1 mean that the labels of one category are concentrated in one facet. TVD and Lp-norm combine the differences of all categories into one distance instead of reporting the largest single gap. CDD ranges from -1 to +1 and compares the shares of rejections and acceptances, and Class Imbalance, which is also signed, only counts rows.",
-    "difficulty": "difficile",
-    "tags": [
-      "clarify",
-      "kolmogorov-smirnov",
-      "label-imbalance"
-    ],
-    "source": "AWS docs: SageMaker Clarify — Pre-training bias metrics",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.3",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.3K1"
-    ],
-    "lesson": {
-      "chapter": "ch8-data-advanced",
-      "slide": 17
-    }
-  },
-  {
-    "id": "ch2-b30",
-    "chapter": "ch2-data-prep",
-    "q": "A university audits five years of admissions data with SageMaker Clarify before it trains a model. Female applicants are facet d, male applicants are facet a, and the department applied to is the group variable that defines the subgroups. The pre-training report shows a Conditional Demographic Disparity (CDD) of +0.15.\n\nWhich reading of this result is correct?",
-    "options": [
-      "Facet d contributes a larger share of the applications than facet a.",
-      "Facet a holds a larger share of the rejections than of the acceptances.",
-      "The disparity against facet d disappears after the outcomes are grouped by department.",
-      "Facet d holds a larger share of the rejections than of the acceptances."
-    ],
-    "answer": 3,
-    "explain": "CDD ranges from -1 to +1, and positive values mean that facet d is rejected more than it is accepted; negative values would say the same about facet a. The value is already the average over the department subgroups, so a positive CDD means that the disparity remains after grouping. The share of applications per facet is Class Imbalance, a different metric.",
-    "difficulty": "difficile",
-    "tags": [
-      "clarify",
-      "cdd",
-      "outcomes"
-    ],
-    "source": "AWS docs: SageMaker Clarify — Pre-training bias metrics",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.3",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.3K1"
-    ],
-    "lesson": {
-      "chapter": "ch8-data-advanced",
-      "slide": 17
-    }
-  },
-  {
-    "id": "ch2-b31",
-    "chapter": "ch2-data-prep",
-    "q": "A healthcare company has a tabular dataset of 2 million patient records in Amazon S3 and plans to train a readmission model next quarter. No model or endpoint exists yet. Before training, the compliance team needs Class Imbalance and Difference in Proportions of Labels computed for the age attribute, with the results saved as a report in Amazon S3.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Run a SageMaker Clarify processing job that is configured with pre-training bias metrics on the dataset.",
-      "Run a SageMaker Clarify processing job that is configured with post-training bias metrics and a model name.",
-      "Create a SageMaker Model Monitor bias drift monitoring schedule with the dataset as the baseline.",
-      "Run an AWS Glue DataBrew profile job on the dataset, and write the profile to Amazon S3."
-    ],
-    "answer": 0,
-    "explain": "SageMaker Clarify pre-training bias metrics such as CI and DPL are model-agnostic, so a Clarify processing job computes them on the raw dataset and writes the report to S3. Post-training metrics need the predictions of a model, and bias drift monitoring also works on the predictions of a model, but no model exists yet. A DataBrew profile reports column statistics, not bias metrics.",
-    "difficulty": "facile",
-    "tags": [
-      "clarify",
-      "bias",
-      "pre-training"
-    ],
-    "source": "AWS docs: SageMaker Clarify — Pre-training bias metrics",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.3",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.3S2"
-    ],
-    "lesson": {
-      "chapter": "ch2-data-prep",
-      "slide": 17
     }
   },
   {
@@ -3423,43 +3084,6 @@
     }
   },
   {
-    "id": "ch2-b38",
-    "chapter": "ch2-data-prep",
-    "q": "A fairness team reviews a SageMaker Clarify pre-training bias report for a credit dataset. For its dashboard, the team wants only metrics that are normalized to the range from -1 to +1, so that the sign of each value shows whether the imbalance favors facet a or facet d. Metrics that can only be zero or positive are excluded.\n\nWhich two metrics meet these requirements? (Select TWO.)",
-    "options": [
-      "Kolmogorov-Smirnov (KS)",
-      "Class Imbalance (CI)",
-      "Difference in Proportions of Labels (DPL)",
-      "Jensen-Shannon Divergence (JS)",
-      "Total Variation Distance (TVD)"
-    ],
-    "answer": [
-      1,
-      2
-    ],
-    "explain": "CI and DPL are normalized to the range from -1 to +1, and the sign shows which facet has more samples or a higher proportion of positive labels. KS runs from 0 to 1, and JS and TVD start at 0 and grow with the divergence, so none of the three can show a direction.",
-    "difficulty": "difficile",
-    "tags": [
-      "clarify",
-      "metric-range",
-      "pre-training"
-    ],
-    "source": "AWS docs: SageMaker Clarify — Pre-training bias metrics",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.3",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.3K1"
-    ],
-    "lesson": {
-      "chapter": "ch2-data-prep",
-      "slide": 17
-    }
-  },
-  {
     "id": "ch2-b39",
     "chapter": "ch2-data-prep",
     "q": "A company exports customer tables from Amazon RDS to an S3 bucket every night as training data. The security team must detect objects that contain PII such as names and credit card numbers, without writing its own detection patterns. Each detection must start an automated workflow that masks the affected file. The team wants to use Amazon Macie.\n\nWhich two actions will meet these requirements? (Select TWO.)",
@@ -3613,44 +3237,6 @@
     }
   },
   {
-    "id": "ch2-b43",
-    "chapter": "ch2-data-prep",
-    "q": "An insurer has a labeled claims dataset in Amazon S3 and wants a bias report before any model is trained. An ML engineer configures a SageMaker Clarify processing job without a model. Only metrics that are computed from the facets and the observed labels of the dataset can be included, and metrics that need model predictions must be left out.\n\nWhich three metrics can the job report? (Select THREE.)",
-    "options": [
-      "Difference in Positive Proportions in Predicted Labels (DPPL)",
-      "Disparate Impact (DI)",
-      "Accuracy Difference (AD)",
-      "Class Imbalance (CI)",
-      "Difference in Proportions of Labels (DPL)",
-      "Kullback-Leibler Divergence (KL)"
-    ],
-    "answer": [
-      3,
-      4,
-      5
-    ],
-    "explain": "CI, DPL, and KL are pre-training bias metrics: Clarify computes them from the facet sizes and the observed labels of the dataset, before any model exists. DPPL, Disparate Impact, and Accuracy Difference are post-training metrics that compare the predicted labels of a trained model between facets, so they cannot be reported without a model.",
-    "difficulty": "media",
-    "tags": [
-      "clarify",
-      "bias-metrics"
-    ],
-    "source": "AWS docs: SageMaker Clarify — Pre-training bias metrics",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.3",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.3K1"
-    ],
-    "lesson": {
-      "chapter": "ch8-data-advanced",
-      "slide": 17
-    }
-  },
-  {
     "id": "ch2-b44",
     "chapter": "ch2-data-prep",
     "q": "A team trains a model on 800 GB of data in Amazon S3. The training instances have 100 GB EBS volumes, and startup takes 40 minutes today because the full dataset is copied before training begins. The team wants training to start without that download. The team will not attach the job to a VPC or provision a file system.\n\nWhich two input modes meet these requirements? (Select TWO.)",
@@ -3686,43 +3272,6 @@
     "lesson": {
       "chapter": "ch8-data-advanced",
       "slide": 7
-    }
-  },
-  {
-    "id": "ch2-b45",
-    "chapter": "ch2-data-prep",
-    "q": "A recruiting company runs SageMaker Clarify on a candidate dataset in Amazon S3. Candidates who hold a university degree are facet a, and all other candidates are facet d. No model has been trained. The pre-training report shows a Class Imbalance (CI) of -0.4, and a manager asks what the team can state from the report.\n\nWhich two statements are correct? (Select TWO.)",
-    "options": [
-      "The metrics were computed from the dataset alone, without any model predictions.",
-      "The report stays incomplete until a deployed endpoint returns predictions for the dataset.",
-      "Facet d has a lower proportion of positive hired labels than facet a.",
-      "Facet d has more training samples in the dataset than facet a.",
-      "Facet a has more training samples in the dataset than facet d."
-    ],
-    "answer": [
-      0,
-      3
-    ],
-    "explain": "Pre-training bias metrics do not depend on model outputs, so Clarify computes them on the raw dataset, and a negative CI means that facet d has more training samples. A positive CI would point to facet a. CI counts rows only, so the proportion of positive labels, which DPL measures, cannot be read from it.",
-    "difficulty": "difficile",
-    "tags": [
-      "clarify",
-      "pre-training",
-      "class-imbalance"
-    ],
-    "source": "AWS docs: SageMaker Clarify — Pre-training bias metrics",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.3",
-    "exam": [
-      "C01"
-    ],
-    "todo": [
-      "K-1.3K1"
-    ],
-    "lesson": {
-      "chapter": "ch2-data-prep",
-      "slide": 17
     }
   }
 ]

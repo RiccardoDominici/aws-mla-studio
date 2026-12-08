@@ -1,34 +1,5 @@
 [
   {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "facile",
-    "explain": "65 questions in 130 minutes gives exactly 2.0 minutes per question, so budgeting a steady pace with time for review matters most.",
-    "id": "ch7-q01",
-    "options": [
-      "Answer every question in under 1 minute to finish a full hour ahead of schedule",
-      "Spend 10 minutes on each flagged question and rush the remaining ones quickly",
-      "Budget about 2.0 minutes per question and reserve time for a final review",
-      "Skip all long scenario questions first and answer only the short ones fully"
-    ],
-    "q": "The MLA-C01 exam has 65 questions in 130 minutes. What is the best time-management rule?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "time-management"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 1
-    }
-  },
-  {
     "answer": 0,
     "chapter": "ch7-practice",
     "difficulty": "facile",
@@ -179,36 +150,6 @@
     "lesson": {
       "chapter": "ch6-genai",
       "slide": 18
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch7-practice",
-    "difficulty": "facile",
-    "explain": "AWS certifications are valid for three years with no automatic renewal; holders recertify by passing the current exam again for a new three-year period.",
-    "id": "ch7-q07",
-    "options": [
-      "Pass the current MLA-C01 exam again to earn a new three-year certification period",
-      "File continuing-education hours with AWS to extend the existing credential automatically",
-      "Request a work-history review that renews the credential without retaking the exam",
-      "Keep using the expired badge, since Associate certifications convert to lifetime status after three years"
-    ],
-    "q": "An engineer's MLA-C01 credential reaches the end of its three-year validity. What must they do to hold an active certification again?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-format",
-      "recertification"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 1
     }
   },
   {
@@ -580,36 +521,6 @@
     }
   },
   {
-    "answer": 3,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "Flagging uncertain questions and moving on protects the 2.6-minute pace; returning at the end beats stalling mid-exam.",
-    "id": "ch7-q20",
-    "options": [
-      "Spend up to 15 minutes on the hardest question to guarantee full marks on it",
-      "Answer questions out of order randomly to keep the brain stimulated and alert",
-      "Leave every calculation question blank because they consume too much exam time",
-      "Flag uncertain questions, move on to protect pace, and return during review"
-    ],
-    "q": "You are stuck on a hard question with 50 questions remaining. What is the best tactic?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "time-management"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 1
-    }
-  },
-  {
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "media",
@@ -631,36 +542,6 @@
     "origin": "ai",
     "domain": "2",
     "task": "2.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 3
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "Absolute words like always or never in an option often signal a distractor, since real AWS scenarios usually have exceptions.",
-    "id": "ch7-q22",
-    "options": [
-      "Treat absolute words like always or never as warning signs of a likely distractor",
-      "Treat absolute words like always or never as proof that the option is correct",
-      "Ignore every qualifier in the options and focus only on the service names given",
-      "Prefer options with absolute words because the exam rewards confident phrasing"
-    ],
-    "q": "An option says a solution will always be cheapest in every possible case. How should you treat it?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "elimination"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
     "exam": [
       "C01",
       "C02"
@@ -1102,37 +983,6 @@
     "lesson": {
       "chapter": "ch5-monitor-security",
       "slide": 11
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "difficile",
-    "explain": "Score each surviving option against every scenario constraint; the winner satisfies latency, cost, and security together rather than just one.",
-    "id": "ch7-q37",
-    "options": [
-      "Pick whichever surviving option mentions the most familiar AWS service name",
-      "Pick the surviving option with the lowest sticker price ignoring other needs",
-      "Score each surviving option against every constraint and pick the full match",
-      "Pick the surviving option listed first to save time for the remaining items"
-    ],
-    "q": "After elimination, two plausible options remain with different trade-offs. What is the best tie-breaker?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "elimination",
-      "mixed-review"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 2
     }
   },
   {

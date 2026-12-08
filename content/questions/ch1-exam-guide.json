@@ -30,65 +30,6 @@
     }
   },
   {
-    "answer": 0,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "facile",
-    "explain": "Candidates get 130 minutes to complete the 65 MLA-C01 questions. That budget gives about 2.0 minutes per question.",
-    "id": "ch1-q02",
-    "options": [
-      "130 minutes of total testing time to answer all 65 exam questions",
-      "170 minutes of total testing time, with an optional 40-minute extension",
-      "200 minutes of total testing time including a scheduled 30-minute break",
-      "90 minutes of total testing time, matching other associate-level exams"
-    ],
-    "q": "How much total testing time is allowed for the AWS MLA-C01 exam?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-format",
-      "time"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 1
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "facile",
-    "explain": "The passing score for MLA-C01 is 720 out of 1000 on a scaled scoring model. Scaled scoring means raw correct counts are converted to this scale.",
-    "id": "ch1-q03",
-    "options": [
-      "A scaled score of 700 out of 1000, identical to most associate exams",
-      "A scaled score of 720 out of 1000, based on the number answered correctly",
-      "A raw score of 72 correct answers out of 100 total questions attempted",
-      "A scaled score of 750 out of 1000, requiring roughly 80 percent correct"
-    ],
-    "q": "What is the passing score for the AWS MLA-C01 exam?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-format",
-      "passing-score"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 1
-    }
-  },
-  {
     "answer": 2,
     "chapter": "ch1-exam-guide",
     "difficulty": "facile",
@@ -269,35 +210,6 @@
     }
   },
   {
-    "answer": 0,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "facile",
-    "explain": "Domain 4, ML Solution Monitoring, Maintenance, and Security, is weighted at 24 percent in MLA-C01. In MLA-C02 the generative AI topics are spread across all four domains.",
-    "id": "ch1-q10",
-    "options": [
-      "24 percent for Domain 4 (Monitoring, Maintenance, and Security)",
-      "22 percent for Domain 4, the smallest weighted domain on the exam",
-      "28 percent for Domain 4, making it the largest domain by exam weight",
-      "26 percent for Domain 4, matching the model development domain weight"
-    ],
-    "q": "What is the exam weight of Domain 4 (Monitoring, Maintenance, and Security) in MLA-C01?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "domains",
-      "domain-4"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 4
-    }
-  },
-  {
     "answer": 1,
     "chapter": "ch1-exam-guide",
     "difficulty": "facile",
@@ -325,65 +237,6 @@
     "lesson": {
       "chapter": "ch1-exam-guide",
       "slide": 3
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "facile",
-    "explain": "A multiple-response question has two or more correct answers. In this study bank, such topics are framed with one combined option listing the correct pair.",
-    "id": "ch1-q12",
-    "options": [
-      "It always has exactly one correct answer, identical to multiple-choice items",
-      "It is an unscored survey question used only to collect candidate feedback",
-      "It has two or more correct responses that must all be identified together",
-      "It requires building a working ML pipeline in a live AWS console session"
-    ],
-    "q": "On the MLA-C01 exam, what defines a multiple-response question?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "question-types",
-      "multiple-response"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 3
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "facile",
-    "explain": "Dividing 130 minutes by 65 questions gives exactly 2.0 minutes per question. That average guides pacing, with harder items flagged for review.",
-    "id": "ch1-q13",
-    "options": [
-      "About 1.5 minutes per question, leaving a full hour for final review",
-      "About 2.5 minutes per question, since unscored items can be skipped",
-      "About 3.5 minutes per question, because breaks are included in the total",
-      "About 2.0 minutes per question, based on 130 minutes for 65 questions"
-    ],
-    "q": "What average time per question should a candidate plan for on MLA-C01?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "strategy",
-      "time-management"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 1
     }
   },
   {
@@ -417,36 +270,6 @@
     }
   },
   {
-    "answer": 1,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "facile",
-    "explain": "The exam includes unscored pretest items mixed with scored ones, and candidates cannot tell them apart. Every question should therefore be attempted seriously.",
-    "id": "ch1-q15",
-    "options": [
-      "Unscored items are grouped in a clearly labeled section at the exam end",
-      "Unscored pretest items are mixed in and cannot be identified during the exam",
-      "Unscored items appear only as multiple-response questions about generative AI",
-      "Candidates may skip unscored items after flagging them for the test center"
-    ],
-    "q": "What should candidates know about unscored items on the MLA-C01 exam?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-format",
-      "unscored-items"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 1
-    }
-  },
-  {
     "answer": 2,
     "chapter": "ch1-exam-guide",
     "difficulty": "media",
@@ -474,36 +297,6 @@
     "lesson": {
       "chapter": "ch1-exam-guide",
       "slide": 5
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "media",
-    "explain": "Flagging difficult questions and returning later protects the overall pace. Spending too long on one item risks leaving easier points unanswered.",
-    "id": "ch1-q17",
-    "options": [
-      "Spend up to 10 minutes on each hard question to maximize accuracy there",
-      "Answer questions in reverse order so the hardest domains are freshest",
-      "Leave flagged questions blank permanently to avoid any second-guessing",
-      "Flag difficult questions, move on, and return to them during review time"
-    ],
-    "q": "A candidate gets stuck on a long scenario question early in the exam. What is the best approach?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "strategy",
-      "flag-review"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 3
     }
   },
   {
@@ -688,65 +481,6 @@
     }
   },
   {
-    "answer": 2,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "media",
-    "explain": "At 2.0 minutes per question, 60 minutes covers 30 questions, so 30 answered is exactly on pace. The remaining 70 minutes cover 35 questions at the same rate, which leaves room for review. Steady pacing with a buffer is the intent of the guideline.",
-    "id": "ch1-q24",
-    "options": [
-      "They are far behind schedule and should guess randomly on all remaining items",
-      "They have extra time only because unscored items are never counted at all",
-      "They are roughly on pace, with time left for remaining items plus review",
-      "They must request extended time, since the pace guideline was clearly missed"
-    ],
-    "q": "After one hour of the 130-minute exam, a candidate has answered 30 of 65 questions. How should they interpret their pace?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "strategy",
-      "time-management"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 1
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "media",
-    "explain": "Both belong to Domain 4 of MLA-C01: Task 4.1 lists monitoring model performance in production by using A/B testing, and Task 4.3 covers least privilege access and security best practices for CI/CD pipelines. Domain 3 covers deployment infrastructure, rollout and rollback strategies and building CI/CD pipelines, but judging a model's production performance and restricting a pipeline's permissions are listed under Domain 4.",
-    "id": "ch1-q25",
-    "options": [
-      "File both questions under Domain 3 of the exam guide.",
-      "File the first under Domain 3 and the second under Domain 4.",
-      "File the first under Domain 4 and the second under Domain 3.",
-      "File both questions under Domain 4 of the exam guide."
-    ],
-    "q": "An ML engineer is sorting two missed MLA-C01 practice questions by exam guide domain. The first asked how to run an A/B test between the current model and a candidate on a live SageMaker AI endpoint to judge which one performs better in production. The second asked how to cut down the administrator permissions of the role that an AWS CodePipeline pipeline uses to release new model versions.\n\nHow should the engineer file the two questions?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "domains",
-      "domain-4",
-      "bedrock"
-    ],
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.1",
-    "exam": [
-      "C01"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 4
-    }
-  },
-  {
     "answer": 0,
     "chapter": "ch1-exam-guide",
     "difficulty": "media",
@@ -925,36 +659,6 @@
     "lesson": {
       "chapter": "ch1-exam-guide",
       "slide": 4
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "media",
-    "explain": "Trying to spot unscored items wastes time and risks skipping scored ones. Treating each question as scored keeps effort evenly distributed.",
-    "id": "ch1-q32",
-    "options": [
-      "Skip long questions first, assuming lengthy scenarios are always unscored",
-      "Memorize item positions, because unscored questions share fixed numbers",
-      "Treat every question as scored, since unscored items cannot be identified",
-      "Report suspected unscored items to earn extra time from the proctor team"
-    ],
-    "q": "A forum post claims candidates can spot unscored items by their length. How should a candidate react?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-format",
-      "unscored-items"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 1
     }
   },
   {
@@ -1167,37 +871,6 @@
     "lesson": {
       "chapter": "ch1-exam-guide",
       "slide": 4
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "difficile",
-    "explain": "Multiple-response items need every correct choice selected, with no partial credit. Practicing combined-option formats builds the needed precision.",
-    "id": "ch1-q40",
-    "options": [
-      "They award partial credit for each correct choice, so guessing is risk-free",
-      "They allow blank responses without penalty, unlike multiple-choice items",
-      "They require all correct choices with no partial credit for subsets",
-      "They appear only among unscored items, so they never affect the result"
-    ],
-    "q": "How does scoring of multiple-response questions differ from what many candidates assume?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "question-types",
-      "multiple-response",
-      "scoring"
-    ],
-    "origin": "ai",
-    "domain": "META",
-    "task": "-",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch1-exam-guide",
-      "slide": 3
     }
   },
   {

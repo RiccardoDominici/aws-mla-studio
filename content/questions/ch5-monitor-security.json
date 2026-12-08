@@ -2172,70 +2172,6 @@
   {
     "answer": 1,
     "chapter": "ch5-monitor-security",
-    "difficulty": "media",
-    "explain": "Captured payloads reach S3 only when data capture is enabled in the endpoint configuration that is in service, and the monitoring schedule reads from that prefix; a new configuration created without the capture settings, or with another prefix, leaves the schedule with nothing to analyze. Data capture does stop at high disk usage, but utilization here is low. The baseline is unchanged and does not create captures, and a timing problem would not empty every run for a week.",
-    "id": "ch5-b01",
-    "options": [
-      "Whether disk utilization on the endpoint instances has passed the level at which data capture stops.",
-      "Whether the new endpoint configuration enables data capture to the S3 prefix that the schedule reads.",
-      "Whether the baseline statistics and constraints files still exist at the S3 location the schedule uses.",
-      "Whether the schedule's cron expression starts each run before the hour of captured data is complete."
-    ],
-    "q": "A team enabled data capture on a SageMaker AI real-time endpoint last month, and its hourly Model Monitor data quality schedule worked. Last week a CI script deployed a new endpoint configuration to change the instance type. Since then, every hourly run reports that it found no captured data. The endpoint serves thousands of requests per hour, disk utilization on its instances is below 30 percent, and the baseline files are unchanged.\n\nWhat should the team check first?",
-    "source": "AWS docs: Amazon SageMaker AI Developer Guide — Data capture",
-    "tags": [
-      "sagemaker",
-      "model-monitor",
-      "data-capture"
-    ],
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.1",
-    "exam": [
-      "C01"
-    ],
-    "lesson": {
-      "chapter": "ch5-monitor-security",
-      "slide": 3
-    }
-  },
-  {
-    "answer": [
-      0,
-      1
-    ],
-    "chapter": "ch5-monitor-security",
-    "difficulty": "difficile",
-    "explain": "Model quality monitoring merges captured predictions with ground-truth labels in S3 on a shared identifier, so the labels must carry the matching inference ID and the job must run after they land. A job that runs right after each hour finds no labels yet, and rows without the identifier cannot be merged by timestamp. A data quality schedule watches input drift, not accuracy.",
-    "id": "ch5-b02",
-    "options": [
-      "Upload each label to S3 with the inference ID of its captured prediction, in the format the job expects.",
-      "Run the model quality job after the label delay, reading the S3 prefix where the late labels are written.",
-      "Create a data quality schedule that compares the captured inputs with the baseline from the training data.",
-      "Schedule the model quality job to analyze each hour of captured predictions as soon as that hour ends.",
-      "Upload the finance CSV file unchanged and let the job match its rows to predictions by timestamp."
-    ],
-    "q": "A demand forecasting team hosts a model on a SageMaker AI real-time endpoint with data capture enabled, and the application sends an inference ID with every request. True sales arrive about 10 days later as a separate CSV file from the finance system. The team wants SageMaker Model Monitor to track the model's accuracy over time.\n\nWhich combination of actions will meet these requirements? (Select TWO.)",
-    "source": "AWS docs: Amazon SageMaker AI Developer Guide — Ingest Ground Truth labels and merge them with predictions",
-    "tags": [
-      "model-monitor",
-      "model-quality",
-      "ground-truth"
-    ],
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.1",
-    "exam": [
-      "C01"
-    ],
-    "lesson": {
-      "chapter": "ch5-monitor-security",
-      "slide": 4
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch5-monitor-security",
     "difficulty": "facile",
     "explain": "Data drift is detected by comparing the statistics of live inputs with the baseline computed from the training data, which needs no labels. Accuracy and F1 depend on labels that arrive eight weeks late. The approval rate describes the model's outputs rather than the input features, and latency and error metrics track operations, not the data.",
     "id": "ch5-b03",
@@ -2262,36 +2198,6 @@
     "lesson": {
       "chapter": "ch5-monitor-security",
       "slide": 1
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch5-monitor-security",
-    "difficulty": "difficile",
-    "explain": "AWS documents the open-source SageMaker AI monitoring solutions, together with CloudWatch and QuickSight dashboards, as the replacement for customers that cannot start with Model Monitor, while existing customers keep the service. An older account does not help, because the company has never used Model Monitor anywhere. Anomaly detection on invocation metrics sees traffic and latency, not feature values or labels, and data quality rules on the captured requests do not measure model quality against the labels.",
-    "id": "ch5-b04",
-    "options": [
-      "Build the monitoring with the open-source SageMaker AI monitoring solutions, Amazon CloudWatch, and Amazon QuickSight.",
-      "Create the monitoring schedules in one of the company's older accounts and point them at the new endpoint.",
-      "Enable CloudWatch anomaly detection on the endpoint's invocation metrics and build CloudWatch dashboards.",
-      "Run AWS Glue Data Quality rules on the captured requests and publish the results to Amazon QuickSight."
-    ],
-    "q": "A company that has never used SageMaker Model Monitor in any of its accounts opens a new AWS account for a business unit. The unit must start data drift and model quality monitoring for a production SageMaker AI endpoint next week, with dashboards for its governance board. Ground truth labels arrive daily in Amazon S3. While planning the monitoring schedules, the architect reads in the documentation that Model Monitor is no longer open to new customers.\n\nWhich approach does AWS recommend in this situation?",
-    "source": "AWS availability change for Model Monitor",
-    "tags": [
-      "model-monitor",
-      "availability",
-      "governance"
-    ],
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.1",
-    "exam": [
-      "C01"
-    ],
-    "lesson": {
-      "chapter": "ch5-monitor-security",
-      "slide": 6
     }
   },
   {
