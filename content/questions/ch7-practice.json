@@ -12,7 +12,7 @@
       "Skip all long scenario questions first and answer only the short ones fully"
     ],
     "q": "The MLA-C01 exam has 65 questions in 130 minutes. What is the best time-management rule?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "time-management"
@@ -41,7 +41,7 @@
       "Each exam form sets its own passing score, so scores from different forms are never placed on one scale"
     ],
     "q": "Two candidates take different MLA-C01 exam forms with different difficulty levels. How does scaled scoring keep results comparable?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "scaled-scoring"
@@ -71,7 +71,7 @@
       "All four exam domains carry exactly the same weight of 25% on the MLA-C01"
     ],
     "q": "Which MLA-C01 domain carries the highest weight?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "domain-weights"
@@ -92,16 +92,16 @@
     "answer": 3,
     "chapter": "ch7-practice",
     "difficulty": "facile",
-    "explain": "The scenario says low-latency predictions for each request, which maps to a SageMaker real-time endpoint serving the model continuously.",
+    "explain": "A real-time endpoint keeps instances running, so every request gets a synchronous low-latency response, including the first one after a quiet period. An on-demand serverless endpoint without provisioned concurrency has a cold start after idle time, which breaks the 150 ms limit, and memory size does not remove it. Asynchronous inference and batch transform return results through Amazon S3 later, not within the request.",
     "id": "ch7-q04",
     "options": [
-      "Run a SageMaker batch transform job that scores stored input files once per day",
-      "Configure a SageMaker asynchronous endpoint with a long queue for background tasks",
-      "Launch a SageMaker training job with spot instances to retrain the model weekly",
-      "Deploy the model to a SageMaker real-time endpoint for low-latency predictions"
+      "Deploy an asynchronous inference endpoint and have the app poll Amazon S3 for each price.",
+      "Deploy a serverless inference endpoint with the maximum memory size and no provisioned concurrency.",
+      "Run a batch transform job every 5 minutes over the booking requests collected in Amazon S3.",
+      "Deploy a real-time endpoint on provisioned instances with a target-tracking auto scaling policy."
     ],
-    "q": "A scenario asks for real-time predictions with low latency for each incoming request. Which option fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A ride-hailing company hosts a trip-price model on Amazon SageMaker AI. The mobile app requests a price each time a rider opens the booking screen. Requests arrive all day, with idle periods of several minutes at night. Every request, including the first request after an idle period, must receive its price in less than 150 ms.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "keyword-mapping",
@@ -123,16 +123,16 @@
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "facile",
-    "explain": "Extracting text from scanned documents and forms is the textbook use case for Amazon Textract in exam scenarios.",
+    "explain": "Textract document analysis with the FORMS and TABLES feature types returns key-value pairs and table cells from photographed forms, including handwriting, with no model to train. Textract text detection and Rekognition DetectText return only words and lines, so the link between a field name and its value and the table structure is lost. An OCR library with regular expressions means parsing rules that the team must maintain.",
     "id": "ch7-q05",
     "options": [
-      "Use Amazon Transcribe to convert the scanned document images into text output",
-      "Use Amazon Personalize to extract printed text from the scanned PDF documents",
-      "Use Amazon Textract to extract text and form data from the scanned documents",
-      "Use Amazon Forecast to parse table structures from the scanned image documents"
+      "Call Amazon Rekognition DetectText on each photo and store the detected words.",
+      "Run an open-source OCR library in a SageMaker Processing job and write a regular expression for each field.",
+      "Use the Amazon Textract document analysis API with the FORMS and TABLES feature types.",
+      "Use the Amazon Textract text detection API and store the returned lines and words of each photo."
     ],
-    "q": "A scenario requires extracting text from scanned loan-application documents. Which service fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A property insurer receives 9,000 claim forms each month as phone photos in JPEG format. Adjusters fill in the forms by hand: policy number, date of loss, and a table of damaged items with one row per item. The insurer needs each field as a name-value pair and each table as rows and cells. The team cannot train models or maintain parsing rules.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "keyword-mapping",
@@ -154,16 +154,16 @@
     "answer": 1,
     "chapter": "ch7-practice",
     "difficulty": "facile",
-    "explain": "Personalized product recommendations are the signature keyword for Amazon Personalize in scenario questions.",
+    "explain": "Amazon Personalize trains a recommender from interaction history without ML expertise, and an event tracker feeds live clicks so that a campaign adapts its recommendations during the session. A nightly Personalize batch inference job produces per-shopper lists that ignore the current session. Factorization Machines requires the team to prepare data, train and host a model. Best sellers by category are the same for every shopper, so they are not personalized.",
     "id": "ch7-q06",
     "options": [
-      "Build the recommender with Amazon Forecast using historical sales time-series data",
-      "Build the recommender with Amazon Personalize using user interaction history data",
-      "Build the recommender with Amazon Textract using product catalog image scan data",
-      "Build the recommender with Amazon Polly using recorded customer support call audio"
+      "Train the SageMaker Factorization Machines algorithm on the purchase history and host it on a real-time endpoint.",
+      "Import the events into Amazon Personalize, deploy a campaign, and send new clicks through an event tracker.",
+      "Import the events into Amazon Personalize and write recommendations for every shopper with a nightly batch inference job.",
+      "Compute the weekly best sellers of each category with Amazon Athena and show them to every shopper."
     ],
-    "q": "A retailer wants personalized product recommendations for each shopper. Which service should you choose?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "An online bookstore has 2 million registered shoppers and 18 months of click and purchase events in Amazon S3. The company wants a \"Recommended for you\" row that is different for each shopper and that reacts to the books a shopper views during the current session. The team has no data scientists and will not write training code.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "keyword-mapping",
@@ -194,7 +194,7 @@
       "Keep using the expired badge, since Associate certifications convert to lifetime status after three years"
     ],
     "q": "An engineer's MLA-C01 credential reaches the end of its three-year validity. What must they do to hold an active certification again?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "recertification"
@@ -224,7 +224,7 @@
       "Eliminate options that contradict scenario keywords to narrow four choices to two"
     ],
     "q": "What is the most reliable first step when facing a difficult scenario question?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "elimination"
@@ -245,16 +245,16 @@
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "facile",
-    "explain": "Retrieval Augmented Generation grounds a foundation model with retrieved documents, while fine-tuning changes weights; use RAG when facts update often.",
+    "explain": "Retrieval Augmented Generation with a Bedrock knowledge base retrieves the current passages at query time, so a revised document is used as soon as the data source is synced, with no change to model weights. Weekly fine-tuning and monthly continued pre-training both customize a model, and lag behind the weekly revisions. The full text of 3,000 documents does not fit in the context window of a request.",
     "id": "ch7-q09",
     "options": [
-      "Fine-tuning is always cheaper than RAG because it removes the vector database cost",
-      "RAG and fine-tuning are identical techniques with interchangeable architecture names",
-      "Use RAG with a knowledge base when company facts change frequently over time",
-      "Use fine-tuning whenever the model needs fresh daily documents as extra context"
+      "Fine-tune the foundation model on the full document set every week and switch the chatbot to the new custom model.",
+      "Insert the full text of all 3,000 documents into the system prompt of every request.",
+      "Create an Amazon Bedrock knowledge base on the S3 bucket and sync the data source after each revision.",
+      "Run a Bedrock continued pre-training job on the documents every month and serve the resulting custom model."
     ],
-    "q": "A chatbot must answer from company documents that change weekly. Should you pick RAG or fine-tuning?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "An airline runs a customer chatbot on Amazon Bedrock. The chatbot must answer questions about baggage rules and fare conditions from 3,000 documents in Amazon S3. The airline revises some of these documents every week, and the chatbot must use a revised rule on the same day. The airline does not want to train or customize a model.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "rag",
@@ -285,7 +285,7 @@
       "The MLA-C01 exam is free of charge for all candidates who register online"
     ],
     "q": "What is the standard registration price of the MLA-C01 exam?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "exam-format"
@@ -306,16 +306,16 @@
     "answer": 1,
     "chapter": "ch7-practice",
     "difficulty": "facile",
-    "explain": "Precision measures how many predicted positives are truly positive, which matters most when false alarms are expensive.",
+    "explain": "Precision is the share of flagged transactions that are really fraud, so maximizing it minimizes false alarms, which is the only error the business wants to avoid here. Recall measures how much fraud is caught and ignores false alarms, and the scenario accepts missed fraud. F1 gives recall equal weight, which the goal does not ask for. With 0.2% fraud, accuracy is about 99.8% even for a model that never flags anything.",
     "id": "ch7-q11",
     "options": [
-      "Recall measures the share of true positives caught and ignores the false alarms",
-      "Precision measures the share of predicted positives that are truly positive cases",
-      "Accuracy measures only the false negatives and ignores every other error type",
-      "F1 score measures training speed and ignores classification errors almost fully"
+      "Select the candidate model with the highest recall for the fraud class on the validation set.",
+      "Select the candidate model with the highest precision for the fraud class on the validation set.",
+      "Select the candidate model with the highest F1 score for the fraud class on the validation set.",
+      "Select the candidate model with the highest overall accuracy across both classes on the validation set."
     ],
-    "q": "A fraud team wants to minimize false alarms. Should they optimize precision or recall?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A card issuer blocks a card automatically whenever its fraud model flags a transaction. About 0.2% of transactions are fraudulent. Each wrongly blocked customer calls support and often cancels the card. A separate rules engine reviews unflagged transactions, so the business accepts that this model misses some fraud. The team's single goal is that a flag is almost always correct.\n\nWhich model selection criterion meets this goal?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "metrics",
@@ -337,16 +337,16 @@
     "answer": 3,
     "chapter": "ch7-practice",
     "difficulty": "facile",
-    "explain": "Recall measures coverage of actual positives, so a cancer-screening model that must miss almost no real cases optimizes recall.",
+    "explain": "Recall is the share of real disease cases that the model catches, so it is the metric to maximize when a false negative is the costly error and a false positive only costs a short review. Precision and specificity both reward avoiding false positives, at the price of more missed patients. With 4% prevalence, accuracy stays near 96% even if the model misses every sick patient.",
     "id": "ch7-q12",
     "options": [
-      "Optimize precision because missing real cancer cases is considered fully acceptable",
-      "Optimize training speed because catching every positive case is never that urgent",
-      "Optimize model size because missing positive cases reduces storage costs a lot",
-      "Optimize recall because missing a real positive case is the most costly error"
+      "Raise the threshold until precision for the disease class is at least 0.95 and accept a lower recall.",
+      "Choose the threshold that gives the highest overall accuracy on the validation set for both classes.",
+      "Raise the threshold until specificity, the true negative rate of healthy patients, is at least 0.95.",
+      "Lower the threshold until recall for the disease class is at least 0.95 and accept a lower precision."
     ],
-    "q": "A screening model must catch nearly every disease case even with some false alarms. Which metric matters?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A hospital network screens retinal photos for diabetic eye disease with a binary classifier. About 4% of patients have the disease. Every positive prediction is sent to a specialist, and an unnecessary review costs a few minutes. A patient with the disease who is predicted negative receives no follow-up and can lose vision. An ML engineer must choose the classification threshold.\n\nWhich approach should the ML engineer use?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "metrics",
@@ -368,16 +368,16 @@
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "facile",
-    "explain": "Batch transform is for large offline scoring jobs with no latency requirement, while real-time endpoints serve immediate requests.",
+    "explain": "Batch transform reads the files from Amazon S3, starts instances only for the duration of the job, can join each input record with its prediction, and needs no persistent endpoint. The three endpoint options all require 40 million separate invocations each night, with custom code to submit the requests, handle throttling and assemble the results, and a real-time endpoint also stays provisioned during the day when nothing calls it.",
     "id": "ch7-q13",
     "options": [
-      "Choose a real-time endpoint for nightly scoring of millions of stored records",
-      "Choose asynchronous inference for scoring static CSV files stored in S3 buckets",
-      "Choose batch transform for overnight scoring of millions of stored records",
-      "Choose a training job with GPU instances for scoring stored records every night"
+      "Deploy a real-time endpoint with auto scaling and invoke it for each record from an AWS Lambda function.",
+      "Deploy an asynchronous endpoint that scales to zero and submit a separate request for each customer record.",
+      "Run a nightly SageMaker batch transform job on the S3 prefix and join the input with the output.",
+      "Deploy a serverless inference endpoint and invoke it for each customer record from an AWS Glue job."
     ],
-    "q": "A nightly job scores millions of stored records with no latency need. Which inference option fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A telecom company scores churn risk for 40 million customers every night. The input records are CSV files in an Amazon S3 prefix, and nothing calls the model during the day. The marketing team needs an output in Amazon S3 that contains each input record together with its prediction by 6 AM. The company must not pay for inference compute outside the nightly run.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "batch",
@@ -399,16 +399,16 @@
     "answer": 0,
     "chapter": "ch7-practice",
     "difficulty": "facile",
-    "explain": "Feature Store is the purpose-built online and offline feature repository, while plain S3 lacks versioning, lineage, and low-latency lookup.",
+    "explain": "A feature group with both stores gives one definition of each feature: the online store returns the latest record by ID with low latency, and the offline store keeps the history with event times for point-in-time training sets. An offline-only feature group and Parquet files queried with Athena cannot answer in a few milliseconds. A DynamoDB table that is overwritten serves quickly but keeps no history for training.",
     "id": "ch7-q14",
     "options": [
-      "Use SageMaker Feature Store for versioned features with online and offline access",
-      "Use plain Amazon S3 buckets for versioned features with online low-latency access",
-      "Use Amazon SQS queues for versioned feature storage with offline lookup support",
-      "Use Amazon SNS topics for versioned feature history with online lookup support"
+      "Create a SageMaker Feature Store feature group with both the online store and the offline store enabled.",
+      "Create a SageMaker Feature Store feature group with only the offline store and query it with Amazon Athena.",
+      "Write the features as Parquet files to a versioned S3 bucket and query them from the endpoint with Amazon Athena.",
+      "Store the latest features in an Amazon DynamoDB table keyed by customer ID and overwrite them on each update."
     ],
-    "q": "A team needs versioned, reusable ML features for training and serving. S3 or Feature Store?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A food delivery company computes the same customer features in two places: a nightly job for training and application code for inference. The values often differ. A fraud model on a real-time endpoint must read a customer's latest features in a few milliseconds. Training must use the feature values as they were at the time of each past order.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "traps",
@@ -439,7 +439,7 @@
       "The four domain weights are 25% each with exactly equal coverage on the exam"
     ],
     "q": "What are the approximate domain weights of the MLA-C01 exam?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "domain-weights"
@@ -460,16 +460,16 @@
     "answer": 3,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Asynchronous inference suits requests that take minutes and tolerate delay, unlike real-time endpoints built for millisecond responses.",
+    "explain": "Asynchronous inference queues each request, reads the payload from Amazon S3, supports payloads up to 1 GB and processing times up to one hour, and can notify through Amazon SNS. A real-time endpoint accepts payloads up to 25 MB and times out after 60 seconds, and a serverless endpoint is limited to 4 MB and 60 seconds, so both fail on size and duration. A nightly batch transform job does not start a clip when it is submitted.",
     "id": "ch7-q16",
     "options": [
-      "Deploy a real-time endpoint behind a load balancer for requests taking several minutes",
-      "Run batch transform on a schedule even though requests arrive unpredictably all day",
-      "Retrain the model from scratch on every request using a SageMaker training job",
-      "Use asynchronous inference with an S3-backed queue for long-running predictions"
+      "Deploy a real-time endpoint on GPU instances with auto scaling and send each clip in the request body.",
+      "Deploy a serverless inference endpoint with the maximum memory size and send each clip in the request body.",
+      "Run a batch transform job every night over the clips that editors uploaded to Amazon S3 that day.",
+      "Deploy an asynchronous inference endpoint, upload each clip to Amazon S3, and enable SNS notifications."
     ],
-    "q": "Requests take up to 5 minutes each and arrive sporadically; clients tolerate delay. Which inference fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A media company hosts a video captioning model on Amazon SageMaker AI. Editors submit clips at unpredictable times during the day. Each request carries a video file of up to 800 MB, and the model needs 4 to 5 minutes for each clip. Each clip must start processing as soon as it is submitted. Editors accept a notification when the captions are ready.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "async",
@@ -491,16 +491,16 @@
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "The trap is confusing storage (S3) with a feature repository; Feature Store adds online lookup, versioning, and lineage that S3 lacks.",
+    "explain": "Files in Amazon S3 are storage, not a feature repository: a Feature Store feature group adds an online store that returns the latest record for an ID with low latency, plus a searchable catalog of feature definitions that other teams can reuse. S3 Versioning and Inventory keep and list object versions but give no lookup by viewer ID. Athena and Redshift Serverless can find the row, but as analytic queries they do not answer within 10 ms on every request.",
     "id": "ch7-q17",
     "options": [
-      "Saving features as CSV files in S3 gives automatic online lookup and lineage",
-      "Feature Store and S3 are interchangeable for real-time feature serving needs",
-      "Feature Store adds online serving, versioning and lineage that raw S3 lacks",
-      "Raw S3 buckets provide built-in feature versioning and point-in-time queries"
+      "Keep the CSV files and enable S3 Versioning and S3 Inventory reports on the bucket.",
+      "Convert the files to Parquet and query the viewer's row from the endpoint with Amazon Athena.",
+      "Ingest the features into a SageMaker Feature Store feature group that has the online store enabled.",
+      "Load the files into an Amazon Redshift Serverless table and query the viewer's row from the endpoint."
     ],
-    "q": "Why is plain S3 the wrong answer when a scenario demands reusable online features?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A streaming media company writes viewer features to Amazon S3 as CSV files every hour. A new recommendation endpoint must read the latest features of one viewer by viewer ID in less than 10 ms on every request. Three other teams must be able to find the same feature definitions in a searchable catalog and reuse them. An architect proposes to keep the current S3 layout.\n\nWhat should the ML engineer do to meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "traps",
@@ -531,7 +531,7 @@
       "When two options mention AWS services, always prefer the one with fewer words"
     ],
     "q": "Two options both propose batch scoring but the scenario needs real-time. What should you do?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "elimination"
@@ -552,16 +552,16 @@
     "answer": 1,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "The scenario keyword combination of audio plus searchable text points to Transcribe, not to vision or forecasting services.",
+    "explain": "Audio that must become searchable text maps to Amazon Transcribe: batch jobs read the files from Amazon S3, and channel identification transcribes each channel separately, so every phrase is attributed to the agent or the customer. Amazon Comprehend analyzes text, not audio, so it cannot be the first step. A JumpStart speech model means an endpoint to host and operate. Contact Lens analyzes contacts handled in Amazon Connect, not recordings from a third-party telephony system.",
     "id": "ch7-q19",
     "options": [
-      "Map audio-to-text scenarios to Amazon Comprehend for entity extraction from speech",
-      "Map audio-to-text scenarios to Amazon Transcribe for speech-to-text conversion",
-      "Map audio-to-text scenarios to Amazon Rekognition for speech-to-text conversion",
-      "Map audio-to-text scenarios to Amazon Forecast for speech-to-text transcription"
+      "Send the recordings to Amazon Comprehend key-phrase detection and index the results in Amazon OpenSearch Service.",
+      "Run Amazon Transcribe batch jobs with channel identification and index the transcripts in Amazon OpenSearch Service.",
+      "Deploy an open-source speech recognition model from SageMaker JumpStart to a GPU endpoint and index its output.",
+      "Enable Amazon Connect Contact Lens conversational analytics and use its contact search on the recordings."
     ],
-    "q": "A scenario mentions transcribing thousands of support calls into searchable text. Which mapping is right?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A contact center records 30,000 support calls each month with a third-party telephony system and stores them in Amazon S3 as stereo WAV files, with the agent and the customer on separate channels. Compliance analysts must search the conversations by keyword and see which party said each phrase. The team does not want to host or train models.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "keyword-mapping",
@@ -592,7 +592,7 @@
       "Flag uncertain questions, move on to protect pace, and return during review"
     ],
     "q": "You are stuck on a hard question with 50 questions remaining. What is the best tactic?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "time-management"
@@ -613,16 +613,16 @@
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "A stable writing style with a small vocabulary calls for fine-tuning, while RAG suits changing factual knowledge rather than tone.",
+    "explain": "A stable style is learned behavior, so fine-tuning on labeled question-reply pairs puts the tone into the model weights and the examples can leave the prompt. RAG is for facts that change: retrieving approved replies adds tokens to every prompt instead of reducing them. More few-shot examples make the prompt longer, and prompting is the approach that already drifts. Continued pre-training on unlabeled manuals adapts domain knowledge, not the tone of replies.",
     "id": "ch7-q21",
     "options": [
-      "Choose RAG because fine-tuning can never change the tone or style of outputs",
-      "Choose prompt engineering alone because training is banned for style adaptation",
-      "Choose fine-tuning because the goal is a stable custom style, not fresh facts",
-      "Choose RAG because retrieving documents is the only way to change writing style"
+      "Add the 8,000 approved replies to the knowledge base so that similar replies are retrieved into each prompt.",
+      "Extend the system prompt with 50 more approved replies and set the inference temperature to 0.",
+      "Fine-tune the model with a Bedrock customization job on the question-reply pairs and remove the examples from the prompt.",
+      "Run a Bedrock continued pre-training job on the unlabeled product manuals and remove the examples from the prompt."
     ],
-    "q": "A company wants its support bot to always use a specific brand tone. RAG or fine-tuning?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A company runs a support bot on Amazon Bedrock. Product facts come from a knowledge base and are correct. The brand tone comes from a system prompt with a style guide and 30 example replies. The tone still drifts, and the long prompt raises the cost of every request. The company has 8,000 past replies that editors approved as on-brand, each paired with the customer question.\n\nWhich solution will make the tone consistent and reduce the prompt size?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "rag",
@@ -653,7 +653,7 @@
       "Prefer options with absolute words because the exam rewards confident phrasing"
     ],
     "q": "An option says a solution will always be cheapest in every possible case. How should you treat it?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "elimination"
@@ -674,16 +674,16 @@
     "answer": 1,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Model Monitor watches data quality, drift, and prediction quality of deployed endpoints, while training jobs and registries serve other stages.",
+    "explain": "A Model Monitor data quality schedule compares the captured endpoint inputs with a baseline of statistics and constraints from the training data and reports violations, with no custom drift code and no labels. Model quality monitoring needs ground truth, which arrives months later here. The CloudWatch endpoint metrics describe latency and errors, not the content of the requests. Weekly retraining measures a new model on a validation set and says nothing about the live inputs.",
     "id": "ch7-q23",
     "options": [
-      "Use SageMaker Training jobs with spot instances to monitor deployed endpoint drift",
-      "Use SageMaker Model Monitor to detect data drift on the deployed production endpoint",
-      "Use SageMaker Model Registry with approval workflows to monitor endpoint data drift",
-      "Use SageMaker Feature Store with offline storage to monitor endpoint prediction drift"
+      "Schedule a Model Monitor model quality job that compares the endpoint predictions with ground truth labels.",
+      "Enable data capture, create a baseline from the training data, and schedule a Model Monitor data quality job.",
+      "Create Amazon CloudWatch alarms on the ModelLatency and Invocation5XXErrors metrics of the endpoint.",
+      "Retrain the model every week with SageMaker Pipelines and alert when the validation error of the new model rises."
     ],
-    "q": "A deployed model needs automated detection of input data drift. Which service fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "An insurer already uses Amazon SageMaker Model Monitor on several endpoints. The insurer deploys a new claim-cost model to a SageMaker AI real-time endpoint. The real cost of a claim is known only months after the prediction. The team must be alerted within one day when the live input features no longer look like the training data, and does not want to write drift calculations.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "keyword-mapping",
@@ -705,16 +705,16 @@
     "answer": 3,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Ground Truth provides managed human labeling workflows, while Mechanical Turk direct use and fully manual scripts add overhead.",
+    "explain": "Ground Truth with a private workforce routes each image to the company's own engineers through a managed labeling UI, and its annotation consolidation combines the three answers into one label with a confidence score. A vendor workforce is managed too, but its workers lack the process knowledge that the 14 classes require. Rekognition DetectLabels returns generic pre-trained labels, not the company's defect classes. A custom application means building and operating the tool and the consolidation code.",
     "id": "ch7-q24",
     "options": [
-      "Ask engineers to label data in spreadsheets without any validation workflow steps",
-      "Use Amazon Mechanical Turk directly with custom code and no quality controls",
-      "Use Amazon Rekognition with default models to label custom training data perfectly",
-      "Use SageMaker Ground Truth with a private workforce and built-in quality checks"
+      "Build a labeling web application on Amazon EC2, store the answers in Amazon DynamoDB, and write the consolidation logic.",
+      "Create a Ground Truth labeling job that uses a vendor workforce from AWS Marketplace with three workers per image.",
+      "Call Amazon Rekognition DetectLabels on each image and use the returned labels as the training labels.",
+      "Create a Ground Truth labeling job that uses a private work team of the engineers with three workers per image."
     ],
-    "q": "A team needs 50,000 images labeled accurately with minimal operational overhead. What fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A semiconductor manufacturer that already uses Amazon SageMaker Ground Truth must label 50,000 wafer images with one of 14 defect classes. Only the company's 12 process engineers can tell the classes apart. Each image must be labeled by three engineers, and the three answers must be combined into one label with a confidence score. The team wants to minimize operational overhead.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "keyword-mapping",
@@ -736,16 +736,16 @@
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "KMS encryption plus private endpoints addresses both stated constraints, while public access or unencrypted storage violates them.",
+    "explain": "A customer managed AWS KMS key is controlled by the hospital, can be disabled, and every use of it is recorded in AWS CloudTrail, which covers the audit requirement. An S3 gateway VPC endpoint lets the training jobs reach the bucket privately without an internet or NAT gateway. SSE-S3 encrypts the data but uses keys that Amazon S3 manages, so the hospital cannot disable them or audit their use. Both NAT gateway options break the network requirement.",
     "id": "ch7-q25",
     "options": [
-      "Store data unencrypted in public S3 buckets to simplify the security review process",
-      "Disable all logging and monitoring to reduce the compliance documentation burden",
-      "Encrypt data with KMS and use VPC endpoints to satisfy privacy and audit needs",
-      "Share credentials among team members to simplify access to the training data"
+      "Encrypt the bucket with SSE-S3 and route the training traffic to Amazon S3 through a NAT gateway.",
+      "Encrypt the bucket with SSE-KMS and a customer managed key, and route the training traffic through a NAT gateway.",
+      "Encrypt the bucket with SSE-KMS and a customer managed key, and add an S3 gateway VPC endpoint.",
+      "Encrypt the bucket with SSE-S3 and add an S3 gateway VPC endpoint to the VPC of the training jobs."
     ],
-    "q": "A healthcare scenario stresses encryption and auditability of training data. Which option satisfies both?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A hospital group trains models with Amazon SageMaker AI on patient records in Amazon S3. Training jobs run in a VPC. An auditor requires that the hospital control the encryption key, be able to disable it, and have a log entry for every use of the key. The VPC must have no internet gateway and no NAT gateway.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "security",
@@ -767,16 +767,16 @@
     "answer": 1,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Multi-AZ deployment with auto-scaling endpoints handles spiky real-time traffic, while single-instance or batch options fail the latency need.",
+    "explain": "With two or more instances, SageMaker AI places the instances of an endpoint in different Availability Zones, and target tracking on invocations per instance adds capacity for the spike and removes it afterwards. A minimum of one instance scales the same way, but between matches the endpoint sits in a single zone. One larger instance is also a single zone and is paid at peak size all the time. An asynchronous endpoint queues requests and cannot answer within 200 ms.",
     "id": "ch7-q26",
     "options": [
-      "Serve traffic from a single notebook instance without scaling for the peak event",
-      "Deploy Multi-AZ auto-scaling endpoints to absorb spiky real-time prediction traffic",
-      "Score the traffic with nightly batch transform jobs after the live event has ended and email results",
-      "Retrain the model continuously during the event instead of serving predictions"
+      "Replace the instance with one larger instance type that is sized for the peak traffic of a live match.",
+      "Add target-tracking auto scaling on SageMakerVariantInvocationsPerInstance with a minimum of two instances.",
+      "Convert the endpoint to an asynchronous endpoint that scales on the size of the request backlog.",
+      "Add target-tracking auto scaling on SageMakerVariantInvocationsPerInstance with a minimum of one instance."
     ],
-    "q": "A live event brings 10x traffic spikes needing instant predictions. Which design fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A sports streaming platform serves highlight recommendations from a SageMaker AI real-time endpoint that runs on one instance. During live matches, traffic rises to 10 times the normal level and then falls back. Each response must arrive in less than 200 ms. The endpoint must stay available if one Availability Zone fails, and the company does not want to pay for peak capacity between matches.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "mixed-review",
@@ -798,16 +798,16 @@
     "answer": 0,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Glue DataBrew and Glue ETL cover visual and code-based preparation, which matches Domain 1's heavy 28% exam weighting.",
+    "explain": "AWS Glue DataBrew gives analysts visual profiling and recipes with no code, and an AWS Glue ETL job runs the Spark join at scale on serverless capacity. A long-running Amazon EMR cluster runs the same join but must be sized, patched and paid for by the team. A pandas script on one notebook instance is not Spark and does not fit 2 TB of logs. SQL views in Athena require the analysts to write SQL.",
     "id": "ch7-q27",
     "options": [
-      "Prepare tabular data with Glue DataBrew and Glue ETL jobs before model training",
-      "Prepare tabular data with CloudFront distributions and Route 53 routing policies",
-      "Prepare tabular data with IAM policies and KMS keys before the model training",
-      "Prepare tabular data with SNS topics and SQS queues before the model training"
+      "Define the cleaning rules as a Glue DataBrew recipe, then join the data in a Glue ETL Spark job.",
+      "Define the cleaning rules as a Glue DataBrew recipe, then join the data on a long-running Amazon EMR cluster.",
+      "Define the cleaning rules as a Glue DataBrew recipe, then join the data with pandas on a SageMaker notebook.",
+      "Define the cleaning rules as SQL views in Amazon Athena, then join the data in a Glue ETL Spark job."
     ],
-    "q": "A scenario asks for cleaning and joining tabular data at scale. Which preparation path fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A retailer prepares training data from a 400 GB customer table and 2 TB of click logs in Amazon S3. Business analysts who cannot write code or SQL must profile the customer table and define its cleaning rules in a visual tool. Data engineers must then join the cleaned table with the click logs every night on Apache Spark, without managing a cluster.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "keyword-mapping",
@@ -829,16 +829,16 @@
     "answer": 3,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Spot training with checkpointing plus the cheapest suitable instance is the classic cost-optimization answer for fault-tolerant jobs.",
+    "explain": "Managed spot training runs the job on spare capacity at a large discount, and checkpoints in Amazon S3 let SageMaker AI resume an interrupted job from the last saved state instead of from the beginning. Spot without checkpoints is as cheap, but an interruption restarts the 14 hours from zero. A 1-year Savings Plan commits to an hourly spend that one job a month does not use. Warm pools keep instances provisioned and billed between jobs.",
     "id": "ch7-q28",
     "options": [
-      "Train only on expensive on-demand GPU clusters without checkpointing for safety",
-      "Retrain the full model every hour on maximum instances regardless of the cost",
-      "Keep training endpoints running permanently at full capacity for future reuse",
-      "Use spot instances with checkpointing and right-sized instances to cut cost"
+      "Enable managed spot training with a MaxWaitTimeInSeconds value of 3 days and no checkpoint configuration.",
+      "Purchase a 1-year SageMaker AI Savings Plan that covers the hourly cost of the GPU instances.",
+      "Enable SageMaker managed warm pools so that the GPU instances stay provisioned between the monthly jobs.",
+      "Enable managed spot training and configure the job to write checkpoints to Amazon S3."
     ],
-    "q": "A fault-tolerant training job must minimize compute cost. Which tactic fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A research team trains an image model on Amazon SageMaker AI about once a month. Each training job runs for 14 hours on On-Demand GPU instances. The training script can save its state and resume from it. Results are needed within 3 days, so interruptions are acceptable, but an interruption must not discard the progress of the job. The team wants the lowest compute cost.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "cost",
@@ -860,16 +860,16 @@
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "A confusion-matrix question rewarding caught positives over false alarms tests recall, so the high-recall option is the intended answer.",
+    "explain": "When a missed positive costs far more than a false alarm, the high-recall model wins: 190 of 200 failures caught (recall 0.95) costs 10 x $250,000 + 400 x $2,000 = $3.3 million, against $10.1 million to $25 million for the others. The model with 10 false positives has the best accuracy (99.1%), the one with 2 false positives has the best precision (0.98), and the one with 160 true positives has the best F1 (0.76), but each misses 40 to 100 failures.",
     "id": "ch7-q29",
     "options": [
-      "Pick the model with the highest precision even though it misses many positives",
-      "Pick the model with the fastest training time even though it misses positives",
-      "Pick the high-recall model that catches the most positives despite false alarms",
-      "Pick the smallest model package even though it misses most positive examples"
+      "The model with 120 true positives, 80 false negatives, and 10 false positives",
+      "The model with 160 true positives, 40 false negatives, and 60 false positives",
+      "The model with 190 true positives, 10 false negatives, and 400 false positives",
+      "The model with 100 true positives, 100 false negatives, and 2 false positives"
     ],
-    "q": "A question shows a confusion matrix and asks for the best model when missing positives is costly. What wins?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A wind farm operator compares four models that predict turbine gearbox failures. The validation set has 10,000 samples, and 200 of them are real failures. A missed failure costs about $250,000 in emergency repairs. An unnecessary inspection that follows a false alarm costs about $2,000. The operator wants the lowest expected cost.\n\nWhich model should the operator choose?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "metrics",
@@ -891,16 +891,16 @@
     "answer": 0,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Comprehend detects sentiment, entities, and PII in text, which matches the review-analysis scenario better than translation or speech tools.",
+    "explain": "Amazon Comprehend has pre-trained APIs for sentiment and key phrases, and its asynchronous jobs process a whole S3 prefix with no training data and no model to manage. A Comprehend custom classifier and BlazingText in supervised mode both need labeled comments, which do not exist. Neural Topic Model is unsupervised, but it returns topics rather than sentiment or key phrases, and the team would still have to train and run it.",
     "id": "ch7-q30",
     "options": [
-      "Analyze review sentiment and entities with Amazon Comprehend NLP capabilities",
-      "Analyze review sentiment and entities with Amazon Translate language conversion",
-      "Analyze review sentiment and entities with Amazon Transcribe speech conversion",
-      "Analyze review sentiment and entities with Amazon Forecast time-series models"
+      "Run Amazon Comprehend asynchronous sentiment detection and key phrase detection jobs on the S3 prefix.",
+      "Train an Amazon Comprehend custom classifier with sentiment classes and run it on the S3 prefix.",
+      "Train the SageMaker BlazingText algorithm in supervised mode on the comments and host it on an endpoint.",
+      "Train the SageMaker Neural Topic Model algorithm on the comments and store the topics of each comment."
     ],
-    "q": "A scenario asks for sentiment and key phrases from product reviews. Which service fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A hotel chain collects 60,000 free-text guest survey comments each month and stores them as text files in Amazon S3. The operations team wants a sentiment label for every comment and the key phrases that guests mention. No comment has been labeled by hand, and the team has no ML engineers, so it cannot train, tune or host a model.\n\nWhich solution will meet these requirements with the LEAST development effort?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "keyword-mapping",
@@ -922,16 +922,16 @@
     "answer": 1,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Rekognition covers image and video analysis keywords, while Transcribe and Polly handle audio rather than visual content.",
+    "explain": "Image analysis without ML expertise maps to Amazon Rekognition, and classes that are specific to the business need Rekognition Custom Labels, which trains a model from the labeled photos with no algorithm or code to choose. DetectLabels returns generic pre-trained labels and does not know the factory's defect classes. The SageMaker image classification algorithm requires training, tuning and hosting decisions. A labeling job relies on human workers, so it is neither automatic nor done within 2 seconds.",
     "id": "ch7-q31",
     "options": [
-      "Detect defects in product photos with Amazon Polly speech synthesis voices",
-      "Detect defects in product photos with Amazon Rekognition image analysis",
-      "Detect defects in product photos with Amazon Transcribe audio transcription",
-      "Detect defects in product photos with Amazon Lex conversational chatbot flows"
+      "Call Amazon Rekognition DetectLabels on each photo and read the returned pre-trained labels.",
+      "Train an Amazon Rekognition Custom Labels model on the labeled photos and call it for each new photo.",
+      "Train the SageMaker image classification algorithm with a hyperparameter tuning job and host it on an endpoint.",
+      "Create a SageMaker Ground Truth labeling job in which workers classify each new photo."
     ],
-    "q": "A factory scenario mentions detecting defects in product photos. Which service fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A ceramic tile factory photographs every tile on the production line. The quality team has 2,000 photos that are already labeled as normal, cracked or chipped. Each new photo must be classified automatically into one of these three classes within 2 seconds. The team has no ML expertise and will not write training code or choose algorithms.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "keyword-mapping",
@@ -953,16 +953,16 @@
     "answer": 3,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "SageMaker Canvas, or DeepAR, replaces Amazon Forecast, which closed to new customers on 29 July 2024. Personalize and Textract address recommendations and document extraction instead.",
+    "explain": "SageMaker Canvas builds time-series forecasts with no code, including holiday effects and quantile forecasts, and it is the replacement that AWS indicates for Amazon Forecast. Amazon Forecast closed to new customers on 29 July 2024, so an account created in 2025 cannot use it. DeepAR also forecasts time series, but it requires code to train and deploy. A moving average in DataBrew needs no code, but it is not a model of seasonality or holidays and gives no quantiles.",
     "id": "ch7-q32",
     "options": [
-      "Predict future demand with Amazon Personalize recommendation ranking models",
-      "Predict future demand with Amazon Textract document extraction processing",
-      "Predict future demand with Amazon Rekognition image classification models",
-      "Predict future demand with Amazon SageMaker Canvas time-series forecasting models"
+      "Create an Amazon Forecast dataset group, import the consumption history, and train a predictor.",
+      "Train the SageMaker DeepAR algorithm from a notebook and deploy the model to an endpoint.",
+      "Build an AWS Glue DataBrew recipe that computes a 30-day moving average for each substation.",
+      "Import the consumption history into Amazon SageMaker Canvas and build a time-series forecasting model."
     ],
-    "q": "A scenario asks for demand forecasting from historical sales. Which service fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A power utility created its AWS account in 2025. Planning analysts who cannot write code have 4 years of daily electricity consumption for 300 substations as CSV files in Amazon S3. They need a forecast of the next 30 days for each substation that accounts for seasonality and public holidays and that reports p10, p50 and p90 values.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "keyword-mapping",
@@ -984,16 +984,16 @@
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Pipelines provides versioned, repeatable training-to-deployment workflows with a registry, unlike ad-hoc notebook runs.",
+    "explain": "SageMaker Pipelines makes the retraining repeatable and records lineage, and Model Registry versions each model with its metrics and an approval status; a status change to Approved emits an event that can start the deployment. Registering every version as Approved removes the risk officer's gate. A scheduled notebook job and a Step Functions workflow that update the endpoint directly are repeatable, but they have no approval step and no governed model versions.",
     "id": "ch7-q33",
     "options": [
-      "Retrain models manually from notebooks with untracked artifacts for each release",
-      "Deploy models by copying files between laptops without any version control steps",
-      "Automate retraining and deployment with SageMaker Pipelines and Model Registry",
-      "Trigger deployments by emailing model archives to operators for manual upload"
+      "Schedule the notebook as a SageMaker notebook job that updates the production endpoint at the end of each run.",
+      "Build an AWS Step Functions workflow that trains the model, stores it in Amazon S3, and updates the endpoint.",
+      "Build a SageMaker Pipelines pipeline that registers each model in Model Registry as PendingManualApproval, and deploy on approval.",
+      "Build a SageMaker Pipelines pipeline that registers each model in Model Registry as Approved and deploys it immediately."
     ],
-    "q": "A team needs repeatable retraining and governed promotion to production. Which approach fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A fintech company retrains a credit model every month by running a notebook by hand. An auditor requires that every production model be traceable to its training data, code and evaluation metrics. A risk officer must approve each new model version before it serves traffic, and the deployment must start automatically after the approval.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "mixed-review",
@@ -1015,16 +1015,16 @@
     "answer": 0,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Bedrock Agents combine foundation models with API actions for multi-step tasks, while plain prompts or static rules cannot call tools.",
+    "explain": "A Bedrock agent orchestrates multi-step tasks: the model plans, selects an action group, asks the user for missing parameters, and invokes the Lambda function, with the orchestration loop managed by the service. The Converse API with tools can do the same work, but the application must run the loop, which is orchestration code. A knowledge base retrieves text and cannot call APIs. A fixed-order state machine does not let the model decide which operations to call.",
     "id": "ch7-q34",
     "options": [
-      "Build the booking assistant with Bedrock Agents that call flight and hotel APIs",
-      "Build the booking assistant with static FAQ rules that cannot call external APIs",
-      "Build the booking assistant with plain prompts that never invoke any backend tools",
-      "Build the booking assistant with batch ETL jobs that cannot hold conversations"
+      "Create a Bedrock agent with action groups that use the OpenAPI schemas and invoke the Lambda functions.",
+      "Create a Bedrock knowledge base from the API documentation and answer each message with RetrieveAndGenerate.",
+      "Call the model with the Converse API and tool definitions, and run the tool-calling loop in the application.",
+      "Build an AWS Step Functions state machine that calls the three Lambda functions in a fixed order for every message."
     ],
-    "q": "An assistant must check flights, book hotels, and confirm by email in one chat. Which design fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A travel company already runs assistants on Amazon Bedrock Agents. A new assistant must search flights, book hotels and send a confirmation email in one conversation. Each operation is an existing AWS Lambda function described by an OpenAPI schema. The foundation model must decide which operations to call and in which order, and must ask the user for missing details. The team will not write orchestration code.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "bedrock",
@@ -1046,16 +1046,16 @@
     "answer": 1,
     "chapter": "ch7-practice",
     "difficulty": "media",
-    "explain": "Guardrails enforces topic, content, and PII policies on Bedrock applications, while model choice or longer prompts alone cannot guarantee safety.",
+    "explain": "A Bedrock guardrail is defined once and applied to any model: content filters evaluate both prompts and responses, and sensitive information filters block or mask PII before the response is returned. System prompt instructions are guidance that a model can ignore, and they must be maintained per model. Amazon Comprehend in Lambda covers PII only, not harmful content in prompts. Invocation logs scanned by Macie find problems after the customer has already seen the response.",
     "id": "ch7-q35",
     "options": [
-      "Rely on longer system prompts alone to guarantee blocking of harmful content",
-      "Apply Bedrock Guardrails with content filters and PII redaction for the app",
-      "Switch to a larger foundation model since size alone enforces safety policies",
-      "Disable all logging so harmful outputs leave no trace in the audit records"
+      "Add instructions to the system prompt of each model that forbid harmful content and personal data in responses.",
+      "Create a Bedrock guardrail with content filters and sensitive information filters and apply it to both models.",
+      "Detect PII in each response with Amazon Comprehend in an AWS Lambda function and redact it before returning the response.",
+      "Enable Bedrock model invocation logging to Amazon S3 and scan the logs for sensitive data with Amazon Macie every day."
     ],
-    "q": "A Bedrock app must block harmful content and redact PII. Which control fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A bank's customer assistant calls two different foundation models through Amazon Bedrock. The bank must block hateful and violent content in both user prompts and model responses, and must mask account numbers and email addresses in responses. The same policy must apply to both models and must be enforced before a response reaches the customer.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "bedrock",
@@ -1077,16 +1077,16 @@
     "answer": 3,
     "chapter": "ch7-practice",
     "difficulty": "difficile",
-    "explain": "Shadow testing with full production mirroring plus metric comparison validates the challenger safely before any live traffic shifts.",
+    "explain": "A shadow variant receives a copy of the live requests while only the production variant answers the caller, so the challenger is measured on real traffic and its responses are only logged for comparison. An A/B production variant and a canary both let the challenger answer about 10% of live requests. A batch transform job on historical trades risks nothing, but it does not use live requests and shows nothing about latency under production load.",
     "id": "ch7-q36",
     "options": [
-      "Replace the production model overnight without any comparison or rollback plan",
-      "Send all live traffic to the challenger and delete the champion model at once",
-      "Compare models only on training accuracy without any production data mirroring",
-      "Mirror live traffic to the challenger in shadow mode and compare business metrics"
+      "Add the challenger as a second production variant with a weight of 10% and compare the two variants.",
+      "Start a blue/green deployment with canary traffic shifting of 10% and automatic rollback alarms.",
+      "Run the challenger in a batch transform job on last month's trades and compare the output with the champion's predictions.",
+      "Deploy the challenger as a shadow variant that receives a copy of the requests and log its responses."
     ],
-    "q": "A bank must validate a challenger fraud model against the champion without risking live decisions. What fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A brokerage firm flags suspicious trades with a champion model on a SageMaker AI real-time endpoint. A challenger model is ready. For two weeks, the firm wants to compare the challenger with the champion on the same live requests and measure its latency under production load. During this period, no response from the challenger may be returned to the trading application.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "deployment",
@@ -1117,7 +1117,7 @@
       "Pick the surviving option listed first to save time for the remaining items"
     ],
     "q": "After elimination, two plausible options remain with different trade-offs. What is the best tie-breaker?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "elimination",
@@ -1139,16 +1139,16 @@
     "answer": 0,
     "chapter": "ch7-practice",
     "difficulty": "difficile",
-    "explain": "Stratified sampling preserves the rare-class ratio in each split, while random splits or training-only shuffles can erase minority representation.",
+    "explain": "Stratified sampling on the label guarantees that each split keeps the 1% fraud rate, so the test set always holds a predictable number of fraud cases and still mirrors production. A simple random split leaves the fraud count in a small test set to chance, which is the instability already observed. Oversampling or undersampling before the split changes the fraud rate of the validation and test sets, and SMOTE before splitting also leaks synthetic copies of training cases into the evaluation data.",
     "id": "ch7-q38",
     "options": [
-      "Split data with stratified sampling so each split preserves the rare-class ratio",
-      "Split data with purely random sampling that ignores the rare-class ratio fully",
-      "Shuffle only the training split while leaving validation and test sets biased",
-      "Duplicate the majority class many times to overwhelm the rare fraud examples"
+      "Split the dataset with stratified sampling on the fraud label into the three sets.",
+      "Shuffle the dataset, then split it with simple random sampling into the three sets.",
+      "Oversample the fraud class with SMOTE on the full dataset, then split it randomly.",
+      "Undersample legitimate transactions to a 1:1 class ratio, then split the result randomly."
     ],
-    "q": "A fraud dataset has 1% positives. Which splitting tactic keeps evaluation honest?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A payments company is building a binary fraud classifier from 40,000 labeled card transactions, of which 400 (1%) are fraudulent. The data will be divided into training, validation, and test sets. In earlier attempts, the number of fraud cases in the test set changed widely between runs, so recall estimates were unstable. The validation and test sets must reflect the fraud rate seen in production.\n\nWhich splitting approach will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "imbalanced-data",
@@ -1170,16 +1170,16 @@
     "answer": 1,
     "chapter": "ch7-practice",
     "difficulty": "difficile",
-    "explain": "Canary deployment with CloudWatch alarms and automatic rollback limits blast radius, unlike full cutover or unmonitored shifts.",
+    "explain": "A blue/green deployment with canary traffic shifting sends a small share of live traffic to the new fleet first, and the CloudWatch alarms in the auto-rollback configuration return all traffic to the old fleet automatically. All-at-once shifting exposes every user to the new version in one step. A weighted production variant limits exposure, but changing weights after a dashboard review needs an engineer. A shadow variant never returns its responses to users, so click-through on the new version cannot be measured.",
     "id": "ch7-q39",
     "options": [
-      "Shift 100% of traffic at once with no alarms or rollback plan for maximum speed",
-      "Shift traffic gradually with canary stages, alarms and automatic rollback ready",
-      "Deploy the new model without monitoring since endpoint metrics add extra cost",
-      "Keep both models running permanently at full capacity without any traffic split"
+      "Run a blue/green update with all-at-once traffic shifting, Amazon CloudWatch alarms, and automatic rollback.",
+      "Run a blue/green update with canary traffic shifting, Amazon CloudWatch alarms, and automatic rollback.",
+      "Add the new model as a production variant with a 10% weight and adjust weights after dashboard reviews.",
+      "Add the new model as a shadow variant that receives a copy of 10% of the requests."
     ],
-    "q": "A team deploys a new ranking model to a high-traffic endpoint. Which rollout is safest?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A streaming media company serves a ranking model from an Amazon SageMaker AI real-time endpoint that handles about 4,000 requests per second. A new model version is ready. Only a small share of live users may receive responses from the new version at first, because the team must measure real click-through on those responses. If an error-rate or latency alarm fires, traffic must return to the old fleet without engineer intervention.\n\nWhich deployment approach will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "deployment",
@@ -1201,16 +1201,16 @@
     "answer": 3,
     "chapter": "ch7-practice",
     "difficulty": "difficile",
-    "explain": "The question conflates correlation with causation: Athena queries plus QuickSight explain trends but cannot prove the campaign caused them.",
+    "explain": "Athena queries and QuickSight dashboards show that the campaign and the revenue increase happened together, which is correlation; the holiday season is a confounder that started in the same week. Only a controlled experiment with random assignment and a holdout group isolates the effect of the campaign. More segments, an anomaly flag, or a high correlation coefficient all describe the same co-movement and cannot rule out the holiday effect.",
     "id": "ch7-q40",
     "options": [
-      "Athena plus QuickSight dashboards prove the marketing campaign caused the uplift",
-      "QuickSight dashboards with more charts automatically establish causal relationships",
-      "Adding extra Athena tables converts a correlation finding into proven causation",
-      "Athena plus QuickSight show correlation, but causation needs controlled experiments"
+      "Join regional and product tables in Athena and confirm that the increase appears in every dashboard segment.",
+      "Enable QuickSight ML-powered anomaly detection and confirm that the revenue increase is flagged as unusual.",
+      "Compute the correlation between emails sent and daily revenue in Athena and report a high coefficient.",
+      "Send the next campaign to a random subset of customers and compare revenue against a holdout group."
     ],
-    "q": "A scenario claims dashboard trends prove a campaign caused sales uplift. What is the flaw?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A retailer queries its sales data in Amazon S3 with Amazon Athena and shows the results in Amazon QuickSight. A dashboard shows that weekly revenue rose 12% in the four weeks after an email campaign started. The campaign started in the same week as the holiday season. The marketing director wants to report that the campaign caused the increase, and asks an ML engineer for evidence that supports this claim.\n\nWhich approach will provide valid evidence that the campaign caused the increase?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "traps",
@@ -1232,16 +1232,16 @@
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "difficile",
-    "explain": "Knowledge Bases for Bedrock with chunking, embeddings, and citations grounds answers in source documents and reduces hallucinations.",
+    "explain": "A Bedrock knowledge base chunks the PDF files, stores their embeddings, retrieves the relevant passages at query time, and returns the answer with citations to the source chunks; new files only need a data source sync. A lower temperature and a stricter prompt still leave the model answering from its own memory. Nightly fine-tuning is retraining and gives no source passages. A contextual grounding check compares an answer with reference text supplied in the request, and without retrieval there is no firm document to compare against.",
     "id": "ch7-q41",
     "options": [
-      "Increase the model temperature to maximum so answers sound more creative",
-      "Remove all source citations to make the generated answers appear more fluent",
-      "Ground answers with a Bedrock Knowledge Base, chunking, embeddings and citations",
-      "Fine-tune daily on raw PDFs without any chunking or retrieval step at all"
+      "Set the inference temperature to 0 and add a system prompt that tells the model to cite only real cases.",
+      "Run a Bedrock model customization job every night to fine-tune the model on the PDF files.",
+      "Create a Bedrock knowledge base on the S3 bucket and return answers with citations through RetrieveAndGenerate.",
+      "Attach a Bedrock guardrail with a contextual grounding check to the existing model invocations."
     ],
-    "q": "A legal assistant hallucinates case citations. Which RAG design reduces this risk?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A law firm built a research assistant on an Amazon Bedrock foundation model. The firm stores 60,000 case-law PDF files in Amazon S3, but the assistant answers from the model's own knowledge and sometimes invents case citations. Every answer must be based on the firm's documents and must show the source passage. New rulings are added to the S3 bucket every day and must be usable without retraining a model.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "rag",
@@ -1263,16 +1263,16 @@
     "answer": 0,
     "chapter": "ch7-practice",
     "difficulty": "difficile",
-    "explain": "KMS with granular IAM, VPC endpoints, and CloudTrail audit trails meets the combined encryption, isolation, and lineage demands.",
+    "explain": "A customer managed KMS key gives the bank control over rotation and disabling, VPC endpoints let jobs in private subnets reach S3 and SageMaker without any internet route, scoped IAM roles limit access, and CloudTrail records the identity behind each API call. SSE-S3 uses keys that Amazon S3 manages, so the bank cannot disable them. A NAT gateway is a route to the internet. VPC Flow Logs record network flows, not API calls or callers.",
     "id": "ch7-q42",
     "options": [
-      "Protect data with KMS encryption, VPC endpoints, IAM roles and CloudTrail audits",
-      "Protect data with public buckets, shared passwords and disabled audit logging",
-      "Protect data with hardcoded credentials, open endpoints and no encryption keys",
-      "Protect data with anonymous access, plaintext storage and no network controls"
+      "SSE-KMS with a customer managed key, VPC endpoints for S3 and SageMaker, least-privilege IAM roles, and AWS CloudTrail.",
+      "SSE-S3 with Amazon S3 managed keys, VPC endpoints for S3 and SageMaker, least-privilege IAM roles, and AWS CloudTrail.",
+      "SSE-KMS with a customer managed key, a NAT gateway for S3 and SageMaker access, least-privilege IAM roles, and AWS CloudTrail.",
+      "SSE-KMS with a customer managed key, VPC endpoints for S3 and SageMaker, least-privilege IAM roles, and VPC Flow Logs."
     ],
-    "q": "A mixed scenario demands encryption, private networking, and full lineage for Pipelines. Which bundle fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A bank trains credit models with Amazon SageMaker Pipelines on customer data in Amazon S3. A security review sets three requirements. Data and model artifacts must be encrypted with keys that the bank can rotate and disable. The pipeline jobs must run in subnets that have no route to the internet. Auditors must be able to see who made each SageMaker and S3 API call.\n\nWhich combination of controls will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "mixed-review",
@@ -1294,16 +1294,16 @@
     "answer": 1,
     "chapter": "ch7-practice",
     "difficulty": "difficile",
-    "explain": "Drift plus bias metrics with retraining thresholds catches both distribution shift and fairness decay, unlike accuracy-only or manual checks.",
+    "explain": "A data quality monitor compares captured requests with the training baseline to catch distribution shift, and a bias drift monitor (SageMaker Clarify) tracks fairness metrics on live predictions; both publish metrics to CloudWatch, so alarms can start the retraining pipeline. A data quality monitor alone never measures the approval-rate gap between age groups. A monthly Clarify pre-training analysis examines training data on a calendar, not live traffic against a threshold. Latency and error metrics describe endpoint health, not drift or bias.",
     "id": "ch7-q43",
     "options": [
-      "Check training accuracy once a year and retrain only when engineers complain",
-      "Monitor drift and bias metrics continuously and retrain when thresholds breach",
-      "Monitor GPU utilization alone and retrain whenever the cluster looks too idle",
-      "Disable monitoring to save cost and retrain on a fixed date every five years"
+      "Schedule a Model Monitor data quality job and start the retraining pipeline from a CloudWatch alarm on its metrics.",
+      "Schedule Model Monitor data quality and bias drift jobs and start the retraining pipeline from CloudWatch alarms.",
+      "Retrain with a monthly pipeline that runs a SageMaker Clarify pre-training bias analysis on each new dataset.",
+      "Create CloudWatch alarms on the endpoint latency and error metrics and start the retraining pipeline from them."
     ],
-    "q": "A lending model faces shifting applicant demographics and fairness scrutiny. What monitoring fits?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A lender serves a credit approval model from an Amazon SageMaker AI real-time endpoint with data capture enabled. The age and income mix of applicants is changing, and a regulator requires the difference in approval rates between age groups to stay within a fixed limit. The lender must detect both changes in the input distribution and changes in bias metrics on live traffic. Retraining must start automatically when either one crosses its threshold.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "monitoring",
@@ -1325,16 +1325,16 @@
     "answer": 2,
     "chapter": "ch7-practice",
     "difficulty": "difficile",
-    "explain": "A confusion matrix with 5 caught frauds and 45 missed ones is recall-bound, so the low-recall diagnosis with threshold tuning is correct.",
+    "explain": "With 5 true positives and 45 false negatives, recall is 5/50 = 10%: the model misses nine frauds out of ten, and that is the costly error here. Lowering the threshold and rebalancing the classes (resampling or class weights) trades a few more false alarms for fewer missed frauds. Accuracy is 99.5% only because 99.5% of the transactions are legitimate, so accepting the model or tuning for accuracy keeps the same failure. Raising the threshold removes false positives and increases false negatives.",
     "id": "ch7-q44",
     "options": [
-      "The matrix shows perfect precision and recall, so the model needs no further work",
-      "The matrix shows a cost problem, so replacing training hardware will fix recall",
-      "The matrix shows low recall with many missed frauds, so tune threshold and resample",
-      "The matrix shows slow inference, so a larger endpoint instance will fix the errors"
+      "Approve the model for deployment and report its accuracy and precision as the acceptance metrics.",
+      "Raise the classification threshold above 0.5 and rebalance the classes, then re-evaluate precision.",
+      "Lower the classification threshold and rebalance the training classes, then re-evaluate recall.",
+      "Run a hyperparameter tuning job that maximizes validation accuracy, then re-evaluate the matrix."
     ],
-    "q": "A confusion matrix shows 5 true positives and 45 false negatives for fraud. What is the right read?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A card issuer evaluates an XGBoost fraud classifier on 10,000 validation transactions, 50 of which are fraudulent. At the default threshold of 0.5, the confusion matrix shows 5 true positives, 45 false negatives, 2 false positives, and 9,948 true negatives. Accuracy is 99.5%. A missed fraud costs the issuer far more than a manual review of a false alarm.\n\nWhat should the ML engineer do next?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "metrics",
@@ -1365,7 +1365,7 @@
       "Answer remaining questions quickly by elimination, then review flagged items fast"
     ],
     "q": "You have 10 minutes left and 15 questions unanswered. What is the best closing tactic?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-tactics",
       "time-management"
@@ -2145,1587 +2145,6 @@
     ],
     "source": "Adattata da Udemy – practice test MLA-C01",
     "origin": "esterna",
-    "domain": "2",
-    "task": "2.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 7
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch7-practice",
-    "difficulty": "facile",
-    "explain": "A real-time endpoint keeps instances running, so every request gets a synchronous low-latency response, including the first one after a quiet period. An on-demand serverless endpoint without provisioned concurrency has a cold start after idle time, which breaks the 150 ms limit, and memory size does not remove it. Asynchronous inference and batch transform return results through Amazon S3 later, not within the request.",
-    "id": "ch7-q04-uc",
-    "options": [
-      "Deploy an asynchronous inference endpoint and have the app poll Amazon S3 for each price.",
-      "Deploy a serverless inference endpoint with the maximum memory size and no provisioned concurrency.",
-      "Run a batch transform job every 5 minutes over the booking requests collected in Amazon S3.",
-      "Deploy a real-time endpoint on provisioned instances with a target-tracking auto scaling policy."
-    ],
-    "q": "A ride-hailing company hosts a trip-price model on Amazon SageMaker AI. The mobile app requests a price each time a rider opens the booking screen. Requests arrive all day, with idle periods of several minutes at night. Every request, including the first request after an idle period, must receive its price in less than 150 ms.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "sagemaker"
-    ],
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 5
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "facile",
-    "explain": "Textract document analysis with the FORMS and TABLES feature types returns key-value pairs and table cells from photographed forms, including handwriting, with no model to train. Textract text detection and Rekognition DetectText return only words and lines, so the link between a field name and its value and the table structure is lost. An OCR library with regular expressions means parsing rules that the team must maintain.",
-    "id": "ch7-q05-uc",
-    "options": [
-      "Call Amazon Rekognition DetectText on each photo and store the detected words.",
-      "Run an open-source OCR library in a SageMaker Processing job and write a regular expression for each field.",
-      "Use the Amazon Textract document analysis API with the FORMS and TABLES feature types.",
-      "Use the Amazon Textract text detection API and store the returned lines and words of each photo."
-    ],
-    "q": "A property insurer receives 9,000 claim forms each month as phone photos in JPEG format. Adjusters fill in the forms by hand: policy number, date of loss, and a table of damaged items with one row per item. The insurer needs each field as a name-value pair and each table as rows and cells. The team cannot train models or maintain parsing rules.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "textract"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch6-genai",
-      "slide": 18
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch7-practice",
-    "difficulty": "facile",
-    "explain": "Amazon Personalize trains a recommender from interaction history without ML expertise, and an event tracker feeds live clicks so that a campaign adapts its recommendations during the session. A nightly Personalize batch inference job produces per-shopper lists that ignore the current session. Factorization Machines requires the team to prepare data, train and host a model. Best sellers by category are the same for every shopper, so they are not personalized.",
-    "id": "ch7-q06-uc",
-    "options": [
-      "Train the SageMaker Factorization Machines algorithm on the purchase history and host it on a real-time endpoint.",
-      "Import the events into Amazon Personalize, deploy a campaign, and send new clicks through an event tracker.",
-      "Import the events into Amazon Personalize and write recommendations for every shopper with a nightly batch inference job.",
-      "Compute the weekly best sellers of each category with Amazon Athena and show them to every shopper."
-    ],
-    "q": "An online bookstore has 2 million registered shoppers and 18 months of click and purchase events in Amazon S3. The company wants a \"Recommended for you\" row that is different for each shopper and that reacts to the books a shopper views during the current session. The team has no data scientists and will not write training code.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "personalize"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch6-genai",
-      "slide": 18
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "facile",
-    "explain": "Retrieval Augmented Generation with a Bedrock knowledge base retrieves the current passages at query time, so a revised document is used as soon as the data source is synced, with no change to model weights. Weekly fine-tuning and monthly continued pre-training both customize a model, and lag behind the weekly revisions. The full text of 3,000 documents does not fit in the context window of a request.",
-    "id": "ch7-q09-uc",
-    "options": [
-      "Fine-tune the foundation model on the full document set every week and switch the chatbot to the new custom model.",
-      "Insert the full text of all 3,000 documents into the system prompt of every request.",
-      "Create an Amazon Bedrock knowledge base on the S3 bucket and sync the data source after each revision.",
-      "Run a Bedrock continued pre-training job on the documents every month and serve the resulting custom model."
-    ],
-    "q": "An airline runs a customer chatbot on Amazon Bedrock. The chatbot must answer questions about baggage rules and fare conditions from 3,000 documents in Amazon S3. The airline revises some of these documents every week, and the chatbot must use a revised rule on the same day. The airline does not want to train or customize a model.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "rag",
-      "fine-tuning"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 3
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch7-practice",
-    "difficulty": "facile",
-    "explain": "Precision is the share of flagged transactions that are really fraud, so maximizing it minimizes false alarms, which is the only error the business wants to avoid here. Recall measures how much fraud is caught and ignores false alarms, and the scenario accepts missed fraud. F1 gives recall equal weight, which the goal does not ask for. With 0.2% fraud, accuracy is about 99.8% even for a model that never flags anything.",
-    "id": "ch7-q11-uc",
-    "options": [
-      "Select the candidate model with the highest recall for the fraud class on the validation set.",
-      "Select the candidate model with the highest precision for the fraud class on the validation set.",
-      "Select the candidate model with the highest F1 score for the fraud class on the validation set.",
-      "Select the candidate model with the highest overall accuracy across both classes on the validation set."
-    ],
-    "q": "A card issuer blocks a card automatically whenever its fraud model flags a transaction. About 0.2% of transactions are fraudulent. Each wrongly blocked customer calls support and often cancels the card. A separate rules engine reviews unflagged transactions, so the business accepts that this model misses some fraud. The team's single goal is that a flag is almost always correct.\n\nWhich model selection criterion meets this goal?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "metrics",
-      "precision-recall"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 11
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch7-practice",
-    "difficulty": "facile",
-    "explain": "Recall is the share of real disease cases that the model catches, so it is the metric to maximize when a false negative is the costly error and a false positive only costs a short review. Precision and specificity both reward avoiding false positives, at the price of more missed patients. With 4% prevalence, accuracy stays near 96% even if the model misses every sick patient.",
-    "id": "ch7-q12-uc",
-    "options": [
-      "Raise the threshold until precision for the disease class is at least 0.95 and accept a lower recall.",
-      "Choose the threshold that gives the highest overall accuracy on the validation set for both classes.",
-      "Raise the threshold until specificity, the true negative rate of healthy patients, is at least 0.95.",
-      "Lower the threshold until recall for the disease class is at least 0.95 and accept a lower precision."
-    ],
-    "q": "A hospital network screens retinal photos for diabetic eye disease with a binary classifier. About 4% of patients have the disease. Every positive prediction is sent to a specialist, and an unnecessary review costs a few minutes. A patient with the disease who is predicted negative receives no follow-up and can lose vision. An ML engineer must choose the classification threshold.\n\nWhich approach should the ML engineer use?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "metrics",
-      "precision-recall"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 11
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "facile",
-    "explain": "Batch transform reads the files from Amazon S3, starts instances only for the duration of the job, can join each input record with its prediction, and needs no persistent endpoint. The three endpoint options all require 40 million separate invocations each night, with custom code to submit the requests, handle throttling and assemble the results, and a real-time endpoint also stays provisioned during the day when nothing calls it.",
-    "id": "ch7-q13-uc",
-    "options": [
-      "Deploy a real-time endpoint with auto scaling and invoke it for each record from an AWS Lambda function.",
-      "Deploy an asynchronous endpoint that scales to zero and submit a separate request for each customer record.",
-      "Run a nightly SageMaker batch transform job on the S3 prefix and join the input with the output.",
-      "Deploy a serverless inference endpoint and invoke it for each customer record from an AWS Glue job."
-    ],
-    "q": "A telecom company scores churn risk for 40 million customers every night. The input records are CSV files in an Amazon S3 prefix, and nothing calls the model during the day. The marketing team needs an output in Amazon S3 that contains each input record together with its prediction by 6 AM. The company must not pay for inference compute outside the nightly run.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "batch",
-      "inference"
-    ],
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 5
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch7-practice",
-    "difficulty": "facile",
-    "explain": "A feature group with both stores gives one definition of each feature: the online store returns the latest record by ID with low latency, and the offline store keeps the history with event times for point-in-time training sets. An offline-only feature group and Parquet files queried with Athena cannot answer in a few milliseconds. A DynamoDB table that is overwritten serves quickly but keeps no history for training.",
-    "id": "ch7-q14-uc",
-    "options": [
-      "Create a SageMaker Feature Store feature group with both the online store and the offline store enabled.",
-      "Create a SageMaker Feature Store feature group with only the offline store and query it with Amazon Athena.",
-      "Write the features as Parquet files to a versioned S3 bucket and query them from the endpoint with Amazon Athena.",
-      "Store the latest features in an Amazon DynamoDB table keyed by customer ID and overwrite them on each update."
-    ],
-    "q": "A food delivery company computes the same customer features in two places: a nightly job for training and application code for inference. The values often differ. A fraud model on a real-time endpoint must read a customer's latest features in a few milliseconds. Training must use the feature values as they were at the time of each past order.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "traps",
-      "feature-store"
-    ],
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 8
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "Asynchronous inference queues each request, reads the payload from Amazon S3, supports payloads up to 1 GB and processing times up to one hour, and can notify through Amazon SNS. A real-time endpoint accepts payloads up to 25 MB and times out after 60 seconds, and a serverless endpoint is limited to 4 MB and 60 seconds, so both fail on size and duration. A nightly batch transform job does not start a clip when it is submitted.",
-    "id": "ch7-q16-uc",
-    "options": [
-      "Deploy a real-time endpoint on GPU instances with auto scaling and send each clip in the request body.",
-      "Deploy a serverless inference endpoint with the maximum memory size and send each clip in the request body.",
-      "Run a batch transform job every night over the clips that editors uploaded to Amazon S3 that day.",
-      "Deploy an asynchronous inference endpoint, upload each clip to Amazon S3, and enable SNS notifications."
-    ],
-    "q": "A media company hosts a video captioning model on Amazon SageMaker AI. Editors submit clips at unpredictable times during the day. Each request carries a video file of up to 800 MB, and the model needs 4 to 5 minutes for each clip. Each clip must start processing as soon as it is submitted. Editors accept a notification when the captions are ready.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "async",
-      "inference"
-    ],
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 5
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "Files in Amazon S3 are storage, not a feature repository: a Feature Store feature group adds an online store that returns the latest record for an ID with low latency, plus a searchable catalog of feature definitions that other teams can reuse. S3 Versioning and Inventory keep and list object versions but give no lookup by viewer ID. Athena and Redshift Serverless can find the row, but as analytic queries they do not answer within 10 ms on every request.",
-    "id": "ch7-q17-uc",
-    "options": [
-      "Keep the CSV files and enable S3 Versioning and S3 Inventory reports on the bucket.",
-      "Convert the files to Parquet and query the viewer's row from the endpoint with Amazon Athena.",
-      "Ingest the features into a SageMaker Feature Store feature group that has the online store enabled.",
-      "Load the files into an Amazon Redshift Serverless table and query the viewer's row from the endpoint."
-    ],
-    "q": "A streaming media company writes viewer features to Amazon S3 as CSV files every hour. A new recommendation endpoint must read the latest features of one viewer by viewer ID in less than 10 ms on every request. Three other teams must be able to find the same feature definitions in a searchable catalog and reuse them. An architect proposes to keep the current S3 layout.\n\nWhat should the ML engineer do to meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "traps",
-      "feature-store"
-    ],
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 8
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "Audio that must become searchable text maps to Amazon Transcribe: batch jobs read the files from Amazon S3, and channel identification transcribes each channel separately, so every phrase is attributed to the agent or the customer. Amazon Comprehend analyzes text, not audio, so it cannot be the first step. A JumpStart speech model means an endpoint to host and operate. Contact Lens analyzes contacts handled in Amazon Connect, not recordings from a third-party telephony system.",
-    "id": "ch7-q19-uc",
-    "options": [
-      "Send the recordings to Amazon Comprehend key-phrase detection and index the results in Amazon OpenSearch Service.",
-      "Run Amazon Transcribe batch jobs with channel identification and index the transcripts in Amazon OpenSearch Service.",
-      "Deploy an open-source speech recognition model from SageMaker JumpStart to a GPU endpoint and index its output.",
-      "Enable Amazon Connect Contact Lens conversational analytics and use its contact search on the recordings."
-    ],
-    "q": "A contact center records 30,000 support calls each month with a third-party telephony system and stores them in Amazon S3 as stereo WAV files, with the agent and the customer on separate channels. Compliance analysts must search the conversations by keyword and see which party said each phrase. The team does not want to host or train models.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "transcribe"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch6-genai",
-      "slide": 18
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "A stable style is learned behavior, so fine-tuning on labeled question-reply pairs puts the tone into the model weights and the examples can leave the prompt. RAG is for facts that change: retrieving approved replies adds tokens to every prompt instead of reducing them. More few-shot examples make the prompt longer, and prompting is the approach that already drifts. Continued pre-training on unlabeled manuals adapts domain knowledge, not the tone of replies.",
-    "id": "ch7-q21-uc",
-    "options": [
-      "Add the 8,000 approved replies to the knowledge base so that similar replies are retrieved into each prompt.",
-      "Extend the system prompt with 50 more approved replies and set the inference temperature to 0.",
-      "Fine-tune the model with a Bedrock customization job on the question-reply pairs and remove the examples from the prompt.",
-      "Run a Bedrock continued pre-training job on the unlabeled product manuals and remove the examples from the prompt."
-    ],
-    "q": "A company runs a support bot on Amazon Bedrock. Product facts come from a knowledge base and are correct. The brand tone comes from a system prompt with a style guide and 30 example replies. The tone still drifts, and the long prompt raises the cost of every request. The company has 8,000 past replies that editors approved as on-brand, each paired with the customer question.\n\nWhich solution will make the tone consistent and reduce the prompt size?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "rag",
-      "fine-tuning"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 3
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "A Model Monitor data quality schedule compares the captured endpoint inputs with a baseline of statistics and constraints from the training data and reports violations, with no custom drift code and no labels. Model quality monitoring needs ground truth, which arrives months later here. The CloudWatch endpoint metrics describe latency and errors, not the content of the requests. Weekly retraining measures a new model on a validation set and says nothing about the live inputs.",
-    "id": "ch7-q23-uc",
-    "options": [
-      "Schedule a Model Monitor model quality job that compares the endpoint predictions with ground truth labels.",
-      "Enable data capture, create a baseline from the training data, and schedule a Model Monitor data quality job.",
-      "Create Amazon CloudWatch alarms on the ModelLatency and Invocation5XXErrors metrics of the endpoint.",
-      "Retrain the model every week with SageMaker Pipelines and alert when the validation error of the new model rises."
-    ],
-    "q": "An insurer already uses Amazon SageMaker Model Monitor on several endpoints. The insurer deploys a new claim-cost model to a SageMaker AI real-time endpoint. The real cost of a claim is known only months after the prediction. The team must be alerted within one day when the live input features no longer look like the training data, and does not want to write drift calculations.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "monitoring"
-    ],
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 14
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "Ground Truth with a private workforce routes each image to the company's own engineers through a managed labeling UI, and its annotation consolidation combines the three answers into one label with a confidence score. A vendor workforce is managed too, but its workers lack the process knowledge that the 14 classes require. Rekognition DetectLabels returns generic pre-trained labels, not the company's defect classes. A custom application means building and operating the tool and the consolidation code.",
-    "id": "ch7-q24-uc",
-    "options": [
-      "Build a labeling web application on Amazon EC2, store the answers in Amazon DynamoDB, and write the consolidation logic.",
-      "Create a Ground Truth labeling job that uses a vendor workforce from AWS Marketplace with three workers per image.",
-      "Call Amazon Rekognition DetectLabels on each image and use the returned labels as the training labels.",
-      "Create a Ground Truth labeling job that uses a private work team of the engineers with three workers per image."
-    ],
-    "q": "A semiconductor manufacturer that already uses Amazon SageMaker Ground Truth must label 50,000 wafer images with one of 14 defect classes. Only the company's 12 process engineers can tell the classes apart. Each image must be labeled by three engineers, and the three answers must be combined into one label with a confidence score. The team wants to minimize operational overhead.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "labeling"
-    ],
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch8-data-advanced",
-      "slide": 16
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "A customer managed AWS KMS key is controlled by the hospital, can be disabled, and every use of it is recorded in AWS CloudTrail, which covers the audit requirement. An S3 gateway VPC endpoint lets the training jobs reach the bucket privately without an internet or NAT gateway. SSE-S3 encrypts the data but uses keys that Amazon S3 manages, so the hospital cannot disable them or audit their use. Both NAT gateway options break the network requirement.",
-    "id": "ch7-q25-uc",
-    "options": [
-      "Encrypt the bucket with SSE-S3 and route the training traffic to Amazon S3 through a NAT gateway.",
-      "Encrypt the bucket with SSE-KMS and a customer managed key, and route the training traffic through a NAT gateway.",
-      "Encrypt the bucket with SSE-KMS and a customer managed key, and add an S3 gateway VPC endpoint.",
-      "Encrypt the bucket with SSE-S3 and add an S3 gateway VPC endpoint to the VPC of the training jobs."
-    ],
-    "q": "A hospital group trains models with Amazon SageMaker AI on patient records in Amazon S3. Training jobs run in a VPC. An auditor requires that the hospital control the encryption key, be able to disable it, and have a log entry for every use of the key. The VPC must have no internet gateway and no NAT gateway.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "security",
-      "mixed-review"
-    ],
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 15
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "With two or more instances, SageMaker AI places the instances of an endpoint in different Availability Zones, and target tracking on invocations per instance adds capacity for the spike and removes it afterwards. A minimum of one instance scales the same way, but between matches the endpoint sits in a single zone. One larger instance is also a single zone and is paid at peak size all the time. An asynchronous endpoint queues requests and cannot answer within 200 ms.",
-    "id": "ch7-q26-uc",
-    "options": [
-      "Replace the instance with one larger instance type that is sized for the peak traffic of a live match.",
-      "Add target-tracking auto scaling on SageMakerVariantInvocationsPerInstance with a minimum of two instances.",
-      "Convert the endpoint to an asynchronous endpoint that scales on the size of the request backlog.",
-      "Add target-tracking auto scaling on SageMakerVariantInvocationsPerInstance with a minimum of one instance."
-    ],
-    "q": "A sports streaming platform serves highlight recommendations from a SageMaker AI real-time endpoint that runs on one instance. During live matches, traffic rises to 10 times the normal level and then falls back. Each response must arrive in less than 200 ms. The endpoint must stay available if one Availability Zone fails, and the company does not want to pay for peak capacity between matches.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "mixed-review",
-      "deployment"
-    ],
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch4-deploy",
-      "slide": 13
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "AWS Glue DataBrew gives analysts visual profiling and recipes with no code, and an AWS Glue ETL job runs the Spark join at scale on serverless capacity. A long-running Amazon EMR cluster runs the same join but must be sized, patched and paid for by the team. A pandas script on one notebook instance is not Spark and does not fit 2 TB of logs. SQL views in Athena require the analysts to write SQL.",
-    "id": "ch7-q27-uc",
-    "options": [
-      "Define the cleaning rules as a Glue DataBrew recipe, then join the data in a Glue ETL Spark job.",
-      "Define the cleaning rules as a Glue DataBrew recipe, then join the data on a long-running Amazon EMR cluster.",
-      "Define the cleaning rules as a Glue DataBrew recipe, then join the data with pandas on a SageMaker notebook.",
-      "Define the cleaning rules as SQL views in Amazon Athena, then join the data in a Glue ETL Spark job."
-    ],
-    "q": "A retailer prepares training data from a 400 GB customer table and 2 TB of click logs in Amazon S3. Business analysts who cannot write code or SQL must profile the customer table and define its cleaning rules in a visual tool. Data engineers must then join the cleaned table with the click logs every night on Apache Spark, without managing a cluster.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "data-prep"
-    ],
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 9
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "Managed spot training runs the job on spare capacity at a large discount, and checkpoints in Amazon S3 let SageMaker AI resume an interrupted job from the last saved state instead of from the beginning. Spot without checkpoints is as cheap, but an interruption restarts the 14 hours from zero. A 1-year Savings Plan commits to an hourly spend that one job a month does not use. Warm pools keep instances provisioned and billed between jobs.",
-    "id": "ch7-q28-uc",
-    "options": [
-      "Enable managed spot training with a MaxWaitTimeInSeconds value of 3 days and no checkpoint configuration.",
-      "Purchase a 1-year SageMaker AI Savings Plan that covers the hourly cost of the GPU instances.",
-      "Enable SageMaker managed warm pools so that the GPU instances stay provisioned between the monthly jobs.",
-      "Enable managed spot training and configure the job to write checkpoints to Amazon S3."
-    ],
-    "q": "A research team trains an image model on Amazon SageMaker AI about once a month. Each training job runs for 14 hours on On-Demand GPU instances. The training script can save its state and resume from it. Results are needed within 3 days, so interruptions are acceptable, but an interruption must not discard the progress of the job. The team wants the lowest compute cost.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "cost",
-      "training"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch3-model-dev",
-      "slide": 12
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "When a missed positive costs far more than a false alarm, the high-recall model wins: 190 of 200 failures caught (recall 0.95) costs 10 x $250,000 + 400 x $2,000 = $3.3 million, against $10.1 million to $25 million for the others. The model with 10 false positives has the best accuracy (99.1%), the one with 2 false positives has the best precision (0.98), and the one with 160 true positives has the best F1 (0.76), but each misses 40 to 100 failures.",
-    "id": "ch7-q29-uc",
-    "options": [
-      "The model with 120 true positives, 80 false negatives, and 10 false positives",
-      "The model with 160 true positives, 40 false negatives, and 60 false positives",
-      "The model with 190 true positives, 10 false negatives, and 400 false positives",
-      "The model with 100 true positives, 100 false negatives, and 2 false positives"
-    ],
-    "q": "A wind farm operator compares four models that predict turbine gearbox failures. The validation set has 10,000 samples, and 200 of them are real failures. A missed failure costs about $250,000 in emergency repairs. An unnecessary inspection that follows a false alarm costs about $2,000. The operator wants the lowest expected cost.\n\nWhich model should the operator choose?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "metrics",
-      "precision-recall"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 11
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "Amazon Comprehend has pre-trained APIs for sentiment and key phrases, and its asynchronous jobs process a whole S3 prefix with no training data and no model to manage. A Comprehend custom classifier and BlazingText in supervised mode both need labeled comments, which do not exist. Neural Topic Model is unsupervised, but it returns topics rather than sentiment or key phrases, and the team would still have to train and run it.",
-    "id": "ch7-q30-uc",
-    "options": [
-      "Run Amazon Comprehend asynchronous sentiment detection and key phrase detection jobs on the S3 prefix.",
-      "Train an Amazon Comprehend custom classifier with sentiment classes and run it on the S3 prefix.",
-      "Train the SageMaker BlazingText algorithm in supervised mode on the comments and host it on an endpoint.",
-      "Train the SageMaker Neural Topic Model algorithm on the comments and store the topics of each comment."
-    ],
-    "q": "A hotel chain collects 60,000 free-text guest survey comments each month and stores them as text files in Amazon S3. The operations team wants a sentiment label for every comment and the key phrases that guests mention. No comment has been labeled by hand, and the team has no ML engineers, so it cannot train, tune or host a model.\n\nWhich solution will meet these requirements with the LEAST development effort?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "comprehend"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch14-ai-services",
-      "slide": 2
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "Image analysis without ML expertise maps to Amazon Rekognition, and classes that are specific to the business need Rekognition Custom Labels, which trains a model from the labeled photos with no algorithm or code to choose. DetectLabels returns generic pre-trained labels and does not know the factory's defect classes. The SageMaker image classification algorithm requires training, tuning and hosting decisions. A labeling job relies on human workers, so it is neither automatic nor done within 2 seconds.",
-    "id": "ch7-q31-uc",
-    "options": [
-      "Call Amazon Rekognition DetectLabels on each photo and read the returned pre-trained labels.",
-      "Train an Amazon Rekognition Custom Labels model on the labeled photos and call it for each new photo.",
-      "Train the SageMaker image classification algorithm with a hyperparameter tuning job and host it on an endpoint.",
-      "Create a SageMaker Ground Truth labeling job in which workers classify each new photo."
-    ],
-    "q": "A ceramic tile factory photographs every tile on the production line. The quality team has 2,000 photos that are already labeled as normal, cracked or chipped. Each new photo must be classified automatically into one of these three classes within 2 seconds. The team has no ML expertise and will not write training code or choose algorithms.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "rekognition"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch6-genai",
-      "slide": 18
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "SageMaker Canvas builds time-series forecasts with no code, including holiday effects and quantile forecasts, and it is the replacement that AWS indicates for Amazon Forecast. Amazon Forecast closed to new customers on 29 July 2024, so an account created in 2025 cannot use it. DeepAR also forecasts time series, but it requires code to train and deploy. A moving average in DataBrew needs no code, but it is not a model of seasonality or holidays and gives no quantiles.",
-    "id": "ch7-q32-uc",
-    "options": [
-      "Create an Amazon Forecast dataset group, import the consumption history, and train a predictor.",
-      "Train the SageMaker DeepAR algorithm from a notebook and deploy the model to an endpoint.",
-      "Build an AWS Glue DataBrew recipe that computes a 30-day moving average for each substation.",
-      "Import the consumption history into Amazon SageMaker Canvas and build a time-series forecasting model."
-    ],
-    "q": "A power utility created its AWS account in 2025. Planning analysts who cannot write code have 4 years of daily electricity consumption for 300 substations as CSV files in Amazon S3. They need a forecast of the next 30 days for each substation that accounts for seasonality and public holidays and that reports p10, p50 and p90 values.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "forecast"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 16
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "SageMaker Pipelines makes the retraining repeatable and records lineage, and Model Registry versions each model with its metrics and an approval status; a status change to Approved emits an event that can start the deployment. Registering every version as Approved removes the risk officer's gate. A scheduled notebook job and a Step Functions workflow that update the endpoint directly are repeatable, but they have no approval step and no governed model versions.",
-    "id": "ch7-q33-uc",
-    "options": [
-      "Schedule the notebook as a SageMaker notebook job that updates the production endpoint at the end of each run.",
-      "Build an AWS Step Functions workflow that trains the model, stores it in Amazon S3, and updates the endpoint.",
-      "Build a SageMaker Pipelines pipeline that registers each model in Model Registry as PendingManualApproval, and deploy on approval.",
-      "Build a SageMaker Pipelines pipeline that registers each model in Model Registry as Approved and deploys it immediately."
-    ],
-    "q": "A fintech company retrains a credit model every month by running a notebook by hand. An auditor requires that every production model be traceable to its training data, code and evaluation metrics. A risk officer must approve each new model version before it serves traffic, and the deployment must start automatically after the approval.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "mixed-review",
-      "mlops"
-    ],
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch4-deploy",
-      "slide": 16
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "A Bedrock agent orchestrates multi-step tasks: the model plans, selects an action group, asks the user for missing parameters, and invokes the Lambda function, with the orchestration loop managed by the service. The Converse API with tools can do the same work, but the application must run the loop, which is orchestration code. A knowledge base retrieves text and cannot call APIs. A fixed-order state machine does not let the model decide which operations to call.",
-    "id": "ch7-q34-uc",
-    "options": [
-      "Create a Bedrock agent with action groups that use the OpenAPI schemas and invoke the Lambda functions.",
-      "Create a Bedrock knowledge base from the API documentation and answer each message with RetrieveAndGenerate.",
-      "Call the model with the Converse API and tool definitions, and run the tool-calling loop in the application.",
-      "Build an AWS Step Functions state machine that calls the three Lambda functions in a fixed order for every message."
-    ],
-    "q": "A travel company already runs assistants on Amazon Bedrock Agents. A new assistant must search flights, book hotels and send a confirmation email in one conversation. Each operation is an existing AWS Lambda function described by an OpenAPI schema. The foundation model must decide which operations to call and in which order, and must ask the user for missing details. The team will not write orchestration code.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "bedrock",
-      "agents"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 20
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch7-practice",
-    "difficulty": "media",
-    "explain": "A Bedrock guardrail is defined once and applied to any model: content filters evaluate both prompts and responses, and sensitive information filters block or mask PII before the response is returned. System prompt instructions are guidance that a model can ignore, and they must be maintained per model. Amazon Comprehend in Lambda covers PII only, not harmful content in prompts. Invocation logs scanned by Macie find problems after the customer has already seen the response.",
-    "id": "ch7-q35-uc",
-    "options": [
-      "Add instructions to the system prompt of each model that forbid harmful content and personal data in responses.",
-      "Create a Bedrock guardrail with content filters and sensitive information filters and apply it to both models.",
-      "Detect PII in each response with Amazon Comprehend in an AWS Lambda function and redact it before returning the response.",
-      "Enable Bedrock model invocation logging to Amazon S3 and scan the logs for sensitive data with Amazon Macie every day."
-    ],
-    "q": "A bank's customer assistant calls two different foundation models through Amazon Bedrock. The bank must block hateful and violent content in both user prompts and model responses, and must mask account numbers and email addresses in responses. The same policy must apply to both models and must be enforced before a response reaches the customer.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "bedrock",
-      "responsible-ai"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch6-genai",
-      "slide": 12
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch7-practice",
-    "difficulty": "difficile",
-    "explain": "A shadow variant receives a copy of the live requests while only the production variant answers the caller, so the challenger is measured on real traffic and its responses are only logged for comparison. An A/B production variant and a canary both let the challenger answer about 10% of live requests. A batch transform job on historical trades risks nothing, but it does not use live requests and shows nothing about latency under production load.",
-    "id": "ch7-q36-uc",
-    "options": [
-      "Add the challenger as a second production variant with a weight of 10% and compare the two variants.",
-      "Start a blue/green deployment with canary traffic shifting of 10% and automatic rollback alarms.",
-      "Run the challenger in a batch transform job on last month's trades and compare the output with the champion's predictions.",
-      "Deploy the challenger as a shadow variant that receives a copy of the requests and log its responses."
-    ],
-    "q": "A brokerage firm flags suspicious trades with a champion model on a SageMaker AI real-time endpoint. A challenger model is ready. For two weeks, the firm wants to compare the challenger with the champion on the same live requests and measure its latency under production load. During this period, no response from the challenger may be returned to the trading application.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "deployment",
-      "testing"
-    ],
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch5-monitor-security",
-      "slide": 11
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch7-practice",
-    "difficulty": "difficile",
-    "explain": "Stratified sampling on the label guarantees that each split keeps the 1% fraud rate, so the test set always holds a predictable number of fraud cases and still mirrors production. A simple random split leaves the fraud count in a small test set to chance, which is the instability already observed. Oversampling or undersampling before the split changes the fraud rate of the validation and test sets, and SMOTE before splitting also leaks synthetic copies of training cases into the evaluation data.",
-    "id": "ch7-q38-uc",
-    "options": [
-      "Split the dataset with stratified sampling on the fraud label into the three sets.",
-      "Shuffle the dataset, then split it with simple random sampling into the three sets.",
-      "Oversample the fraud class with SMOTE on the full dataset, then split it randomly.",
-      "Undersample legitimate transactions to a 1:1 class ratio, then split the result randomly."
-    ],
-    "q": "A payments company is building a binary fraud classifier from 40,000 labeled card transactions, of which 400 (1%) are fraudulent. The data will be divided into training, validation, and test sets. In earlier attempts, the number of fraud cases in the test set changed widely between runs, so recall estimates were unstable. The validation and test sets must reflect the fraud rate seen in production.\n\nWhich splitting approach will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "imbalanced-data",
-      "evaluation"
-    ],
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch2-data-prep",
-      "slide": 16
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch7-practice",
-    "difficulty": "difficile",
-    "explain": "A blue/green deployment with canary traffic shifting sends a small share of live traffic to the new fleet first, and the CloudWatch alarms in the auto-rollback configuration return all traffic to the old fleet automatically. All-at-once shifting exposes every user to the new version in one step. A weighted production variant limits exposure, but changing weights after a dashboard review needs an engineer. A shadow variant never returns its responses to users, so click-through on the new version cannot be measured.",
-    "id": "ch7-q39-uc",
-    "options": [
-      "Run a blue/green update with all-at-once traffic shifting, Amazon CloudWatch alarms, and automatic rollback.",
-      "Run a blue/green update with canary traffic shifting, Amazon CloudWatch alarms, and automatic rollback.",
-      "Add the new model as a production variant with a 10% weight and adjust weights after dashboard reviews.",
-      "Add the new model as a shadow variant that receives a copy of 10% of the requests."
-    ],
-    "q": "A streaming media company serves a ranking model from an Amazon SageMaker AI real-time endpoint that handles about 4,000 requests per second. A new model version is ready. Only a small share of live users may receive responses from the new version at first, because the team must measure real click-through on those responses. If an error-rate or latency alarm fires, traffic must return to the old fleet without engineer intervention.\n\nWhich deployment approach will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "deployment",
-      "canary"
-    ],
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch5-monitor-security",
-      "slide": 11
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch7-practice",
-    "difficulty": "difficile",
-    "explain": "Athena queries and QuickSight dashboards show that the campaign and the revenue increase happened together, which is correlation; the holiday season is a confounder that started in the same week. Only a controlled experiment with random assignment and a holdout group isolates the effect of the campaign. More segments, an anomaly flag, or a high correlation coefficient all describe the same co-movement and cannot rule out the holiday effect.",
-    "id": "ch7-q40-uc",
-    "options": [
-      "Join regional and product tables in Athena and confirm that the increase appears in every dashboard segment.",
-      "Enable QuickSight ML-powered anomaly detection and confirm that the revenue increase is flagged as unusual.",
-      "Compute the correlation between emails sent and daily revenue in Athena and report a high coefficient.",
-      "Send the next campaign to a random subset of customers and compare revenue against a holdout group."
-    ],
-    "q": "A retailer queries its sales data in Amazon S3 with Amazon Athena and shows the results in Amazon QuickSight. A dashboard shows that weekly revenue rose 12% in the four weeks after an email campaign started. The campaign started in the same week as the holiday season. The marketing director wants to report that the campaign caused the increase, and asks an ML engineer for evidence that supports this claim.\n\nWhich approach will provide valid evidence that the campaign caused the increase?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "traps",
-      "analytics"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 7
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "difficile",
-    "explain": "A Bedrock knowledge base chunks the PDF files, stores their embeddings, retrieves the relevant passages at query time, and returns the answer with citations to the source chunks; new files only need a data source sync. A lower temperature and a stricter prompt still leave the model answering from its own memory. Nightly fine-tuning is retraining and gives no source passages. A contextual grounding check compares an answer with reference text supplied in the request, and without retrieval there is no firm document to compare against.",
-    "id": "ch7-q41-uc",
-    "options": [
-      "Set the inference temperature to 0 and add a system prompt that tells the model to cite only real cases.",
-      "Run a Bedrock model customization job every night to fine-tune the model on the PDF files.",
-      "Create a Bedrock knowledge base on the S3 bucket and return answers with citations through RetrieveAndGenerate.",
-      "Attach a Bedrock guardrail with a contextual grounding check to the existing model invocations."
-    ],
-    "q": "A law firm built a research assistant on an Amazon Bedrock foundation model. The firm stores 60,000 case-law PDF files in Amazon S3, but the assistant answers from the model's own knowledge and sometimes invents case citations. Every answer must be based on the firm's documents and must show the source passage. New rulings are added to the S3 bucket every day and must be usable without retraining a model.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "rag",
-      "bedrock"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch6-genai",
-      "slide": 9
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch7-practice",
-    "difficulty": "difficile",
-    "explain": "A customer managed KMS key gives the bank control over rotation and disabling, VPC endpoints let jobs in private subnets reach S3 and SageMaker without any internet route, scoped IAM roles limit access, and CloudTrail records the identity behind each API call. SSE-S3 uses keys that Amazon S3 manages, so the bank cannot disable them. A NAT gateway is a route to the internet. VPC Flow Logs record network flows, not API calls or callers.",
-    "id": "ch7-q42-uc",
-    "options": [
-      "SSE-KMS with a customer managed key, VPC endpoints for S3 and SageMaker, least-privilege IAM roles, and AWS CloudTrail.",
-      "SSE-S3 with Amazon S3 managed keys, VPC endpoints for S3 and SageMaker, least-privilege IAM roles, and AWS CloudTrail.",
-      "SSE-KMS with a customer managed key, a NAT gateway for S3 and SageMaker access, least-privilege IAM roles, and AWS CloudTrail.",
-      "SSE-KMS with a customer managed key, VPC endpoints for S3 and SageMaker, least-privilege IAM roles, and VPC Flow Logs."
-    ],
-    "q": "A bank trains credit models with Amazon SageMaker Pipelines on customer data in Amazon S3. A security review sets three requirements. Data and model artifacts must be encrypted with keys that the bank can rotate and disable. The pipeline jobs must run in subnets that have no route to the internet. Auditors must be able to see who made each SageMaker and S3 API call.\n\nWhich combination of controls will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "mixed-review",
-      "security"
-    ],
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 20
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch7-practice",
-    "difficulty": "difficile",
-    "explain": "A data quality monitor compares captured requests with the training baseline to catch distribution shift, and a bias drift monitor (SageMaker Clarify) tracks fairness metrics on live predictions; both publish metrics to CloudWatch, so alarms can start the retraining pipeline. A data quality monitor alone never measures the approval-rate gap between age groups. A monthly Clarify pre-training analysis examines training data on a calendar, not live traffic against a threshold. Latency and error metrics describe endpoint health, not drift or bias.",
-    "id": "ch7-q43-uc",
-    "options": [
-      "Schedule a Model Monitor data quality job and start the retraining pipeline from a CloudWatch alarm on its metrics.",
-      "Schedule Model Monitor data quality and bias drift jobs and start the retraining pipeline from CloudWatch alarms.",
-      "Retrain with a monthly pipeline that runs a SageMaker Clarify pre-training bias analysis on each new dataset.",
-      "Create CloudWatch alarms on the endpoint latency and error metrics and start the retraining pipeline from them."
-    ],
-    "q": "A lender serves a credit approval model from an Amazon SageMaker AI real-time endpoint with data capture enabled. The age and income mix of applicants is changing, and a regulator requires the difference in approval rates between age groups to stay within a fixed limit. The lender must detect both changes in the input distribution and changes in bias metrics on live traffic. Retraining must start automatically when either one crosses its threshold.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "monitoring",
-      "bias"
-    ],
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch5-monitor-security",
-      "slide": 4
-    }
-  },
-  {
-    "answer": 2,
-    "chapter": "ch7-practice",
-    "difficulty": "difficile",
-    "explain": "With 5 true positives and 45 false negatives, recall is 5/50 = 10%: the model misses nine frauds out of ten, and that is the costly error here. Lowering the threshold and rebalancing the classes (resampling or class weights) trades a few more false alarms for fewer missed frauds. Accuracy is 99.5% only because 99.5% of the transactions are legitimate, so accepting the model or tuning for accuracy keeps the same failure. Raising the threshold removes false positives and increases false negatives.",
-    "id": "ch7-q44-uc",
-    "options": [
-      "Approve the model for deployment and report its accuracy and precision as the acceptance metrics.",
-      "Raise the classification threshold above 0.5 and rebalance the classes, then re-evaluate precision.",
-      "Lower the classification threshold and rebalance the training classes, then re-evaluate recall.",
-      "Run a hyperparameter tuning job that maximizes validation accuracy, then re-evaluate the matrix."
-    ],
-    "q": "A card issuer evaluates an XGBoost fraud classifier on 10,000 validation transactions, 50 of which are fraudulent. At the default threshold of 0.5, the confusion matrix shows 5 true positives, 45 false negatives, 2 false positives, and 9,948 true negatives. Accuracy is 99.5%. A missed fraud costs the issuer far more than a manual review of a false alarm.\n\nWhat should the ML engineer do next?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "exam-tactics",
-      "metrics",
-      "confusion-matrix"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch3-model-dev",
-      "slide": 17
-    }
-  },
-  {
-    "id": "ch7-ext05-uc",
-    "chapter": "ch7-practice",
-    "q": "An agricultural analytics company stores about 2 TB of new drone images in Amazon S3 every day. A PyTorch model that requires GPU instances must classify all of the images once per night, and the predictions must be in Amazon S3 by 6 AM. No application calls the model during the day. The company does not want to pay for inference instances while no images are being processed.\n\nWhich solution will meet these requirements MOST cost-effectively?",
-    "options": [
-      "Start a SageMaker batch transform job every night that reads the images from S3 and writes predictions to S3.",
-      "Deploy a SageMaker real-time endpoint with auto scaling and send every image to it from a nightly script.",
-      "Deploy a SageMaker Serverless Inference endpoint and send every image to it from a nightly script.",
-      "Deploy a SageMaker asynchronous endpoint with a minimum of one instance and queue every image each night."
-    ],
-    "answer": 0,
-    "explain": "Stored input, a nightly schedule, and no live callers point to batch transform: it starts GPU instances for the job, writes the results to S3, and stops them when the job ends. A real-time endpoint with auto scaling and an asynchronous endpoint with a minimum of one instance both keep at least one instance billing during the day. Serverless Inference does not support GPUs.",
-    "difficulty": "facile",
-    "tags": [
-      "exam-tactics",
-      "elimination",
-      "batch"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 5
-    }
-  },
-  {
-    "id": "ch7-ext06-uc",
-    "chapter": "ch7-practice",
-    "q": "An insurance company records about 20,000 claim phone calls each month and stores them as MP3 files in Amazon S3. The company wants a text version of every call, and it wants the sentiment, entities, and key phrases of each call as input features for a downstream classifier. The team has no ML specialists and must not train or host any language model.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Convert the recordings with Amazon Transcribe, then train a SageMaker BlazingText model on the transcripts.",
-      "Send the recordings from Amazon S3 directly to Amazon Comprehend asynchronous analysis jobs.",
-      "Convert the recordings with Amazon Transcribe, then analyze the transcripts with Amazon Comprehend.",
-      "Convert the recordings with Amazon Transcribe, then analyze the transcripts with Amazon Textract."
-    ],
-    "answer": 2,
-    "explain": "Amazon Transcribe converts speech to text, and Amazon Comprehend returns sentiment, entities, and key phrases from that text through managed APIs, with no model to train or host. Amazon Comprehend accepts text, not audio, so it cannot read the MP3 files directly. A BlazingText model must be trained and hosted by the team. Amazon Textract extracts text and form data from scanned documents and images; it does not analyze the language of a transcript.",
-    "difficulty": "facile",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "transcribe"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch6-genai",
-      "slide": 18
-    }
-  },
-  {
-    "id": "ch7-ext09-uc",
-    "chapter": "ch7-practice",
-    "q": "A ride-hailing company scores every payment authorization with a fraud model on Amazon SageMaker AI. Requests arrive one at a time around the clock, and traffic moves between 50 and 900 requests per second during the day. The mobile app waits for each score and must receive it in less than 80 ms, including during sudden ramps. Delays caused by cold starts are not acceptable.\n\nWhich deployment option will meet these requirements?",
-    "options": [
-      "Deploy a real-time endpoint with a target tracking auto scaling policy on invocations per instance.",
-      "Deploy an on-demand Serverless Inference endpoint with the maximum memory size and maximum concurrency.",
-      "Deploy an asynchronous endpoint with auto scaling and return each score through Amazon SNS.",
-      "Deploy a real-time endpoint with a fixed instance count that is sized for the average traffic."
-    ],
-    "answer": 0,
-    "explain": "Single requests that need an answer in milliseconds at any hour map to a real-time endpoint, and target tracking auto scaling adds instances as traffic climbs toward 900 requests per second. On-demand Serverless Inference has cold starts when concurrency grows. An asynchronous endpoint queues requests and delivers results later, so the app cannot wait on it for 80 ms. A fixed fleet sized for the average traffic is overloaded at the daily peak.",
-    "difficulty": "media",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "sagemaker"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 5
-    }
-  },
-  {
-    "id": "ch7-ext10-uc",
-    "chapter": "ch7-practice",
-    "q": "A startup that opened its AWS account this year sells spare parts for industrial pumps. It has three years of weekly sales history for 4,000 part numbers in CSV files in Amazon S3, and some parts have only a few months of history. The startup needs a 12-week demand forecast for every part, with quantiles to size safety stock. One model should learn across all parts.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Create an Amazon Forecast dataset group, import the sales history, and train a predictor for all part numbers.",
-      "Build a time series forecast in SageMaker Canvas or train the SageMaker DeepAR algorithm on the sales history.",
-      "Train a SageMaker Linear Learner regression model for each part number with the week number as the feature.",
-      "Train the SageMaker Random Cut Forest algorithm on the sales history and use its scores as weekly demand."
-    ],
-    "answer": 1,
-    "explain": "Historical series plus a future horizon is the forecasting pattern: DeepAR and SageMaker Canvas time series forecasting train one model across related series, help items with short history, and return quantile forecasts. Amazon Forecast closed to new customers on 29 July 2024, so an account opened this year cannot use it. One Linear Learner model per part does not learn across parts and produces point estimates. Random Cut Forest returns anomaly scores, not demand values.",
-    "difficulty": "media",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "forecast"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 16
-    }
-  },
-  {
-    "id": "ch7-ext11-uc",
-    "chapter": "ch7-practice",
-    "q": "A ceramics manufacturer wants to detect defective tiles on its production line. The company has 3,000 photos in Amazon S3 that are labeled as normal or defective, and the defects (hairline cracks and glaze bubbles) are specific to its products. The team consists of application developers with no ML experience. The team wants to write as little ML code as possible and does not want to manage training or hosting infrastructure.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Train a TensorFlow convolutional network with a custom script in a SageMaker training job and deploy it.",
-      "Call the Amazon Rekognition DetectLabels API on each photo and filter the returned labels for defects.",
-      "Train an Amazon Rekognition Custom Labels model on the labeled photos and call it for each new photo.",
-      "Fine-tune a SageMaker JumpStart image classification model and deploy it to a real-time endpoint."
-    ],
-    "answer": 2,
-    "explain": "Photos plus defect detection with minimal ML code maps to Amazon Rekognition: Custom Labels trains a managed model from the company's own labeled images and exposes it through an API, with no training code or endpoints to manage. The pretrained DetectLabels API returns general labels such as objects and scenes, not product-specific cracks or glaze bubbles. A custom TensorFlow script or a JumpStart fine-tuning job requires ML skills and leaves training and hosting to the team.",
-    "difficulty": "media",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "rekognition"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch6-genai",
-      "slide": 18
-    }
-  },
-  {
-    "id": "ch7-ext12-uc",
-    "chapter": "ch7-practice",
-    "q": "A media company runs a content moderation model on Amazon SageMaker AI for two workloads. An upload application sends 5 MB images one at a time and must receive each result synchronously in less than 1 second. In addition, 800 MB video files arrive in Amazon S3 every hour; each file takes about 10 minutes to process, and its result is needed before the next hour.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Serve both the images and the video files from one real-time endpoint on larger instances.",
-      "Serve both the images and the video files from one asynchronous endpoint with auto scaling.",
-      "Serve the images from a real-time endpoint and the video files from a Serverless Inference endpoint.",
-      "Serve the images from a real-time endpoint and the video files from an asynchronous endpoint."
-    ],
-    "answer": 3,
-    "explain": "A real-time endpoint accepts payloads up to 25 MB and answers synchronously with low latency, which fits the 5 MB images; asynchronous inference accepts payloads up to 1 GB and processing times up to one hour, which fits the 800 MB files. An 800 MB file exceeds the real-time payload limit, and the 10-minute processing exceeds its 60-second timeout. An asynchronous endpoint queues requests and cannot return an image result synchronously. Serverless Inference is limited to 4 MB payloads and 60 seconds.",
-    "difficulty": "media",
-    "tags": [
-      "exam-tactics",
-      "numbers",
-      "inference-limits"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 6
-    }
-  },
-  {
-    "id": "ch7-ext13-uc",
-    "chapter": "ch7-practice",
-    "q": "A fintech team computes customer features with AWS Glue and stores them as Parquet files in Amazon S3. Training jobs read the files, but a real-time fraud endpoint also needs the latest features of a single customer within a few milliseconds. The features must be written once and stay identical for training and serving. The team does not want to keep two stores in sync, and other teams must be able to reuse the features with their history.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Ingest the features into a SageMaker Feature Store feature group with the online and offline stores enabled.",
-      "Keep the Parquet files in S3 with S3 Versioning enabled and query them with Amazon Athena at inference time.",
-      "Ingest the features into a SageMaker Feature Store feature group that has only the offline store enabled.",
-      "Copy the features to an Amazon DynamoDB table for serving and keep the Parquet files in S3 for training."
-    ],
-    "answer": 0,
-    "explain": "A feature group with both stores takes one write: the online store returns the latest record of a customer with low latency, and the offline store keeps the full history in S3 for training and reuse. Raw S3 has no serving layer, and an Athena query takes far longer than a few milliseconds. An offline-only feature group has no low-latency lookup. A separate DynamoDB table is a second store that the team must keep in sync with S3.",
-    "difficulty": "media",
-    "tags": [
-      "exam-tactics",
-      "traps",
-      "feature-store"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 8
-    }
-  },
-  {
-    "id": "ch7-ext14-uc",
-    "chapter": "ch7-practice",
-    "q": "A hospital trains diagnostic models with Amazon SageMaker AI on patient records in Amazon S3. A compliance review sets four requirements. The data must be encrypted with a key that the hospital can disable. Traffic from the training jobs to S3 and to the SageMaker API must stay on private network paths. Only the training role may read the dataset prefix. Auditors need a record of who called each API.\n\nWhich combination of controls will meet these requirements?",
-    "options": [
-      "A customer managed KMS key, an internet gateway with HTTPS-only security groups, a role scoped to the dataset prefix, and AWS CloudTrail.",
-      "A customer managed KMS key, VPC endpoints for S3 and SageMaker, a role scoped to the dataset prefix, and AWS CloudTrail.",
-      "A customer managed KMS key, VPC endpoints for S3 and SageMaker, a role with the AmazonS3FullAccess policy, and AWS CloudTrail.",
-      "A customer managed KMS key, VPC endpoints for S3 and SageMaker, a role scoped to the dataset prefix, and Amazon CloudWatch alarms."
-    ],
-    "answer": 1,
-    "explain": "KMS with a customer managed key covers encryption that the hospital controls, VPC endpoints cover the private paths, a role scoped to the prefix covers access, and CloudTrail covers the audit record of API callers. An internet gateway sends traffic over a public path even when it is encrypted with HTTPS. AmazonS3FullAccess lets the role read every bucket, not only the dataset prefix. CloudWatch alarms watch metrics and do not record who called an API.",
-    "difficulty": "media",
-    "tags": [
-      "exam-tactics",
-      "traps",
-      "iam-kms"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 20
-    }
-  },
-  {
-    "id": "ch7-ext15-uc",
-    "chapter": "ch7-practice",
-    "q": "An ML engineer starts an Amazon SageMaker AI training job that reads claims data from an S3 bucket in the same account. The objects are encrypted with SSE-S3. The job fails with an AccessDenied error when it downloads the data, although the engineer can download the same objects with their own IAM user. The company requires least-privilege permissions for every identity.\n\nWhich action will fix the failure and meet the requirement?",
-    "options": [
-      "Attach the AmazonS3FullAccess managed policy to the SageMaker execution role of the training job.",
-      "Add s3:GetObject and s3:ListBucket permissions for the dataset prefix to the engineer's IAM user.",
-      "Add s3:GetObject and s3:ListBucket permissions for the dataset prefix to the SageMaker execution role.",
-      "Add a bucket policy statement that allows s3:GetObject for the sagemaker.amazonaws.com service principal."
-    ],
-    "answer": 2,
-    "explain": "A training job reads S3 with the credentials of its execution role, not with those of the user who started it, so the fix is a scoped S3 read grant on that role. The engineer's IAM user can already read the objects, and its permissions are not passed to the job. AmazonS3FullAccess would end the error but breaks least privilege. The job does not call S3 as the SageMaker service principal, so a bucket policy for that principal does not authorize the role.",
-    "difficulty": "media",
-    "tags": [
-      "exam-tactics",
-      "traps",
-      "iam-kms"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 3
-    }
-  },
-  {
-    "id": "ch7-ext16-uc",
-    "chapter": "ch7-practice",
-    "q": "A retailer serves a purchase propensity model from an Amazon SageMaker AI real-time endpoint. Three months after launch, accuracy has dropped because customer behavior has shifted away from the training data. The team already has a SageMaker pipeline that retrains and registers the model. Retraining must start automatically when production inputs deviate from the training baseline, not on a calendar, and the team wants to avoid writing custom drift-detection code.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
-    "options": [
-      "Schedule a SageMaker Model Monitor data quality job against a baseline and start the pipeline from a CloudWatch alarm on its metrics.",
-      "Create an Amazon EventBridge Scheduler schedule that starts the retraining pipeline on the first day of every third month.",
-      "Run an AWS Lambda function every hour that computes statistics on captured requests, compares them with training data, and starts the pipeline.",
-      "Enable data capture, review the captured request distributions in a weekly dashboard, and start the pipeline when a shift appears."
-    ],
-    "answer": 0,
-    "explain": "Model Monitor compares captured requests with a baseline built from the training data and publishes drift metrics to CloudWatch, so an alarm can start the existing retraining pipeline with no custom detection code. A fixed quarterly schedule retrains on a calendar whether or not drift occurred. A Lambda function that computes and compares statistics is custom drift-detection code to maintain. A weekly dashboard review is manual.",
-    "difficulty": "media",
-    "tags": [
-      "exam-tactics",
-      "retraining",
-      "monitoring"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 14
-    }
-  },
-  {
-    "id": "ch7-ext18-uc",
-    "chapter": "ch7-practice",
-    "q": "A logistics company holds 10 TB of shipment records as CSV files in Amazon S3, with missing values and inconsistent formats. The analysts who know the data do not write Spark code and want a visual, low-code way to build the preparation flow. The flow must run as a step of an existing SageMaker pipeline. The engineered features must be registered once so that other teams' training jobs and endpoints can look them up.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Write the transformations as a PySpark script, run it on Amazon EMR from the pipeline, and ingest the results into SageMaker Feature Store.",
-      "Build the flow in SageMaker Data Wrangler, export it as a pipeline step, and write the results to SageMaker Feature Store.",
-      "Build the flow in SageMaker Data Wrangler, export it as a pipeline step, and write the results as CSV files to a shared S3 prefix.",
-      "Build a recipe in AWS Glue DataBrew, run it as a recipe job on a separate schedule, and write Parquet files to a shared S3 prefix."
-    ],
-    "answer": 1,
-    "explain": "Data Wrangler gives the analysts a visual, low-code flow that can be exported as a step of a SageMaker pipeline, and Feature Store registers the features once for lookup by other teams' training jobs and endpoints. A PySpark script on EMR is not low-code. CSV files in a shared S3 prefix are not a registered feature group that endpoints can look up. A DataBrew job on its own schedule runs outside the pipeline and also ends in plain S3 files.",
-    "difficulty": "media",
-    "tags": [
-      "exam-tactics",
-      "keyword-mapping",
-      "data-prep"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch2-data-prep",
-      "slide": 9
-    }
-  },
-  {
-    "id": "ch7-ext19-uc",
-    "chapter": "ch7-practice",
-    "q": "An online marketplace evaluates a binary classifier that flags account-takeover logins. Only 0.4% of the logins in the training data are takeovers. At the default threshold of 0.5, the validation confusion matrix shows 8 true positives, 40 false negatives, and 1 false positive, so precision is 89%. A missed takeover costs the marketplace far more than asking a legitimate user for a second authentication factor.\n\nWhich next step is consistent with these costs?",
-    "options": [
-      "Raise the classification threshold and apply class weights, then compare models on precision.",
-      "Keep the classification threshold and tune hyperparameters, then compare models on accuracy.",
-      "Lower the classification threshold and apply class weights, then compare models on recall.",
-      "Keep the classification threshold and undersample legitimate logins, then compare models on precision."
-    ],
-    "answer": 2,
-    "explain": "With 8 true positives and 40 false negatives, recall is only 8/48, about 17%, and missed takeovers are the expensive error. Lowering the threshold and weighting the rare class both move predictions toward the positive class, and recall is the metric that counts the missed takeovers. Raising the threshold trades even more recall for precision, which is already 89% and measures the cheap error. Accuracy is above 99% for any model when 0.4% of logins are positive, and undersampling can help but selecting models on precision again rewards the model that misses takeovers.",
-    "difficulty": "difficile",
-    "tags": [
-      "exam-tactics",
-      "metrics",
-      "precision-recall"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch3-model-dev",
-      "slide": 17
-    }
-  },
-  {
-    "id": "ch7-ext20-uc",
-    "chapter": "ch7-practice",
-    "q": "A mortgage lender serves an underwriting model from an Amazon SageMaker AI real-time endpoint with data capture enabled. Applicant profiles are shifting as the lender enters new regions, and quarterly fairness audits examine the gap in approval rates between demographic groups. The lender must detect on live traffic both shifts in the distribution of applicant features and growth of that gap, and must alert the team and start retraining when a threshold is breached.\n\nWhich monitoring design will meet these requirements?",
-    "options": [
-      "Schedule Model Monitor data quality and bias drift jobs against baselines, with alarms that notify the team and start retraining.",
-      "Schedule Model Monitor model quality and feature attribution drift jobs against baselines, with alarms that notify the team and start retraining.",
-      "Schedule a Model Monitor data quality job with alarms, and run a SageMaker Clarify bias report once on the original training data.",
-      "Schedule a Model Monitor bias drift job against a baseline, with alarms that notify the team and start retraining."
-    ],
-    "answer": 0,
-    "explain": "Data quality monitoring catches shifts in the distribution of applicant features, and bias drift monitoring with SageMaker Clarify tracks fairness metrics such as the approval-rate gap on live predictions; thresholds on both turn them into alerts and retraining signals. Model quality and feature attribution drift monitors track accuracy and changes in feature importance, not the gap between groups. A one-time bias report on training data says nothing about live traffic. A bias drift job alone does not check the input feature distributions.",
-    "difficulty": "difficile",
-    "tags": [
-      "exam-tactics",
-      "monitoring",
-      "bias"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch5-monitor-security",
-      "slide": 4
-    }
-  },
-  {
-    "id": "ch7-ext21-uc",
-    "chapter": "ch7-practice",
-    "q": "An insurance company runs an internal chatbot on an Amazon Bedrock foundation model. Employees ask it about 3,000 pages of policy manuals that are stored in Amazon S3 and edited every week. Answers must reflect an edit within one day of its publication, and each answer must quote the passage that it relies on. The team wants the least recurring work after each edit.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Fine-tune the model on the manuals with a Bedrock model customization job after each weekly edit.",
-      "Paste the policy text into the application's prompt template and redeploy the application after each edit.",
-      "Run continued pre-training on the manuals once per quarter and serve the resulting custom model.",
-      "Index the manuals in a Bedrock knowledge base, sync it after each edit, and answer with cited passages."
-    ],
-    "answer": 3,
-    "explain": "Retrieval grounds each answer in the current manuals: after an edit, a knowledge base sync re-indexes the changed files, and the response carries citations to the retrieved passages, with no retraining. Weekly fine-tuning is recurring training work and cannot quote sources. Policy text in the prompt template means a manual edit and a redeployment for every change. A quarterly custom model is stale for weeks after each edit.",
-    "difficulty": "difficile",
-    "tags": [
-      "exam-tactics",
-      "rag",
-      "fine-tuning"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 5
-    }
-  },
-  {
-    "id": "ch7-ext22-uc",
-    "chapter": "ch7-practice",
-    "q": "An event ticketing company is building a booking assistant on Amazon Bedrock. In a single conversation, the assistant must check seat availability through an inventory REST API, reserve the chosen seats through a booking API, and send a confirmation through a messaging API. The model must decide which API to call next and must ask the customer for any missing details. The team wants to avoid writing its own orchestration logic.\n\nWhich solution will meet these requirements?",
-    "options": [
-      "Load a nightly export of the seat inventory into a Bedrock knowledge base and answer booking questions from it.",
-      "Build an AWS Step Functions state machine that calls the model and then the three APIs in a fixed order.",
-      "Prompt the model to return the next API call as JSON and write application code that parses and runs it.",
-      "Create a Bedrock agent with action groups that map the three APIs to AWS Lambda functions."
-    ],
-    "answer": 3,
-    "explain": "Bedrock Agents combine a foundation model with action groups: the agent plans the steps, asks the user for missing parameters, and calls the inventory, booking, and messaging APIs in the order the conversation needs. A knowledge base over a nightly export can only answer from stale data and cannot reserve seats. A fixed-order state machine does not let the model choose the next call. Parsing JSON tool requests in application code is the orchestration logic that the team wants to avoid.",
-    "difficulty": "difficile",
-    "tags": [
-      "exam-tactics",
-      "bedrock",
-      "agents"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch7-practice",
-      "slide": 20
-    }
-  },
-  {
-    "id": "ch7-ext23-uc",
-    "chapter": "ch7-practice",
-    "q": "A travel site must replace the production ranking model on an Amazon SageMaker AI real-time endpoint with a new version. At most 10% of traffic may reach the new version during the first 10 minutes. If the CloudWatch alarms stay healthy, the remaining traffic must move in a single second step, so that the whole rollout finishes in about 20 minutes. Any alarm must return all traffic to the old fleet automatically.\n\nWhich rollout will meet these requirements?",
-    "options": [
-      "A blue/green deployment with canary traffic shifting of 10%, alarms, and automatic rollback.",
-      "A blue/green deployment with linear traffic shifting in 10% steps, alarms, and automatic rollback.",
-      "A blue/green deployment with all-at-once traffic shifting, a 10-minute baking period, alarms, and automatic rollback.",
-      "Two production variants with 10% and 90% weights, then a manual weight update after the alarms are reviewed."
-    ],
-    "answer": 0,
-    "explain": "Canary traffic shifting moves a small slice of traffic (here 10%) to the new fleet, waits while the alarms are evaluated, then shifts the rest in one step, and rolls back automatically if an alarm fires. Linear shifting in 10% steps needs ten steps, far longer than the 20-minute window. All-at-once shifting exposes 100% of traffic from the first minute. Weighted variants limit exposure, but a manual weight update gives no automatic rollback.",
-    "difficulty": "difficile",
-    "tags": [
-      "exam-tactics",
-      "deployment",
-      "canary"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch5-monitor-security",
-      "slide": 11
-    }
-  },
-  {
-    "id": "ch7-ext24-uc",
-    "chapter": "ch7-practice",
-    "q": "A company stores training data in an S3 bucket that uses SSE-KMS with a customer managed key in the same account. The SageMaker execution role has s3:GetObject and s3:ListBucket permissions on the bucket, and the bucket policy allows the role. A training job still fails with an AccessDenied error when it downloads the dataset. Other jobs that use this role read unencrypted buckets without errors.\n\nWhich action will fix the failure?",
-    "options": [
-      "Extend the execution role's policy to allow all Amazon S3 actions on the bucket and its objects.",
-      "Create an S3 gateway VPC endpoint and run the training job in private subnets that use it.",
-      "Allow the execution role to use kms:Decrypt on the customer managed key that encrypts the bucket.",
-      "Set the customer managed key as the KmsKeyId in the training job's OutputDataConfig and volume settings."
-    ],
-    "answer": 2,
-    "explain": "Reading an SSE-KMS object needs two separate grants: S3 read on the object and kms:Decrypt on the key. The role has the first but not the second, so S3 returns AccessDenied at read time. More S3 actions do not include any KMS permission. A VPC endpoint changes the network path, and a network problem would not produce AccessDenied. The KMS key in OutputDataConfig and the volume settings encrypts outputs and storage volumes; it does not grant decrypt rights on the input data.",
-    "difficulty": "difficile",
-    "tags": [
-      "exam-tactics",
-      "traps",
-      "iam-kms"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch11-cost-security",
-      "slide": 19
-    }
-  },
-  {
-    "id": "ch7-ext25-uc",
-    "chapter": "ch7-practice",
-    "q": "A subscription app team reviews a dashboard built on its usage data. Users who turned on a new recommendations feature have 30% higher 90-day retention than users who did not. Users choose for themselves whether to turn it on, and the team suspects that an unrecorded trait, how motivated a user is, drives both choices. The feature launched in the same month as a price cut. The team can control which new users get the feature.\n\nWhich approach will provide valid support for the claim that the feature causes higher retention?",
-    "options": [
-      "Segment the dashboard by plan, device, and region and confirm that the gap appears in every segment.",
-      "Match adopters to non-adopters on recorded attributes with propensity scores and compare retention.",
-      "Compare retention of the cohorts that signed up before the launch and after the launch.",
-      "Enable the feature for a random half of new users and compare retention between the two groups."
-    ],
-    "answer": 3,
-    "explain": "The dashboard shows correlation: users who chose the feature may already be the more motivated ones, so the gap can come from self-selection. Random assignment balances the groups on recorded and unrecorded traits alike and runs both groups in the same period, so it isolates the effect of the feature. Segmenting and propensity score matching adjust only for recorded attributes, and motivation is not recorded. The before-and-after cohort comparison cannot separate the feature from the price cut that happened in the same month.",
-    "difficulty": "difficile",
-    "tags": [
-      "exam-tactics",
-      "traps",
-      "analytics"
-    ],
-    "source": "AI-generated for MLA-C02 Studio",
-    "origin": "ai",
     "domain": "2",
     "task": "2.3",
     "exam": [

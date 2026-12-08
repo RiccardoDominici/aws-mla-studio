@@ -12,7 +12,7 @@
       "65 questions, covering both scored items and unscored pretest questions"
     ],
     "q": "How many questions does the AWS MLA-C01 exam contain in total?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "questions"
@@ -42,7 +42,7 @@
       "90 minutes of total testing time, matching other associate-level exams"
     ],
     "q": "How much total testing time is allowed for the AWS MLA-C01 exam?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "time"
@@ -71,7 +71,7 @@
       "A scaled score of 750 out of 1000, requiring roughly 80 percent correct"
     ],
     "q": "What is the passing score for the AWS MLA-C01 exam?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "passing-score"
@@ -101,7 +101,7 @@
       "At any public library computer lab, using a personal AWS Builder ID login"
     ],
     "q": "How is the AWS MLA-C01 exam delivered to candidates?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "pearson-vue"
@@ -131,7 +131,7 @@
       "150 USD, which is the standard list price for the MLA-C01 exam"
     ],
     "q": "What is the standard exam fee for the AWS MLA-C01 exam?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "pricing"
@@ -161,7 +161,7 @@
       "Lifetime validity, since the certification never expires once it is earned"
     ],
     "q": "How long is the AWS MLA-C01 certification valid?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "validity"
@@ -191,7 +191,7 @@
       "Domain 1 has a 24 percent weight, covering monitoring and security topics"
     ],
     "q": "What is the exam weight of Domain 1 (Data Preparation for ML)?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "domains",
       "domain-1"
@@ -221,7 +221,7 @@
       "Domain 2 is weighted at 24 percent and covers monitoring plus generative AI"
     ],
     "q": "What is the exam weight of Domain 2 (Model Development)?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "domains",
       "domain-2"
@@ -251,7 +251,7 @@
       "22 percent for Domain 3 (Deployment and Orchestration of ML Workflows)"
     ],
     "q": "What is the exam weight of Domain 3 (Deployment and Orchestration)?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "domains",
       "domain-3"
@@ -281,7 +281,7 @@
       "26 percent for Domain 4, matching the model development domain weight"
     ],
     "q": "What is the exam weight of Domain 4 (Monitoring, Maintenance, and Security) in MLA-C01?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "domains",
       "domain-4"
@@ -310,7 +310,7 @@
       "It asks for a free-text answer typed into the console without any options"
     ],
     "q": "On the MLA-C01 exam, what defines a multiple-choice question?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "question-types",
       "multiple-choice"
@@ -340,7 +340,7 @@
       "It requires building a working ML pipeline in a live AWS console session"
     ],
     "q": "On the MLA-C01 exam, what defines a multiple-response question?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "question-types",
       "multiple-response"
@@ -370,7 +370,7 @@
       "About 2.0 minutes per question, based on 130 minutes for 65 questions"
     ],
     "q": "What average time per question should a candidate plan for on MLA-C01?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "strategy",
       "time-management"
@@ -399,7 +399,7 @@
       "Guess only when two options are eliminated, otherwise leave items blank"
     ],
     "q": "A candidate is unsure about several questions with little time left. What should they do?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "strategy",
       "guessing"
@@ -429,7 +429,7 @@
       "Candidates may skip unscored items after flagging them for the test center"
     ],
     "q": "What should candidates know about unscored items on the MLA-C01 exam?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "unscored-items"
@@ -459,7 +459,7 @@
       "Only services launched after 2024, reflecting the newest platform features"
     ],
     "q": "A study plan references many AWS services. Which set defines the MLA-C01 scope?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "scope",
       "appendix-a"
@@ -489,7 +489,7 @@
       "Flag difficult questions, move on, and return to them during review time"
     ],
     "q": "A candidate gets stuck on a long scenario question early in the exam. What is the best approach?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "strategy",
       "flag-review"
@@ -519,7 +519,7 @@
       "Domains 1 and 4 combined, spanning data preparation and generative AI"
     ],
     "q": "Which two domains together represent more than half of the MLA-C01 exam?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "domains",
       "weights"
@@ -549,7 +549,7 @@
       "Using two monitors and a virtual machine to access documentation faster"
     ],
     "q": "A candidate chooses online proctored delivery for MLA-C01. What should they expect?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "online-proctoring"
@@ -579,7 +579,7 @@
       "That candidates need 720 correct answers across multiple exam attempts"
     ],
     "q": "A colleague claims a 720 passing score means answering 72 percent correctly. What is wrong with this claim?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "scoring"
@@ -609,7 +609,7 @@
       "Domain 1, since its 28 percent weight exceeds Domain 3 at 22 percent"
     ],
     "q": "A candidate is weak in both Domain 1 and Domain 3. Which weakness costs more marks?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "domains",
       "weights",
@@ -631,16 +631,16 @@
     "answer": 0,
     "chapter": "ch1-exam-guide",
     "difficulty": "media",
-    "explain": "The stem asks for TWO services, and the correct option combines Amazon SageMaker Data Wrangler with AWS Glue DataBrew. The other pairs include at least one wrong service.",
+    "explain": "AWS Glue DataBrew lets analysts profile data and save cleaning steps as a recipe that a job reruns on each file and writes to Amazon S3, and SageMaker Data Wrangler has a Data Quality and Insights Report that flags target leakage. QuickSight data preparation keeps the result in a QuickSight dataset for analysis instead of writing cleaned files to Amazon S3. DataBrew recipe and profile jobs can transform and profile the data without code, but they do not provide a target leakage report.",
     "id": "ch1-q22",
     "options": [
-      "SageMaker Data Wrangler and Glue DataBrew, for visual data preparation",
-      "SageMaker Clarify and Rekognition Labels, for bias and image labeling",
-      "Bedrock Agents and SageMaker Pipelines, for deployment orchestration",
-      "Kendra search and Lex chatbots, for document search and voice tasks"
+      "AWS Glue DataBrew for the analysts and Amazon SageMaker Data Wrangler for the ML engineers.",
+      "Amazon QuickSight data preparation for the analysts and Amazon SageMaker Data Wrangler for the ML engineers.",
+      "AWS Glue DataBrew for the analysts and AWS Glue DataBrew recipe and profile jobs for the ML engineers.",
+      "Amazon QuickSight data preparation for the analysts and AWS Glue DataBrew recipe and profile jobs for the ML engineers."
     ],
-    "q": "Which TWO services help engineers visually prepare and profile tabular data? (Select the combined correct option.)",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A retail company receives point-of-sale records every month as CSV files in Amazon S3. Business analysts, who know only spreadsheets, must profile and clean each file with the same saved sequence of steps and write the cleaned files back to Amazon S3. ML engineers must then engineer features from those files and get an automated report that flags features that leak the target label. Neither group will write code or SQL.\n\nWhich combination of tools will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "question-types",
       "data-preparation"
@@ -661,16 +661,16 @@
     "answer": 1,
     "chapter": "ch1-exam-guide",
     "difficulty": "media",
-    "explain": "SageMaker Training jobs plus Automatic Model Tuning cover distributed training and hyperparameter search. The remaining pairs mix deployment or search tools incorrectly.",
+    "explain": "A SageMaker AI training job with an instance count greater than one distributes the run on managed infrastructure, and Automatic Model Tuning with the Bayesian strategy uses the results of completed trials to choose the next hyperparameter values. Keeping one instance for each job leaves every run at three days. The random strategy picks values independently of earlier results. An Amazon EMR cluster with a hand-written grid loop is a cluster that the team would have to manage.",
     "id": "ch1-q23",
     "options": [
-      "SageMaker Model Monitor and Clarify, for drift detection and bias analysis",
-      "SageMaker Training jobs and Automatic Model Tuning, for training and tuning",
-      "Glue crawlers and Athena queries, for cataloging and interactive SQL work",
-      "Bedrock Knowledge Bases and Guardrails, for RAG retrieval and safeguards"
+      "Keep one instance for each training job, and run a hyperparameter tuning job with the Bayesian strategy.",
+      "Set the training job instance count to four, and run a hyperparameter tuning job with the Bayesian strategy.",
+      "Set the training job instance count to four, and run a hyperparameter tuning job with the random strategy.",
+      "Run the training script on an Amazon EMR cluster of GPU nodes, and loop over a grid of candidate values."
     ],
-    "q": "Which TWO options together support distributed training and hyperparameter optimization? (Select the combined correct option.)",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A media company trains a PyTorch recommendation model in an Amazon SageMaker AI training job on one GPU instance. A run over the 2 TB dataset takes three days. The company already uses the largest instance type that its quota allows, so each run must be spread across several instances, and the script already supports distributed training. The team must also find good values for the learning rate and the batch size, and each new trial must be chosen from the results of completed trials. The team will not manage clusters.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "question-types",
       "model-development"
@@ -700,7 +700,7 @@
       "They must request extended time, since the pace guideline was clearly missed"
     ],
     "q": "After one hour of the 130-minute exam, a candidate has answered 30 of 65 questions. How should they interpret their pace?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "strategy",
       "time-management"
@@ -720,16 +720,16 @@
     "answer": 3,
     "chapter": "ch1-exam-guide",
     "difficulty": "media",
-    "explain": "Domain 4 covers monitoring, maintenance, and security, so drift alerts and encryption controls belong there. In MLA-C01, Bedrock sits in Domain 2 (task 2.1).",
+    "explain": "Both belong to Domain 4 of MLA-C01: Task 4.1 lists monitoring model performance in production by using A/B testing, and Task 4.3 covers least privilege access and security best practices for CI/CD pipelines. Domain 3 covers deployment infrastructure, rollout and rollback strategies and building CI/CD pipelines, but judging a model's production performance and restricting a pipeline's permissions are listed under Domain 4.",
     "id": "ch1-q25",
     "options": [
-      "Data ingestion, cataloging, and feature engineering for training datasets",
-      "Algorithm selection, model training, and hyperparameter tuning workflows",
-      "Endpoint deployment, CI/CD pipelines, and workflow orchestration tasks",
-      "Model monitoring, maintenance, and security of ML solutions"
+      "File both questions under Domain 3 of the exam guide.",
+      "File the first under Domain 3 and the second under Domain 4.",
+      "File the first under Domain 4 and the second under Domain 3.",
+      "File both questions under Domain 4 of the exam guide."
     ],
-    "q": "A practice question covers Model Monitor drift alerts and KMS encryption of an endpoint. Which domain does it belong to?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "An ML engineer is sorting two missed MLA-C01 practice questions by exam guide domain. The first asked how to run an A/B test between the current model and a candidate on a live SageMaker AI endpoint to judge which one performs better in production. The second asked how to cut down the administrator permissions of the role that an AWS CodePipeline pipeline uses to release new model versions.\n\nHow should the engineer file the two questions?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "domains",
       "domain-4",
@@ -759,7 +759,7 @@
       "Spend remaining time on one flagged item rather than reviewing the rest"
     ],
     "q": "With 20 minutes left and 8 flagged questions, what review approach works best?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "strategy",
       "flag-review"
@@ -780,16 +780,16 @@
     "answer": 1,
     "chapter": "ch1-exam-guide",
     "difficulty": "media",
-    "explain": "Both are containers for Docker images, but ECR stores images while SageMaker hosts endpoints. The exam tests this kind of service-boundary distinction.",
+    "explain": "Amazon ECR is the registry that stores, versions, and scans the container image, and a SageMaker AI real-time endpoint is what hosts the model on managed GPU instances and splits traffic by weight between production variants. An Amazon ECS service on EC2 instances is a container cluster that the team would manage. SageMaker AI Serverless Inference does not support GPUs. A versioned Amazon S3 bucket is not a container registry and does not scan images on push.",
     "id": "ch1-q27",
     "options": [
-      "Athena and Redshift are identical engines, so either satisfies any query need",
-      "ECR stores container images, while SageMaker endpoints host deployed models",
-      "Glue and Lake Formation both train models, differing only in console color",
-      "Bedrock and SageMaker Canvas are the same IDE with two different brand names"
+      "Push the image to Amazon ECR, and run it as an Amazon ECS service on GPU-based EC2 instances.",
+      "Push the image to Amazon ECR, and deploy it to a SageMaker AI real-time endpoint on GPU instances.",
+      "Push the image to Amazon ECR, and deploy it to a SageMaker AI Serverless Inference endpoint.",
+      "Store the image archive in a versioned Amazon S3 bucket, and deploy it to a SageMaker AI real-time endpoint."
     ],
-    "q": "A candidate confuses similarly named services. Which statement correctly separates a commonly mixed-up pair?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A company packages a computer vision model and its custom inference code in a Docker image that AWS CodeBuild builds for every release. The image must be kept in a private, versioned registry that scans it for vulnerabilities on push. The model needs a GPU to return real-time predictions. The team must split traffic by weight between two model versions behind one endpoint, and it does not want to manage a container cluster.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "scope",
       "services"
@@ -819,7 +819,7 @@
       "Book the exam immediately, then decide which domains deserve study time"
     ],
     "q": "A newcomer to ML on AWS asks where to start preparing for MLA-C01. What is the best first step?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "strategy",
       "exam-guide"
@@ -849,7 +849,7 @@
       "Eliminate clearly wrong options first, then answer every question asked"
     ],
     "q": "Which guessing approach best fits the MLA-C01 scoring rules?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "strategy",
       "guessing"
@@ -870,16 +870,16 @@
     "answer": 0,
     "chapter": "ch1-exam-guide",
     "difficulty": "media",
-    "explain": "SageMaker Pipelines plus Model Registry cover orchestration and versioning of ML workflows. The other pairs address monitoring, search, or data prep instead.",
+    "explain": "SageMaker Pipelines orchestrates the steps as one workflow and its step caching skips steps whose inputs did not change, and SageMaker Model Registry versions each model with its metrics and an approval status whose change emits an Amazon EventBridge event that can start the deployment. SageMaker Experiments tracks runs and metrics but has no approval status. Separately scheduled notebook jobs are not one workflow with step caching, and tags on S3 objects would need custom code to act as an approval catalog.",
     "id": "ch1-q30",
     "options": [
-      "SageMaker Pipelines and Model Registry, for orchestration and versioning",
-      "SageMaker Clarify and Model Monitor, for bias checks and drift alerts",
-      "Amazon Kendra and OpenSearch Service, for search and analytics indexing",
-      "Glue DataBrew and Kinesis Data Streams, for profiling and stream ingest"
+      "Build the workflow in SageMaker Pipelines, and register each model version in a SageMaker Model Registry model group.",
+      "Build the workflow in SageMaker Pipelines, and log each trained model as a run in SageMaker Experiments.",
+      "Schedule the notebooks as SageMaker notebook jobs, and register each model version in a SageMaker Model Registry model group.",
+      "Schedule the notebooks as SageMaker notebook jobs, and tag each model artifact in a versioned Amazon S3 bucket."
     ],
-    "q": "Which TWO options together support CI/CD orchestration for ML workflows? (Select the combined correct option.)",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A logistics company retrains a delivery-time model every month. An engineer runs the processing, training, and evaluation notebooks by hand and copies each model artifact to a dated Amazon S3 folder. The company wants one automated workflow in which a rerun skips the steps whose inputs did not change. Every model version must be cataloged with its evaluation metrics and an approval status, and a change of that status to approved must start the deployment.\n\nWhich solution will meet these requirements with the LEAST custom development?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "question-types",
       "deployment"
@@ -909,7 +909,7 @@
       "It means Domain 3 is tested only through unscored pretest items on the exam"
     ],
     "q": "What does the 22 percent weight of Domain 3 imply for overall scoring?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "domains",
       "domain-3",
@@ -940,7 +940,7 @@
       "Report suspected unscored items to earn extra time from the proctor team"
     ],
     "q": "A forum post claims candidates can spot unscored items by their length. How should a candidate react?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "unscored-items"
@@ -970,7 +970,7 @@
       "Both testing centers and online proctoring are offered via Pearson VUE"
     ],
     "q": "A candidate must choose between a test center and online delivery. What is true about the two options?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "pearson-vue"
@@ -1000,7 +1000,7 @@
       "Answer Domain 4 first, then guess the rest without any review of flags"
     ],
     "q": "Which combined time strategy best handles long scenario questions under exam pressure?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "strategy",
       "time-management"
@@ -1030,7 +1030,7 @@
       "The credential never expires, though employers may request fresh exams"
     ],
     "q": "A manager asks how soon a newly certified engineer must recertify MLA-C01. What is the correct guidance?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "validity"
@@ -1060,7 +1060,7 @@
       "The gap is 12 points, so Domains 3 and 4 can be skipped with little risk"
     ],
     "q": "A candidate splits study time evenly across all four domains. Using the official weights, why is this suboptimal?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "domains",
       "weights",
@@ -1082,16 +1082,16 @@
     "answer": 3,
     "chapter": "ch1-exam-guide",
     "difficulty": "difficile",
-    "explain": "The stem asks for TWO controls, and the correct pair is KMS encryption with IAM least-privilege roles. The other pairs mix monitoring or search tools.",
+    "explain": "A customer managed AWS KMS key gives the company control of the key policy and rotation, and a least-privilege IAM policy on the execution role limits the training job to the one prefix. The AWS managed key aws/s3 and Amazon S3 managed keys (SSE-S3) encrypt the data, but the company cannot edit their key policy or rotation schedule. The AmazonS3ReadOnlyAccess managed policy lets the role read every prefix, including those of the other teams.",
     "id": "ch1-q37",
     "options": [
-      "CloudWatch alarms with Model Monitor schedules, for drift and quality checks",
-      "Bedrock prompt tuning and SageMaker Studio notebooks, for iteration speed",
-      "Athena queries with QuickSight dashboards, for SQL analysis and reporting",
-      "KMS encryption with IAM least-privilege roles, for data protection and access"
+      "Encrypt the records with the AWS managed key aws/s3, and scope the execution role's read permissions to that prefix.",
+      "Encrypt the records with a customer managed KMS key, and attach the AmazonS3ReadOnlyAccess managed policy to the execution role.",
+      "Encrypt the records with Amazon S3 managed keys (SSE-S3), and attach the AmazonS3ReadOnlyAccess managed policy to the execution role.",
+      "Encrypt the records with a customer managed KMS key, and scope the execution role's read permissions to that prefix."
     ],
-    "q": "Which TWO options together secure training data at rest and control access? (Select the combined correct option.)",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "An insurance company keeps policyholder claim records for model training under one prefix of an Amazon S3 bucket that several teams share. Auditors require that the records be encrypted at rest with a key whose key policy and rotation schedule the company controls. Only the Amazon SageMaker AI training job may read the records, and its execution role must not be able to read the prefixes of the other teams.\n\nWhich solution will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "question-types",
       "security"
@@ -1121,7 +1121,7 @@
       "Challenge the proctor for extra time, citing the difficulty of the items"
     ],
     "q": "With 15 minutes left and 10 questions unanswered, what pacing decision maximizes the score?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "strategy",
       "time-management"
@@ -1151,7 +1151,7 @@
       "Skipping the exam guide, because third-party summaries replace it fully"
     ],
     "q": "Two study plans emphasize different domains. Which allocation flaw is most costly for the final score?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "domains",
       "strategy",
@@ -1182,7 +1182,7 @@
       "They appear only among unscored items, so they never affect the result"
     ],
     "q": "How does scoring of multiple-response questions differ from what many candidates assume?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "question-types",
       "multiple-response",
@@ -1204,16 +1204,16 @@
     "answer": 3,
     "chapter": "ch1-exam-guide",
     "difficulty": "difficile",
-    "explain": "The stem asks for TWO monitoring signals, and the correct pair is data-quality drift plus model-bias metrics. The other pairs cover deployment or search tasks.",
+    "explain": "A data quality schedule compares the statistics of captured inputs with the training baseline, and a bias drift schedule tracks bias metrics, such as the difference in positive prediction rates between groups, in production. A model quality schedule measures accuracy against the labels and does not report changes in the input statistics. A feature attribution drift schedule tracks changes in SHAP feature importance, which is not a fairness comparison between customer groups.",
     "id": "ch1-q41",
     "options": [
-      "Glue job bookmarks with Lambda retries, for ETL checkpoints and recovery",
-      "ECR image scans with CodePipeline stages, for container and release checks",
-      "Athena partitions with Redshift distribution keys, for query performance",
-      "Data-quality drift with model-bias metrics, for production monitoring"
+      "Create a model quality monitoring schedule and a feature attribution drift monitoring schedule.",
+      "Create a data quality monitoring schedule and a feature attribution drift monitoring schedule.",
+      "Create a model quality monitoring schedule and a bias drift monitoring schedule.",
+      "Create a data quality monitoring schedule and a bias drift monitoring schedule."
     ],
-    "q": "Which TWO options together detect production ML degradation and fairness issues? (Select the combined correct option.)",
-    "source": "AI-generated for MLA-C01 Studio",
+    "q": "A telecom company serves a model that pre-approves customers for device financing from an Amazon SageMaker AI real-time endpoint with data capture enabled. Baselines were created from the training dataset, and ground truth labels arrive every day. A consumer protection audit requires an alert when the statistics of the incoming features deviate from the training baseline. A second alert is required when the pre-approval rate that the model predicts for customers over 60 diverges from the rate for other customers.\n\nWhich combination of SageMaker Model Monitor schedules will meet these requirements?",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "question-types",
       "monitoring"
@@ -1243,7 +1243,7 @@
       "Study only whitepapers, since service-specific questions were fully removed"
     ],
     "q": "A candidate memorizes dozens of out-of-scope services but skims Appendix A. What is the flaw in this approach?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "scope",
       "appendix-a",
@@ -1274,7 +1274,7 @@
       "Leave all flagged answers blank, since changed answers lose extra points"
     ],
     "q": "During final review, a candidate second-guesses several flagged answers. What is the evidence-based policy?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "strategy",
       "flag-review"
@@ -1304,7 +1304,7 @@
       "Online and test-center deliveries use different passing scores and scales"
     ],
     "q": "A candidate scoring 75 percent on practice tests assumes they will earn exactly 750. Why is this reasoning flawed?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "scoring",
@@ -1335,7 +1335,7 @@
       "Three-year validity with a 150 USD fee, via centers or online proctoring"
     ],
     "q": "Which single option correctly combines the MLA-C01 validity period, fee, and delivery channels?",
-    "source": "AI-generated for MLA-C01 Studio",
+    "source": "AI-generated for MLA-C02 Studio",
     "tags": [
       "exam-format",
       "validity",
@@ -2109,186 +2109,6 @@
     ],
     "lesson": {
       "chapter": "ch1-exam-guide",
-      "slide": 4
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "media",
-    "explain": "AWS Glue DataBrew lets analysts profile data and save cleaning steps as a recipe that a job reruns on each file and writes to Amazon S3, and SageMaker Data Wrangler has a Data Quality and Insights Report that flags target leakage. QuickSight data preparation keeps the result in a QuickSight dataset for analysis instead of writing cleaned files to Amazon S3. DataBrew recipe and profile jobs can transform and profile the data without code, but they do not provide a target leakage report.",
-    "id": "ch1-q22-uc",
-    "options": [
-      "AWS Glue DataBrew for the analysts and Amazon SageMaker Data Wrangler for the ML engineers.",
-      "Amazon QuickSight data preparation for the analysts and Amazon SageMaker Data Wrangler for the ML engineers.",
-      "AWS Glue DataBrew for the analysts and AWS Glue DataBrew recipe and profile jobs for the ML engineers.",
-      "Amazon QuickSight data preparation for the analysts and AWS Glue DataBrew recipe and profile jobs for the ML engineers."
-    ],
-    "q": "A retail company receives point-of-sale records every month as CSV files in Amazon S3. Business analysts, who know only spreadsheets, must profile and clean each file with the same saved sequence of steps and write the cleaned files back to Amazon S3. ML engineers must then engineer features from those files and get an automated report that flags features that leak the target label. Neither group will write code or SQL.\n\nWhich combination of tools will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "question-types",
-      "data-preparation"
-    ],
-    "origin": "ai",
-    "domain": "1",
-    "task": "1.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch2-data-prep",
-      "slide": 9
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "media",
-    "explain": "A SageMaker AI training job with an instance count greater than one distributes the run on managed infrastructure, and Automatic Model Tuning with the Bayesian strategy uses the results of completed trials to choose the next hyperparameter values. Keeping one instance for each job leaves every run at three days. The random strategy picks values independently of earlier results. An Amazon EMR cluster with a hand-written grid loop is a cluster that the team would have to manage.",
-    "id": "ch1-q23-uc",
-    "options": [
-      "Keep one instance for each training job, and run a hyperparameter tuning job with the Bayesian strategy.",
-      "Set the training job instance count to four, and run a hyperparameter tuning job with the Bayesian strategy.",
-      "Set the training job instance count to four, and run a hyperparameter tuning job with the random strategy.",
-      "Run the training script on an Amazon EMR cluster of GPU nodes, and loop over a grid of candidate values."
-    ],
-    "q": "A media company trains a PyTorch recommendation model in an Amazon SageMaker AI training job on one GPU instance. A run over the 2 TB dataset takes three days. The company already uses the largest instance type that its quota allows, so each run must be spread across several instances, and the script already supports distributed training. The team must also find good values for the learning rate and the batch size, and each new trial must be chosen from the results of completed trials. The team will not manage clusters.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "question-types",
-      "model-development"
-    ],
-    "origin": "ai",
-    "domain": "2",
-    "task": "2.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch3-model-dev",
-      "slide": 13
-    }
-  },
-  {
-    "answer": 1,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "media",
-    "explain": "Amazon ECR is the registry that stores, versions, and scans the container image, and a SageMaker AI real-time endpoint is what hosts the model on managed GPU instances and splits traffic by weight between production variants. An Amazon ECS service on EC2 instances is a container cluster that the team would manage. SageMaker AI Serverless Inference does not support GPUs. A versioned Amazon S3 bucket is not a container registry and does not scan images on push.",
-    "id": "ch1-q27-uc",
-    "options": [
-      "Push the image to Amazon ECR, and run it as an Amazon ECS service on GPU-based EC2 instances.",
-      "Push the image to Amazon ECR, and deploy it to a SageMaker AI real-time endpoint on GPU instances.",
-      "Push the image to Amazon ECR, and deploy it to a SageMaker AI Serverless Inference endpoint.",
-      "Store the image archive in a versioned Amazon S3 bucket, and deploy it to a SageMaker AI real-time endpoint."
-    ],
-    "q": "A company packages a computer vision model and its custom inference code in a Docker image that AWS CodeBuild builds for every release. The image must be kept in a private, versioned registry that scans it for vulnerabilities on push. The model needs a GPU to return real-time predictions. The team must split traffic by weight between two model versions behind one endpoint, and it does not want to manage a container cluster.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "scope",
-      "services"
-    ],
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.2",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch10-infra-cicd",
-      "slide": 4
-    }
-  },
-  {
-    "answer": 0,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "media",
-    "explain": "SageMaker Pipelines orchestrates the steps as one workflow and its step caching skips steps whose inputs did not change, and SageMaker Model Registry versions each model with its metrics and an approval status whose change emits an Amazon EventBridge event that can start the deployment. SageMaker Experiments tracks runs and metrics but has no approval status. Separately scheduled notebook jobs are not one workflow with step caching, and tags on S3 objects would need custom code to act as an approval catalog.",
-    "id": "ch1-q30-uc",
-    "options": [
-      "Build the workflow in SageMaker Pipelines, and register each model version in a SageMaker Model Registry model group.",
-      "Build the workflow in SageMaker Pipelines, and log each trained model as a run in SageMaker Experiments.",
-      "Schedule the notebooks as SageMaker notebook jobs, and register each model version in a SageMaker Model Registry model group.",
-      "Schedule the notebooks as SageMaker notebook jobs, and tag each model artifact in a versioned Amazon S3 bucket."
-    ],
-    "q": "A logistics company retrains a delivery-time model every month. An engineer runs the processing, training, and evaluation notebooks by hand and copies each model artifact to a dated Amazon S3 folder. The company wants one automated workflow in which a rerun skips the steps whose inputs did not change. Every model version must be cataloged with its evaluation metrics and an approval status, and a change of that status to approved must start the deployment.\n\nWhich solution will meet these requirements with the LEAST custom development?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "question-types",
-      "deployment"
-    ],
-    "origin": "ai",
-    "domain": "3",
-    "task": "3.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch4-deploy",
-      "slide": 18
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "difficile",
-    "explain": "A customer managed AWS KMS key gives the company control of the key policy and rotation, and a least-privilege IAM policy on the execution role limits the training job to the one prefix. The AWS managed key aws/s3 and Amazon S3 managed keys (SSE-S3) encrypt the data, but the company cannot edit their key policy or rotation schedule. The AmazonS3ReadOnlyAccess managed policy lets the role read every prefix, including those of the other teams.",
-    "id": "ch1-q37-uc",
-    "options": [
-      "Encrypt the records with the AWS managed key aws/s3, and scope the execution role's read permissions to that prefix.",
-      "Encrypt the records with a customer managed KMS key, and attach the AmazonS3ReadOnlyAccess managed policy to the execution role.",
-      "Encrypt the records with Amazon S3 managed keys (SSE-S3), and attach the AmazonS3ReadOnlyAccess managed policy to the execution role.",
-      "Encrypt the records with a customer managed KMS key, and scope the execution role's read permissions to that prefix."
-    ],
-    "q": "An insurance company keeps policyholder claim records for model training under one prefix of an Amazon S3 bucket that several teams share. Auditors require that the records be encrypted at rest with a key whose key policy and rotation schedule the company controls. Only the Amazon SageMaker AI training job may read the records, and its execution role must not be able to read the prefixes of the other teams.\n\nWhich solution will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "question-types",
-      "security"
-    ],
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.3",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch5-monitor-security",
-      "slide": 12
-    }
-  },
-  {
-    "answer": 3,
-    "chapter": "ch1-exam-guide",
-    "difficulty": "difficile",
-    "explain": "A data quality schedule compares the statistics of captured inputs with the training baseline, and a bias drift schedule tracks bias metrics, such as the difference in positive prediction rates between groups, in production. A model quality schedule measures accuracy against the labels and does not report changes in the input statistics. A feature attribution drift schedule tracks changes in SHAP feature importance, which is not a fairness comparison between customer groups.",
-    "id": "ch1-q41-uc",
-    "options": [
-      "Create a model quality monitoring schedule and a feature attribution drift monitoring schedule.",
-      "Create a data quality monitoring schedule and a feature attribution drift monitoring schedule.",
-      "Create a model quality monitoring schedule and a bias drift monitoring schedule.",
-      "Create a data quality monitoring schedule and a bias drift monitoring schedule."
-    ],
-    "q": "A telecom company serves a model that pre-approves customers for device financing from an Amazon SageMaker AI real-time endpoint with data capture enabled. Baselines were created from the training dataset, and ground truth labels arrive every day. A consumer protection audit requires an alert when the statistics of the incoming features deviate from the training baseline. A second alert is required when the pre-approval rate that the model predicts for customers over 60 diverges from the rate for other customers.\n\nWhich combination of SageMaker Model Monitor schedules will meet these requirements?",
-    "source": "AI-generated for MLA-C02 Studio",
-    "tags": [
-      "question-types",
-      "monitoring"
-    ],
-    "origin": "ai",
-    "domain": "4",
-    "task": "4.1",
-    "exam": [
-      "C01",
-      "C02"
-    ],
-    "lesson": {
-      "chapter": "ch5-monitor-security",
       "slide": 4
     }
   }
