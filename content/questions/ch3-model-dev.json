@@ -3,16 +3,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "XGBoost builds gradient-boosted trees on labeled tabular rows, captures non-linear feature interactions, reads CSV, and is insensitive to feature scale and to irrelevant columns. Linear Learner fits a linear decision boundary, which is what already failed in the baseline. The k-NN classifier relies on distances that unscaled and irrelevant features distort, and Factorization Machines is built for sparse data and trains only on recordIO-protobuf, not on CSV.",
+    "explain": "XGBoost is the SageMaker built-in algorithm designed for tabular data with gradient-boosted trees for regression and classification. DeepAR targets time series and BlazingText targets text.",
     "id": "ch3-q01",
     "options": [
-      "Train the built-in XGBoost algorithm with a binary classification objective.",
-      "Train the built-in Linear Learner algorithm as a binary classifier with L1 regularization.",
-      "Train the built-in k-nearest neighbors (k-NN) algorithm as a classifier on the 80 features.",
-      "Train the built-in Factorization Machines algorithm as a binary classifier on the 80 features."
+      "XGBoost gradient-boosted trees for tabular classification and regression tasks",
+      "DeepAR recurrent network for probabilistic multi-series time-series forecasting",
+      "BlazingText Word2Vec and text classifier for large-scale natural language corpora",
+      "K-Means unsupervised clustering that assigns each record to one of K cluster groups"
     ],
     "origin": "ai",
-    "q": "A bank stores 2 million past loan applications as CSV files in Amazon S3. Each row has 80 numeric features and a label that says whether the customer defaulted. A logistic regression baseline performed poorly because default risk depends on non-linear interactions between income, debt ratio, and account age. Many of the features are irrelevant and are on very different scales. The bank wants to train a SageMaker built-in algorithm directly on the CSV files, with no scaling, feature selection, or format conversion step.\n\nWhich solution will meet these requirements?",
+    "q": "A bank wants to predict loan defaults from tabular customer features. Which SageMaker built-in algorithm fits best?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -34,16 +34,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "Linear Learner trains linear regression and linear binary or multiclass classification models at scale, so each feature gets one weight. XGBoost builds tree ensembles with no per-feature weight to publish. Factorization Machines add pairwise interaction terms, which the regulator excludes, and k-nearest neighbors stores examples instead of learning weights.",
+    "explain": "Linear Learner trains linear models for regression and binary or multiclass classification on tabular data. K-Means clusters unlabeled data and DeepAR forecasts time series instead.",
     "id": "ch3-q02",
     "options": [
-      "Train the built-in XGBoost algorithm with a regression objective on several instances.",
-      "Train the built-in Linear Learner algorithm with the regressor predictor type on several instances.",
-      "Train the built-in Factorization Machines algorithm in regression mode on several instances.",
-      "Train the built-in k-nearest neighbors algorithm as a regressor on a sample of the records."
+      "K-Means clustering that groups unlabeled records into K clusters by feature similarity",
+      "Linear Learner for large-scale linear regression and linear classification model training",
+      "DeepAR autoregressive RNN that produces probabilistic forecasts for many related series",
+      "BlazingText scalable Word2Vec embedding and text classification for document collections"
     ],
     "origin": "ai",
-    "q": "An insurer predicts claim amounts from 400 million policy records with 150 numeric features. The regulator requires a model in which each feature contributes independently through one published weight, with no interaction terms between features. The same team will later train a binary classifier for policy lapses under the same rule. Training must scale across several instances with a SageMaker built-in algorithm.\n\nWhich solution will meet these requirements?",
+    "q": "Which SageMaker built-in algorithm trains linear regression and linear classification models at scale?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -65,16 +65,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "DeepAR trains a single recurrent model on many related time series and returns probabilistic forecasts as quantiles, so new products benefit from patterns learned on the others. One XGBoost model per product cannot share patterns and has almost no data for the new products. A Linear Learner regressor returns one point value instead of percentiles, and Random Cut Forest scores anomalies and does not forecast.",
+    "explain": "DeepAR is the SageMaker built-in algorithm for probabilistic forecasting across many related time series. XGBoost handles tabular data and Object Detection finds objects in images.",
     "id": "ch3-q03",
     "options": [
-      "Train a separate built-in XGBoost regression model on lag features for each of the products.",
-      "Train one built-in Linear Learner regression model on lag features from all of the products.",
-      "Train one built-in DeepAR model on all of the product series and request quantiles.",
-      "Train one built-in Random Cut Forest model on all of the product series."
+      "XGBoost, which trains gradient-boosted trees on tabular rows for regression and classification",
+      "Linear Learner, which fits linear regression and classification models on numeric feature vectors",
+      "DeepAR recurrent network for probabilistic forecasting of many related time-series streams",
+      "Object Detection, a Single Shot Detector that predicts bounding boxes plus labels in images"
     ],
     "origin": "ai",
-    "q": "A retailer has three years of daily sales for 12,000 products. Hundreds of products were launched in the last two months and have very little history. Inventory planners need the 10th, 50th, and 90th percentile of demand for each product for the next 28 days. The retailer wants one model that learns shared seasonal patterns across all products.\n\nWhich solution will meet these requirements?",
+    "q": "A retailer needs probabilistic demand forecasts for thousands of product sales histories. Which algorithm should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -96,16 +96,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "BlazingText provides optimized Word2Vec word embeddings and a fast supervised text classifier, and both scale to very large corpora. Object2Vec learns from pairs of related objects, which the company does not have. Latent Dirichlet Allocation and K-Means on word vectors are unsupervised, so neither learns from the editors' labels: their 20 topics or clusters need not match the 20 editorial labels.",
+    "explain": "BlazingText implements Word2Vec embeddings and text classification at scale. Factorization Machines target sparse recommendation data, not text embeddings.",
     "id": "ch3-q04",
     "options": [
-      "Train the built-in Object2Vec algorithm on pairs of related articles and export its embeddings.",
-      "Train the built-in Latent Dirichlet Allocation algorithm with 20 topics and map each topic to a label.",
-      "Train the built-in BlazingText algorithm in Word2Vec mode and group its vectors into 20 clusters with K-Means.",
-      "Train the built-in BlazingText algorithm once in Word2Vec mode and once in text classification mode."
+      "DeepAR probabilistic forecaster that learns seasonal patterns from many related time series",
+      "K-Means unsupervised method that partitions records into K groups by distance in feature space",
+      "Factorization Machines model for sparse click-through and recommendation data with pairwise interactions",
+      "BlazingText for scalable Word2Vec embeddings and fast supervised text classification tasks"
     ],
     "origin": "ai",
-    "q": "A news aggregator stores 30 million articles in Amazon S3. Each article has one of 20 topic labels assigned by editors. The search team needs a dense vector for every word of the vocabulary, learned from the raw article text. The content team needs a model that learns from the editors' labels and assigns one of them to each new article. The company has no data that links related articles to each other. Training must finish within a few hours with a SageMaker built-in algorithm.\n\nWhich solution will meet these requirements?",
+    "q": "A team needs fast Word2Vec embeddings and text classification on millions of documents. Which algorithm fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -127,16 +127,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "K-Means is the unsupervised clustering algorithm that partitions unlabeled records into exactly k groups of similar records, so k set to 6 gives one group per campaign. Choosing k at the elbow of the distance metric lets the data decide the number of groups, which the business has already fixed. PCA components are directions of variance, not groups of similar customers, and k-nearest neighbors is supervised and needs the segment labels that do not exist.",
+    "explain": "K-Means is the unsupervised clustering algorithm that partitions unlabeled records into K groups. Linear Learner and XGBoost are supervised and need labeled targets.",
     "id": "ch3-q05",
     "options": [
-      "Train the built-in K-Means algorithm with k set to 6 on the scaled customer features.",
-      "Train the built-in K-Means algorithm for several values of k and keep the k at the elbow of test:msd.",
-      "Train the built-in PCA algorithm with 6 components and assign each customer to its largest component.",
-      "Train the built-in k-nearest neighbors algorithm with k set to 6 and predict a group for each customer."
+      "K-Means clustering that partitions unlabeled customer records into K distinct behavior segments",
+      "Linear Learner regression that fits a linear model to labeled numeric targets on tabular data",
+      "XGBoost classifier that trains boosted trees on labeled rows for binary or multiclass outcomes",
+      "Factorization Machines recommender that learns pairwise interactions from sparse click matrices"
     ],
     "origin": "ai",
-    "q": "A marketing team has behavioral data for 5 million customers, with 12 numeric features such as visit frequency and basket size. No customer has a segment label. The business has already budgeted six campaigns, so every customer must be assigned to exactly one of six groups of customers who behave similarly. The number of groups cannot change. The team wants to use a SageMaker built-in algorithm.\n\nWhich solution will meet these requirements?",
+    "q": "A marketing team wants to segment unlabeled customers into groups by behavior. Which algorithm should it choose?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -158,16 +158,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "Factorization Machines are designed for sparse, high-dimensional data such as click-through and recommendation problems, and they learn pairwise interactions between features. Linear Learner accepts the sparse matrix but gives each user and each ad an independent weight, so it misses the combination effect. A dense copy for XGBoost breaks the storage constraint, and K-Means does not produce a click probability for a user and ad pair.",
+    "explain": "Factorization Machines are built for sparse, high-dimensional data such as clicks and recommendations. Object Detection works on images, not sparse user-item matrices.",
     "id": "ch3-q06",
     "options": [
-      "Train the built-in Linear Learner algorithm as a binary classifier on the sparse matrix.",
-      "Train the built-in Factorization Machines algorithm as a binary classifier on the sparse matrix.",
-      "Convert the matrix to dense CSV files and train the built-in XGBoost algorithm.",
-      "Train the built-in K-Means algorithm on users and show each cluster its most clicked ad."
+      "Object Detection SSD that predicts labeled bounding boxes around objects visible inside images",
+      "Factorization Machines for click-through prediction on sparse high-dimensional interaction data",
+      "Semantic Segmentation FCN that assigns a class label to every single pixel of an input image",
+      "Linear Learner optimizer that trains linear regression models on dense tabular numeric features"
     ],
     "origin": "ai",
-    "q": "An advertising platform wants to predict the probability that a user clicks an ad. The training data one-hot encodes user IDs and ad IDs, which produces millions of columns that are almost all zeros. Converting this matrix to a dense format would exceed the available storage. Earlier tests showed that the click depends on the specific combination of user and ad, not on each one alone.\n\nWhich solution will meet these requirements?",
+    "q": "Which SageMaker built-in algorithm is designed for sparse click-through and recommendation problems?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -189,16 +189,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "The Object Detection algorithm predicts a bounding box and a class label for every object in an image, which gives position, type, and count. Multi-label Image Classification says which types are present but not where or how many. Semantic Segmentation needs pixel masks and merges touching boxes of the same type into one region, and the pre-trained DetectLabels API does not know company-specific box types.",
+    "explain": "The Object Detection algorithm (Single Shot Detector) predicts bounding boxes and class labels in images. Semantic Segmentation instead labels every pixel rather than drawing boxes.",
     "id": "ch3-q07",
     "options": [
-      "Train the built-in Image Classification algorithm in multi-label mode on the labeled photos.",
-      "Train the built-in Semantic Segmentation algorithm on the labeled photos and count the regions.",
-      "Train the built-in Object Detection algorithm on the labeled photos.",
-      "Call the Amazon Rekognition DetectLabels API on each photo and read the returned boxes."
+      "K-Means clustering that assigns image feature vectors to K groups without any bounding boxes",
+      "Semantic Segmentation FCN that classifies every pixel of an image into a semantic category map",
+      "Object Detection SSD that locates objects with bounding boxes plus class labels in images",
+      "BlazingText classifier that labels whole text documents using learned word embedding vectors"
     ],
     "origin": "ai",
-    "q": "A warehouse operator takes photos of pallets that hold several boxes each. For every photo, the operator needs the number of boxes, the position of each box as rectangle coordinates, and the box type. The box types are specific to the company. Annotators have labeled 20,000 photos with rectangles and a type for each box. Boxes of the same type often touch each other.\n\nWhich solution will meet these requirements?",
+    "q": "A warehouse needs to locate boxes in photos with bounding boxes and labels. Which built-in algorithm fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -220,16 +220,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "Semantic Segmentation tags every pixel of an image with a class label and trains on class-index masks, which gives the exact outline of the road. Object Detection returns rectangles, which cannot follow a curved road edge. Instance segmentation needs per-object annotations that the masks do not contain, it is not a SageMaker built-in algorithm, and separating individual cars is not required. Classifying tiles gives a coarse grid, not an exact outline.",
+    "explain": "Semantic Segmentation labels every pixel of an image, which is exactly what road-scene segmentation needs. Object Detection only draws boxes and K-Means only clusters records.",
     "id": "ch3-q08",
     "options": [
-      "Derive bounding boxes from the masks and train the built-in Object Detection algorithm on them.",
-      "Train a Mask R-CNN instance segmentation model in a custom training container on the masks.",
-      "Cut each frame into tiles and train the built-in Image Classification algorithm to label each tile.",
-      "Train the built-in Semantic Segmentation algorithm on the frames and their masks."
+      "Object Detection SSD that draws one bounding box with a label around each visible object",
+      "K-Means clustering that groups whole images into K clusters by overall feature similarity",
+      "Image Classification classifier that assigns a single topic label to each entire input image",
+      "Semantic Segmentation FCN that assigns a class label to every pixel of the input image"
     ],
     "origin": "ai",
-    "q": "An autonomous driving team processes camera frames of road scenes. The planning software must know the exact outline of the drivable road surface, including curved edges, and which areas are covered by cars or pedestrians. Annotators have produced a PNG mask for 50,000 frames in which each pixel stores a class index, with no object identifiers. The software does not need to tell individual cars apart. The team wants a SageMaker built-in algorithm and no custom model code.\n\nWhich solution will meet these requirements?",
+    "q": "An autonomous-driving team must label every pixel of road scenes (road, car, pedestrian). Which algorithm fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -251,16 +251,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "SageMaker JumpStart offers pre-trained foundation models that deploy to a SageMaker endpoint in a few steps, with the container and inference code already provided. Building a custom container is the work the startup cannot do. Amazon Bedrock on-demand inference does not run on an endpoint whose instance type the team chooses, and a training job needs data that the startup does not have.",
+    "explain": "JumpStart provides pre-trained foundation models and prebuilt solutions deployable in SageMaker with a few clicks. Training Jobs instead run fully custom training code from scratch.",
     "id": "ch3-q09",
     "options": [
-      "Select the model in SageMaker JumpStart and deploy it to a real-time endpoint.",
-      "Download the model weights, build a custom inference container, and deploy it to an endpoint.",
-      "Call the model through the Amazon Bedrock on-demand InvokeModel API from the product.",
-      "Run a SageMaker training job to train a summarization model, then deploy the result."
+      "SageMaker JumpStart with pre-trained foundation models and ready-made solutions for quick deployment",
+      "SageMaker Training Jobs that run fully custom training scripts on managed compute infrastructure",
+      "SageMaker Autopilot that automatically tries preprocessing, algorithms, and tuning for tabular data",
+      "SageMaker Experiments tracker that versions datasets, parameters, and metrics across training runs"
     ],
     "origin": "ai",
-    "q": "A startup wants to add text summarization to its product by using an open-weight foundation model. The model must run on an Amazon SageMaker AI real-time endpoint in the startup's account so that the team can choose the instance type. The startup has no training data and no engineer who can build inference containers. The endpoint must be available today.\n\nWhich solution will meet these requirements with the LEAST effort?",
+    "q": "A startup wants to deploy a pre-trained foundation model with minimal effort. Which SageMaker capability fits best?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -282,16 +282,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "SageMaker Autopilot automates the whole tabular workflow: it preprocesses the raw columns, selects algorithms, tunes them, and ranks the candidates from a dataset and a target column. A JumpStart tabular model and the built-in XGBoost or Linear Learner algorithms all require someone to choose the algorithm and to prepare the missing values and text categories first.",
+    "explain": "SageMaker Autopilot automates the full tabular ML pipeline: preprocessing, algorithm selection, and hyperparameter tuning, then ranks candidates. JumpStart deploys prebuilt models instead.",
     "id": "ch3-q10",
     "options": [
-      "Fine-tune a tabular classification model from SageMaker JumpStart on each monthly CSV file.",
-      "Start a SageMaker Autopilot AutoML job on each CSV file and name the label column.",
-      "Start an automatic model tuning job for the built-in XGBoost algorithm on each CSV file.",
-      "Start a training job for the built-in Linear Learner algorithm with default hyperparameters."
+      "SageMaker JumpStart catalog that deploys pre-trained foundation models and prebuilt ML solutions",
+      "SageMaker Autopilot, which automates preprocessing, algorithm choice, and tuning for tabular data",
+      "SageMaker Debugger, which monitors tensors during training to flag vanishing gradients or overfit",
+      "SageMaker Profiler, which profiles GPU, CPU, and data-loading bottlenecks in deep learning jobs"
     ],
     "origin": "ai",
-    "q": "A logistics company's analysts have no ML expertise. Every month they export a 2 GB CSV file with 40 raw columns, including missing values and text categories, and a label column that marks late deliveries. An ML engineer must produce a baseline classifier from each file with one API call in a scheduled script. Nobody will write preprocessing code or choose an algorithm.\n\nWhich solution will meet these requirements?",
+    "q": "A business analyst with no ML expertise needs a baseline classifier from a CSV. Which no-code AutoML option fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -313,16 +313,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "A SageMaker training job runs the team's own script on managed infrastructure, provisions the GPU instances for the job, and terminates them when the job ends. EC2 instances from a Deep Learning AMI are servers that the team must manage. A JumpStart model replaces the custom architecture, and a notebook instance keeps billing until someone stops it.",
+    "explain": "A SageMaker Training Job runs user code on managed infrastructure, supports distributed training and Managed Spot Training. Autopilot is the automated no-code alternative for tabular data.",
     "id": "ch3-q11",
     "options": [
-      "Launch Amazon EC2 GPU instances from a Deep Learning AMI and run the script over SSH.",
-      "Fine-tune a pre-trained PyTorch model from SageMaker JumpStart on the dataset in Amazon S3.",
-      "Run the script in a SageMaker training job that uses the PyTorch framework container.",
-      "Run the script in a notebook on a SageMaker notebook instance with 4 GPUs."
+      "SageMaker Autopilot run that automatically engineers features and tunes models for tabular CSV data",
+      "SageMaker JumpStart solution that deploys a pre-trained model or template with minimal coding effort",
+      "SageMaker Training Job on managed infrastructure with distributed and Managed Spot Training support",
+      "SageMaker Experiments trial that records parameters, datasets, and metrics to compare model versions"
     ],
     "origin": "ai",
-    "q": "A research team has a PyTorch training script with a custom architecture and a custom loss function. The script runs on a laptop today. The full dataset is in Amazon S3 and needs 4 GPUs for about 20 hours. The team does not want to patch or manage servers. The GPU capacity must be released automatically when training ends, with no manual step.\n\nWhich solution will meet these requirements?",
+    "q": "A team wants to train custom PyTorch code on managed GPUs. Which SageMaker capability should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -344,16 +344,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "Automatic model tuning launches training jobs for the team's own script, searches the hyperparameter ranges with Bayesian optimization that learns from finished jobs, and returns the best configuration for the objective metric. Autopilot would choose its own algorithms and preprocessing. Random values from a loop ignore earlier results, and Debugger rules monitor one job without choosing hyperparameters.",
+    "explain": "Automatic Model Tuning searches hyperparameters with Bayesian optimization and returns the best configuration. Debugger monitors training tensors rather than searching hyperparameters.",
     "id": "ch3-q12",
     "options": [
-      "Start a SageMaker Autopilot AutoML job on the training dataset with AUC as the objective.",
-      "Launch 50 training jobs with random values from a notebook loop and log them in SageMaker Experiments.",
-      "Attach built-in SageMaker Debugger rules to the training job and review the rule results.",
-      "Create an automatic model tuning job with hyperparameter ranges and validation AUC as the objective."
+      "SageMaker Debugger monitor that inspects gradients and activations during training to catch anomalies",
+      "SageMaker Profiler tool that measures hardware utilization and data pipeline bottlenecks in training",
+      "SageMaker Experiments tracker that organizes trials, artifacts, and metrics to compare model versions",
+      "Automatic Model Tuning, which uses Bayesian search over hyperparameters to find the best configuration"
     ],
     "origin": "ai",
-    "q": "A team trains a fraud model with its own XGBoost training script. Engineers currently edit eta, max_depth, and subsample by hand and launch one training job at a time. The team wants a service that launches up to 50 training jobs, uses the results of finished jobs to pick the next values inside given ranges, and returns the job with the best validation AUC. The script and the features must stay as they are.\n\nWhich solution will meet these requirements?",
+    "q": "Which SageMaker feature automatically searches hyperparameters to find the best model configuration?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -375,16 +375,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "Precision is the share of predicted positives that are truly positive, so high precision means few legitimate emails are deleted as spam. Recall measures missed spam, which the provider tolerates, and F1 gives that tolerated error the same weight as the critical one. Accuracy is dominated by the 98% of messages that are legitimate.",
+    "explain": "Precision is true positives over all predicted positives, so it measures false-alarm rate. Recall instead measures how many actual positives were found.",
     "id": "ch3-q13",
     "options": [
-      "The precision for the spam class on the validation set.",
-      "The recall for the spam class on the validation set.",
-      "The F1 score for the spam class on the validation set.",
-      "The accuracy over all of the messages in the validation set."
+      "Precision: the share of predicted positives that are truly positive, penalizing false alarms",
+      "Recall: the share of actual positives the model found, penalizing missed positive cases",
+      "Accuracy: the share of all predictions that are correct across every class in the dataset",
+      "RMSE: the square root of averaged squared errors, penalizing large regression mistakes heavily"
     ],
     "origin": "ai",
-    "q": "An email provider trains a classifier that marks messages as spam. A message marked as spam is deleted before the user sees it, so marking a legitimate business email as spam is the worst outcome. Spam that reaches the inbox is only a minor annoyance. About 2% of all messages are spam. The team compares several candidate models on a validation set.\n\nWhich metric should the team use to select the model?",
+    "q": "A spam filter must minimize false alarms on legitimate email. Which metric should the team prioritize?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "metrics",
@@ -406,16 +406,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "Recall is the fraction of actual positive cases that the model detects, so it directly measures missed patients, the costly error here. Precision and specificity both measure false alarms, which the specialist review absorbs cheaply. Accuracy looks high even for a model that misses most cases, because 96% of patients are healthy.",
+    "explain": "Recall measures the fraction of real positives detected, so it fits screening where missing a case is costly. Precision instead focuses on false alarms among predicted positives.",
     "id": "ch3-q14",
     "options": [
-      "The precision for the disease class on the validation set.",
-      "The recall for the disease class on the validation set.",
-      "The accuracy over all of the scans in the validation set.",
-      "The specificity, measured as the true negative rate on the validation set."
+      "Precision metric that rewards few false alarms among the cases the model flags as positive",
+      "Recall, the fraction of actual positive cases the model successfully detects and flags",
+      "F1 score, the harmonic mean that balances precision and recall into one single number",
+      "AUC-ROC, the ranking score computed over all classification thresholds of the model curve"
     ],
     "origin": "ai",
-    "q": "A hospital network trains a model to screen eye scans for a disease that affects about 4% of patients. Every scan that the model flags is reviewed by a specialist at low cost, so a false alarm causes little harm. A patient whose disease is not flagged can lose vision before the next visit. The team compares several candidate models on a validation set.\n\nWhich metric should the team use to select the model?",
+    "q": "A disease-screening model must miss as few true cases as possible. Which metric matters most?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "metrics",
@@ -437,16 +437,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "Low training error with high validation error is overfitting: the model memorizes the training set and does not generalize, so regularization or more data helps. Underfitting would show high error on both sets. Label leakage makes validation scores look too good, not too bad, and adding capacity to an overfitted model widens the gap.",
+    "explain": "Overfitting means low training error but high validation error, so regularization or more data helps. Underfitting instead shows high error on both training and validation sets.",
     "id": "ch3-q15",
     "options": [
-      "Treat the model as underfitting and add more layers and more training epochs.",
-      "Treat the result as label leakage and remove the features that are derived from the label.",
-      "Treat the model as overfitting and add regularization or more training data.",
-      "Treat the model as overfitting and increase the capacity of the model."
+      "Underfitting, where both training and validation errors stay high because the model is too simple",
+      "Well-calibrated fitting, where training and validation errors are both low and closely aligned",
+      "Overfitting: low training error but high validation error, fixed with regularization or more data",
+      "Converged optimization, where the loss curve flattens because the learning rate decayed to zero"
     ],
     "origin": "ai",
-    "q": "An ML engineer trains an image classifier with 50 million parameters on 8,000 labeled product photos. After 60 epochs the training error is close to zero, but the error on the validation set is 29% and has not improved for many epochs. The validation photos come from the same source as the training photos and do not overlap with them.\n\nHow should the ML engineer interpret and address this result?",
+    "q": "Training error is near zero but validation error is very high. What is happening and what helps?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "overfitting",
@@ -468,16 +468,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Managed Spot Training uses spare EC2 capacity and can cut training cost by up to 90 percent compared with On-Demand, and checkpoints copied to Amazon S3 let an interrupted job resume instead of restarting. On-Demand instances are never interrupted but bill the full price. A Savings Plan needs a one-year commitment, and checkpoints kept only on the local volume are lost when the Spot instance is reclaimed.",
+    "explain": "Managed Spot Training uses spare EC2 capacity with checkpointing so interrupted jobs resume, cutting costs up to 90 percent compared with on-demand. On-Demand instances never get interrupted but cost the full price.",
     "id": "ch3-q16",
     "options": [
-      "Run the jobs on larger On-Demand GPU instances to shorten the duration of each job.",
-      "Buy a one-year SageMaker Savings Plan and run the jobs on On-Demand instances.",
-      "Enable managed spot training and keep the checkpoints on the local training volume.",
-      "Enable managed spot training and set a checkpoint location in Amazon S3."
+      "On-Demand ml.p3 instances that run without interruption but bill the full hourly compute price",
+      "Reserved Savings Plan capacity that lowers price in exchange for a one- or three-year commitment",
+      "SageMaker Profiler sessions that optimize GPU kernels but leave the instance billing rate unchanged",
+      "Managed Spot Training with checkpointing, using spare capacity to cut costs despite interruptions"
     ],
     "origin": "ai",
-    "q": "A genomics lab runs training jobs of 10 to 14 hours on GPU instances in Amazon SageMaker AI. The TensorFlow training script already writes a checkpoint after every epoch and can resume from one. Results can arrive a day late without any impact. The lab's funding ends in four months, so it cannot commit to a usage term.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+    "q": "A team trains fault-tolerant models for many hours and must minimize compute cost. Which SageMaker option fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -499,16 +499,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Data-parallel training replicates the model on each worker, feeds each replica a different part of the data, and synchronizes gradients, so throughput grows with the number of GPUs. Model-parallel splitting is for a model that does not fit on one GPU, and this one fits easily. Gradient accumulation and a GPU with more memory do not process more images per second.",
+    "explain": "Data-parallel training replicates the model on each worker with synchronized gradients, scaling batch size. Model parallel instead splits a too-large model across devices.",
     "id": "ch3-q17",
     "options": [
-      "Replicate the model on every GPU and synchronize gradients across the replicas.",
-      "Split the layers of the model across the eight GPUs and pass activations between them.",
-      "Keep one GPU and accumulate gradients over eight mini-batches before each weight update.",
-      "Move the job to an instance that has a single GPU with more memory."
+      "Data-parallel training that replicates the model on workers and synchronizes gradients each step",
+      "Model-parallel sharding that splits model layers across devices when one GPU cannot hold them",
+      "Sequential single-GPU training that processes every batch on one device without any parallelism",
+      "Spot-instance checkpointing that saves state to S3 so interrupted training jobs can resume later"
     ],
     "origin": "ai",
-    "q": "A team trains a convolutional network on 400 million images. The model uses 9 GB of the 24 GB of memory on a single GPU, and GPU utilization stays near 100%. One epoch takes 30 hours, which is too slow. The team can move the job to an instance with eight GPUs of the same type and wants to shorten the epoch time.\n\nWhich solution will meet these requirements?",
+    "q": "A CNN fits on one GPU but training is too slow on a large dataset. Which distributed strategy should apply first?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -530,16 +530,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "SageMaker Experiments tracks the parameters, datasets, and metrics of every run so that runs can be compared and reproduced. Model Registry versions the models chosen for deployment and their approval status, not every discarded run. Debugger stores internal tensors of a job, and log queries give unstructured text without run comparison charts.",
+    "explain": "Experiments tracks trials, parameters, datasets, and metrics so runs are comparable and reproducible. Debugger inspects live tensors while Profiler measures hardware utilization.",
     "id": "ch3-q18",
     "options": [
-      "Register the output of every training job as a model version in SageMaker Model Registry.",
-      "Log every training job as a run in SageMaker Experiments with its parameters, inputs, and metrics.",
-      "Enable SageMaker Debugger on every training job and save the collected tensors to Amazon S3.",
-      "Print the hyperparameters in every training job and query them with CloudWatch Logs Insights."
+      "SageMaker Debugger hook that inspects live gradients and weights to catch training anomalies early",
+      "SageMaker Experiments, which tracks datasets, parameters, and metrics to compare training runs",
+      "SageMaker Profiler report that breaks down GPU, CPU, and data-loader time across training steps",
+      "SageMaker Model Registry entry that versions approved models and controls production promotion steps"
     ],
     "origin": "ai",
-    "q": "A pricing team ran 60 training jobs over three weeks. The best validation RMSE appears in a slide, but nobody knows which hyperparameters, dataset version, or code produced it. From now on, every run must record its parameters, input datasets, and metrics, including runs that are discarded. Data scientists must be able to compare and chart runs side by side in SageMaker Studio Classic, which the team already uses.\n\nWhich solution will meet these requirements?",
+    "q": "After dozens of runs nobody can reproduce the best score. Which SageMaker feature restores reproducibility?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -561,16 +561,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "With the hook registered in the script, SageMaker Debugger can save the gradients of every layer, and the built-in vanishing_gradient rule flags gradients that shrink toward zero while the job runs. The exploding_tensor rule on the same collection looks for NaN or infinite values, the opposite problem; loss_not_decreasing only confirms the stall that the team already sees, and the profiler rules analyze hardware utilization, which is normal. Note: from PyTorch 1.12 Debugger no longer supports zero code change, so the hook must be registered in the script, and Debugger is no longer open to new customers (existing customers can keep using it).",
+    "explain": "Debugger inspects tensors such as gradients and activations during training and raises alerts on anomalies. Profiler measures system utilization rather than tensor values.",
     "id": "ch3-q19",
     "options": [
-      "Keep saving the losses collection with SageMaker Debugger and attach the loss_not_decreasing rule.",
-      "Configure SageMaker Debugger to save the gradients collection and attach the exploding_tensor rule.",
-      "Configure SageMaker Debugger to save the gradients collection and attach the vanishing_gradient rule.",
-      "Configure SageMaker Debugger to collect system metrics and attach the ProfilerReport rule."
+      "SageMaker Profiler timeline that measures GPU utilization and input pipeline stalls during training",
+      "SageMaker Experiments lineage that records which dataset and parameters produced each trained model",
+      "SageMaker Debugger, which inspects training tensors and alerts on issues like vanishing gradients",
+      "Automatic Model Tuning job that searches hyperparameters with Bayesian optimization across trials"
     ],
     "origin": "ai",
-    "q": "A speech recognition team trains a 40-layer network with a recent SageMaker PyTorch framework container in an Amazon SageMaker AI training job. The team already uses SageMaker Debugger: the training script registers the sagemaker-debugger hook on the model and on the loss function, and the job saves only the losses collection. The loss is flat from the first epoch. The team suspects that almost no signal reaches the first layers during backpropagation, but it has no per-layer evidence. The team needs that evidence collected while the job runs and a built-in check that flags the problem. CPU, GPU, and memory utilization are normal.\n\nWhich solution will meet these requirements?",
+    "q": "Loss stops improving and gradients may be vanishing. Which SageMaker tool diagnoses the training internals?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -592,16 +592,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "SageMaker Profiler profiles CPU and GPU activity during training and shows a timeline that exposes low GPU utilization and data-loading bottlenecks. The Debugger gradient rules watch tensor values, which are already healthy. CloudWatch utilization metrics only confirm that the GPUs are idle without showing which operations cause it, and more GPUs add cost before the cause is known. Note: AWS has announced the end of support for SageMaker Profiler on June 30, 2027.",
+    "explain": "Profiler identifies hardware and pipeline bottlenecks such as low GPU utilization or slow data loading. Debugger instead watches tensor values like gradients for training anomalies.",
     "id": "ch3-q20",
     "options": [
-      "Attach the built-in SageMaker Debugger rules for vanishing and exploding gradients to the job.",
-      "Create a CloudWatch dashboard with the GPUUtilization and CPUUtilization metrics of the job.",
-      "Move the job to an instance type with more GPUs and compare the epoch time.",
-      "Enable SageMaker Profiler on the training job and review the profile in its UI."
+      "SageMaker Debugger rule that watches gradient norms and weight updates to flag training pathologies",
+      "Automatic Model Tuning search that evaluates hyperparameter combinations ranked by validation score",
+      "SageMaker Experiments comparison that aligns metrics and parameters across many recorded trials",
+      "SageMaker Profiler, which pinpoints GPU underuse and data-loading bottlenecks in training jobs"
     ],
     "origin": "ai",
-    "q": "A computer vision team trains a PyTorch model on an instance with eight GPUs in Amazon SageMaker AI. Loss curves and gradients look healthy, but GPU utilization in CloudWatch is only 30% and training is slow. The team suspects the data loading on the CPUs. Before paying for other instances, the team needs a timeline of CPU and GPU operations to locate the bottleneck.\n\nWhich solution will meet these requirements?",
+    "q": "GPUs sit idle while the data pipeline lags. Which SageMaker tool pinpoints the bottleneck?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -623,16 +623,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "F1 is the harmonic mean of precision and recall, so it suits imbalanced classes when both missed positives and false alarms matter. Accuracy is misleading here because predicting the majority class already scores 99%. Recall alone ignores the false alarms, and precision alone ignores the missed fraud.",
+    "explain": "F1 is the harmonic mean of precision and recall, ideal for imbalanced classes where accuracy misleads. Accuracy can look high by always predicting the majority class.",
     "id": "ch3-q21",
     "options": [
-      "The F1 score for the fraud class at the production threshold.",
-      "The accuracy over all of the transactions at the production threshold.",
-      "The recall for the fraud class at the production threshold.",
-      "The precision for the fraud class at the production threshold."
+      "F1 score, the harmonic mean of precision and recall suited to imbalanced classification tasks",
+      "Accuracy, the overall fraction correct that looks deceptively high on strongly skewed datasets",
+      "RMSE, the root of mean squared error used for regression rather than class prediction tasks",
+      "Log-loss, the probabilistic penalty that also needs calibrated scores, not just hard labels"
     ],
     "origin": "ai",
-    "q": "A payment company trains a fraud classifier on data in which 99% of transactions are legitimate. A model that labels everything as legitimate reaches 99% accuracy. Each missed fraud causes a chargeback, and each false alarm blocks a real customer and generates a support call, so both errors are costly. The team compares candidate models at the fixed production threshold and wants one number per model.\n\nWhich metric should the team use to select the model?",
+    "q": "Fraud data is 99% legitimate, so accuracy looks great while fraud is missed. Which metric should lead instead?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "metrics",
@@ -654,16 +654,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "RMSE squares each error before averaging, so the rare 60 MW misses dominate it and the two models separate, and the square root brings the figure back to MW. MSE separates the models in the same way but is expressed in squared megawatts. MAPE is a percentage and weights errors linearly, like the MAE on which the models tie. The maximum absolute error is in MW but reflects only the single worst hour, not every test hour.",
+    "explain": "RMSE squares errors before averaging, so large mistakes dominate it, while MAE weights all errors linearly. Teams pick RMSE when big misses are especially costly.",
     "id": "ch3-q22",
     "options": [
-      "The mean squared error (MSE) on the same test set.",
-      "The root mean squared error (RMSE) on the same test set.",
-      "The mean absolute percentage error (MAPE) on the same test set.",
-      "The maximum absolute error on the same test set."
+      "MAE averages absolute errors linearly, so every unit of error counts equally regardless of size",
+      "RMSE squares errors before averaging, punishing a few large misses far more than small ones",
+      "R-squared reports explained variance as a ratio, hiding the absolute scale of prediction errors",
+      "MAPE divides errors by actuals, becoming unstable whenever true values approach zero levels"
     ],
     "origin": "ai",
-    "q": "An energy utility compares two models that forecast hourly load. Both models have a mean absolute error of 4.1 MW on the same test set. During heat waves, the second model is sometimes wrong by more than 60 MW, and each of these misses forces an expensive emergency purchase of power. The utility's report needs one figure, expressed in MW, that takes every test hour into account and makes this difference between the models visible.\n\nWhich metric should the utility use to compare the models?",
+    "q": "Two regression models have similar MAE, but one makes rare huge errors. Which metric exposes that difference?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "metrics",
@@ -685,16 +685,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "AUC-ROC measures how well a model ranks positives above negatives across all thresholds, independent of any single cutoff. Accuracy and F1 each describe one chosen threshold, which will change every quarter. Log loss does not need a threshold, but it judges the probability values themselves and is not comparable for uncalibrated scores.",
+    "explain": "AUC-ROC measures ranking quality across all thresholds, independent of any single cutoff. Accuracy and F1 both depend on one chosen threshold.",
     "id": "ch3-q23",
     "options": [
-      "The accuracy of each model at a threshold of 0.5.",
-      "The F1 score of each model at the threshold that maximizes it.",
-      "The area under the ROC curve (AUC-ROC) of each model.",
-      "The log loss of each model on the validation set."
+      "Accuracy at a fixed cutoff, which hides ranking quality and shifts whenever the threshold moves",
+      "F1 at one tuned threshold, which reflects a single operating point rather than overall ranking",
+      "AUC-ROC, which measures ranking quality across all thresholds independent of any cutoff choice",
+      "Log-loss at fixed calibration, which penalizes probability errors but not pure ordering directly"
     ],
     "origin": "ai",
-    "q": "A lending team compares five binary classifiers for loan approval. The risk department will choose the decision threshold later and changes it every quarter. Some candidates output probabilities and others output uncalibrated scores, so only the ordering of applicants is comparable across the models. The classes are roughly balanced. The team needs one metric that does not depend on any threshold.\n\nWhich metric should the team use to select the model?",
+    "q": "A team compares classifiers independent of any decision threshold. Which metric measures overall ranking quality?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "metrics",
@@ -716,16 +716,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "K-fold cross-validation averages performance over K held-out folds, so every sample is used for training and for evaluation and the result no longer depends on one lucky or unlucky split. A larger test set or several model seeds still evaluate one fixed partition. Scoring on the training samples gives an optimistic value that says nothing about generalization.",
+    "explain": "K-fold cross-validation averages performance over K held-out folds, reducing split luck and revealing variance. A single split can look good or bad by chance.",
     "id": "ch3-q24",
     "options": [
-      "Keep a single split and increase the test set from 20% to 40% of the samples.",
-      "Keep the same single split and average the scores of models trained with different seeds.",
-      "Train the model on all 600 samples and measure the accuracy on the same samples.",
-      "Run 5-fold cross-validation and report the mean and the spread of the fold scores."
+      "A single train-test split, which is fast but lets one lucky or unlucky partition decide the score",
+      "A larger test set alone, which shrinks noise but still evaluates only one fixed data partition",
+      "Repeated training on the full data, which reuses the same rows and cannot estimate generalization",
+      "K-fold cross-validation, averaging scores over K held-out folds to reduce split luck and variance"
     ],
     "origin": "ai",
-    "q": "A biotech company has 600 labeled tissue samples and cannot collect more. With a single 80/20 train-test split, the measured accuracy of the same algorithm ranges from 0.71 to 0.86, depending on the random seed of the split. The company needs a more reliable estimate of how the model generalizes, and it wants every sample to be used for both training and evaluation.\n\nWhich solution will meet these requirements?",
+    "q": "With a small dataset, a single split gives unstable scores. Which evaluation approach is more reliable?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "cross-validation",
@@ -747,16 +747,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Early stopping halts training when the validation loss stops improving and keeps the best checkpoint, which avoids the later epochs that only fit noise. The training loss keeps falling, so a stop rule based on it never triggers. Training longer increases the overfitting, and adding dropout changes the architecture and still pays for all 200 epochs.",
+    "explain": "Early stopping halts training when validation loss stops improving, keeping the best checkpoint. It prevents the extra epochs from fitting noise in the training set.",
     "id": "ch3-q25",
     "options": [
-      "Stop training when the validation loss stops improving for several epochs and keep the best checkpoint.",
-      "Stop training when the training loss has not improved for several epochs and keep the last checkpoint.",
-      "Continue training to 400 epochs with a lower learning rate and keep the last checkpoint.",
-      "Add dropout layers to the network and train again for the full 200 epochs."
+      "Early stopping that halts training when validation loss stalls and keeps the best checkpoint",
+      "Longer training that continues epochs after validation stalls, fitting noise in training data",
+      "Higher learning rates that overshoot minima and make validation loss oscillate or diverge",
+      "Stronger augmentation alone that expands data variety but never decides when to stop training"
     ],
     "origin": "ai",
-    "q": "A team trains a neural network for 200 epochs on a fixed dataset. The validation loss reaches its minimum at epoch 38 and then rises steadily, while the training loss keeps falling until the end. The team must keep the architecture and the dataset unchanged and does not want to pay for epochs that make the model worse.\n\nWhat should the team do?",
+    "q": "Validation loss improves, then worsens while training loss keeps falling. What should the team do?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "early-stopping",
@@ -778,16 +778,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Log loss evaluates the predicted probabilities themselves and penalizes confident wrong values, so it favors models with well-calibrated risk scores. AUC-ROC depends only on the ordering of borrowers, so it cannot detect probabilities that are too low. Accuracy and F1 count hard labels at one threshold and ignore the probability values.",
+    "explain": "Log-loss penalizes confident wrong probabilities, so it suits decisions needing calibrated risk scores. Accuracy only counts hard labels and ignores confidence entirely.",
     "id": "ch3-q26",
     "options": [
-      "The accuracy of the predicted labels at a threshold of 0.5.",
-      "The log loss of the predicted probabilities on the validation set.",
-      "The area under the ROC curve (AUC-ROC) on the validation set.",
-      "The F1 score of the predicted labels at a threshold of 0.5."
+      "Accuracy counting hard labels, which ignores how confident or calibrated each prediction was",
+      "Log-loss, which penalizes confident wrong probabilities and rewards well-calibrated risk scores",
+      "MAE on class indices, which treats labels as ordered numbers and misreads classification error",
+      "RMSE on one-hot vectors, which distorts probability error with an inappropriate regression scale"
     ],
     "origin": "ai",
-    "q": "A bank builds a credit-risk classifier. The predicted probability of default for each loan is multiplied by the loan amount to calculate the capital that the bank must reserve. A model that ranks borrowers correctly but reports probabilities that are too low would cause the bank to reserve too little. The team compares several candidate models on a validation set.\n\nWhich metric should the team use to select the model?",
+    "q": "A credit-risk model must output calibrated default probabilities, not just labels. Which loss fits model selection?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "metrics",
@@ -809,16 +809,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "High error on both the training and the validation set is underfitting: the model is too simple for the pattern, so it needs more capacity or better features. Overfitting would show a low training error, and more regularization shrinks capacity further. Fewer features make the model even simpler, and leakage would make the validation score look unrealistically good.",
+    "explain": "Underfitting shows high error on both training and validation data, calling for more capacity or features. Regularization would shrink capacity further and worsen it.",
     "id": "ch3-q27",
     "options": [
-      "Treat the model as overfitting and increase the strength of the L2 regularization.",
-      "Treat the model as underfitting and reduce the number of input features.",
-      "Treat the model as underfitting and add features or use a more flexible model.",
-      "Treat the result as data leakage and rebuild the validation split."
+      "Overfitting pattern, where training error is low but validation error stays high from excess capacity",
+      "Label leakage pattern, where validation scores look unrealistically perfect due to future information",
+      "Underfitting: high error on both training and validation, needing more capacity or better features",
+      "Convergence noise pattern, where both curves oscillate because the learning rate is set too high"
     ],
     "origin": "ai",
-    "q": "A real estate company trains a linear regression model with three input features to predict house prices. The RMSE is high on the training set and almost identical on the validation set. Scatter plots show a clearly non-linear relationship between price and location. The validation set was sampled at random from the same data and contains no duplicates of training rows.\n\nHow should the ML engineer interpret and address this result?",
+    "q": "Both training and validation errors are high with a tiny linear model. What is wrong and what helps?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "underfitting",
@@ -840,16 +840,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Autopilot builds candidate pipelines that combine preprocessing and algorithms, tunes them, and returns the candidates ranked in a leaderboard. Automatic model tuning only searches the hyperparameters of one training setup that the user defines, on data the user has already prepared. A single JumpStart model or a single training job after Data Wrangler gives one model, not a ranked comparison.",
+    "explain": "Autopilot builds preprocessing plus algorithm pipelines automatically and returns ranked candidates with leaderboards. AMT only tunes hyperparameters of a user-defined setup.",
     "id": "ch3-q28",
     "options": [
-      "Start an automatic model tuning job for the built-in XGBoost algorithm on the table.",
-      "Fine-tune one tabular model from SageMaker JumpStart on the table and review its metrics.",
-      "Prepare the table in SageMaker Data Wrangler, then run one XGBoost training job.",
-      "Start a SageMaker Autopilot job on the table and review the ranked candidates."
+      "Automatic Model Tuning search that optimizes hyperparameters for one user-defined training setup",
+      "SageMaker Debugger monitor that watches live tensors to flag gradient or convergence anomalies",
+      "JumpStart fine-tuning flow that adapts a chosen foundation model with custom labeled examples",
+      "Autopilot, which builds preprocessing plus algorithm pipelines and ranks candidates automatically"
     ],
     "origin": "ai",
-    "q": "A telecom data science team has a labeled table of 500,000 customer rows with raw columns. The team has not written any preprocessing code. The team wants a service that tries several algorithms with different preprocessing steps, tunes each combination, and returns a leaderboard of candidate models ranked by the objective metric. The team will then inspect the best candidates.\n\nWhich solution will meet these requirements?",
+    "q": "A team wants automated feature preprocessing plus a ranked leaderboard of models. Which option delivers that?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -871,16 +871,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Bayesian optimization models the objective from the results of past trials and samples the most promising regions, so it needs fewer jobs than grid or random search. A grid of five values for four hyperparameters needs 625 jobs, far beyond the budget, and spends most of them in unpromising regions. Random search with all jobs in parallel learns nothing from earlier results, and Hyperband needs intermediate metrics that this container does not report.",
+    "explain": "Bayesian optimization models the objective from past trials and samples promising regions, beating grid and random search efficiency. Grid search wastes budget on unpromising areas.",
     "id": "ch3-q29",
     "options": [
-      "Use the Bayesian strategy and run a few training jobs at a time.",
-      "Use the Grid strategy with five evenly spaced values for each hyperparameter.",
-      "Use the Random strategy and run all 40 training jobs at the same time.",
-      "Use the Hyperband strategy and let it stop underperforming training jobs early."
+      "Bayesian optimization, which models past trial results to sample the most promising hyperparameters",
+      "Exhaustive grid search, which evaluates every combination even in regions already known to be poor",
+      "Manual trial-and-error, which depends on engineer intuition and rarely covers the space systematically",
+      "Single default training, which accepts preset hyperparameters without exploring any alternatives"
     ],
     "origin": "ai",
-    "q": "A team tunes four continuous hyperparameters of a model with SageMaker automatic model tuning. Each training job runs for 3 hours on a GPU instance, and the training container reports the objective metric only once, at the end of the job. The budget allows 40 training jobs at most. The team can wait several days for the result.\n\nWhich tuning configuration will make the BEST use of the budget?",
+    "q": "Why does SageMaker Automatic Model Tuning prefer Bayesian search over exhaustive grid search?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -902,16 +902,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Dropout and an L2 penalty constrain the effective capacity of the network and reduce the memorization of training noise, which is the cause of the gap. Early stopping helps only when it watches a validation metric: the training loss is still decreasing, so a rule on the training loss never stops the job in time. A lower learning rate or a different optimizer changes how fast the network fits the training data, not whether it memorizes it.",
+    "explain": "L1 and L2 penalties plus dropout constrain capacity and reduce overfitting. Adding layers or training longer would increase overfitting instead.",
     "id": "ch3-q30",
     "options": [
-      "Stop the training automatically when the training loss has not improved for five epochs.",
-      "Add dropout layers and an L2 weight penalty to the network, then retrain.",
-      "Lower the learning rate by a factor of ten and retrain until the training loss converges.",
-      "Switch the optimizer from SGD to Adam and retrain with the same architecture."
+      "Adding hidden layers and training longer, which grows capacity and memorizes training noise further",
+      "Regularization such as L1, L2, or dropout that constrains capacity and curbs memorization of noise",
+      "Removing validation monitoring, which blinds the team while the model keeps overfitting silently",
+      "Shrinking the dataset sharply, which leaves fewer examples and makes memorization even easier"
     ],
     "origin": "ai",
-    "q": "A team trains a network with 100 million parameters on 20,000 labeled examples. After 60 epochs, training accuracy reaches 99% while validation accuracy stays at 80%. The training loss is still decreasing slowly, and the validation loss has been rising since epoch 12. The team cannot collect more labeled data and wants to reduce the gap between training and validation accuracy.\n\nWhich solution will meet these requirements?",
+    "q": "A deep network memorizes training data with a large generalization gap. Which remedy should the team apply?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "regularization",
@@ -933,16 +933,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "MAE averages absolute errors linearly, so it stays robust when a few huge outliers exist and it is expressed in minutes. RMSE squares the errors, so the storm days would dominate the score. R-squared and MAPE are ratios without a unit, so they do not report the typical error in minutes.",
+    "explain": "MAE averages absolute errors so it stays robust to a few huge outliers. RMSE would amplify those outliers through squaring and misrepresent typical accuracy.",
     "id": "ch3-q31",
     "options": [
-      "The root mean squared error (RMSE) on the test set.",
-      "The coefficient of determination (R-squared) on the test set.",
-      "The mean absolute error (MAE) on the test set.",
-      "The mean absolute percentage error (MAPE) on the test set."
+      "RMSE objective that squares each error, letting a handful of huge outliers dominate the score",
+      "R-squared ranking that reports explained variance but obscures the absolute size of typical errors",
+      "MAE, which averages absolute errors linearly and stays robust when a few huge outliers exist",
+      "MAPE percentage that divides by actuals and becomes unstable whenever true values near zero"
     ],
     "origin": "ai",
-    "q": "A delivery company trains a regression model that predicts delivery time in minutes. On a few days of severe storms, deliveries took more than 10 hours, and these rare cases are not what the operations team cares about. The team wants a metric that reflects the typical error of a delivery, is not dominated by the storm days, and is expressed in minutes.\n\nWhich metric should the team use to evaluate the model?",
+    "q": "Delivery-time data has a few extreme outliers, and typical error matters most. Which regression metric fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "metrics",
@@ -964,16 +964,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "JumpStart solution templates bundle models, notebooks, and infrastructure for common use cases such as churn prediction and create all the resources at launch. Writing a script and a CloudFormation template is the work the team wants to avoid. Autopilot needs a prepared dataset that the company does not have yet, and a JumpStart foundation model is a single generic model, not an end-to-end churn solution.",
+    "explain": "JumpStart solutions bundle models, notebooks, and infrastructure templates for common use cases. Training Jobs run custom code and Autopilot automates tabular pipelines instead.",
     "id": "ch3-q32",
     "options": [
-      "Write a training script, run a SageMaker training job, and define the infrastructure in AWS CloudFormation.",
-      "Start a SageMaker Autopilot job for churn prediction and deploy the best candidate.",
-      "Deploy a pre-trained foundation model from SageMaker JumpStart to a real-time endpoint.",
-      "Launch the churn prediction solution template from SageMaker JumpStart."
+      "SageMaker Training Jobs that execute custom user code on managed GPU or CPU compute clusters",
+      "SageMaker Autopilot pipelines that automate preprocessing and tuning for tabular business data",
+      "SageMaker Debugger hooks that inspect live tensors to catch vanishing gradients during training",
+      "JumpStart prebuilt solutions that bundle models, notebooks, and templates for common use cases"
     ],
     "origin": "ai",
-    "q": "A telecom company wants a working churn prediction proof of concept this week. The company uses Amazon SageMaker Studio Classic and has not prepared its own dataset yet. The team wants a ready-made reference that one launch action deploys in the company's account, including a trained model, example notebooks, and the required AWS infrastructure. The team will adapt it to its own data later.\n\nWhich solution will meet these requirements with the LEAST effort?",
+    "q": "A company needs a ready-made churn-prediction template with model, notebook, and infrastructure. Where is it?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -995,16 +995,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Stratified k-fold preserves the class ratio in every fold, so each validation fold holds its share of the rare fraud cases. More random folds are smaller, so some would hold even fewer positives. A time-based split gives one partition of rows that have no time order, and oversampling before the split puts synthetic rows into the validation folds.",
+    "explain": "Stratified k-fold preserves the class ratio in every fold, so rare fraud cases appear in each validation split. Plain random folds can leave some folds with almost no positives.",
     "id": "ch3-q33",
     "options": [
-      "Use stratified 10-fold cross-validation on the 20,000 transactions.",
-      "Use random 20-fold cross-validation with shuffling on the 20,000 transactions.",
-      "Use a single time-based split that trains on the first 80% of the rows.",
-      "Oversample the fraud rows with SMOTE, then run random 10-fold cross-validation."
+      "Stratified k-fold, which preserves the class ratio in every fold so rare cases validate reliably",
+      "Plain random k-fold, which can leave some folds with almost no rare positives by sampling chance",
+      "Single chronological split, which tests one time window but cannot average performance over folds",
+      "Training-only resubstitution, which reuses training rows and reports an optimistic biased score"
     ],
     "origin": "ai",
-    "q": "A team validates a fraud model on 20,000 labeled transactions, of which 1% are fraud. Each transaction belongs to a different customer, and the rows have no time order. With plain random 10-fold cross-validation, some folds contain only a handful of fraud cases, and the recall varies widely from fold to fold. The validation folds must contain only real transactions.\n\nWhich solution will meet these requirements?",
+    "q": "Fraud labels are 1% positive. Which cross-validation variant gives reliable validation splits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "cross-validation",
@@ -1026,16 +1026,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "The tuning objective should be a validation metric, because it steers the search toward configurations that generalize, and AUC must be maximized. With a custom script, the objective must be one of the metrics in the metric definitions, and validation:logloss is not published, so it cannot be used without changing them. Early stopping with a training objective only ends jobs sooner while still rewarding memorization, and a lower max_depth bound narrows a range that the team wants to keep. Note: the built-in XGBoost algorithm exposes only validation:* metrics to automatic model tuning; training metrics are available as objectives only through custom metric definitions, as in this script.",
+    "explain": "The tuning objective should be the validation metric, since it guides Bayesian search toward generalizing configurations. Training loss would reward overfitted hyperparameters.",
     "id": "ch3-q34",
     "options": [
-      "Keep train:logloss as the objective and set the early stopping type to Auto.",
-      "Set validation:auc as the objective metric and maximize it.",
-      "Keep train:logloss as the objective and lower the upper bound of the max_depth range.",
-      "Set validation:logloss as the objective metric and minimize it."
+      "Training loss of each trial, which rewards overfitted settings that memorize the training split",
+      "A validation metric such as F1 or RMSE that guides search toward generalizing configurations",
+      "Wall-clock time per trial, which favors tiny models regardless of their predictive quality level",
+      "Number of hyperparameters tried, which counts search effort instead of measuring model quality"
     ],
     "origin": "ai",
-    "q": "A team trains a churn model with a custom XGBoost script in a SageMaker framework container. The script uses train and validation channels, and the metric definitions of the estimator publish exactly three metrics: train:logloss, train:auc, and validation:auc. A first automatic model tuning job used train:logloss as the objective. Its best training job selected a very large max_depth and performed poorly on held-out data. The team wants the search to favor configurations that generalize. Deep trees helped on other customer segments, so the team will not narrow the hyperparameter ranges. The script and the metric definitions must stay as they are.\n\nWhat should the team change in the tuning job?",
+    "q": "When configuring an AMT tuning job, which objective should guide the Bayesian search?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1057,16 +1057,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "XGBoost handles missing values natively and performs robustly on tabular features with little tuning, including feature interactions. Linear Learner and k-nearest neighbors expect complete numeric rows, so they need the imputation step the team rejects. Dropping every row that has an empty cell discards most of the table, and a linear model still misses the interactions.",
+    "explain": "XGBoost handles missing values natively, encodes categoricals, and resists overfitting on tabular data. DeepAR needs time series and BlazingText needs text input.",
     "id": "ch3-q35",
     "options": [
-      "Train the built-in Linear Learner algorithm as a binary classifier on the table as it is.",
-      "Drop every row that has an empty cell, then train the built-in Linear Learner algorithm.",
-      "Train the built-in XGBoost algorithm with a binary classification objective on the table as it is.",
-      "Train the built-in k-nearest neighbors algorithm as a classifier on the table as it is."
+      "DeepAR forecaster that expects timestamped series and cannot exploit static mixed-type columns",
+      "BlazingText embeddings that require raw text documents rather than numeric and categorical rows",
+      "XGBoost, which handles missing values and mixed tabular features robustly with little tuning",
+      "K-Means clustering that groups unlabeled rows but predicts no supervised target column at all"
     ],
     "origin": "ai",
-    "q": "A subscription company wants to predict churn from a table of 60 numeric columns, in which the categories are already one-hot encoded. About 15% of the cells are empty, spread across almost every row, and the team does not want to add an imputation step. Churn depends on interactions between tenure and plan type. The team wants a SageMaker built-in algorithm that needs little tuning.\n\nWhich solution will meet these requirements?",
+    "q": "A churn table has missing values and mixed categorical plus numeric columns. Which algorithm is most robust?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1088,16 +1088,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Checkpoints in Amazon S3 let an interrupted job resume instead of restarting, and an On-Demand fallback keeps the long job progressing when Spot capacity disappears. Managed spot training does not switch to On-Demand by itself, so the fallback is a new job that starts from the same checkpoints. On-Demand from the start pays the full price, a longer wait without checkpoints still restarts from scratch, and Spot alone can stall past the 4-day deadline.",
+    "explain": "A fallback to On-Demand with checkpointing keeps long jobs progressing when Spot capacity vanishes. Depending on Spot alone stalls the project whenever interruptions cluster.",
     "id": "ch3-q36",
     "options": [
-      "Run the job on On-Demand instances from the start and leave checkpointing disabled.",
-      "Keep managed spot training, raise MaxWaitTimeInSeconds, and leave checkpointing disabled.",
-      "Checkpoint to Amazon S3 and restart the job on Spot capacity only until it finishes.",
-      "Checkpoint to Amazon S3 and, if the Spot job stops, resume from the checkpoints on On-Demand instances."
+      "Running only On-Demand instances from the start, which avoids interruptions but pays full price always",
+      "Disabling checkpoints to save S3 writes, which forces every interrupted Spot job to restart fully",
+      "Using a single Spot instance with no retry policy, which stalls training whenever capacity disappears",
+      "Managed Spot Training with S3 checkpointing plus an On-Demand fallback queue for long-running jobs"
     ],
     "origin": "ai",
-    "q": "An ad-tech company trains a ranking model with managed spot training on eight GPU instances. The job needs about 48 hours of compute. Every Spot interruption restarts training from the first epoch, and twice the job stopped at MaxWaitTimeInSeconds with nothing usable. Last month, Spot capacity for this instance type was unavailable for several days in a row. The model must be ready within 4 days at the lowest possible cost.\n\nWhich solution will meet these requirements?",
+    "q": "A 48-hour distributed job on Spot keeps getting interrupted and restarts from scratch. What design fixes it?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1119,16 +1119,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "The embedding table is larger than any single GPU, so it needs model parallelism, while the compute-heavy encoders scale with data parallelism, with gradients synchronized by an operation such as AllReduce. Pure data parallelism fails because no GPU can hold a 200 GB table. One copy of every layer fits in memory but does not raise encoder throughput, and a single GPU cannot hold the model at all.",
+    "explain": "A giant embedding table needs model parallelism while the compute-heavy encoder scales with data parallelism. Pure data parallel fails because no single GPU holds the embeddings.",
     "id": "ch3-q37",
     "options": [
-      "Shard the embedding table across the GPUs and replicate the encoders with synchronized gradients.",
-      "Replicate the complete model, including the embedding table, on every GPU with synchronized gradients.",
-      "Place each embedding shard and each encoder layer on a different GPU, with one copy of each.",
-      "Train on one GPU with mixed precision and accumulate gradients over several mini-batches."
+      "Hybrid parallelism: model-parallel embeddings plus data-parallel encoders synchronized with AllReduce",
+      "Pure data parallelism that replicates the whole model on every GPU including the huge embedding table",
+      "Single-GPU training with gradient accumulation, which never addresses memory or throughput limits",
+      "Model-parallel-only sharding of every layer, which complicates batching without helping throughput"
     ],
     "origin": "ai",
-    "q": "A company trains a ranking model that has a 200 GB embedding table and several compute-heavy transformer encoders. The training cluster has 16 GPUs with 24 GB of memory each. Profiling shows that the encoders limit the training throughput on 2 billion examples. The model must fit in GPU memory, and the throughput must grow with the number of GPUs.\n\nWhich distributed training design will meet these requirements?",
+    "q": "A ranking model has a 200 GB embedding table plus heavy encoders. Which distributed design trains it feasibly?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1150,16 +1150,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Fine-tuning a pre-trained JumpStart model on the labeled tickets teaches it the product jargon while keeping its general language knowledge, and the held-out split gives the accuracy on unseen tickets. Training BlazingText from scratch on all 4,000 tickets starts without that language knowledge and leaves no unseen tickets to score. A prompt with no examples already failed at 61%, and keyword rules break when customers paraphrase.",
+    "explain": "JumpStart fine-tuning adapts a foundation model to domain language with labeled examples and evaluation. Prompt-only use cannot reliably learn niche terminology or be measured.",
     "id": "ch3-q38",
     "options": [
-      "Train the BlazingText built-in algorithm from scratch on all 4,000 labeled tickets and deploy it.",
-      "Fine-tune a JumpStart text classification model on part of the tickets and score the held-out part.",
-      "Deploy the JumpStart general-purpose model and rewrite the instruction with a longer category description.",
-      "Write keyword matching rules for each category and run them in an AWS Lambda function."
+      "Training a built-in classifier from scratch, which discards language knowledge the foundation model has",
+      "JumpStart fine-tuning of a foundation model on labeled domain tickets plus held-out evaluation",
+      "Prompting a generic model with no examples, which cannot reliably learn niche support terminology",
+      "Keyword rules over ticket text, which miss paraphrases and cannot generalize to new phrasings"
     ],
     "origin": "ai",
-    "q": "A software company wants to route support tickets into 12 categories. The tickets are full of internal product jargon, and customers describe the same problem in many different ways. The company has 4,000 labeled tickets. A test that sent tickets to a general-purpose text model in Amazon SageMaker JumpStart with no examples reached only 61% accuracy. The company must report accuracy on tickets that the model has never seen.\n\nWhich solution will meet these requirements?",
+    "q": "Support tickets use niche product jargon and need accurate classification. Which JumpStart approach fits best?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1181,16 +1181,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "DeepAR learns one global model across related series, and the categorical features let it transfer the patterns of similar products to a series that has no history. Without those features DeepAR cannot tell which existing products a new item resembles. Per-product ARIMA needs weeks of sales, so nothing is available on launch day. A regressor on static attributes returns one average and no weekly seasonal or quantile forecast.",
+    "explain": "Cold-start series lack history, so DeepAR's related-series learning plus categorical features transfers patterns. A per-series ARIMA cannot learn from other products at all.",
     "id": "ch3-q39",
     "options": [
-      "Fit a separate ARIMA model for each new product after its first eight weeks of sales.",
-      "Train Amazon SageMaker AI DeepAR on the existing series by using only the target values and timestamps of each series.",
-      "Train Amazon SageMaker AI DeepAR on the existing series with the product attributes as categorical features.",
-      "Train an XGBoost regressor on the static attributes to predict the average weekly demand of each product."
+      "Per-series ARIMA models that fit each product alone and cannot transfer patterns to new items",
+      "A global moving average that ignores product attributes and seasonal structure across the catalog",
+      "DeepAR trained on related series with categorical product features to transfer patterns to new items",
+      "XGBoost on static attributes only, which discards sequential seasonality in the sales histories"
     ],
     "origin": "ai",
-    "q": "A retailer forecasts weekly demand for 5,000 products that each have 3 years of sales history. Every month the retailer launches hundreds of new products that have no sales history. Each new product has a known category, brand, and price tier that match existing products. Planners need quantile forecasts with weekly seasonality for a new product on its launch day.\n\nWhich solution will meet these requirements?",
+    "q": "Hundreds of new products have no sales history but resemble existing ones. How should forecasting handle them?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1212,16 +1212,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "The candidate definition notebook that Autopilot generates exposes the preprocessing and algorithm of every candidate and can be edited and rerun, so the team can document the pipeline, change a step, and then test the result on the bank's own holdout. The explainability report describes feature attributions and the data exploration notebook describes the input data: neither documents the preprocessing steps or lets the team change one. The leaderboard metric comes from Autopilot's own validation split, not from the bank's holdout.",
+    "explain": "Autopilot's candidate leaderboard exposes pipelines, metrics, and notebooks so experts can inspect and override. Treating the top candidate as final hides preprocessing and validation choices.",
     "id": "ch3-q40",
     "options": [
-      "Open the explainability report of the best candidate, document it, and score the bank's holdout with a batch transform job.",
-      "Open the data exploration notebook, document its findings, and score the bank's holdout with the best candidate.",
-      "Open the candidate definition notebook, adjust the chosen pipeline, and report the objective metric from the leaderboard.",
-      "Open the candidate definition notebook, adjust the chosen pipeline, and score the bank's holdout."
+      "Deploying the top candidate blindly, which hides preprocessing choices and validation assumptions",
+      "Accepting Autopilot defaults for every dataset, which ignores domain constraints and cost limits",
+      "Skipping holdout review because AutoML tuned internally, which confuses tuning scores with generalization",
+      "Using Autopilot leaderboards and generated notebooks to inspect, compare, and override top pipelines"
     ],
     "origin": "ai",
-    "q": "A bank's data science team ran an Amazon SageMaker Autopilot experiment in hyperparameter optimization mode to build a credit default model quickly. The bank's model risk policy requires the team to document every preprocessing step of the model that goes to production, to be able to change a step before release, and to confirm performance on a holdout dataset that the bank never gave to Autopilot.\n\nWhat should the team do with the Autopilot results to meet these requirements?",
+    "q": "An expert team uses Autopilot for speed but must keep governance. How should it treat AutoML candidates?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1243,16 +1243,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Rolling-origin validation always trains on the past and validates on the period that follows, and it repeats the test over several windows, so the estimate covers more than one season. Stratified and group k-fold still place days from the future in the training folds, which is the leakage that produced the 6%. A single chronological split is free of leakage but measures only one month, not several seasonal periods.",
+    "explain": "Time-series splits must respect chronology so validation always follows training in time. Random k-fold leaks future observations into training and inflates scores.",
     "id": "ch3-q41",
     "options": [
-      "Use rolling-origin splits in which each validation window comes right after its training period.",
-      "Use stratified 5-fold cross-validation that keeps the same share of each store in every fold.",
-      "Use one chronological split that holds out the most recent month of sales as validation.",
-      "Use group 5-fold cross-validation that keeps all rows of a store in the same fold."
+      "Time-ordered rolling-origin splits where each validation window strictly follows its training period",
+      "Random k-fold shuffling that mixes future observations into training and inflates validation scores",
+      "Single split on sorted IDs that tests one cutoff without averaging stability across many windows",
+      "Resubstitution scoring on training rows that reports memorization rather than future performance"
     ],
     "origin": "ai",
-    "q": "A grocery chain trains a model to predict daily demand per store from 3 years of sales history. Validation with shuffled 5-fold cross-validation shows an error of 6%, but the error in production is 19%. The team needs an offline estimate that matches how the model is used, forecasting days it has never seen, and that is averaged over several seasonal periods.\n\nWhich validation approach will meet these requirements?",
+    "q": "A demand model validated with shuffled k-fold scores well but fails live. Which validation fix applies?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "cross-validation",
@@ -1274,16 +1274,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Best values at the upper bound show that the optimum is probably outside the ranges, so the search needs wider ranges and more jobs, and early stopping set to Auto ends the clearly poor trials to save budget. Narrower ranges or a warm start on the same ranges keep the search in the same region. Tuning one hyperparameter at a time misses the interaction between learning rate and depth.",
+    "explain": "Widening the Bayesian search ranges and budget plus early-stopping bad trials explores better regions efficiently. Narrowing ranges around the current best traps search in a poor area.",
     "id": "ch3-q42",
     "options": [
-      "Narrow each range around the values of the best trial and run 20 more jobs.",
-      "Widen the ranges, raise the maximum number of jobs, and set early stopping to Auto.",
-      "Tune one hyperparameter at a time in separate jobs and fix the others at defaults.",
-      "Run a warm start job with the same ranges and the first job as parent."
+      "Narrowing ranges around the current best trial, which traps Bayesian search inside a poor region",
+      "Widening search ranges with more budget and median-stopping of clearly poor trials to explore better",
+      "Freezing all hyperparameters except one, which prevents the optimizer from finding joint interactions",
+      "Restarting identical narrow searches, which repeats the same region without learning from history"
     ],
     "origin": "ai",
-    "q": "An ML engineer runs an Amazon SageMaker AI automatic model tuning job with the Bayesian strategy and 20 training jobs. The objective metric plateaus at a mediocre value. In the best trials, the learning rate and the tree depth both sit at the upper bound of their ranges. Many trials are clearly poor after a few rounds but still run to completion.\n\nWhat should the engineer change to find better hyperparameters?",
+    "q": "An AMT job plateaus at mediocre scores with narrow ranges and no early stopping. What improves the search?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1305,16 +1305,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Fast File mode streams the objects from Amazon S3 on demand through a file system interface, so training starts without the up-front copy that File mode performs. More data loader workers move image decoding from the one saturated vCPU to the idle ones, which is what keeps the GPU fed. Each change alone meets only one of the two goals, and a larger batch does not make a single loader process produce images faster.",
+    "explain": "Profiler traces showing host-bound data loading call for Pipe mode or more workers, not bigger GPUs. Adding GPUs to a starved pipeline leaves them idle.",
     "id": "ch3-q43",
     "options": [
-      "Switch the input channel to Fast File mode and keep the data loader settings.",
-      "Add data loader workers and keep File input mode for the channel.",
-      "Add data loader workers and switch the input channel to Fast File mode.",
-      "Double the batch size and switch the input channel to Fast File mode."
+      "Adding larger GPUs to the job, which leaves expensive accelerators idle while input starvation persists",
+      "Raising batch size blindly, which grows memory pressure without fixing the slow host-side pipeline",
+      "Fixing the input pipeline with Pipe mode or more workers, as Profiler shows host-bound data loading",
+      "Enabling Debugger tensor rules, which inspect gradients but cannot relieve data-delivery starvation"
     ],
     "origin": "ai",
-    "q": "A team trains an image model with PyTorch on a GPU instance with 32 vCPUs in Amazon SageMaker AI. The dataset is 300 GB of image records under an Amazon S3 prefix. The job uses File input mode and spends 45 minutes copying the dataset before the first training step. During training, the SageMaker Profiler report shows GPU utilization near 20%, one vCPU saturated while the others are idle, and most of each step spent in the data loader, which decodes the images in the main training process. The team wants training to start sooner and the GPU to stay busy on the same instance type.\n\nWhat should the team do?",
+    "q": "Profiler shows low GPU use with the job bound on data loading from S3. What is the right fix?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1336,16 +1336,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "The operating point must reflect the asymmetric costs, so the team evaluates candidate thresholds on validation data with a cost (or F-score) analysis and picks the cheapest one. AUC does not depend on the threshold, so it leaves the 0.5 cutoff in place. A threshold tuned on training data is optimistic because the model has memorized those rows. Accuracy weights both errors equally and, with 1% fraud, favors flagging almost nothing.",
+    "explain": "Tuning the threshold on validation data using F1 or cost analysis picks the operating point deliberately. Default 0.5 ignores asymmetric costs and class imbalance.",
     "id": "ch3-q44",
     "options": [
-      "Keep the 0.5 threshold and select the model version with the highest AUC on validation data.",
-      "Sweep thresholds on the training data and keep the one with the lowest total error cost.",
-      "Sweep thresholds on validation data and keep the one with the highest accuracy.",
-      "Sweep thresholds on validation data and keep the one with the lowest total error cost."
+      "Keeping the default 0.5 cutoff, which ignores asymmetric error costs and skewed class prevalence",
+      "Maximizing training accuracy, which rewards memorization instead of choosing a live operating point",
+      "Picking the threshold by visual guess, which cannot quantify cost trade-offs across operating points",
+      "Tuning the threshold on validation data with F1 or cost analysis to match asymmetric error costs"
     ],
     "origin": "ai",
-    "q": "A bank scores card transactions with a binary classifier. Fraud is 1% of transactions. A missed fraud costs the bank about 400 USD, and a false alarm costs about 5 USD of analyst time. The model currently flags a transaction when the predicted probability is above 0.5, and it misses most fraud. The model itself must not be retrained.\n\nHow should the team choose the decision threshold?",
+    "q": "Missing fraud costs far more than a false alarm, but the team uses cutoff 0.5. What should it do instead?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "metrics",
@@ -1367,16 +1367,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "The elbow method picks the K where the within-cluster sum of squares stops improving quickly, and the silhouette score confirms that the clusters are separated. The lowest sum of squares always belongs to the largest K, because the value keeps falling as clusters are added. The number of principal components describes feature variance, not the number of groups. Accuracy needs true segments, which do not exist.",
+    "explain": "The elbow method plots within-cluster sum of squares against K and picks the bend where gains diminish. The silhouette score then confirms separation quality of the chosen K.",
     "id": "ch3-q45",
     "options": [
-      "Choose the K in the tested range that has the lowest within-cluster sum of squares.",
-      "Run PCA and set K to the number of components that explain 95% of the variance.",
-      "Choose the K at the bend of the sum-of-squares curve and confirm it with silhouette scores.",
-      "Choose the K that gives the highest accuracy against the true segment of each customer."
+      "Setting K equal to the number of rows, which memorizes every record as its own useless cluster",
+      "Fixing K at two by default, which imposes an arbitrary split unrelated to the data structure",
+      "Elbow analysis of within-cluster variance versus K, confirmed with silhouette separation scores",
+      "Maximizing K until metrics rise, which overfits clusters and destroys generalization to new data"
     ],
     "origin": "ai",
-    "q": "A marketing team segments 800,000 customers with the Amazon SageMaker AI K-Means algorithm on purchase features. No labels or predefined segments exist. The team trained models for K from 2 to 20 and recorded the within-cluster sum of squares for each K. The team must justify the chosen K with evidence that the clusters are compact and well separated.\n\nHow should the team choose K?",
+    "q": "A team must choose K for customer segmentation with K-Means. Which selection method is sound?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -1398,16 +1398,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "AUC measures how well the model ranks positives above negatives across all thresholds, which matches a review list whose cutoff changes every day. Error rate and F1 are computed at one cutoff, and with 0.3% fraud the error rate looks excellent for a model that never predicts fraud. Log loss rewards well-calibrated probabilities, which the analysts do not use, and not the ordering itself. Under strong imbalance ROC AUC can still look optimistic, so also check PR-AUC before deciding.",
+    "explain": "AUC measures ranking quality across thresholds, so maximizing validation:auc is the best of these four options: it ranks positives above negatives without a fixed cutoff. Under strong class imbalance ROC AUC can look optimistic, so also check PR-AUC and F1 before deciding. Error rate and RMSE hide ranking behavior, and training metrics reward memorization.",
     "id": "ch3-ext01",
     "options": [
-      "Maximize the validation:auc metric.",
-      "Minimize the validation:error metric.",
-      "Maximize the validation:f1 metric.",
-      "Minimize the validation:logloss metric."
+      "Maximize validation:auc, which ranks positives above negatives without a fixed cutoff",
+      "Minimize validation:error, which counts plain misclassifications at a single cutoff",
+      "Minimize validation:rmse, which measures squared error of raw regression outputs",
+      "Maximize training auc, which rewards scores computed on the same training rows"
     ],
     "origin": "esterna",
-    "q": "A payments company tunes the Amazon SageMaker AI built-in XGBoost algorithm with automatic model tuning to detect fraud. Only 0.3% of the transactions are fraudulent. Each day, analysts review as many of the highest-scored transactions as their time allows, so the number reviewed changes from day to day. The analysts use only the order of the scores and never read a score as a probability.\n\nWhich objective metric configuration should the ML engineer use?",
+    "q": "A team tunes SageMaker XGBoost for highly imbalanced fraud detection with Automatic Model Tuning. Which objective metric setup should it use?",
     "source": "Adattata da TutorialsDojo (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1430,16 +1430,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "For a custom container, SageMaker AI finds metrics only through MetricDefinitions: each pairs a Name with a Regex that parses the stdout lines sent to CloudWatch Logs, and ObjectiveMetricName must match one of those names. Without a matching regex the tuning job reports the objective metric as missing, whatever the metric is called. Files written under /opt/ml/output and metrics in a custom CloudWatch namespace are not read by automatic model tuning.",
+    "explain": "Custom containers must expose metrics through MetricDefinitions pairing a Name with a Regex that parses stdout CloudWatch logs, and ObjectiveMetricName must match one of them. Without a matching regex the tuning job reports the objective metric missing.",
     "id": "ch3-ext02",
     "options": [
-      "Set the objective metric name to Validation-loss with type Minimize and remove all metric definitions.",
-      "Add a metric definition with a name and a regex for the number, and use that name as the objective.",
-      "Write the loss to a JSON file in /opt/ml/output/data and reference that file as the objective.",
-      "Publish the loss with PutMetricData to a custom CloudWatch namespace and reference that namespace."
+      "Set the search direction to Maximize in the console and let SageMaker detect the emitted value automatically",
+      "Define a MetricDefinition with a regex capturing the number and set it as ObjectiveMetricName",
+      "Write the loss only to a local file inside the container since the service reads container files directly",
+      "Optimize on instance CPU utilization since resource signals can steer the search toward cheaper trials"
     ],
     "origin": "esterna",
-    "q": "A team trains a model in a custom PyTorch container on Amazon SageMaker AI. At the end of each epoch the training script prints a line such as Validation-loss=0.25 to stdout. The team starts an automatic model tuning job to find the learning rate with the lowest validation loss, but the job fails because the objective metric is not found.\n\nWhat should the team do to fix the tuning job?",
+    "q": "A custom PyTorch container prints lines like Validation-loss=0.25 to stdout. How should the team make an AMT job tune on that value?",
     "source": "Adattata da ExamTopics (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1462,16 +1462,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Hyperband is a multi-fidelity strategy: it uses the intermediate results of iterative training jobs to stop underperforming configurations and reallocates the epochs to the promising ones. It applies its own internal early stopping, so TrainingJobEarlyStoppingType must be set to OFF when Hyperband is used. Bayesian optimization with early stopping stops weak jobs but does not move the saved epochs to other configurations, and Random search with every job in parallel runs each configuration to completion.",
+    "explain": "Hyperband uses successive halving to stop underperforming configurations early and spend budget on promising ones. Bayesian optimization is sample-efficient but does not early-stop by itself, while grid search wastes budget on poor regions.",
     "id": "ch3-ext03",
     "options": [
-      "Use the Bayesian strategy with the early stopping type set to Auto and 60 maximum training jobs.",
-      "Use the Hyperband strategy with the minimum and maximum resource in epochs and the early stopping type set to Auto.",
-      "Use the Hyperband strategy with the minimum and maximum resource in epochs and the early stopping type set to Off.",
-      "Use the Random strategy with 60 maximum training jobs and 60 parallel training jobs."
+      "Bayesian search alone, which models past trials but always runs each job to completion",
+      "Grid search alone, which exhaustively evaluates every combination without early pruning",
+      "Hyperband with early stopping, which halts weak configurations and reallocates budget",
+      "Manual one-by-one runs, which depend on engineer intuition without systematic pruning"
     ],
     "origin": "esterna",
-    "q": "A team tunes a convolutional network on Amazon SageMaker AI. Each training job runs up to 50 epochs and reports validation accuracy after every epoch. The budget covers the compute of about 60 full training jobs. The team wants weak configurations to be stopped after a few epochs automatically, and the saved epochs to be reallocated to the most promising configurations.\n\nWhich automatic model tuning configuration will meet these requirements?",
+    "q": "A team has budget for 60 training jobs and wants poor trials stopped early to save cost. Which AMT tuning strategy fits best?",
     "source": "Adattata da Whizlabs (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1494,16 +1494,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Warm start seeds a new tuning job with the results of parent jobs. Because the input data changes every week, the type must be TRANSFER_LEARNING, which allows a different dataset with the same algorithm. IDENTICAL_DATA_AND_ALGORITHM requires unchanged input data and training image, for example to add more jobs to a finished search. A new job without warm start starts from zero, and doubling the jobs or narrowing ranges by hand does not reuse the tuning history.",
+    "explain": "Warm start reuses parent tuning history to seed the new search; on new or refreshed input data the correct type is TRANSFER_LEARNING (same algorithm, different data), while IDENTICAL_DATA_AND_ALGORITHM requires unchanged input data and image, e.g. to add more jobs.",
     "id": "ch3-ext04",
     "options": [
-      "Configure warm start with the IDENTICAL_DATA_AND_ALGORITHM type and last week's tuning job as parent.",
-      "Start a new Bayesian tuning job with the same ranges and twice the maximum training jobs.",
-      "Start a new Random search tuning job with the ranges narrowed by hand around last week's best values.",
-      "Configure warm start with the TRANSFER_LEARNING type and last week's tuning job as parent."
+      "Warm start with IDENTICAL_DATA_AND_ALGORITHM, reusing parent jobs on unchanged input",
+      "Grid search over identical ranges, which repeats past evaluations without transfer",
+      "Tuning on training loss only, which reuses logs but pushes search toward overfitting",
+      "Warm start tuning with TRANSFER_LEARNING to seed the search from parent jobs on fresh data"
     ],
     "origin": "esterna",
-    "q": "A retailer retrains the same Amazon SageMaker AI XGBoost model every week on a new extract of sales data. Each week an automatic model tuning job with 30 training jobs searches the same hyperparameter ranges from the beginning. The team wants each new tuning job to use what earlier tuning jobs learned, so that it finds good values with fewer training jobs.\n\nWhich solution will meet these requirements?",
+    "q": "A team retrains the same XGBoost model weekly on fresh sales data and wants to reuse prior tuning history. What should it configure?",
     "source": "Adattata da TutorialsDojo (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1525,16 +1525,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "The built-in LightGBM algorithm trains gradient-boosted trees that capture nonlinear interactions and supports multi-instance CPU training when the instance count is greater than 1. AutoGluon-Tabular and TabTransformer support only single-instance training, on CPU or GPU, and AutoGluon-Tabular also stacks many models, which is the ensemble the company does not want. Linear Learner can train on several CPU instances, but it is the kind of linear model that already misses the interactions.",
+    "explain": "LightGBM uses histogram-based leaf-wise growth that trains faster and uses less memory than XGBoost on very large tabular data while keeping competitive accuracy. DeepAR, K-Means, and vision algorithms target unrelated data modalities.",
     "id": "ch3-ext05",
     "options": [
-      "LightGBM",
-      "AutoGluon-Tabular",
-      "TabTransformer",
-      "Linear Learner"
+      "LightGBM built-in, which trains faster with lower memory on very large tabular sets",
+      "DeepAR recurrent network, which expects timestamped series rather than static rows",
+      "K-Means clustering, which groups unlabeled rows without predicting any target",
+      "Semantic Segmentation FCN, which labels every pixel of input images for vision"
     ],
     "origin": "esterna",
-    "q": "A fintech company retrains a fraud classifier every night on a 10-million-row CSV file with 200 numeric and categorical columns. The current linear model misses nonlinear interactions between columns. The company's account may launch only CPU instances for training. To finish inside the nightly window, the training job must run distributed across four general-purpose instances. The company wants one model per night, not an ensemble of several model types.\n\nWhich Amazon SageMaker AI built-in algorithm should the company choose?",
+    "q": "A 10-million-row CSV needs fast low-cost tabular fraud training with minimal accuracy loss. Which built-in algorithm choice is most efficient?",
     "source": "Adattata da ExamTopics (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1557,16 +1557,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "Random Cut Forest is the unsupervised built-in algorithm for anomaly detection: it builds random partition trees and returns an anomaly score for each numeric data point. XGBoost needs labeled normal and abnormal examples, which do not exist. IP Insights learns only from pairs of entities and IPv4 addresses, not from metric values. K-Means returns cluster assignments and distances, so the team would have to build and maintain its own thresholds.",
+    "explain": "Random Cut Forest builds random partition trees and scores points by how easily they isolate, which suits unsupervised anomaly detection on metrics streams. XGBoost and Linear Learner are supervised and BlazingText targets text.",
     "id": "ch3-ext06",
     "options": [
-      "XGBoost trained as a binary classifier of normal and abnormal data points",
-      "Random Cut Forest trained on the numeric metric values",
-      "IP Insights trained on pairs of host identifiers and IP addresses",
-      "K-Means with a distance threshold computed for every cluster"
+      "XGBoost classifier, which needs labeled positive and negative training examples",
+      "Random Cut Forest, which scores anomalies in streaming numeric data unsupervised",
+      "BlazingText classifier, which learns from large labeled text document collections",
+      "Linear Learner regressor, which fits linear models to labeled numeric targets"
     ],
     "origin": "esterna",
-    "q": "A DevOps team collects CPU and latency metrics from 2,000 hosts once per minute and stores them in Amazon S3. The team wants to flag unusual spikes. Nobody has labeled past incidents, and no labeling is planned. The team wants an Amazon SageMaker AI built-in algorithm that returns an anomaly score for each data point without custom scoring logic.\n\nWhich algorithm should the team use?",
+    "q": "A DevOps team must flag anomalous spikes in streaming CPU and latency metrics without labeled examples. Which built-in algorithm fits?",
     "source": "Adattata da ExamTopics (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1588,16 +1588,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "LDA is an unsupervised topic model: from bag-of-words counts it describes each document as a mixture of a chosen number of latent topics, with no labels. K-Means assigns each article to exactly one of 30 clusters, which cannot describe an article that covers several subjects. PCA components can have negative weights and are not proportions of themes. Averaged Word2Vec vectors place an article in an embedding space but do not produce 30 named themes or their shares.",
+    "explain": "Latent Dirichlet Allocation is the unsupervised SageMaker built-in for topic modeling, assigning documents to latent themes without labels. XGBoost needs labels, DeepAR needs series, and Object Detection works on images.",
     "id": "ch3-ext07",
     "options": [
-      "K-Means with k set to 30 on the bag-of-words vectors of the articles",
-      "PCA with 30 components on the bag-of-words vectors of the articles",
-      "Latent Dirichlet Allocation (LDA) with the number of topics set to 30",
-      "BlazingText in Word2Vec mode, with the word vectors of each article averaged"
+      "Object Detection SSD, which draws labeled bounding boxes around objects in images",
+      "XGBoost classifier, which requires labeled rows for supervised tabular prediction",
+      "LDA topic modeling, which discovers latent themes in unlabeled document collections",
+      "DeepAR forecaster, which learns seasonal patterns from related time-series streams"
     ],
     "origin": "esterna",
-    "q": "A publisher stores 200,000 support articles as plain text in Amazon S3. None of the articles has a category label. Most articles cover several subjects at once. Editors want to discover 30 themes in the collection and to describe every article by the proportion of each theme that it contains. The publisher wants to use an Amazon SageMaker AI built-in algorithm on bag-of-words counts of the articles.\n\nWhich algorithm should the publisher use?",
+    "q": "A publisher must discover hidden themes across 200,000 unlabeled support articles. Which built-in algorithm should it use?",
     "source": "Adattata da ExamTopics (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1620,16 +1620,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "Image Classification assigns one label to an entire image, which matches the pass or fail verdict and the image-level labels the factory already has. Object Detection needs bounding box annotations and Semantic Segmentation needs pixel masks, and neither exists or is needed. The pre-trained DetectLabels API returns generic labels and does not know the defects of the factory's own products.",
+    "explain": "Image Classification predicts a single label per whole image, matching pass-fail inspection without localization. Detection adds boxes and segmentation adds pixel maps, both unnecessary overhead when only an image-level verdict matters.",
     "id": "ch3-ext08",
     "options": [
-      "Train the Amazon SageMaker AI Semantic Segmentation algorithm on the labeled photos.",
-      "Train the Amazon SageMaker AI Object Detection algorithm on the labeled photos.",
-      "Call the Amazon Rekognition DetectLabels API for each photo and filter the returned labels.",
-      "Train the Amazon SageMaker AI Image Classification algorithm on the labeled photos."
+      "Semantic Segmentation FCN, which assigns a class to every pixel of the image",
+      "Object Detection SSD, which predicts bounding boxes plus labels for each object",
+      "K-Means clustering, which groups feature vectors without learning defect labels",
+      "Image Classification, which assigns one label to each entire input image"
     ],
     "origin": "esterna",
-    "q": "A factory photographs every finished product on the assembly line. Inspectors have labeled 50,000 photos with one label for the whole photo, either defective or good. The photos have no bounding boxes or pixel masks, and the factory does not need to know where a defect is. The defects are specific to the factory's own products.\n\nWhich solution should the factory use to automate the inspection?",
+    "q": "A factory must label each whole product photo as defective or good, with no location needed. Which built-in algorithm fits?",
     "source": "Adattata da TutorialsDojo (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1652,16 +1652,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Object2Vec learns embeddings from labeled pairs of objects, such as co-viewed products, and the embeddings can then feed a nearest-neighbor similarity search. Factorization Machines need user-item interactions, and the shop keeps no user identifiers. k-NN and PCA work on existing numeric vectors, which the products do not have; they do not learn embeddings from pairs.",
+    "explain": "Object2Vec learns embeddings from pairs such as co-viewed products or sentence pairs, enabling nearest-neighbor similarity and ranking. Linear Learner, DeepAR, and Image Classification address different modalities and do not learn pair-based embeddings.",
     "id": "ch3-ext09",
     "options": [
-      "Object2Vec trained on the labeled pairs of product IDs",
-      "Factorization Machines trained on a user-by-item interaction matrix",
-      "K-Nearest Neighbors (k-NN) with an index of product vectors",
-      "Principal Component Analysis (PCA) applied to the product features"
+      "Object2Vec, which learns embeddings from paired items for similarity and ranking",
+      "Linear Learner, which fits linear regression on dense tabular numeric features",
+      "DeepAR forecaster, which models timestamped demand series with recurrent nets",
+      "Image Classification, which assigns one topic label to each whole input image"
     ],
     "origin": "esterna",
-    "q": "An online shop wants a similar-item search for its catalog. The only training data is 40 million pairs of product IDs, each with a label that says whether the two products were viewed in the same session. The shop keeps no user identifiers and has no numeric feature vectors for the products. The shop needs one embedding for each product.\n\nWhich Amazon SageMaker AI built-in algorithm should the shop use?",
+    "q": "A shop wants product embeddings learned from co-view pairs to power similar-item search. Which built-in algorithm fits best?",
     "source": "Adattata da Udemy – practice test MLA-C01",
     "tags": [
       "sagemaker",
@@ -1684,16 +1684,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "For tuning, K-Means computes only test:msd and test:ssd, both on the optional test channel and both minimized. test:msd is the mean squared distance between each test record and its closest cluster center, so it does not depend on how many records the test dataset holds; test:ssd is a sum, so it grows with the dataset and is not comparable between jobs. K-Means is unsupervised and does not use a validation dataset, and a value measured on the train channel is not a held-out measure. The tunable K-Means hyperparameters are epochs, extra_center_factor, init_method, and mini_batch_size; the number of clusters is not among them.",
+    "explain": "K-Means exposes test:msd measuring mean squared distance to cluster centers, so minimizing it tightens clusters. Accuracy and AUC need ground-truth labels that unsupervised clustering lacks.",
     "id": "ch3-ext10",
     "options": [
-      "Minimize train:msd, measured on the train channel",
-      "Minimize test:msd, measured on the test channel",
-      "Minimize test:ssd, measured on the test channel",
-      "Minimize validation:msd, measured on a validation channel"
+      "Maximize validation:auc, which needs binary labels unavailable in clustering",
+      "Minimize test:msd, the mean squared distance of points to assigned centers",
+      "Maximize validation:accuracy, which counts correct labels missing here",
+      "Minimize training loss alone, which AMT forbids as an objective for built-ins"
     ],
     "origin": "esterna",
-    "q": "A team segments store locations with the Amazon SageMaker AI K-Means built-in algorithm and a fixed number of clusters. The data has no labels. The team uses automatic model tuning to search init_method, extra_center_factor, and mini_batch_size. The objective must be computed on held-out records that are not used to fit the cluster centers. The held-out dataset grows every month, and the objective values must stay comparable between tuning jobs that use held-out datasets of different sizes.\n\nWhich objective metric configuration should the team use?",
+    "q": "A team tunes SageMaker K-Means clustering with AMT. Which objective metric configuration is valid?",
     "source": "Adattata da ExamTopics (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1716,16 +1716,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Linear Learner trains linear models efficiently on high-dimensional sparse input such as TF-IDF, supports multiclass classification, and yields a weight for each feature and class. BlazingText needs the tokenized text, which was deleted. Factorization Machines support only binary classification and regression, not 20 classes. k-NN stores an index of training points and has no per-feature weights to audit.",
+    "explain": "Linear Learner is optimized for large-scale linear classification on high-dimensional sparse inputs such as TF-IDF, training faster and cheaper than tree ensembles there. K-Means is unsupervised while DeepAR and segmentation target other modalities.",
     "id": "ch3-ext11",
     "options": [
-      "BlazingText in supervised text classification mode",
-      "Factorization Machines in binary classifier mode",
-      "Linear Learner in multiclass classifier mode",
-      "K-Nearest Neighbors (k-NN) in classifier mode"
+      "DeepAR recurrent forecaster, which expects ordered timestamped sequences rather than static document vectors",
+      "K-Means clustering, which groups unlabeled rows by similarity without ever predicting document labels",
+      "Linear Learner, which scales linear models efficiently to high-dimensional sparse data",
+      "Semantic Segmentation network, which produces pixel-level label maps for input images instead of text"
     ],
     "origin": "esterna",
-    "q": "A legal services company classifies documents into 20 practice areas. Each document is stored only as a sparse TF-IDF vector with 100,000 features, because the original text was deleted. The company has 5 million labeled vectors and needs fast training at this scale. Auditors require a model that consists of one weight per feature for each class.\n\nWhich Amazon SageMaker AI built-in algorithm should the company choose?",
+    "q": "A team classifies documents with 100,000 sparse TF-IDF features and needs fast linear training at scale. Which algorithm should it pick?",
     "source": "Adattata da TutorialsDojo (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1748,16 +1748,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Chronos is a pre-trained time series foundation model that forecasts zero-shot: it takes the short history of a new series as context and needs no training job. In JumpStart the Chronos models are offered for deployment and are not fine-tunable. DeepAR and an Autopilot forecasting experiment both launch training jobs, which the retailer cannot pay for. A seasonal ARIMA model needs no training job, but two weeks of data per store are too few to estimate its weekly seasonal terms.",
+    "explain": "Chronos is a pre-trained time-series foundation model that generates forecasts zero-shot for new series with little history and no training job. DeepAR and ARIMA need sufficient history or per-series fitting, while static XGBoost ignores sequence structure.",
     "id": "ch3-ext12",
     "options": [
-      "Train the DeepAR algorithm on the sales of older stores and predict the new stores.",
-      "Run an Autopilot time-series forecasting experiment on the sales of all stores and deploy the best model.",
-      "Fit a seasonal ARIMA model for each new store on its two weeks of sales in a notebook.",
-      "Deploy a pre-trained Chronos model from JumpStart and send each store's history as context."
+      "Training DeepAR from scratch, which needs long related histories and GPU hours",
+      "Tuning XGBoost on static attributes, which discards sequential seasonal patterns",
+      "Fitting per-store ARIMA models, which cannot borrow patterns across locations",
+      "Zero-shot Chronos foundation model from JumpStart without task-specific training"
     ],
     "origin": "esterna",
-    "q": "A retailer opens 40 new stores next week. Each new store has less than two weeks of sales history. Planners need daily demand forecasts for these stores today, including the weekly pattern of each store. The retailer has no budget for training jobs this quarter, but it can pay for a small inference endpoint. The team has access to Amazon SageMaker JumpStart.\n\nWhich solution will meet these requirements?",
+    "q": "A retailer needs immediate forecasts for brand-new stores with almost no history and no training budget. Which JumpStart approach fits?",
     "source": "Adattata da Whizlabs (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1781,16 +1781,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "Pipe mode streams the records from Amazon S3 straight to the training process, so the job starts without the full download and does not need disk space for the dataset, and it works with a manifest file. Fast File mode would also avoid the download, but it supports S3 prefixes only, not manifest files. A larger volume avoids the disk-full error but keeps the 40-minute download and costs more. An FSx for Lustre file system is new infrastructure with its own cost.",
+    "explain": "Pipe mode streams records directly from S3 to the training process, avoiding full dataset download, cutting disk use and startup time. Compute or optimizer changes cannot fix storage-bound ingestion.",
     "id": "ch3-ext13",
     "options": [
-      "Switch the training channel from File input mode to Pipe input mode.",
-      "Switch the training channel from File input mode to Fast File input mode.",
-      "Increase the size of the training volume so that it holds the whole dataset.",
-      "Copy the dataset to Amazon FSx for Lustre and mount the file system in the job."
+      "Pipe input mode, which streams S3 data to training without full local download",
+      "Larger CPU counts, which add compute but leave disk-full failures unresolved",
+      "Higher learning rate, which changes optimization without touching data delivery",
+      "Stronger L2 penalty, which constrains weights without fixing input bottlenecks"
     ],
     "origin": "esterna",
-    "q": "A team trains a model on a 500 GB dataset stored in Amazon S3 in RecordIO-protobuf format. The training channel lists the objects through a manifest file, because the same prefix also holds other data. With File input mode, the training job spends 40 minutes downloading the data before the first epoch, and one run failed because the training volume was full. The team must not add infrastructure or raise the cost of each run.\n\nWhat should the team change first?",
+    "q": "A 500 GB S3 dataset fills training instance disks and delays epoch start with File mode. What should the team change first?",
     "source": "Adattata da ExamTopics (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1813,16 +1813,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "SageMaker AI continuously syncs the local checkpoint path, /opt/ml/checkpoints by default, to the checkpoint S3 URI and copies the files back when Spot capacity returns, so the script can resume from the last epoch. The /opt/ml/model and /opt/ml/output/data directories are uploaded only when the job ends, so their content is lost on an interruption. Files in /tmp are not synced even when a checkpoint S3 URI is set.",
+    "explain": "SageMaker syncs /opt/ml/checkpoints to the configured checkpoint S3 URI and restores it when Spot replaces instances, letting training resume instead of restarting. Disabling checkpoints or using ephemeral storage loses progress on every interruption.",
     "id": "ch3-ext14",
     "options": [
-      "Save the state to /opt/ml/model and raise the maximum wait time of the job.",
-      "Save the state to /opt/ml/checkpoints and set a checkpoint S3 URI on the job.",
-      "Save the state to /opt/ml/output/data and set an S3 output path on the job.",
-      "Save the state to /tmp in the container and set a checkpoint S3 URI on the job."
+      "Disable all checkpoints to save S3 writes and restart faster after each interruption",
+      "Write checkpoints to /opt/ml/checkpoints with checkpoint S3 URI for automatic resume",
+      "Store checkpoints only in instance RAM so restore avoids any S3 download delay",
+      "Keep checkpoints on the driver notebook since training nodes cannot reach S3"
     ],
     "origin": "esterna",
-    "q": "An ML engineer runs a 14-hour training job with Amazon SageMaker AI managed spot training to reduce cost. Spot interruptions have twice forced the job to restart from the first epoch. The training script can save and load its state. After an interruption the job must resume from the last saved epoch without manual steps.\n\nHow should the engineer configure checkpointing?",
+    "q": "A Managed Spot Training job must survive interruptions without losing epochs. How should checkpointing be configured?",
     "source": "Adattata da Udemy – practice test MLA-C01",
     "tags": [
       "sagemaker",
@@ -1844,16 +1844,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "Debugger built-in rules such as vanishing_gradient, overfit, and loss_not_decreasing analyze the tensors emitted during the job and raise an alert while training is still running. Comparing finished runs in Experiments arrives too late. Profiling rules cover hardware utilization, not gradients. A CloudWatch alarm on the loss metric never sees the gradients and needs a threshold that the team would have to design.",
+    "explain": "Debugger applies built-in rules such as vanishing_gradient, overfit, or loss_not_decreasing to live tensors and emits alerts during the job. Profiler covers hardware utilization while Experiments and Registry handle tracking and governance.",
     "id": "ch3-ext15",
     "options": [
-      "Track each run in SageMaker Experiments and compare the loss curves of the finished runs.",
-      "Enable SageMaker Debugger profiling rules that report low GPU utilization and CPU bottlenecks.",
-      "Enable SageMaker Debugger built-in rules such as vanishing_gradient, overfit, and loss_not_decreasing.",
-      "Publish the training loss as a metric definition and create a CloudWatch alarm on it."
+      "SageMaker Experiments lineage, which records datasets and parameters after runs finish",
+      "SageMaker Profiler charts, which report GPU use without inspecting gradient values",
+      "SageMaker Debugger rules, which evaluate tensors live and flag training pathologies",
+      "SageMaker Model Registry, which versions approved models for production release"
     ],
     "origin": "esterna",
-    "q": "A team trains a deep network on Amazon SageMaker AI for 30 hours per run. In some runs the loss stalls after a few hours, and the team suspects vanishing gradients or overfitting. The team wants to be alerted automatically while the job is still running, based on the gradients and the loss values, without writing its own analysis code.\n\nWhich solution will meet these requirements?",
+    "q": "Training loss stalls and the team suspects vanishing gradients or overfitting mid-run. Which SageMaker capability raises automatic alerts?",
     "source": "Adattata da TutorialsDojo (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1876,16 +1876,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Automatic model tuning searches the hyperparameters of a training setup that the user defines, so the algorithm stays XGBoost and the audited data pipeline is left untouched. Autopilot automates feature preprocessing and algorithm selection as well, in both of its training modes, which replaces or extends the audited pipeline and may not return XGBoost. A Canvas standard build also chooses the pipeline and the algorithm on its own.",
+    "explain": "AMT tunes hyperparameters of a user-defined training setup with fixed code and data pipeline, while Autopilot automates preprocessing plus algorithm search end to end. With preprocessing frozen, AMT is the direct and cheaper fit.",
     "id": "ch3-ext16",
     "options": [
-      "Run a SageMaker Autopilot job in hyperparameter optimization mode on the raw dataset.",
-      "Run a SageMaker Autopilot job in ensembling mode on the preprocessed dataset.",
-      "Run a SageMaker Canvas standard build on the preprocessed training dataset.",
-      "Run an automatic model tuning job on an XGBoost estimator with the existing datasets."
+      "Autopilot, because it is the only SageMaker service capable of training XGBoost models at all",
+      "Autopilot, because AMT cannot optimize XGBoost hyperparameters and supports only built-in vision algorithms",
+      "JumpStart solution, because search jobs cannot run user-chosen algorithms and need prebuilt templates only",
+      "AMT, because Autopilot would rebuild preprocessing unnecessarily instead of tuning given setup"
     ],
     "origin": "esterna",
-    "q": "An insurance company has an audited preprocessing pipeline that writes training and validation datasets to Amazon S3. Compliance rules say that the preprocessing must not change and that the model must be XGBoost. An ML engineer only needs to find the values of eta, max_depth, and subsample that maximize validation AUC on Amazon SageMaker AI.\n\nWhich solution will meet these requirements?",
+    "q": "A team already has a fixed preprocessing pipeline and only wants the best XGBoost hyperparameters. Autopilot or AMT?",
     "source": "Adattata da Whizlabs (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -1908,16 +1908,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "facile",
-    "explain": "R-squared is the proportion of the variance of the target that the predictions explain: a unitless ratio that is 0 for a model that always predicts the mean, approaches 1 for a good fit, and drops when the predictions are biased. The Pearson correlation is unitless too, but it stays the same when every prediction is shifted by a constant, and it is undefined for a constant prediction. MAPE is unitless, but lower is better. RMSE is expressed in the currency of the prices.",
+    "explain": "R-squared reports explained variance as a ratio, which communicates overall fit in one business-friendly number. MAE, MAPE, and max error describe error scale but not the proportion of variance captured.",
     "id": "ch3-ext17",
     "options": [
-      "R-squared on the test set",
-      "Pearson correlation between predicted and actual prices on the test set",
-      "Mean absolute percentage error (MAPE) on the test set",
-      "Root mean squared error (RMSE) on the test set"
+      "R-squared, the share of target variance explained by the model predictions",
+      "MAE, the average absolute error expressed in original price units across all listings",
+      "MAPE, the average percentage gap relative to each actual sale price in the set",
+      "Max error, the single largest absolute miss across the full dataset"
     ],
     "origin": "esterna",
-    "q": "A real estate portal trained a regression model that predicts sale prices of homes in three countries with different currencies. The marketing team wants to lead its report with one number that needs no currency unit and in which higher is better. A model that always predicts the average sale price must score 0, and a model that overprices every home by the same amount must score lower than an unbiased one.\n\nWhich metric should the report lead with?",
+    "q": "Marketing wants one number showing how much price variance a regression explains. Which metric should lead the report?",
     "source": "Adattata da ExamTopics (MLA-C01)",
     "tags": [
       "metrics",
@@ -1939,16 +1939,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "MAPE divides each error by the actual value, so zero actuals produce a division by zero or huge unstable values. RMSE and MAE measure the error on the absolute scale without that division, and they include the zero-sales days. Dropping the zero days removes the periods the business cares about, and a tiny constant in the denominator still inflates those terms enormously. AUC on zero or nonzero demand ignores how many units were forecast.",
+    "explain": "MAPE divides each error by its actual, so zero actuals cause division by zero and huge instability. RMSE and MAE measure absolute-scale errors without that division and compare models reliably on sparse demand.",
     "id": "ch3-ext18",
     "options": [
-      "Keep MAPE and remove the days that have zero actual sales from the evaluation.",
-      "Replace MAPE with RMSE or MAE computed on all days.",
-      "Keep MAPE and add a small constant to every zero actual value.",
-      "Replace MAPE with AUC computed on a label of zero or nonzero demand."
+      "Keep MAPE but drop all zero rows, which biases evaluation toward nonzero periods",
+      "Use RMSE or MAE, which avoid dividing by zero and stay stable on zeros",
+      "Use accuracy, which counts exact matches unsuitable for continuous demand",
+      "Use AUC-ROC, which ranks binary labels rather than scoring demand errors"
     ],
     "origin": "esterna",
-    "q": "A spare parts distributor compares two forecasting models for 30,000 items. Most items have intermittent demand, so many days have zero actual sales. The comparison report uses MAPE, and it shows undefined or extremely large values for most items. Days with zero sales matter to the business because of overstock, so they must stay in the evaluation.\n\nWhat should the ML engineer change to compare the models reliably?",
+    "q": "Intermittent-demand data contains many zero actuals and MAPE explodes. Which metric swap fixes model comparison?",
     "source": "Adattata da Udemy – practice test MLA-C01",
     "tags": [
       "metrics",
@@ -1971,16 +1971,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "The precision-recall curve looks only at the positive class, so PR-AUC is not inflated by the huge number of true negatives that makes every ROC curve look good at 0.5% prevalence, and it summarizes all thresholds. A larger validation set gives the same optimistic ROC AUC. The F1 score depends on one threshold, which is not chosen yet. Log loss is threshold-independent, but it averages over all transactions and is dominated by the 99.5% that are legitimate.",
+    "explain": "Precision-recall AUC concentrates on performance where positives are rare and avoids the flood of true negatives that make ROC look good. For severe imbalance it discriminates models that ROC cannot separate.",
     "id": "ch3-ext19",
     "options": [
-      "F1 score at a decision threshold of 0.5",
-      "ROC AUC computed on a larger validation set",
-      "Area under the precision-recall curve (PR-AUC)",
-      "Log loss computed on the same validation set"
+      "Accuracy at a fixed 0.5 cutoff, which rewards always predicting the majority class blindly",
+      "AUC-ROC alone, which counts many easy negative cases that inflate the overall score",
+      "PR-AUC, which focuses on precision-recall tradeoff among rare predicted positives",
+      "Training loss, which measures in-sample fit on training rows rather than live ranking quality"
     ],
     "origin": "esterna",
-    "q": "A card issuer compares five fraud models. Fraud is 0.5% of transactions. All five models reach a ROC AUC between 0.97 and 0.98, but in a pilot they differ widely in how many of the flagged transactions are really fraud. The operating threshold will be chosen later by the business. The team needs one metric that does not depend on a threshold and that separates the models on the quality of their fraud alerts.\n\nWhich metric should the team use?",
+    "q": "Fraud is 0.5% of traffic and ROC curves look optimistic for all models. Which metric separates them better?",
     "source": "Adattata da TutorialsDojo (MLA-C01)",
     "tags": [
       "metrics",
@@ -2003,16 +2003,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Training and validation errors that are both high and close together indicate high bias: the model is too simple to capture the signal. Flat curves show that more rows do not help, so the fix is more capacity or better features. Overfitting would show a low training error and a large gap. Leakage would make the validation error look too good, not as bad as the training error.",
+    "explain": "High and closely aligned train and validation errors signal high bias where the model is too simple to capture signal, and extra data alone does not close it. Adding capacity, features, or training flexibility lowers both errors.",
     "id": "ch3-ext20",
     "options": [
-      "The model overfits. Add stronger regularization and remove features.",
-      "The model underfits. Collect more rows and retrain the same model.",
-      "The validation data leaks. Replace the random split with a time-ordered split.",
-      "The model underfits. Add richer features or use a more expressive model."
+      "Overfitting from excess capacity, fixed by stronger dropout and smaller networks",
+      "Label leakage inflating both errors, fixed by removing future features entirely",
+      "Time leakage from shuffling, fixed by switching to rolling-origin validation",
+      "Underfitting with high bias, fixed by richer features or a more expressive model"
     ],
     "origin": "esterna",
-    "q": "An ML engineer trains a logistic regression model to predict loan default. The learning curves show a training error of 32% and a validation error of 34%. Both curves have been flat since the training set reached 200,000 rows, and the full set has 2 million rows. A random split is appropriate because the rows are independent of each other.\n\nWhat is the diagnosis, and what should the engineer do?",
+    "q": "Learning curves show training error 32% and validation error 34% with more data barely helping. What is the diagnosis and fix?",
     "source": "Adattata da ExamTopics (MLA-C01)",
     "tags": [
       "underfitting",
@@ -2034,16 +2034,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "A 25-point gap between training and validation accuracy is overfitting. Shallower trees, a higher minimum child weight, a stronger L2 penalty (lambda), and row subsampling all limit the capacity of the model and reduce memorization. Deeper trees with no penalty, or more rounds with a higher eta, add capacity and widen the gap. Lowering min_child_weight and gamma removes two of the brakes even if the trees are shallower.",
+    "explain": "Shallower trees, higher minimum child weight, L2 penalty lambda, and row or column subsampling all constrain capacity and reduce memorization. The opposite changes grow capacity and widen the train-validation gap.",
     "id": "ch3-ext21",
     "options": [
-      "Lower max_depth, raise min_child_weight and lambda, and set subsample below 1.0.",
-      "Raise max_depth, lower min_child_weight, and set lambda to 0.",
-      "Lower max_depth, lower min_child_weight and gamma, and set subsample to 1.0.",
-      "Raise num_round and eta, and keep the other hyperparameters at their current values."
+      "Lower max_depth, raise min_child_weight and lambda, add subsample below 1.0",
+      "Raise max_depth, drop min_child_weight, set lambda to zero for full growth",
+      "Raise learning rate sharply and remove validation rounds to speed fitting",
+      "Train far longer with eta at maximum so trees memorize residual noise"
     ],
     "origin": "esterna",
-    "q": "A team trains an XGBoost classifier on 80,000 rows of customer data. The model reaches 99% accuracy on the training set and 74% on the validation set. The team cannot collect more data and wants to reduce the gap by changing only hyperparameters.\n\nWhich set of changes addresses the gap MOST directly?",
+    "q": "XGBoost shows 99% train but 74% validation accuracy. Which hyperparameter change set directly fights this gap?",
     "source": "Adattata da TutorialsDojo (MLA-C01)",
     "tags": [
       "xgboost",
@@ -2066,16 +2066,16 @@
     "answer": 1,
     "chapter": "ch3-model-dev",
     "difficulty": "media",
-    "explain": "The early_stopping_rounds hyperparameter watches the validation metric inside each trial and stops boosting after the given number of rounds without improvement, keeping the best iteration. Early stopping at the tuning job level ends trials that look worse than earlier trials, so good trials would still run all 2,000 rounds. A fixed 300 rounds is too many for some trials and too few for others. More parallel jobs do not shorten any trial.",
+    "explain": "early_stopping_rounds monitors a validation metric during boosting and halts a trial after a set number of rounds without improvement, keeping the best iteration. Wider ranges or more parallelism do not shorten unproductive trials.",
     "id": "ch3-ext22",
     "options": [
-      "Set the early stopping type of the tuning job to Auto.",
-      "Set early_stopping_rounds and provide a validation channel.",
-      "Set num_round to a fixed value of 300 for all trials.",
-      "Raise the maximum number of parallel training jobs."
+      "Wider eta ranges alone, which expand search without deciding when rounds stop",
+      "early_stopping_rounds on a validation set, halting boosting when no gain appears",
+      "More boosting rounds fixed for all trials, which extends wasted computation",
+      "Higher MaxParallelJobs, which runs more trials but never shortens each trial"
     ],
     "origin": "esterna",
-    "q": "An ML engineer tunes an XGBoost model with Amazon SageMaker AI automatic model tuning. Every trial runs 2,000 boosting rounds. In every trial, including the best ones, the validation metric stops improving at some point between round 150 and round 900, and the rest of the rounds are wasted. Each trial must stop at its own plateau and keep its best iteration.\n\nWhich solution will meet these requirements?",
+    "q": "An XGBoost tuning search wastes rounds long after validation stops improving. Which setting stops that waste inside each trial?",
     "source": "Adattata da TutorialsDojo (MLA-C01)",
     "tags": [
       "xgboost",
@@ -2098,16 +2098,16 @@
     "answer": 2,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Imputers and scalers fitted before the split use statistics of the validation rows, so every fold is evaluated with information it should not have, and the score is optimistic. Fitting the preprocessing inside each fold, on the training part only, removes the leak. More folds or stratification keep the preprocessing fitted on all rows. More regularization changes the model, not the flawed evaluation.",
+    "explain": "Fitting imputers and scalers before splitting lets validation-fold statistics influence training inputs, producing optimistic CV scores that vanish in production. Preprocessing must fit inside each fold or pipeline step.",
     "id": "ch3-ext23",
     "options": [
-      "Increase the number of folds from 5 to 10 and repeat the cross-validation.",
-      "Increase the regularization strength of the model and repeat the cross-validation.",
-      "Fit the imputer and the scaler on the training part of each fold only.",
-      "Fit the imputer and the scaler on the complete dataset and stratify the folds."
+      "Too few folds, which only raise score variance without leaking validation information across splits",
+      "Too much regularization, which would lower validation scores rather than inflate them upward",
+      "Preprocessing leakage, since scalers fitted on all rows leak validation statistics",
+      "Excessive tuning budget, which cannot by itself inflate cross-validation estimates"
     ],
     "origin": "esterna",
-    "q": "A data scientist imputes missing values and standardizes all features on the complete dataset. Then the data scientist runs 5-fold cross-validation and reports an AUC of 0.97. On new data from the same period and the same population, the AUC falls to 0.81. The rows are independent, and the model has no time component.\n\nWhat should the data scientist change to obtain a realistic estimate?",
+    "q": "A pipeline scales and imputes on the full dataset before cross-validation and reports 97% AUC that collapses live. What is the flaw?",
     "source": "Adattata da ExamTopics (MLA-C01)",
     "tags": [
       "cross-validation",
@@ -2130,16 +2130,16 @@
     "answer": 3,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Choosing the best of 200 configurations and reporting its score on the same data is selection bias, so the figure overestimates real performance. Nested cross-validation tunes in the inner folds and scores on outer folds that the tuning never saw, averaged over several splits. One 10% holdout is unbiased but, with 180 records, depends heavily on the luck of the split. Repeated cross-validation and bootstrap scores of the winning configuration still evaluate it on records that were used to select it.",
+    "explain": "Reusing the same folds for selection and reporting creates selection bias where the best tuning score overestimates true performance. Nested CV isolates tuning in inner loops and estimates generalization on untouched outer folds.",
     "id": "ch3-ext24",
     "options": [
-      "Hold out one 10% test split, tune on the rest, and report the score on that split.",
-      "Repeat the 5-fold search with ten random seeds and report the mean score of the best configuration.",
-      "Refit the best configuration on 100 bootstrap samples and report the mean out-of-bag score.",
-      "Use nested cross-validation with inner folds for tuning and outer folds for scoring."
+      "Single train-test split, which adds split luck without keeping model choice apart from final scoring",
+      "Resubstitution on training rows, which reports memorization instead of future predictive quality",
+      "More search jobs on the same partitions, which further push the reported number upward",
+      "Nested cross-validation, with inner folds for tuning and outer folds for unbiased scoring"
     ],
     "origin": "esterna",
-    "q": "A research team has a dataset of only 1,800 patient records. The team tunes hyperparameters with 5-fold cross-validation over 200 configurations and reports the best cross-validation score as the expected performance of the model. Reviewers reject the figure as optimistic. With so few records, the team wants an estimate that is averaged over several test splits.\n\nWhich evaluation approach will meet these requirements?",
+    "q": "A team tunes hyperparameters with regular k-fold and reports the best tuning score as final performance. What evaluation fix applies?",
     "source": "Adattata da Whizlabs (MLA-C01)",
     "tags": [
       "cross-validation",
@@ -2162,16 +2162,16 @@
     "answer": 0,
     "chapter": "ch3-model-dev",
     "difficulty": "difficile",
-    "explain": "Bayesian optimization chooses each new batch of trials from the results that are already complete, so parallelism trades wall-clock time against guidance. Ten parallel jobs finish 100 one-hour jobs in about 10 hours and still leave about ten rounds of learning. With 100 parallel jobs every trial is chosen with no completed results, which behaves like random search. Separate tuning jobs share no history, and 24 jobs cut the search budget.",
+    "explain": "Bayesian optimization picks each batch from completed results, so very wide parallel batches decide trials with stale knowledge and behave more like random search. AMT also never tunes instance type or count, only algorithm hyperparameters.",
     "id": "ch3-ext25",
     "options": [
-      "Raise the maximum parallel training jobs to 10 and keep the Bayesian strategy.",
-      "Raise the maximum parallel training jobs to 100 and keep the Bayesian strategy.",
-      "Split the search into 50 separate tuning jobs of 2 training jobs each.",
-      "Keep 2 parallel training jobs and lower the maximum training jobs to 24."
+      "Higher parallelism speeds wall-clock time but weakens Bayesian guidance per trial batch",
+      "AMT starts adjusting instance types automatically once parallel job counts grow too high",
+      "Objective signals switch to training loss automatically under heavy concurrent load",
+      "Warm start history deletes itself whenever concurrent job counts change mid-run"
     ],
     "origin": "esterna",
-    "q": "An Amazon SageMaker AI automatic model tuning job uses the Bayesian strategy with 100 training jobs of about 1 hour each. With 2 parallel training jobs, the search takes more than 2 days. The team needs the results within 1 day, wants to run all 100 jobs in one tuning job, and wants later trials to learn from the results of earlier trials.\n\nWhich change will meet these requirements?",
+    "q": "An AMT Bayesian job crawls and the team raises MaxParallelJobs sharply to finish sooner. What tradeoff must it accept?",
     "source": "Adattata da TutorialsDojo (MLA-C01)",
     "tags": [
       "sagemaker",
@@ -2193,12 +2193,12 @@
   {
     "id": "ch3-ext26",
     "chapter": "ch3-model-dev",
-    "q": "An XGBoost model overfits a noisy tabular dataset. An inspection of the trees shows many leaves that cover only two or three rows. The values of eta and max_depth come from a validated configuration and must not change, and every tree must keep training on all rows. The ML engineer wants the most direct control that stops the trees from creating leaves backed by so little data.\n\nWhich hyperparameter change should the engineer make?",
+    "q": "An XGBoost model overfits noisy tabular data. Which change makes each tree partition more conservative without lowering the learning rate?",
     "options": [
-      "Raise min_child_weight above its current value.",
-      "Raise gamma above its current value.",
-      "Lower subsample to 0.5.",
-      "Raise lambda above its current value."
+      "Raise min_child_weight so a split needs a larger minimum hessian sum in the child",
+      "Lower max_depth to zero to remove the depth limit",
+      "Raise eta to shrink each tree contribution more",
+      "Set colsample_bytree above one to see more columns"
     ],
     "answer": 0,
     "difficulty": "difficile",
@@ -2209,7 +2209,7 @@
       "min_child-weight",
       "regularization"
     ],
-    "explain": "min_child_weight is the minimum sum of instance weight (hessian) that a child node must have; raising it rejects splits that isolate a few rows, which is the direct control on leaf size. gamma sets the minimum loss reduction for a split, so a split that isolates two noisy rows with a large gain still passes. Lowering subsample makes each tree train on a random part of the rows, which is excluded. lambda shrinks the leaf weights but does not limit how few rows a leaf covers.",
+    "explain": "min_child_weight is the minimum sum of instance weight (hessian) a child must have; raising it blocks low-weight splits, which is pruning. eta above 1 is invalid, and raising eta makes trees contribute more, not less.",
     "exam": [
       "C01",
       "C02"
@@ -2224,12 +2224,12 @@
   {
     "id": "ch3-ext27",
     "chapter": "ch3-model-dev",
-    "q": "A lender trains an Amazon SageMaker AI XGBoost model that proposes a credit limit for each applicant. A regulator requires that, when all other features are equal, the proposed limit never decreases as the declared income increases. The model has 12 features, and no rule applies to the other 11 features. The lender must enforce the rule during training.\n\nWhich solution will meet these requirements?",
+    "q": "A model must never predict a lower risk score for a higher income. Which SageMaker XGBoost hyperparameter encodes that constraint?",
     "options": [
-      "Set monotone_constraints with 1 in the income position and 0 in the other positions.",
-      "Set interaction_constraints so that income is never combined with the other features.",
-      "Set monotone_constraints with -1 in the income position and 0 in the other positions.",
-      "Raise gamma until the trees stop splitting on the declared income feature."
+      "monotone_constraints, with 1 for increasing and -1 for decreasing",
+      "gamma, raised so the tree prunes weak splits",
+      "max_delta_step, set between one and ten",
+      "interaction_constraints, listing the allowed feature pairs"
     ],
     "answer": 0,
     "difficulty": "media",
@@ -2239,7 +2239,7 @@
       "xgboost",
       "monotone-constraints"
     ],
-    "explain": "monotone_constraints takes one integer per feature: 1 forces the prediction to be non-decreasing in that feature, -1 forces it to be non-increasing, and 0, the default, leaves the feature free. A value of -1 would enforce the opposite of the rule. interaction_constraints only limit which features can appear together in a tree. A higher gamma prunes weak splits and gives no guarantee about the direction of the relationship.",
+    "explain": "monotone_constraints takes a tuple of integers per feature: 1 forces an increasing relation, -1 a decreasing one, 0 leaves it free. The default is (0, 0), meaning no constraint.",
     "exam": [
       "C01",
       "C02"
@@ -2254,12 +2254,12 @@
   {
     "id": "ch3-ext28",
     "chapter": "ch3-model-dev",
-    "q": "A team trained a churn model with the Amazon SageMaker AI XGBoost algorithm on 300 columns. The model artifact is stored in Amazon S3. Product managers ask which columns contributed most to the splits of the trained model. The team wants the answer from the model that already exists, without new training jobs or processing jobs.\n\nWhich approach requires the LEAST effort?",
+    "q": "Which SageMaker XGBoost capability returns the columns that contributed most to a trained model?",
     "options": [
-      "Load the model artifact in a notebook and read the feature importance scores of the booster.",
-      "Load the model artifact in a notebook and compute SHAP values on a sample of the training rows.",
-      "Dump the trees of the model artifact to text and write a parser that sums the gain of each column.",
-      "Run a SageMaker Clarify processing job that computes SHAP values for a sample of rows."
+      "Feature importance computed from the trained model",
+      "The eval_metric reported during training",
+      "The validation channel declared in the input configuration",
+      "The monotone_constraints tuple chosen before training"
     ],
     "answer": 0,
     "difficulty": "facile",
@@ -2270,7 +2270,7 @@
       "feature-importance",
       "explainability"
     ],
-    "explain": "XGBoost exposes feature importance scores from the trained booster, which rank how much each column contributed to the splits; it is one call on the existing model, with no new job. SHAP values computed in a notebook also use the existing model, but they need a data sample and more code, and they describe contributions to predictions, not to splits. Parsing a tree dump reimplements the built-in scores by hand. A Clarify SHAP analysis needs a processing job, which the team excluded.",
+    "explain": "XGBoost exposes feature importances from the trained model, which ranks how much each column influenced the splits. It is a post-training reading, not a hyperparameter.",
     "exam": [
       "C01",
       "C02"

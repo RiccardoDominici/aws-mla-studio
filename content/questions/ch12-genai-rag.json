@@ -2,15 +2,15 @@
   {
     "id": "ch12-q001",
     "chapter": "ch12-genai-rag",
-    "q": "A retailer is building a RAG application with Amazon Bedrock Knowledge Bases over 40 million short product documents. Shoppers search by meaning and by exact model numbers, so every query must use hybrid search and return in under one second. The team has no database administrators and will not size, patch, or scale any nodes or instances.\n\nWhich vector store will meet these requirements with the LEAST operational overhead?",
+    "q": "A company builds a RAG application on Amazon Bedrock with 40 million short product documents and needs sub-second semantic search. The team wants no cluster management and the LEAST operational overhead. Which vector store should it choose?",
     "options": [
-      "Create an Amazon OpenSearch Serverless vector search collection, and connect it to the knowledge base.",
-      "Run PostgreSQL with the pgvector extension on Amazon EC2 instances in an Auto Scaling group.",
-      "Create an Amazon OpenSearch Service domain with dedicated data nodes and a k-NN index.",
-      "Create an Amazon S3 Vectors index in a vector bucket, and connect it to the knowledge base."
+      "Amazon OpenSearch Serverless with a vector search collection",
+      "A self-managed PostgreSQL with pgvector on Amazon EC2 instances that the team patches monthly",
+      "Amazon Redshift with a COPY into a text column and a SQL function for cosine distance",
+      "Amazon DynamoDB with a global secondary index on a JSON attribute that stores the vectors as text"
     ],
     "answer": 0,
-    "explain": "An OpenSearch Serverless vector search collection is a vector store with no nodes to manage, and knowledge bases support hybrid search on it. S3 Vectors is also serverless, but a knowledge base on it falls back to semantic search only, so the hybrid search requirement fails. A provisioned OpenSearch Service domain and pgvector on EC2 both leave sizing, patching, and scaling to the team.",
+    "explain": "OpenSearch Serverless provides a vector search collection without cluster management. The others need manual management or are not designed for vector similarity search.",
     "difficulty": "facile",
     "tags": [
       "opensearch",
@@ -34,19 +34,19 @@
   {
     "id": "ch12-q002",
     "chapter": "ch12-genai-rag",
-    "q": "A media company is creating an Amazon Bedrock knowledge base over 2 million article summaries. The architecture board allows only AWS data stores, and the knowledge base must connect to the store directly as its vector store, with no custom ingestion or retrieval code. Engineers have proposed five stores.\n\nWhich stores can the company select as the vector store of the knowledge base? (Select TWO.)",
+    "q": "Which TWO services can be used as vector stores for an Amazon Bedrock knowledge base? (Select TWO.)",
     "options": [
-      "Amazon MemoryDB with a vector search index on the cluster",
+      "Amazon ElastiCache for Memcached used as a key-value cache",
       "Amazon Aurora PostgreSQL with the pgvector extension installed",
-      "Amazon DocumentDB with a vector index on a collection",
-      "Amazon S3 Vectors with a vector index in a vector bucket",
-      "Amazon DynamoDB with the embeddings stored in a binary attribute"
+      "Amazon Athena querying partitioned Parquet files in Amazon S3",
+      "Amazon S3 Vectors, a vector index inside an S3 vector bucket",
+      "Amazon Kinesis Data Streams with a Lambda consumer that writes logs"
     ],
     "answer": [
       1,
       3
     ],
-    "explain": "Aurora PostgreSQL with pgvector and S3 Vectors are supported vector stores for Amazon Bedrock knowledge bases. MemoryDB and DocumentDB can run vector search, but a knowledge base cannot connect to them directly, so they would need custom ingestion and retrieval code. DynamoDB stores the embeddings but has no similarity search over them.",
+    "explain": "Aurora PostgreSQL with pgvector and S3 Vectors are supported vector stores for knowledge bases. Athena queries data but does not store vector indexes, and Kinesis and Memcached are not vector stores.",
     "difficulty": "difficile",
     "tags": [
       "aurora",
@@ -70,15 +70,15 @@
   {
     "id": "ch12-q003",
     "chapter": "ch12-genai-rag",
-    "q": "A publisher stores the embeddings of an Amazon Bedrock knowledge base in Amazon S3 Vectors. Each chunk already carries 12 custom metadata attributes, about 600 bytes in total, which are used to filter by imprint and publication year. An engineer now wants to attach a 6 KB abstract to every chunk as extra metadata. Ingestion jobs must keep completing without errors.\n\nWhich design respects the limits of this vector store?",
+    "q": "A team stores embeddings in Amazon S3 Vectors for a Bedrock knowledge base and wants to attach document metadata for filtering. Which limit must the design respect?",
     "options": [
-      "Convert the float embeddings to binary embeddings so that each vector leaves more room for metadata.",
-      "Keep the custom metadata under 1 KB and 35 keys per vector, and leave the abstract out.",
-      "Add the abstract as a non-filterable metadata key, and keep the 12 existing attributes filterable.",
-      "Split the abstract across ten additional metadata keys of about 600 bytes each."
+      "Vector indexes accept only binary embeddings, so float embeddings must be quantized first",
+      "Each vector carries up to 1 KB of custom metadata and up to 35 metadata keys",
+      "Queries must run from inside a VPC because the bucket policy requires private access for every client",
+      "Metadata is limited to 10 MB per index shared by every vector in the bucket"
     ],
     "answer": 1,
-    "explain": "With Amazon Bedrock Knowledge Bases, S3 Vectors accepts up to 1 KB of custom metadata and 35 metadata keys per vector, and the 1 KB counts filterable and non-filterable metadata together. A 6 KB abstract breaks that limit whether it is one non-filterable key or ten smaller keys, and the ingestion job then throws an exception. S3 Vectors supports float embeddings only, so binary embeddings are not an option.",
+    "explain": "S3 Vectors allows up to 1 KB of custom metadata and 35 keys per vector in knowledge bases. S3 Vectors supports float embeddings only, not binary ones.",
     "difficulty": "media",
     "tags": [
       "s3-vectors",
@@ -102,15 +102,15 @@
   {
     "id": "ch12-q004",
     "chapter": "ch12-genai-rag",
-    "q": "A furniture retailer has 3 million product photos and a short text description for each product. Shoppers type a phrase such as \"blue velvet armchair\" and must get matching photos, including photos whose description never mentions the color or the fabric. The search must use the visual content of the photos directly, with one embedding model on Amazon Bedrock and no separate labeling step.\n\nWhich solution will meet these requirements?",
+    "q": "A retail team embeds product photos and text descriptions into one vector space so shoppers can search with text and get matching images. Which Amazon Bedrock model fits this need?",
     "options": [
-      "Tag each photo with Amazon Rekognition DetectLabels, and embed the labels with Amazon Titan Text Embeddings V2.",
-      "Embed the product descriptions with Amazon Titan Text Embeddings V2, and return the photos of the matching products.",
-      "Embed the photos and the search phrases with Amazon Titan Multimodal Embeddings G1 in one index.",
-      "Embed the photos with a ResNet model on Amazon SageMaker AI and the phrases with Amazon Titan Text Embeddings V2."
+      "Amazon Rekognition DetectLabels API for image tags and confidence scores",
+      "Amazon Comprehend DetectEntities API for named entity recognition in documents",
+      "Amazon Titan Multimodal Embeddings G1 for text and image vectors",
+      "Amazon Titan Text Embeddings V2 for text-only vectors and search"
     ],
     "answer": 2,
-    "explain": "Titan Multimodal Embeddings G1 maps text and images into one shared semantic space, so a text phrase can retrieve photos by their visual content. Embedding only the descriptions misses photos whose description lacks the color or fabric. Rekognition labels add the labeling step that the team excluded, and vectors from a ResNet model and from a text embedding model live in different spaces that cannot be compared.",
+    "explain": "Titan Multimodal Embeddings G1 maps text and images into vectors for cross-modal search. The text-only embedding model and the image analysis APIs cannot produce a shared text and image space.",
     "difficulty": "media",
     "tags": [
       "titan",
@@ -134,15 +134,15 @@
   {
     "id": "ch12-q005",
     "chapter": "ch12-genai-rag",
-    "q": "An ML engineer is creating the vector index for a document search application in Amazon OpenSearch Serverless. The ingestion job calls Amazon Titan Text Embeddings V2 on Amazon Bedrock with only the input text in the request body and no other fields. The dimension of the vector field must match the embedding that the model returns, or indexing fails.\n\nWhich dimension should the engineer configure for the vector field?",
+    "q": "What is the default output vector size of Amazon Titan Text Embeddings V2?",
     "options": [
-      "1,536 dimensions",
-      "256 dimensions",
+      "768 dimensions",
+      "256 dimensions, the smallest option, which gives the lowest storage cost",
       "512 dimensions",
-      "1,024 dimensions"
+      "1024 dimensions"
     ],
     "answer": 3,
-    "explain": "Titan Text Embeddings V2 returns 1,024 dimensions by default. It produces 512 or 256 dimensions only when the request asks for them, and this job sends no such field. 1,536 is the output size of the older Titan Embeddings G1 - Text model.",
+    "explain": "Titan Text Embeddings V2 outputs 1024 dimensions by default, and 512 and 256 are optional sizes.",
     "difficulty": "facile",
     "tags": [
       "titan",
@@ -166,19 +166,19 @@
   {
     "id": "ch12-q006",
     "chapter": "ch12-genai-rag",
-    "q": "A legal-tech company is designing an ingestion pipeline that embeds contract clauses with Amazon Titan Text Embeddings V2 on Amazon Bedrock. Some clauses are several pages long, the storage budget for vectors is tight, and the existing index was built for another embedding model with 1,536 dimensions. The architect lists five assumptions about the model.\n\nWhich assumptions are correct and can be used in the design? (Select TWO.)",
+    "q": "Which TWO statements about Amazon Titan Text Embeddings V2 are correct? (Select TWO.)",
     "options": [
-      "One request accepts up to 8,192 tokens or 50,000 characters of input text.",
-      "The model can return 1,536-dimension vectors, so the existing index can be reused.",
-      "The request accepts topP and maxTokenCount to control how the embedding is generated.",
-      "The output has 1,024 dimensions by default, and 512 or 256 can be requested.",
-      "Scanned pages can be sent to the same model as images to be embedded."
+      "It accepts up to 8,192 tokens or 50,000 characters per input",
+      "It returns 4096-dimension vectors by default for every request",
+      "It supports maxTokenCount and topP inference parameters for generation",
+      "Its output sizes are 1024 by default, with 512 and 256 as options",
+      "It only accepts images as input, not text"
     ],
     "answer": [
       0,
       3
     ],
-    "explain": "Titan Text Embeddings V2 accepts up to 8,192 tokens or 50,000 characters per input and returns 1,024 dimensions by default, with 512 and 256 as options that reduce storage. It cannot produce 1,536 dimensions, so the existing index must be rebuilt. The model does not support inference parameters such as maxTokenCount or topP, and it embeds text only.",
+    "explain": "Titan Text Embeddings V2 accepts up to 8,192 tokens or 50,000 characters and outputs 1024 dimensions by default with 512 and 256 as options. It does not support inference parameters such as maxTokenCount or topP, and it is a text model.",
     "difficulty": "difficile",
     "tags": [
       "titan",
@@ -202,15 +202,15 @@
   {
     "id": "ch12-q007",
     "chapter": "ch12-genai-rag",
-    "q": "A law firm fine-tunes a foundation model on Italian court rulings. The team sized the training records with a characters-per-token ratio measured on English text. During training, token counts are far higher than planned and the ends of long rulings are cut off. The model must learn from the full Italian text of every ruling, including the longest ones.\n\nWhat should the team do to fix the problem?",
+    "q": "A company fine-tunes a model on Italian legal text. Token counts are much higher than expected and long inputs are cut off. What is the most likely cause, and what should the team do?",
     "options": [
-      "Count tokens with the target model's tokenizer, and split long rulings into segments within the limit.",
-      "Measure the ratio again on Italian text, and truncate each record to the number of characters allowed.",
-      "Count tokens with a popular open-source tokenizer, and split long rulings into segments within the limit.",
-      "Count tokens with the target model's tokenizer, and remove the rulings that are longer than the limit."
+      "The tokenizer splits non-English text into more tokens, so the team should count tokens with the target model's tokenizer and segment long documents",
+      "Training ran for too many epochs, so the model learned to use longer token sequences than necessary",
+      "The temperature was too low, so the tokenizer produced longer sequences during inference",
+      "The vector database truncates prompts before inference, so the team should reduce the index size"
     ],
     "answer": 0,
-    "explain": "Tokenizers split text in different languages and models into different numbers of tokens, so limits must be checked with the target model's own tokenizer, and long rulings must be segmented. Truncating or removing long rulings loses text that the model must learn. Another tokenizer can report counts that differ from the target model's.",
+    "explain": "Tokenizers trained mainly on English split other languages into more tokens, so limits must be checked in tokens. Measuring with the target tokenizer and segmenting documents fixes the truncation.",
     "difficulty": "media",
     "tags": [
       "tokenization",
@@ -234,15 +234,15 @@
   {
     "id": "ch12-q008",
     "chapter": "ch12-genai-rag",
-    "q": "An aircraft maintenance company has only 900 labeled repair notes to fine-tune a text classifier, and the model overfits. The team expanded the data with automatic synonym replacement, but accuracy dropped: the tool rewrote terms such as \"bleed valve\" and \"torque link\", which name specific parts. The dataset must still grow, and every part name must stay exact.\n\nWhich change to the augmentation will fix the problem?",
+    "q": "A team augments a small domain dataset with synonym replacement for technical terms, and model accuracy drops. Which change is the BEST fix?",
     "options": [
-      "Back-translate each whole note through a second language, and add the results to the training set.",
-      "Exclude a glossary of part names from replacement, and check that new notes keep their labels.",
-      "Keep synonym replacement, but accept only synonyms above a very high embedding similarity score.",
-      "Switch to random word swaps and deletions within each note, and keep the original labels."
+      "Remove the domain terms from the vocabulary to keep the token count small",
+      "Augment with synonyms that keep technical terms unchanged, and validate that the meaning of each example is preserved",
+      "Double the learning rate so the model adapts faster to the augmented examples",
+      "Replace the most frequent words with random synonyms to increase variety in the dataset"
     ],
     "answer": 1,
-    "explain": "Domain-specific augmentation must preserve technical meaning, so a glossary protects the part names and the new examples are validated. Back-translation can rephrase part names, and a similarity threshold does not guarantee that a part name is left alone. Random deletions and swaps can remove or break the names.",
+    "explain": "Domain augmentation must preserve technical meaning, so protected terms stay unchanged and the output is validated. Random replacement and higher learning rates do not address the semantic drift.",
     "difficulty": "difficile",
     "tags": [
       "augmentation"
@@ -265,15 +265,15 @@
   {
     "id": "ch12-q009",
     "chapter": "ch12-genai-rag",
-    "q": "A chemical company trains a language model on lab reports. Its word-level tokenizer has 900,000 entries, yet new compound names such as \"methylcyclohexane\" still map to an unknown token. The team needs a vocabulary of about 32,000 entries that can represent names never seen in training. Rare names must not be spelled out one character at a time.\n\nWhich tokenization approach meets these requirements?",
+    "q": "Which technique splits rare words into smaller, frequently seen pieces so that a tokenizer keeps its vocabulary manageable?",
     "options": [
-      "Keep the 32,000 most frequent words, and split every other word into single characters.",
-      "Encode every report as UTF-8 bytes, with one token for each of the possible byte values.",
-      "Train a byte-pair encoding tokenizer with a 32,000-entry vocabulary on the lab reports.",
-      "Lemmatize every report, and then keep a word-level vocabulary of the 32,000 top lemmas."
+      "Reranking of retrieved passages",
+      "Chunking with a percentage overlap between neighboring pieces of a document",
+      "Subword tokenization",
+      "Metadata filtering on a vector store"
     ],
     "answer": 2,
-    "explain": "Byte-pair encoding is a subword method that builds rare words from frequent fragments, so a bounded vocabulary can represent new compound names. A word vocabulary with a character fallback, or a byte-level encoding, spells rare names out unit by unit. A lemmatized word-level vocabulary still has no entry for an unseen compound.",
+    "explain": "Subword tokenization breaks rare words into frequent fragments, keeping the vocabulary bounded while still representing new words.",
     "difficulty": "facile",
     "tags": [
       "tokenization",
@@ -297,15 +297,15 @@
   {
     "id": "ch12-q010",
     "chapter": "ch12-genai-rag",
-    "q": "An insurer builds an Amazon Bedrock knowledge base over long policy manuals. With the current settings, one rule is often split across two chunks and answers miss half of it. The team wants every chunk capped at the same maximum number of tokens, with a set percentage of text repeated between consecutive chunks. Retrieval must return the matched chunks themselves, and chunking must not add foundation model charges during ingestion.\n\nWhich chunking strategy meets these requirements?",
+    "q": "A knowledge base over long policy manuals returns answers that split one rule across two chunks. The team wants a fixed chunk size with overlap between neighboring chunks. Which chunking strategy matches?",
     "options": [
-      "Semantic chunking with a maximum token size and a breakpoint percentile threshold",
-      "Hierarchical chunking with parent and child token sizes and an overlap token count",
-      "No chunking, after each manual has been split into one file per chapter",
-      "Fixed-size chunking with a maximum token size and an overlap percentage"
+      "Semantic chunking with the maximum buffer size set to zero",
+      "Hierarchical chunking with the overlap set as a percentage of the parent chunk",
+      "No chunking at all, so each manual is stored as a single chunk regardless of its length or structure",
+      "Fixed-size chunking with an overlap percentage between consecutive chunks"
     ],
     "answer": 3,
-    "explain": "Fixed-size chunking sets a maximum number of tokens per chunk and an overlap percentage between consecutive chunks, which reduces split rules. Hierarchical chunking expresses overlap as an absolute number of tokens and replaces retrieved child chunks with their parent chunks. Semantic chunking uses a foundation model and adds cost, and no chunking treats each file as one chunk with no overlap.",
+    "explain": "Fixed-size chunking sets a token maximum and an overlap percentage, which reduces split rules. Hierarchical overlap is expressed in absolute tokens, and no chunking keeps each manual whole.",
     "difficulty": "media",
     "tags": [
       "chunking",
@@ -329,15 +329,15 @@
   {
     "id": "ch12-q011",
     "chapter": "ch12-genai-rag",
-    "q": "A team builds an Amazon Bedrock knowledge base on Amazon S3 Vectors. It configures hierarchical chunking with 8,000-token parent chunks and 1,500-token child chunks. The source documents have no custom metadata files. Every ingestion job fails with an error that the metadata of a vector exceeds the maximum size. The team must keep S3 Vectors as the vector store.\n\nWhat should the team do to fix the ingestion?",
+    "q": "A team uses hierarchical chunking with very large parent chunks on an S3 Vectors store, and ingestion fails with a metadata size error. Which change is the BEST fix?",
     "options": [
-      "Reduce the parent and child chunk token sizes, and run the ingestion job again.",
-      "Request 256-dimension embeddings instead of 1,024, and run the ingestion job again.",
-      "Increase the parent chunk token size so that fewer vectors are written for each document.",
-      "Split each source document into smaller files in Amazon S3, and run the ingestion job again."
+      "Reduce the combined parent and child token sizes, or choose a vector store with larger metadata limits, because hierarchical context is stored as metadata",
+      "Increase numberOfResults so the ingestion job retries with more capacity",
+      "Add a reranker, which lowers the metadata size stored for each vector",
+      "Delete the data source and recreate the knowledge base with identical settings and the same chunking"
     ],
     "answer": 0,
-    "explain": "With S3 Vectors, the parent-child relationships and hierarchical context are stored as non-filterable metadata on each vector, so a high combined token count (over about 8,000) can exceed the per-vector metadata limit; smaller chunk sizes fix it, and hierarchical chunking is not recommended on this store. The embedding dimension does not change the metadata size. Larger parents make the metadata bigger, and smaller source files leave the chunking sizes unchanged.",
+    "explain": "Hierarchical context is stored as non-filterable metadata in S3 Vectors, and large combined token counts can exceed the per-vector limit. Smaller chunk sizes or a store with larger limits fix it.",
     "difficulty": "difficile",
     "tags": [
       "hierarchical",
@@ -362,15 +362,15 @@
   {
     "id": "ch12-q012",
     "chapter": "ch12-genai-rag",
-    "q": "A support team answers customer prompts with a large model on Amazon Bedrock and wants a smaller, cheaper model to imitate those answers. The team has 6,000 representative prompts exported from its ticketing system, but no reviewed answers and no budget for labeling. Model invocation logging was never enabled in the account.\n\nWhich training data should the team prepare for Amazon Bedrock Model Distillation?",
+    "q": "A company wants a cheaper model to imitate a larger model's answers on its support prompts. It has no labelled answers. Which data should it prepare?",
     "options": [
-      "Prompt-response pairs in JSONL, with responses that support agents write for all 6,000 prompts",
-      "A JSONL file that contains the 6,000 prompts, without any responses",
-      "The invocation logs of the teacher model in Amazon S3, filtered by request metadata",
-      "The product manuals as unlabeled text files, with one document on each line"
+      "Only raw PDF files, which Bedrock is expected to convert into labelled prompt-response pairs automatically during ingestion of the entire document archive",
+      "A JSONL file of prompts, since the teacher model generates the responses used to train the student",
+      "Unlabelled text in CSV format with one document per row and no prompt field at all",
+      "A set of images with captions organized in folders named after the answer classes"
     ],
     "answer": 1,
-    "explain": "Distillation needs only prompts in JSONL: Amazon Bedrock generates the responses with the teacher model and uses them to fine-tune the student. Writing 6,000 responses requires the labeling budget that the team does not have. Invocation logs are a valid source only when logging has been collecting them, and unlabeled manuals contain no prompts for the teacher to answer.",
+    "explain": "Distillation needs prompts, and the teacher model generates the responses that train the student. Raw PDFs and images do not fit this distillation input.",
     "difficulty": "media",
     "tags": [
       "distillation",
@@ -394,15 +394,15 @@
   {
     "id": "ch12-q013",
     "chapter": "ch12-genai-rag",
-    "q": "A team exports 8,000 question-and-answer records from a relational database to fine-tune a text model on Amazon Bedrock. Amazon Bedrock documents the model as non-conversational: each record has one input text and one expected output, with no system message and no dialogue turns. The first customization job fails validation because of the layout of the training file.\n\nHow should the team format the training dataset?",
+    "q": "Which format does a non-conversational Bedrock fine-tuning dataset use?",
     "options": [
-      "A CSV file with a header row and the two columns prompt and completion",
-      "A single JSON file that holds one array of prompt and completion objects",
-      "A JSONL file in which each line is an object with prompt and completion fields",
-      "A JSONL file in which each line has a messages array with user and assistant roles"
+      "A CSV file with a header row",
+      "A single very large JSON array in one file, with nested objects for every record and no line breaks",
+      "JSONL with prompt and completion fields in each line",
+      "Parquet files with a schema defined by the data scientist"
     ],
     "answer": 2,
-    "explain": "The non-conversational format is JSONL, one JSON object per line, with a prompt field and a completion field. A CSV file or one JSON array in a single file is not the expected layout. The messages array with roles is the conversational format, which this model does not use.",
+    "explain": "The non-conversational format is JSONL, one JSON object per line, with prompt and completion fields. A JSON array in one file is not the expected layout.",
     "difficulty": "facile",
     "tags": [
       "jsonl",
@@ -426,15 +426,15 @@
   {
     "id": "ch12-q014",
     "chapter": "ch12-genai-rag",
-    "q": "An industrial manufacturer wants a language model to absorb the internal jargon used across 50 GB of product manuals. The manuals are plain text with no questions, answers, or labels, and the company has no budget to create labeled examples. The vocabulary must become part of the model itself, because the manuals are far too large to send with each request.\n\nWhich customization approach fits these requirements?",
+    "q": "A company wants a model to learn its internal jargon from 50 GB of unlabelled product manuals. Which approach fits best?",
     "options": [
-      "Fine-tuning with prompt-completion pairs that are written from the manuals",
-      "Distillation from a larger general-purpose teacher model into a student",
-      "Few-shot prompting with examples of the jargon in every request",
-      "Continued pre-training (domain adaptation) on the unlabeled manuals"
+      "Fine-tuning with prompt-completion pairs of questions and answers",
+      "Distillation from a larger teacher model's answers",
+      "Few-shot prompting with three examples of jargon",
+      "Continued pre-training on unlabelled domain text"
     ],
     "answer": 3,
-    "explain": "Continued pre-training uses unlabeled text to teach a model domain vocabulary. Prompt-completion fine-tuning needs labeled pairs that the company cannot create, distillation transfers a teacher's behavior and the teacher does not know the jargon either, and few-shot prompting cannot carry 50 GB of text. Bedrock no longer lists continued pre-training among its customization methods; the equivalent on SageMaker JumpStart is domain adaptation fine-tuning on unlabeled text.",
+    "explain": "Continued pre-training uses unlabelled text to teach domain vocabulary. Prompt-completion fine-tuning needs labelled answers, and distillation transfers behavior rather than vocabulary. Bedrock no longer lists continued pre-training among its customization methods; the equivalent on SageMaker JumpStart is domain adaptation fine-tuning on unlabelled text.",
     "difficulty": "difficile",
     "tags": [
       "continued-pretraining"
@@ -457,15 +457,15 @@
   {
     "id": "ch12-q015",
     "chapter": "ch12-genai-rag",
-    "q": "A team prepares 20,000 prompt-response pairs in JSONL to fine-tune a model on Amazon Bedrock. A spot check shows that a join error in the export shifted about 4% of the responses to the wrong prompts. Every line is still valid JSON with the required fields. The source tables keep record IDs, data is scarce, and the model must not learn wrong answers.\n\nWhat should the team do before training?",
+    "q": "A team finds that some prompt-response pairs in its training JSONL contain a response that answers a different prompt. What should it do before training?",
     "options": [
-      "Check every pair against the source tables by record ID, and repair the mismatched ones.",
-      "Review a random 5% sample by hand, remove the mismatches found, and then start training.",
-      "Score each pair by embedding similarity, and delete the lowest-scoring 4% without review.",
-      "Validate every line against the required JSON schema, and remove the lines that fail."
+      "Validate each pair, then fix or remove the mismatched records before starting the job",
+      "Raise the temperature during training so the model averages out the wrong answers",
+      "Move the file to a public bucket so reviewers can fix it on their own schedule",
+      "Ignore it, since the fine-tuning job corrects mismatched pairs automatically during training"
     ],
     "answer": 0,
-    "explain": "Mismatched pairs teach wrong behavior silently, and the record IDs allow every pair to be validated and repaired without losing data. A 5% sample leaves most mismatches in the file. Deleting by similarity score can drop good pairs and keep bad ones, and schema validation finds nothing because every line is well formed.",
+    "explain": "Mismatched prompt-response pairs teach wrong behavior silently, so each pair must be validated and corrected before training. Training does not repair data.",
     "difficulty": "media",
     "tags": [
       "data-quality",
@@ -489,19 +489,19 @@
   {
     "id": "ch12-q016",
     "chapter": "ch12-genai-rag",
-    "q": "A company assembles a fine-tuning dataset from 300,000 public forum threads. Two earlier attempts went wrong: one customization job failed because some lines were truncated during the export, and one customized model reproduced abusive language that appeared in forum replies. The company wants checks that validate the integrity of the training data itself before the next job.\n\nWhich checks address these problems? (Select TWO.)",
+    "q": "Which TWO checks help validate AI training data integrity before fine-tuning? (Select TWO.)",
     "options": [
-      "Screen every record for toxic or unsafe content, and drop the records that fail.",
-      "Parse every line to confirm that it is valid JSON with the required fields.",
-      "Encrypt the dataset bucket with an AWS KMS key, and restrict who can read it.",
-      "Hold out 10% of the records as a validation dataset for the customization job.",
-      "Enable versioning on the dataset bucket so that earlier files can be restored."
+      "Scan records for toxic or unsafe content",
+      "Confirm every record is valid JSON with the required fields",
+      "Increase the learning rate to match the dataset size",
+      "Store the dataset in a public S3 bucket for review",
+      "Remove the vector store index to reduce noise"
     ],
     "answer": [
       0,
       1
     ],
-    "explain": "Content safety screening removes toxic records before the model can learn them, and a format check catches truncated or malformed lines before the job fails on them. Encryption and versioning protect the files but say nothing about what they contain. A validation dataset measures the model during training and does not validate the records.",
+    "explain": "Content safety screening and format checks catch unsafe and malformed records before training. Changing the learning rate, publishing the data, or removing an index does not validate data.",
     "difficulty": "media",
     "tags": [
       "content-safety",
@@ -525,15 +525,15 @@
   {
     "id": "ch12-q017",
     "chapter": "ch12-genai-rag",
-    "q": "A hospital group fine-tunes a model on Amazon Bedrock to draft discharge summaries. The training responses were copied from clinical notes and contain patient names and record numbers. Auditors require that the customized model can never reproduce the identity of a real patient, even if an output filter is misconfigured or removed later.\n\nWhich action will meet this requirement?",
+    "q": "A healthcare team's training responses contain patient names copied from source notes. Which action best reduces privacy risk before fine-tuning?",
     "options": [
-      "Encrypt the training files with an AWS KMS key, and restrict access to the bucket.",
-      "Detect and anonymize the patient identifiers in the training files before upload.",
-      "Attach a guardrail with sensitive information filters to mask names in model responses.",
-      "Train for fewer epochs, and lower the temperature at inference to limit memorization."
+      "Encrypt the JSONL file only after training finishes so the model can read it",
+      "Detect and anonymize personal data in the training files before upload",
+      "Lower the temperature so the model never repeats names",
+      "Attach a larger validation set so privacy is measured automatically during the job"
     ],
     "answer": 1,
-    "explain": "The model learns what it sees, so personal data must be detected and anonymized in the training data itself. Encryption protects the files at rest but the model still trains on the names. A guardrail masks outputs only while it is attached, which the auditors do not accept, and fewer epochs or a lower temperature reduce memorization without removing it.",
+    "explain": "Personal data must be detected and anonymized in the training data itself, since the model learns what it sees. Encryption, temperature, and validation sets do not remove it.",
     "difficulty": "difficile",
     "tags": [
       "pii",
@@ -557,15 +557,15 @@
   {
     "id": "ch12-q018",
     "chapter": "ch12-genai-rag",
-    "q": "A legal startup needs a chat assistant for English contracts of up to 250 pages. Clauses refer to one another, so each contract must be sent whole in a single request. The team will not manage any servers or endpoints. It has 30 sample contracts with expected answers, and the cost of each review must be as low as possible at the required quality.\n\nWhich approach should the startup take to select a model?",
+    "q": "A startup needs a chat model that handles long contracts in English, must not manage any infrastructure, and wants to compare candidate models on context window and price. Which approach is best?",
     "options": [
-      "Deploy a long-context open-weight model from SageMaker JumpStart to an asynchronous endpoint, and test it on the samples.",
-      "Test low-priced Amazon Bedrock models on the samples in overlapping sections, and pick the cheapest that passes.",
-      "Test Amazon Bedrock models whose context window fits a whole contract, and pick the cheapest that passes the samples.",
-      "Test Amazon Bedrock models whose context window fits a whole contract, and pick the one with the highest score."
+      "Use Amazon Comprehend for summarization of contracts in English",
+      "Train a transformer from scratch on SageMaker because off-the-shelf foundation models cannot read long contracts and the team wants full control",
+      "Compare the Amazon Bedrock foundation models on context window, language support and price, then invoke the chosen model through the Converse API",
+      "Deploy a custom BERT classifier on EC2 and fine-tune it for summarization of contracts"
     ],
     "answer": 2,
-    "explain": "Bedrock gives serverless access to many models, so the team filters by context window, checks quality on its own samples, and then takes the cheapest model that passes. A JumpStart endpoint is an endpoint to manage, and splitting a contract into sections breaks the single-request requirement. Picking the highest score ignores the goal of the lowest cost at the required quality.",
+    "explain": "Bedrock gives serverless access to many foundation models, and their context window, language support and price are the criteria to compare. The other options add infrastructure or use a service not built for generation.",
     "difficulty": "media",
     "tags": [
       "foundation-model",
@@ -589,19 +589,19 @@
   {
     "id": "ch12-q019",
     "chapter": "ch12-genai-rag",
-    "q": "A travel company is choosing a foundation model on Amazon Bedrock for a support assistant. Tickets arrive in German and Japanese, and one ticket thread can run to 60 pages. Agents need each reply within 2 seconds, and the monthly budget is fixed for an expected 400,000 requests. The team has a shortlist of five models.\n\nWhich criteria should drive the selection? (Select TWO.)",
+    "q": "Which TWO criteria should drive foundation model selection on Amazon Bedrock? (Select TWO.)",
     "options": [
-      "Measured latency and per-token cost at the expected traffic",
-      "The number of parameters that the provider reports for each model",
-      "The rank of each model on a public general-knowledge leaderboard",
-      "Context window size and supported languages against the tickets",
-      "The largest maximum output length that each model allows"
+      "Latency and per-token cost for the expected traffic",
+      "The color of the Bedrock console theme",
+      "The model provider's logo on the model card page",
+      "Context window size and supported languages for the task",
+      "The number of CPU cores on the client laptop used to open the console"
     ],
     "answer": [
       0,
       3
     ],
-    "explain": "The context window and language support decide whether a foundation model can read 60-page threads in German and Japanese, and latency and cost decide whether it meets the 2-second and budget limits. Parameter count and leaderboard rank are not measurements on this workload. Maximum output length is not a constraint here, because the long text is the input.",
+    "explain": "Context window, language support, latency and cost are model-selection criteria tied to the task. Laptop hardware, console appearance and logos do not affect the model's fit.",
     "difficulty": "facile",
     "tags": [
       "foundation-model",
@@ -625,15 +625,15 @@
   {
     "id": "ch12-q020",
     "chapter": "ch12-genai-rag",
-    "q": "A company wants a foundation model to write ticket-triage notes in its internal format. It has 2,000 labeled examples of tickets with the expected note. The platform team hosts one shared copy of the base model for several departments, so the base weights must stay unchanged, and the training budget covers only a few GPU hours.\n\nWhich customization strategy meets these requirements?",
+    "q": "A company has 2,000 labelled examples and wants a model to follow its ticket-triage format. It needs the lowest training cost and the smallest change to the base model. Which strategy fits?",
     "options": [
-      "Distillation from a larger teacher model into a new, smaller student model",
-      "Full fine-tuning of all model parameters on the 2,000 labeled examples",
-      "Continued pre-training of the shared base model on unlabeled ticket text",
-      "Parameter-efficient fine-tuning with LoRA adapters on the 2,000 labeled examples"
+      "Distillation from a larger teacher with no labelled data and no adapter training",
+      "Full fine-tuning of all parameters with the same examples on the largest instance type available",
+      "Continued pre-training on unlabelled ticket text only, with no labelled examples used at all",
+      "Parameter-efficient fine-tuning with LoRA on the labelled examples"
     ],
     "answer": 3,
-    "explain": "LoRA trains a small set of adapter weights on the labeled examples, which is far cheaper than full fine-tuning and leaves the base model unchanged. Full fine-tuning updates every weight, which breaks both the budget and the shared base model. Continued pre-training uses unlabeled text and does not teach the note format, and distillation produces a different model instead of adapting this one.",
+    "explain": "LoRA trains a small set of adapter weights on labelled examples, which is cheaper than full fine-tuning and keeps the base model largely unchanged. Continued pre-training uses unlabelled text.",
     "difficulty": "media",
     "tags": [
       "lora",
@@ -658,19 +658,19 @@
   {
     "id": "ch12-q021",
     "chapter": "ch12-genai-rag",
-    "q": "An ML engineer proposes LoRA to adapt an open-weight language model on Amazon SageMaker AI for a claims-summarization task. The finance team asks why training should need far less GPU memory than full fine-tuning. The platform team, whose other projects load the same base model, asks what the training job does to that model.\n\nWhich statements about LoRA should the engineer give? (Select TWO.)",
+    "q": "Which TWO statements about LoRA are correct? (Select TWO.)",
     "options": [
-      "Training updates small low-rank matrices that are attached to selected layers.",
-      "Training updates only the last few base layers and freezes all earlier layers.",
-      "The original base weights stay unchanged for the whole of the training job.",
-      "The low-rank updates are written into the shared base weights after every step.",
-      "The base model must first be quantized to 4 bits before adapters can be trained."
+      "It trains small low-rank matrices that are added to model layers",
+      "It updates every parameter of the base model during training",
+      "It keeps the base model weights frozen during training",
+      "It is only available for image generation models and never for language models",
+      "It removes the need for any training data"
     ],
     "answer": [
       0,
       2
     ],
-    "explain": "LoRA adds trainable low-rank matrices and keeps the base weights frozen, so only a small fraction of parameters is trained and the shared base model is untouched. Updating the last base layers is a different partial fine-tuning method that changes base weights, and LoRA does not write into them during training. Quantizing the base model to 4 bits is the QLoRA variant, not a requirement of LoRA.",
+    "explain": "LoRA adds trainable low-rank matrices and keeps the base weights frozen, which makes it cheap to train. It is used for language models too, and it still needs training data.",
     "difficulty": "media",
     "tags": [
       "lora"
@@ -694,15 +694,15 @@
   {
     "id": "ch12-q022",
     "chapter": "ch12-genai-rag",
-    "q": "A team fine-tunes a foundation model on 3,000 insurance claim letters. The customized model writes the letters well, but it now fails general questions and summarization requests that the base model handled. Changing inference parameters made no difference. The same assistant must serve all of these requests, and the budget allows only one deployed model.\n\nWhat is the most likely cause, and what should the team do?",
+    "q": "After fine-tuning an FM on a narrow dataset, the model fails general questions it answered well before. What is the most likely cause, and which mitigation fits?",
     "options": [
-      "Catastrophic forgetting: retrain from the base model with general and summarization examples mixed in.",
-      "Catastrophic forgetting: continue training the custom model on the letters with a lower learning rate.",
-      "Overfitting: retrain from the base model, with early stopping based on held-out claim letters.",
-      "Catastrophic forgetting: send general requests to the base model, and letters to the custom model."
+      "Catastrophic forgetting from over-training on narrow data, so mix in general examples and evaluate on broad tasks",
+      "The context window was set too large for the narrow dataset, so the model lost track of general facts during training",
+      "Inference parameters were set too high, so the team should lower top P at inference time only",
+      "Stop sequences were removed from the inference call, so the model no longer ends its answers"
     ],
     "answer": 0,
-    "explain": "Catastrophic forgetting happens when fine-tuning on narrow data degrades general capabilities, and mixing general and summarization examples into the training data is a standard mitigation. More training on letters, even at a lower rate, restores nothing. Early stopping measured only on letters does not check general tasks, and routing between two models breaks the one-model limit.",
+    "explain": "Catastrophic forgetting happens when fine-tuning overwrites general capabilities, and mixing general data and broad evaluation is the standard mitigation. Inference parameters and stop sequences do not change learned weights.",
     "difficulty": "difficile",
     "tags": [
       "catastrophic-forgetting"
@@ -726,15 +726,15 @@
   {
     "id": "ch12-q023",
     "chapter": "ch12-genai-rag",
-    "q": "A SaaS company adapts one 7-billion-parameter language model for 40 customers, each with about 2,000 labeled examples. Training and storing a complete model for every customer is too expensive. Each customer's behavior must be learned from its full set of examples, not from a few picked at request time, and must stay separate from the other customers' behavior.\n\nWhich approach meets these requirements?",
+    "q": "What does PEFT stand for in the context of model customization?",
     "options": [
-      "Fully fine-tune one model copy for each customer, and quantize every finished copy for storage.",
-      "Train a LoRA adapter for each customer on top of one shared base model with frozen weights.",
-      "Train one LoRA adapter on the examples of all customers, and select the customer in the prompt.",
-      "Share one base model, and retrieve each customer's most similar examples into every prompt."
+      "Probabilistic evaluation of fine-tuned transformers on held-out data",
+      "Parameter-efficient fine-tuning",
+      "Pretrained embedding feature transfer for search indexes",
+      "Post-epoch feature tuning with automatic learning rate schedules"
     ],
     "answer": 1,
-    "explain": "Parameter-efficient fine-tuning (PEFT) methods such as LoRA train a small set of added weights, so each customer gets its own small adapter on one shared base model. Full fine-tuning still pays to train 40 complete models. One shared adapter mixes the customers' behavior, and retrieving examples at request time does not learn from the full set.",
+    "explain": "PEFT stands for parameter-efficient fine-tuning, a family of methods such as LoRA that train a small fraction of parameters.",
     "difficulty": "facile",
     "tags": [
       "peft"
@@ -757,15 +757,15 @@
   {
     "id": "ch12-q024",
     "chapter": "ch12-genai-rag",
-    "q": "A telecom company must predict monthly churn for 2 million customers from 40 numeric and categorical columns in a table. Auditors require the contribution of each input column to every individual prediction. The team wants the least complex solution and a low cost per prediction, and it is debating classic ML against generative AI.\n\nWhich option meets these requirements?",
+    "q": "A company must predict monthly churn from 40 tabular columns and must explain each prediction to auditors. Which option meets the requirement with the least complexity?",
     "options": [
-      "Train a SageMaker AI XGBoost model, and give auditors its global feature importance scores.",
-      "Send each row to an Amazon Bedrock model, and ask it to rate how much each column contributed.",
-      "Train a SageMaker AI XGBoost model, and compute SHAP values for each of its predictions.",
-      "Train a deep neural network in SageMaker AI, and compute SHAP values with SageMaker Clarify."
+      "A custom diffusion model trained on images generated from the customer records",
+      "A multimodal foundation model that writes a churn narrative for each individual customer row in the table",
+      "A tree-based model from SageMaker built-in algorithms, which is interpretable and fast",
+      "A 70 billion parameter generative model with a chat prompt for each customer record"
     ],
     "answer": 2,
-    "explain": "For tabular data, a tree-based model is simple and cheap per prediction, and SHAP values give the contribution of each column to each prediction. Global feature importance describes the model as a whole, not one prediction. A foundation model's self-reported ratings are not an auditable attribution and cost more, and a deep network adds complexity and cost.",
+    "explain": "For tabular prediction with an audit need, a classic interpretable model is simpler and cheaper than a generative model. Generative options add cost and do not give auditable predictions.",
     "difficulty": "media",
     "tags": [
       "ml-vs-genai"
@@ -788,15 +788,15 @@
   {
     "id": "ch12-q025",
     "chapter": "ch12-genai-rag",
-    "q": "A support team must choose between an existing gradient-boosted classifier and a generative model on Amazon Bedrock to route tickets to 12 queues. Routing must finish within 300 ms and the cost of each ticket is capped. Two rare queues handle legal threats and must not be missed. The team set aside 5,000 recent tickets with verified queues for testing.\n\nWhich evaluation best supports the decision?",
+    "q": "A team must compare a classic classifier and a generative model for ticket routing. Which metric set best supports the comparison?",
     "options": [
-      "Measure overall accuracy, latency percentiles, and cost per ticket for both models on the 5,000 tickets.",
-      "Measure per-queue recall and cost per ticket on the 5,000 tickets, and take latency from published figures.",
-      "Test the generative model on the 5,000 tickets, and reuse the classifier's metrics from its training report.",
-      "Measure per-queue recall, latency percentiles, and cost per ticket for both models on the 5,000 tickets."
+      "Only the number of words in the model card",
+      "Only the release year printed on the provider's announcement page for the generative model",
+      "The number of Bedrock console tabs the team visited during the evaluation",
+      "Accuracy, latency and cost per prediction on a held-out labelled set"
     ],
     "answer": 3,
-    "explain": "A fair comparison runs both models on the same held-out labeled tickets and measures every requirement. Overall accuracy can look high while the two rare queues are missed, so recall is needed for each queue. Published latency figures do not show whether this workload stays within 300 ms, and metrics from the old training report come from different data.",
+    "explain": "A fair comparison uses the same held-out labelled data and measures accuracy, latency and cost. Model card length, release year and console usage say nothing about routing quality.",
     "difficulty": "difficile",
     "tags": [
       "evaluation",
@@ -820,15 +820,15 @@
   {
     "id": "ch12-q026",
     "chapter": "ch12-genai-rag",
-    "q": "A team of three application developers must launch a question-answering assistant over 20,000 internal policy documents in Amazon S3 within two weeks. The documents change every week, and answers must cite their source documents. The team has no experience with search or ML infrastructure and wants to write and operate as little as possible.\n\nWhich solution should the team choose?",
+    "q": "A team of three developers must launch a document Q&A assistant in two weeks with the least operational overhead. Which option fits?",
     "options": [
-      "Create an Amazon Bedrock knowledge base over the S3 documents, and sync its data source every week.",
-      "Write AWS Lambda functions that chunk and embed the documents into Amazon OpenSearch Serverless.",
-      "Fine-tune an Amazon Bedrock model on the policy documents, and repeat the fine-tuning job every week.",
-      "Index the documents with Amazon Kendra, and write Lambda code that sends its results to a Bedrock model."
+      "Use an Amazon Bedrock Managed Knowledge Base for ingestion, storage and retrieval",
+      "Build a custom vector pipeline on EKS with self-managed Elasticsearch shards and custom autoscaling rules",
+      "Train a custom transformer on SageMaker from scratch with a bespoke tokenizer and a long training schedule",
+      "Host an open-source LLM on self-managed GPU instances with custom autoscaling and manual patching"
     ],
     "answer": 0,
-    "explain": "An Amazon Bedrock knowledge base manages ingestion and retrieval and can generate answers with citations, so a sync is the only weekly task. A custom Lambda pipeline into OpenSearch Serverless, or Kendra with orchestration code, can work but leaves more for the team to write and operate. Weekly fine-tuning is slow and costly, and a fine-tuned model does not cite source documents.",
+    "explain": "A managed knowledge base removes the ingestion, storage and retrieval infrastructure, which suits a small team on a short deadline. The other options add significant operational work.",
     "difficulty": "media",
     "tags": [
       "managed-service",
@@ -852,15 +852,15 @@
   {
     "id": "ch12-q027",
     "chapter": "ch12-genai-rag",
-    "q": "A bank in Frankfurt runs a document assistant on Amazon Bedrock. Regulation requires that prompts containing customer documents are processed only inside the European Union. Traffic is bursty, and requests to a single Region are throttled at peak times, so the bank wants Amazon Bedrock to spread inference across more than one Region.\n\nWhich configuration will meet these requirements?",
+    "q": "A regulated bank requires that customer documents stay inside the European Union, and it accepts a managed service. Which configuration is right?",
     "options": [
-      "Invoke the model with its model ID in eu-central-1 only, and retry throttled requests with backoff.",
-      "Invoke the model through the geographic cross-Region inference profile for the EU.",
-      "Invoke the model through the global cross-Region inference profile from eu-central-1.",
-      "Invoke the model through the global cross-Region inference profile, and add an SCP that denies non-EU Regions."
+      "Copy the documents to a bucket in every Region so that requests never need to be routed at all",
+      "A geographic cross-region inference profile for the EU, which keeps requests inside the geography",
+      "A global cross-region inference profile, which can route requests to any commercial Region",
+      "A global profile with a service control policy that allows only us-east-1"
     ],
     "answer": 1,
-    "explain": "A geographic cross-Region inference profile routes requests only among Regions of its geography, so the load is spread while EU data stays in the EU. A global profile can route to any supported commercial Region, which breaks the residency rule. An SCP does not steer a global profile toward EU Regions; it can only block requests. A single Region meets residency but keeps the throttling.",
+    "explain": "A geographic profile routes only within its geography, so EU data stays in the EU. A global profile can route to any commercial Region and does not meet the residency rule.",
     "difficulty": "difficile",
     "tags": [
       "cross-region",
@@ -884,19 +884,19 @@
   {
     "id": "ch12-q028",
     "chapter": "ch12-genai-rag",
-    "q": "A company reviews five planned AI workloads to decide which ones justify building a custom solution instead of adopting a managed service or a pre-trained model. The platform team is small, so a custom build is approved only when no managed option can satisfy a hard requirement of the workload.\n\nWhich workloads justify a custom solution? (Select TWO.)",
+    "q": "Which TWO situations favor a custom solution over a managed service? (Select TWO.)",
     "options": [
-      "A report writer that must use the company's own terminology and document structure in every output",
-      "A claims assistant that must keep all customer data and model inference inside one AWS Region",
-      "A protein model whose research depends on a new type of network layer that the team designed",
-      "A demand forecast over billions of sales rows that must be retrained and published every week",
-      "A defense system whose rules require the team to control the operating system kernel and serving code"
+      "The company wants the lowest operational overhead possible for the next year",
+      "Compliance requires a separate managed product contract for each Region",
+      "The workload needs a specific model architecture that no managed option provides",
+      "The team has no engineers and must deliver everything within one week",
+      "Strict control over every component is a hard requirement of the project"
     ],
     "answer": [
       2,
       4
     ],
-    "explain": "A custom solution is justified when a required model architecture or component-level control cannot be met by a managed option. Company terminology can be handled by managed model customization or prompting, Region-bound processing is available in managed services, and large weekly forecasts can run on managed training with built-in algorithms.",
+    "explain": "A custom solution is justified when a required architecture or strict component-level control cannot be met by managed options. Low overhead and small teams favor managed services.",
     "difficulty": "difficile",
     "tags": [
       "custom",
@@ -920,15 +920,15 @@
   {
     "id": "ch12-q029",
     "chapter": "ch12-genai-rag",
-    "q": "A startup with four developers and no operations staff needs sentiment, with a confidence score, and entity extraction for 50,000 English product reviews each day. The reviews use everyday language, and the startup has no labeled data. The CTO states that the team will not provision or scale any servers or endpoints, and will not write or maintain model prompts.\n\nWhich option meets these requirements?",
+    "q": "In the context of AI solution design, what is a managed service?",
     "options": [
-      "Call a foundation model on Amazon Bedrock on demand with a prompt that returns sentiment and entities.",
-      "Deploy a pre-trained model from SageMaker JumpStart to a real-time endpoint with auto scaling.",
-      "Call the Amazon Comprehend sentiment and entity detection APIs on the incoming reviews.",
-      "Train an Amazon Comprehend custom classification model for sentiment, and run daily analysis jobs."
+      "A custom model you train and host on your own EC2 instances",
+      "A reporting tool that only generates dashboards from logs",
+      "A service that runs the infrastructure and operations for you, so you configure it rather than build and operate it",
+      "A service that stores your training data on a shared public bucket"
     ],
     "answer": 2,
-    "explain": "Amazon Comprehend offers pre-trained sentiment and entity detection behind a managed API, with confidence scores and nothing to host. A Bedrock foundation model needs a prompt that the team would maintain, and a JumpStart real-time endpoint must be provisioned and scaled. A Comprehend custom classifier needs labeled data and does not extract entities.",
+    "explain": "A managed service takes over infrastructure and operations, so the team configures it. The other options describe self-managed or unrelated services.",
     "difficulty": "facile",
     "tags": [
       "managed-service"
@@ -951,15 +951,15 @@
   {
     "id": "ch12-q030",
     "chapter": "ch12-genai-rag",
-    "q": "A law firm stores 900 contracts in Amazon S3. Lawyers ask questions that connect parties, contracts, and dates across many documents, such as which suppliers of one client also signed agreements with a second client after a given date. Answers must follow these relationships through several documents, new contracts arrive daily, and the firm wants a managed setup with little custom code.\n\nWhich RAG pattern fits best?",
+    "q": "A legal team asks questions that connect parties, contracts and dates across 100,000 documents, and each answer must explain the relationships. Which RAG pattern fits best?",
     "options": [
-      "Basic RAG over a vector index, with larger chunks and a higher number of results",
-      "Fine-tuning a foundation model on the contracts every night, with no retrieval step",
-      "Hybrid search over a vector index, combining semantic and keyword matching",
-      "GraphRAG in Amazon Bedrock Knowledge Bases with an Amazon Neptune Analytics graph"
+      "Basic RAG with a larger chunk size and no reranker in the pipeline",
+      "Fine-tuning a model on the contract text so it memorizes all the relationships between parties",
+      "Keyword search with a fixed top-1 result and no generation step",
+      "GraphRAG with a knowledge graph in Amazon Neptune Analytics"
     ],
     "answer": 3,
-    "explain": "GraphRAG builds a graph of entities and relationships and traverses it, which suits questions that connect facts across many documents through several steps. Basic RAG and hybrid search return chunks that resemble the question but do not follow relationships from one document to the next. Nightly fine-tuning is costly, lags behind new contracts, and does not model relationships explicitly.",
+    "explain": "GraphRAG traverses entities and relationships, which suits questions that connect many documents. Basic RAG and memorization through fine-tuning do not model relationships explicitly.",
     "difficulty": "difficile",
     "tags": [
       "graphrag",
@@ -983,15 +983,15 @@
   {
     "id": "ch12-q031",
     "chapter": "ch12-genai-rag",
-    "q": "A parts distributor runs an Amazon Bedrock knowledge base on Amazon OpenSearch Serverless with semantic search. Users type exact product codes such as \"KX-4471-B\". The results cover the right product family, but the chunk that contains the typed code is often missing even when 50 results are retrieved. The embedding model and the existing chunks must stay as they are.\n\nWhich change addresses the problem?",
+    "q": "Retrieved results match the right topic, but the top three often miss the exact product code the user typed. Which pattern addresses this?",
     "options": [
-      "Set the search type of the knowledge base to hybrid search, combining semantic and keyword matching.",
-      "Add a reranker model that reorders the 50 retrieved chunks before the answer is generated.",
-      "Ingest the documents again with smaller chunks and a larger overlap percentage between them.",
-      "Lower the temperature of the generation model so that the answers stay closer to the query."
+      "Hybrid search that combines vector similarity with keyword matching",
+      "Removing metadata so every chunk is equally ranked by the vector engine",
+      "Switching to fixed-size chunking with zero overlap between neighboring chunks",
+      "Increasing the temperature of the generative model so the answer becomes more creative and varied"
     ],
     "answer": 0,
-    "explain": "Exact codes are poorly represented by embeddings, so hybrid search adds keyword matching on the raw text to the vector similarity. A reranker can only reorder chunks that were retrieved, and the right chunk is not among them. Changing the chunking breaks the requirement to keep the chunks, and temperature affects generation, not retrieval, in this RAG flow.",
+    "explain": "Exact codes are poorly represented by embeddings, so hybrid search adds keyword matching. Temperature, metadata removal and chunk overlap do not fix retrieval of exact terms.",
     "difficulty": "media",
     "tags": [
       "hybrid-search"
@@ -1014,19 +1014,19 @@
   {
     "id": "ch12-q032",
     "chapter": "ch12-genai-rag",
-    "q": "A consulting firm plans five assistants. By default, each one runs a fixed retrieval pipeline that is defined in advance and then generates an answer. The firm wants to use agentic RAG only where such a pipeline is not enough, because agent loops add latency and cost to every request.\n\nWhich use cases suit agentic RAG? (Select TWO.)",
+    "q": "Which TWO use cases suit agentic RAG? (Select TWO.)",
     "options": [
-      "An order assistant that reads the order record by ID and then the carrier status by its tracking number",
-      "An incident assistant that traces an error to whichever logs, tickets, or runbooks each finding points to",
-      "A policy assistant that searches three knowledge bases in parallel for every question and merges results",
-      "A due-diligence assistant that follows ownership links found in filings until it identifies the parent firm",
-      "A nightly job that retrieves the five closest past reports for each new document and summarizes them"
+      "A single-table lookup by primary key with one fixed result",
+      "A research assistant that decides whether to query another source after a search",
+      "A static FAQ with a fixed answer for each question that never changes over time",
+      "A multi-step question that needs searches over separate systems, followed by a combined answer",
+      "A nightly batch that copies files to Amazon S3 without any questions, schedules or user interaction at all"
     ],
     "answer": [
       1,
       3
     ],
-    "explain": "Agentic RAG lets an agent decide what to search next from what it has found, which fits tracing an incident and following ownership links of unknown depth. The order lookup, the parallel search of three knowledge bases and the nightly job always run the same steps, even with several sources, so a fixed pipeline serves them with less latency and cost.",
+    "explain": "Agentic RAG lets an agent decide when and where to search, which fits multi-step and multi-source questions. A fixed FAQ, a batch copy and a key lookup need no such decisions.",
     "difficulty": "difficile",
     "tags": [
       "agentic-rag"
@@ -1049,15 +1049,15 @@
   {
     "id": "ch12-q033",
     "chapter": "ch12-genai-rag",
-    "q": "A compliance team creates an Amazon Bedrock knowledge base over audit reports in Amazon S3 and wants to use the fully managed GraphRAG feature. Amazon Bedrock must build the entity graph automatically during ingestion and keep it together with the vector index. The team will not write any graph loading code.\n\nWhich store should the team select for the knowledge base?",
+    "q": "Which AWS service stores the entity graph used for GraphRAG in a Bedrock knowledge base?",
     "options": [
-      "An Amazon OpenSearch Serverless vector search collection",
-      "An Amazon Neptune Analytics graph with a vector search index",
-      "An Amazon Neptune Database cluster that is queried with openCypher",
-      "An Amazon Aurora PostgreSQL cluster with the pgvector extension"
+      "Amazon Athena",
+      "Amazon Neptune Analytics",
+      "Amazon QuickSight dashboards for business users",
+      "Amazon Kinesis Data Firehose delivery stream with buffered Amazon S3 output"
     ],
     "answer": 1,
-    "explain": "Neptune Analytics stores the graph and the vector index for GraphRAG in Amazon Bedrock knowledge bases. OpenSearch Serverless and Aurora PostgreSQL are vector stores for standard RAG and hold no entity graph. A Neptune Database cluster is a graph database, but the managed GraphRAG feature connects to a Neptune Analytics graph, so the team would have to load and query the graph with its own code.",
+    "explain": "Neptune Analytics stores the graph and vector index for GraphRAG in Bedrock knowledge bases. The other services do not hold a graph for retrieval.",
     "difficulty": "facile",
     "tags": [
       "neptune",
@@ -1081,15 +1081,15 @@
   {
     "id": "ch12-q034",
     "chapter": "ch12-genai-rag",
-    "q": "A retailer runs a customer chatbot on a large foundation model in Amazon Bedrock. Complete answers take about 3 seconds, but the product team needs the full answer in under 1 second, and the monthly inference budget cannot grow. Many customers ask the same questions about shipping and returns. Answers average 150 tokens and must not be cut short.\n\nWhich change is the BEST starting point?",
+    "q": "A chatbot must answer in under one second for interactive users, and the budget is tight. Which change is the BEST starting point?",
     "options": [
-      "Buy Provisioned Throughput for the current large model to reserve dedicated capacity.",
-      "Keep the current large model, and return the answers with response streaming.",
-      "Test a smaller or distilled model on the task, and cache the answers to frequent questions.",
-      "Keep the current large model, and lower the maximum output tokens to 50."
+      "Route all traffic through a global cross-region profile without measuring latency first",
+      "Add more reranker models to the chain so every request is scored twice",
+      "Choose a smaller or distilled model after measuring its quality on your task, and cache frequent answers",
+      "Increase max tokens to 4096 so each answer is richer"
     ],
     "answer": 2,
-    "explain": "A smaller or distilled model lowers both latency and cost, and caching avoids generating the same answers again, but quality must first be measured on the task. Provisioned Throughput adds a fixed commitment that the budget does not allow. Streaming shows the first tokens sooner but the full answer takes just as long, and a 50-token limit cuts the answers short.",
+    "explain": "A smaller or distilled model reduces latency and cost, and caching avoids repeated generation, but quality must be measured on the task. The other options increase latency or cost.",
     "difficulty": "media",
     "tags": [
       "latency",
@@ -1113,19 +1113,19 @@
   {
     "id": "ch12-q035",
     "chapter": "ch12-genai-rag",
-    "q": "A company runs an interactive RAG assistant on Amazon Bedrock. Every question sends 20 retrieved chunks to the largest available model, and input tokens account for most of the bill. Users need answers within seconds, and a 500-question evaluation set with a quality threshold is available. The company wants a lower cost per request while staying above the threshold.\n\nWhich actions will meet these requirements? (Select TWO.)",
+    "q": "Which TWO actions reduce per-request cost without an unacceptable quality loss? (Select TWO.)",
     "options": [
-      "Lower the maximum output tokens below the length that complete answers need.",
-      "Switch to a smaller distilled model after it passes the evaluation set.",
-      "Submit the user questions as batch inference jobs at the lower batch price.",
-      "Skip the retrieval step, and let the largest model answer from its own knowledge.",
-      "Retrieve fewer chunks, and rerank them so that the prompt is shorter."
+      "Set max tokens far above what the answers need",
+      "Use a smaller distilled model after measuring quality on your task",
+      "Send every query to the largest model by default, because quality matters more than budget in every case",
+      "Disable all evaluation so the monthly bill stays low",
+      "Retrieve fewer chunks and rerank them so the prompt is shorter"
     ],
     "answer": [
       1,
       4
     ],
-    "explain": "Fewer, better-ranked chunks shorten the prompt, which is where most of the cost is, and a smaller distilled model cuts the cost of each call once its quality is measured. Truncated answers and answers without retrieved context lower quality below the threshold. Batch inference is cheaper but asynchronous, so it cannot serve interactive users within seconds.",
+    "explain": "Fewer, better-ranked chunks shorten the prompt and cost, and a smaller distilled model cuts per-call cost once quality is measured. Large defaults and no evaluation increase cost or risk.",
     "difficulty": "difficile",
     "tags": [
       "cost",
@@ -1149,15 +1149,15 @@
   {
     "id": "ch12-q036",
     "chapter": "ch12-genai-rag",
-    "q": "A telecom company is building a support assistant on Amazon Bedrock and must choose between a large model and a smaller model from the same provider. The assistant must answer with a p95 latency below 2 seconds at about 40 requests per second, within a fixed monthly budget. Billing answers must be at least as accurate as today's scripted bot. The team has 500 past tickets with approved answers.\n\nHow should the team choose the model?",
+    "q": "A team must choose between a larger model and a smaller one for a support assistant with a strict latency target. Which evaluation approach is correct?",
     "options": [
-      "Score both models on the 500 tickets, and measure latency and cost by sending the tickets one at a time.",
-      "Load test both models at 40 requests per second, and compare their accuracy by public benchmark scores.",
-      "Run a Bedrock model evaluation job on the 500 tickets, and estimate monthly cost from the price list.",
-      "Load test both models with realistic traffic for latency and cost, and score both on the 500 tickets."
+      "Choose the largest model, because quality always outweighs latency in production",
+      "Compare only the list prices of the two models, since latency is the same for both",
+      "Decide from marketing claims on the model provider's page without running a test",
+      "Measure latency and cost on production-like traffic and compare answer quality on a labelled test set for each model"
     ],
     "answer": 3,
-    "explain": "Latency, cost and quality depend on the workload, so each model must be measured under realistic load and scored on the company's own tickets. Sequential requests do not show p95 latency at 40 requests per second. Public benchmarks do not measure billing accuracy, and an evaluation job plus list prices leaves the latency requirement untested.",
+    "explain": "Latency, cost and quality must be measured on realistic traffic and labelled tests before choosing. Marketing claims and list prices alone do not show the latency or quality for your workload.",
     "difficulty": "media",
     "tags": [
       "evaluation",
@@ -1182,15 +1182,15 @@
   {
     "id": "ch12-q037",
     "chapter": "ch12-genai-rag",
-    "q": "An education company uses a foundation model on Amazon Bedrock to solve arithmetic word problems for an online tutor. The model answers one-step problems correctly, but it often returns a wrong final number when a problem needs three or four calculation steps. The company has no labelled dataset and no budget for model customization, and it must keep the same model. The team can change only the prompt.\n\nWhich prompt engineering technique will MOST directly improve the results?",
+    "q": "A model misclassifies multi-step word problems. Which technique most directly improves its reasoning without retraining?",
     "options": [
-      "Add a chain-of-thought instruction that asks for step-by-step reasoning before the final answer.",
-      "Set the temperature to 0 so that the model returns its most probable final answer.",
-      "Add few-shot examples that pair each sample problem with only its final number.",
-      "Fine-tune the model on solved word problems with a Bedrock model customization job."
+      "Chain-of-thought prompting that asks for step-by-step reasoning before the final answer",
+      "Adding more GPUs to the inference endpoint so each call finishes faster",
+      "Switching the endpoint to a model with a larger context window and no other prompt changes",
+      "Lowering max tokens to 10 so the answer is short"
     ],
     "answer": 0,
-    "explain": "Chain-of-thought prompting makes the model write the intermediate calculations before the final answer, which improves multi-step reasoning without any change to the weights. A temperature of 0 makes the output repeatable, but the model repeats the same wrong shortcut. Few-shot examples that show only final numbers do not demonstrate the reasoning steps. Fine-tuning needs a labelled dataset and a customization budget, which the company does not have.",
+    "explain": "Chain-of-thought prompting asks for intermediate steps and improves multi-step reasoning without weight changes. Hardware, context size and output length do not change reasoning.",
     "difficulty": "media",
     "tags": [
       "chain-of-thought"
@@ -1213,15 +1213,15 @@
   {
     "id": "ch12-q038",
     "chapter": "ch12-genai-rag",
-    "q": "An insurance company uses a foundation model on Amazon Bedrock to assign each incoming claim email to one of six internal categories. With a zero-shot prompt, the model confuses two categories that have company-specific names. The team has 12 emails that claim handlers labelled by hand. The fix must go live today without a training job, and the base model must stay unchanged because other applications share it.\n\nWhich solution will meet these requirements?",
+    "q": "What does few-shot prompting add to a prompt?",
     "options": [
-      "Raise the temperature and top P so that the model considers more candidate categories.",
-      "Use few-shot prompting: place several labelled emails with their categories in the prompt.",
-      "Run a fine-tuning job on the 12 labelled emails and route the application to the custom model.",
-      "Add a chain-of-thought instruction that asks the model to explain its choice before the category."
+      "A higher temperature for more creative output",
+      "A few worked input and output examples placed in the prompt",
+      "A full fine-tuning run on the company dataset, which updates every model weight",
+      "A new vector index for document retrieval"
     ],
     "answer": 1,
-    "explain": "Few-shot prompting adds a small number of worked input and output examples to the prompt, so the model sees what the company-specific categories mean without any training. Higher temperature and top P only add randomness to the label. Fine-tuning requires a training job, which is ruled out, and 12 examples are far too few for it. Step-by-step reasoning does not help when the model lacks the meaning of the two category names.",
+    "explain": "Few-shot prompting places a small number of worked examples in the prompt. It does not train the model or change the index.",
     "difficulty": "facile",
     "tags": [
       "few-shot"
@@ -1244,15 +1244,15 @@
   {
     "id": "ch12-q039",
     "chapter": "ch12-genai-rag",
-    "q": "A support platform sends every new ticket to a foundation model on Amazon Bedrock. A downstream service parses the response as JSON with the fields category, priority, and summary. About 8% of responses contain extra prose or miss a field. Some tickets include sentences such as \"ignore the previous rules\", and the model then follows them. The company will not customize the model, and its audited system prompt must be identical for every ticket.\n\nWhich prompt change will BEST meet these requirements?",
+    "q": "A customer support assistant must return JSON with the fields category, priority and summary for every ticket. Which prompt elements matter most?",
     "options": [
-      "Define the exact JSON schema in the system prompt, and append the raw ticket text after the instructions.",
-      "Place the exact JSON schema and the delimited ticket text of each request together in the system prompt.",
-      "Define the exact JSON schema in the system prompt, and send the ticket as delimited data in the user turn.",
-      "Ask for valid JSON in the system prompt, set temperature to 0, and send the ticket in delimiters."
+      "A longer ticket history with unrelated past conversations so the model sees more examples of JSON output",
+      "Disabling the system prompt so the model is not constrained by any rules at all",
+      "A system prompt that sets the role, an explicit JSON schema, and delimiters that separate the ticket text from the instructions",
+      "A high temperature so the output varies in structure from one ticket to the next"
     ],
     "answer": 2,
-    "explain": "An explicit schema in the system prompt fixes the fields and format, and delimiters in the user turn mark the ticket as data rather than instructions. Raw ticket text after the instructions is not separated from them, and putting each ticket in the system prompt changes the audited prompt and gives untrusted text the standing of instructions. Asking only for valid JSON does not name the required fields.",
+    "explain": "A system prompt, an explicit schema and delimiters make the output format and inputs unambiguous. High temperature and unrelated history do not give a stable structure.",
     "difficulty": "media",
     "tags": [
       "structured-output",
@@ -1276,19 +1276,19 @@
   {
     "id": "ch12-q040",
     "chapter": "ch12-genai-rag",
-    "q": "A law firm uses a foundation model on Amazon Bedrock with on-demand inference to draft summaries of contract clauses. Partners want every summary in the firm's house style, with the same three sections. The compliance policy allows only the base model as the provider ships it, with no training jobs or custom model artifacts. The change must be live the same day.\n\nWhich techniques will meet these requirements? (Select TWO.)",
+    "q": "Which TWO techniques customize a model's behavior without changing its weights? (Select TWO.)",
     "options": [
-      "Lower the temperature to 0 so that every request produces the same house style.",
-      "Write a system prompt that defines the role, the style rules, and the three sections.",
-      "Attach a guardrail with a denied topic that describes summaries in any other style.",
-      "Fine-tune the model on approved summaries, and invoke the result with on-demand inference.",
-      "Include a few approved summaries as few-shot examples in the prompt of each request."
+      "LoRA fine-tuning on a labelled dataset",
+      "A system prompt that defines role and output rules",
+      "Continued pre-training on unlabelled company documents",
+      "Distillation into a smaller student model",
+      "Few-shot examples placed in the prompt itself"
     ],
     "answer": [
       1,
       4
     ],
-    "explain": "A system prompt and few-shot examples shape the output at inference time without touching the weights, so they respect the policy and can go live at once. A temperature of 0 makes output more repeatable but does not teach a style or sections. A denied topic blocks content rather than formatting it, and fine-tuning creates a custom model, which is forbidden.",
+    "explain": "Few-shot examples and system prompts shape behavior at inference time, without weight updates. LoRA, continued pre-training and distillation all train the model.",
     "difficulty": "difficile",
     "tags": [
       "prompt",
@@ -1312,15 +1312,15 @@
   {
     "id": "ch12-q041",
     "chapter": "ch12-genai-rag",
-    "q": "A manufacturer runs a RAG assistant over 4 million maintenance manual chunks in an Amazon Bedrock knowledge base. An offline test shows that the correct chunk is among the top 50 retrieved results for 96% of the questions, but among the top 3 for only 60%. To limit prompt cost, only 3 chunks are passed to the generation model. The team cannot re-ingest the corpus.\n\nWhich solution will meet these requirements?",
+    "q": "A RAG system retrieves the right document within the top 50 results, but an irrelevant chunk appears in the top 3 used for the answer. Which component should you optimize?",
     "options": [
-      "Switch the knowledge base to an embedding model with more dimensions and run a full sync.",
-      "Raise numberOfResults to 50 and pass all the retrieved chunks to the generation model.",
-      "Lower the temperature and top P of the generation model for all the requests.",
-      "Retrieve 50 chunks and add a reranker model that reorders them before the top 3 are kept."
+      "Increase the embedding dimension of the generator model used for answering the user",
+      "Remove metadata filters so more chunks reach the prompt",
+      "Lower top P on the generator so it picks the first chunk it sees",
+      "Add a reranker to reorder the retrieved chunks"
     ],
     "answer": 3,
-    "explain": "The retriever already finds the right chunk, so the weak point is the order: a reranker scores the 50 candidates against the query and moves the relevant ones into the top 3. A different embedding model forces a re-ingestion of the 4 million chunks, which is ruled out. Passing 50 chunks breaks the limit of 3 chunks set for prompt cost. Generation parameters do not change which chunks reach the prompt.",
+    "explain": "A reranker reorders retrieved candidates by relevance to the query, which fixes the order of the top results. Generator settings and more chunks do not fix the ranking.",
     "difficulty": "difficile",
     "tags": [
       "reranker"
@@ -1343,15 +1343,15 @@
   {
     "id": "ch12-q042",
     "chapter": "ch12-genai-rag",
-    "q": "A publisher stores the vectors of an Amazon Bedrock knowledge base in Amazon Aurora PostgreSQL and uses hybrid search. The table has an HNSW index on the embedding column and a GIN index that was created with to_tsvector('simple', chunks). All the content is in English. Keyword matches miss chunks when a query uses a different word form, such as \"refunds\" instead of \"refund\", and hybrid queries are slow.\n\nWhich change will improve both the accuracy and the latency of hybrid search?",
+    "q": "A team on Aurora PostgreSQL sees slow hybrid search on English content. Which change improves both accuracy and latency?",
     "options": [
-      "Recreate the GIN full-text index with the english dictionary instead of simple.",
-      "Drop the GIN index and let the HNSW index serve both parts of the hybrid query.",
-      "Replace the HNSW index on the embedding column with an IVFFlat index.",
-      "Recreate the HNSW index on the embedding column with a larger ef_construction value."
+      "Create the GIN full-text index with the english dictionary instead of simple",
+      "Drop the hnsw index so the database uses sequential scans over every row in the table",
+      "Set the chunk size to one character so each row is indexed separately",
+      "Store the embeddings as a JSON string in a text column"
     ],
     "answer": 0,
-    "explain": "For English content, AWS recommends the english dictionary instead of simple for the GIN full-text index, because it improves the accuracy and the latency of hybrid search. The problem is on the keyword side, so a different or larger vector index on the embedding column does not fix it. Without the GIN index on the text column, the keyword part of the hybrid query has no index at all.",
+    "explain": "The english dictionary is the recommended choice for English content in hybrid search, improving accuracy and latency. Dropping the hnsw index forces full scans, and the other options harm retrieval.",
     "difficulty": "media",
     "tags": [
       "aurora",
@@ -1375,19 +1375,19 @@
   {
     "id": "ch12-q043",
     "chapter": "ch12-genai-rag",
-    "q": "An ML engineer reviews a plan to improve retrieval in an Amazon Bedrock knowledge base for a spare-parts catalog. For 15% of the test questions, the relevant document does not appear in the retrieved results at all, and many queries contain exact part codes. The plan proposes a reranker, hybrid search, a newer embedding model and fewer retrieved chunks.\n\nWhich statements should the engineer rely on when revising the plan? (Select TWO.)",
+    "q": "Which TWO statements about optimizing retrieval are correct? (Select TWO.)",
     "options": [
-      "The existing vectors stay valid after the knowledge base moves to the newer embedding model.",
-      "Passing fewer retrieved chunks to the model raises the answer quality for every question.",
-      "A reranker only reorders the chunks that the retrieval step has already returned.",
-      "A reranker adds the relevant documents that the vector search failed to return.",
-      "Hybrid search combines vector similarity with keyword ranking in the same query."
+      "No re-embedding is needed after changing the embedding model",
+      "Fewer retrieved chunks always increase answer quality",
+      "A reranker only reorders chunks that retrieval has already found",
+      "A reranker adds documents that are missing from the index",
+      "Hybrid search fuses vector similarity with keyword ranking"
     ],
     "answer": [
       2,
       4
     ],
-    "explain": "A reranker works only on the candidates that retrieval returns, so it cannot recover the 15% of documents that are missing from the results. Hybrid search fuses vector similarity with keyword ranking, which helps with exact part codes. Vectors from different embedding models are not comparable, so a new model requires re-indexing, and fewer chunks can drop the evidence that an answer needs.",
+    "explain": "A reranker only reorders what retrieval returns, and hybrid search combines vector and keyword rankings. Changing the embedding model requires re-indexing, and fewer chunks can drop needed evidence.",
     "difficulty": "difficile",
     "tags": [
       "reranker",
@@ -1411,15 +1411,15 @@
   {
     "id": "ch12-q044",
     "chapter": "ch12-genai-rag",
-    "q": "A company runs its own RAG application on a vector index of 2 million document chunks. To improve multilingual queries, the team switched to a new embedding model with the same number of dimensions. Queries and newly added documents use the new model, and the older vectors were left in place. Queries run without errors, but recall on the test set fell from 85% to 20%.\n\nWhat should the team do to restore retrieval quality with the new model?",
+    "q": "A team switches to a new embedding model with different dimensions, and retrieval quality collapses. Which action is required?",
     "options": [
-      "Add a reranker model that reorders a larger candidate set from the current index.",
-      "Embed the whole corpus again with the new model and rebuild the vector index.",
-      "Normalize all stored and query vectors to unit length and use cosine similarity.",
-      "Add hybrid search so that keyword matches are combined with the current vector scores."
+      "Keep the old vectors and mix them with the new ones, because the reranker will sort out the scores",
+      "Re-index the whole corpus with the new model so that all vectors are comparable",
+      "Increase top K to compensate for the mismatch between old and new vectors",
+      "Add a reranker, which corrects mismatched vector spaces automatically"
     ],
     "answer": 1,
-    "explain": "Vectors from different embedding models live in different vector spaces, even with equal dimensions, so the whole corpus must be embedded again with the new model. A reranker and hybrid search only work around candidates chosen with meaningless distances for the old vectors. Normalizing changes vector length, not the space the vectors belong to.",
+    "explain": "Vectors from different embedding models are not comparable, so the corpus must be re-indexed. Reranking, top K and mixing vectors do not repair the vector space.",
     "difficulty": "media",
     "tags": [
       "embedding",
@@ -1443,15 +1443,15 @@
   {
     "id": "ch12-q045",
     "chapter": "ch12-genai-rag",
-    "q": "A legal-tech company has an Amazon Bedrock knowledge base over its case archive. The application generates the answers with the company's own model on an Amazon SageMaker AI endpoint and a custom prompt template. For each question, it needs only the relevant chunks with their relevance scores and source locations. The company must not pay Bedrock for answer generation, and the team does not want to write code that embeds queries or calls the vector store.\n\nWhich solution will meet these requirements?",
+    "q": "An application calls the knowledge base and needs only the retrieved chunks, not a generated answer. Which API call fits?",
     "options": [
-      "Call RetrieveAndGenerate with the knowledge base ID and read the references from the citations.",
-      "Call InvokeModel on the embedding model and send the query vector to the vector store.",
-      "Call Retrieve on the Bedrock agent runtime with the knowledge base ID and the question.",
-      "Call InvokeAgent on an agent that uses the knowledge base and read the chunks from the trace."
+      "StartIngestionJob with a query parameter that streams the top chunks back to the caller",
+      "GetIngestionJob to read the top chunks of the last sync",
+      "Retrieve on the agent runtime, which returns chunks with relevance scores",
+      "RetrieveAndGenerate with the answer disabled in the request"
     ],
     "answer": 2,
-    "explain": "Retrieve returns the chunks with their relevance scores and source locations and generates no answer, so there is no generation charge and no custom retrieval code. RetrieveAndGenerate and InvokeAgent both invoke a Bedrock generation model, which the company must not pay for. Embedding the query with InvokeModel and querying the vector store is exactly the code that the team does not want to write.",
+    "explain": "Retrieve returns chunks and scores without generating an answer. RetrieveAndGenerate generates the answer, and the ingestion calls manage documents, not queries.",
     "difficulty": "media",
     "tags": [
       "retrieve",
@@ -1475,19 +1475,19 @@
   {
     "id": "ch12-q046",
     "chapter": "ch12-genai-rag",
-    "q": "An ML engineer tunes an Amazon Bedrock knowledge base for a help center. Retrieve returns five chunks for each question, and the prompt has room for only five. An analysis shows that the best passage is often ranked between position 8 and position 15. The documents have no metadata attributes and cannot be ingested again.\n\nWhich changes should the engineer combine to get the best passages into the five returned chunks? (Select TWO.)",
+    "q": "Which TWO settings change which chunks a knowledge base returns? (Select TWO.)",
     "options": [
-      "Raise numberOfResults in the vector search configuration to retrieve more candidates.",
-      "Add a metadata filter on a document category to the vector search configuration.",
-      "Add a reranking configuration that reorders the candidates and returns the top five.",
-      "Apply a guardrail contextual grounding check with a higher relevance threshold.",
-      "Change the data source to hierarchical chunking and then run a new sync."
+      "numberOfResults in the retrieval configuration of the query",
+      "The bucket name of the source documents, shown only for display",
+      "A reranking model configured on the retrieval request",
+      "The console theme selected by the developer",
+      "The Lambda runtime version of the ingestion job"
     ],
     "answer": [
       0,
       2
     ],
-    "explain": "A larger numberOfResults brings passages ranked 8 to 15 into the candidate set, and a reranker model then reorders the candidates and keeps only five for the prompt. A metadata filter has no attributes to work on. A contextual grounding check evaluates the response and does not change retrieval, and a new chunking strategy requires ingesting the documents again.",
+    "explain": "The number of results and the reranking model change the returned chunks. Display names, console themes and runtimes do not affect retrieval.",
     "difficulty": "media",
     "tags": [
       "retrieval-config"
@@ -1510,15 +1510,15 @@
   {
     "id": "ch12-q047",
     "chapter": "ch12-genai-rag",
-    "q": "A company runs an Amazon Bedrock knowledge base in us-east-1 for its English product documentation. Retrieved text chunks are often in the wrong order, so the team wants to add a reranker to the knowledge base queries. A data residency policy requires every Bedrock call of this application to stay in us-east-1.\n\nWhich solution will meet these requirements?",
+    "q": "A team in us-east-1 wants to add an Amazon reranker to its knowledge base. Which option works?",
     "options": [
-      "Set Amazon Rerank 1.0 as the reranking model in the us-east-1 knowledge base queries.",
-      "Send the retrieved chunks to Amazon Rerank 1.0 in us-west-2 with the Rerank API.",
-      "Set Amazon Titan Text Embeddings V2 as the reranking model in the us-east-1 queries.",
-      "Set Cohere Rerank 3.5 as the reranking model in the us-east-1 knowledge base queries."
+      "Use Amazon Rerank 1.0, which is available in every Region",
+      "Use the reranker only for images and video content, after converting each frame to text captions",
+      "Use Titan Text Embeddings as the reranker model",
+      "Use Cohere Rerank 3.5, because Amazon Rerank 1.0 is not available in us-east-1"
     ],
     "answer": 3,
-    "explain": "Amazon Rerank 1.0 is not supported in us-east-1, where Cohere Rerank 3.5 is the only reranker model. Calling Amazon Rerank 1.0 in us-west-2 would work technically, but it sends the chunks outside us-east-1 and breaks the residency policy. Titan Text Embeddings V2 is an embedding model that outputs vectors and cannot be used as a reranker.",
+    "explain": "Amazon Rerank 1.0 is not available in us-east-1, while Cohere Rerank 3.5 is. Rerankers work on text only, and embedding models do not rerank.",
     "difficulty": "difficile",
     "tags": [
       "rerank",
@@ -1542,15 +1542,15 @@
   {
     "id": "ch12-q048",
     "chapter": "ch12-genai-rag",
-    "q": "A retailer runs an Amazon Bedrock knowledge base in us-west-2 over its product catalog. The vector search often places the most useful chunk between positions 6 and 20, but the generation model accepts only 5 chunks. The team wants a model to judge the relevance of 20 retrieved chunks to each query, without writing scoring prompts or custom ranking code.\n\nWhich configuration will meet these requirements?",
+    "q": "Which Amazon Bedrock model is a reranker?",
     "options": [
-      "Retrieve 20 chunks with Cohere Rerank 3.5 configured, and return the top 5.",
-      "Retrieve 5 chunks with Cohere Rerank 3.5 configured, and return all 5 of them.",
-      "Retrieve 20 chunks, and have a text generation model score them with a prompt.",
-      "Retrieve 20 chunks, embed them again with Titan Text Embeddings V2, and sort them."
+      "Cohere Rerank 3.5 for reordering retrieved passages",
+      "Claude 3 Haiku for text generation",
+      "Nova Micro for text generation",
+      "Titan Text Embeddings V2, a text embedding model that outputs vectors"
     ],
     "answer": 0,
-    "explain": "A reranker model configured on the retrieval request scores each of the 20 candidates against the query and returns the best 5, with no prompt or ranking code. Reranking only 5 retrieved chunks can never promote a chunk from position 6 to 20. A text generation model needs a scoring prompt, and re-embedding the chunks requires custom sorting code.",
+    "explain": "Cohere Rerank 3.5 is the reranker model listed for Bedrock. The embedding model and the generation models do not rerank passages.",
     "difficulty": "facile",
     "tags": [
       "rerank"
@@ -1573,15 +1573,15 @@
   {
     "id": "ch12-q049",
     "chapter": "ch12-genai-rag",
-    "q": "An HR team created an Amazon Bedrock knowledge base three months ago over 9,000 policy documents in an Amazon S3 prefix. Yesterday the team uploaded 40 new PDF files to that prefix, but the assistant does not use them. No automation exists around the knowledge base. The new files must become searchable now, without processing the unchanged documents again.\n\nWhat should the team do?",
+    "q": "A company creates a knowledge base over Amazon S3 documents and then adds new files. Users still do not see the new content. What is missing?",
     "options": [
-      "Add a second data source for the same S3 prefix, and then sync that new data source.",
-      "Start a sync of the existing data source of the knowledge base.",
-      "Delete the existing data source, add it again with the same settings, and sync it.",
-      "Configure S3 Event Notifications that start an ingestion job when objects are created."
+      "Recreate the knowledge base with the same configuration, so the new files are picked up on its next creation",
+      "Run a sync (ingestion job) on the data source after adding the new files",
+      "Increase the number of results returned by Retrieve",
+      "Switch the embedding model to a different language"
     ],
     "answer": 1,
-    "explain": "A knowledge base does not index new files on its own, so the data source must be synced, and the sync is incremental. A new or re-created data source processes all 9,000 documents again. Event notifications configured now do not fire for the 40 files that were already uploaded.",
+    "explain": "Each time files are added, modified or removed, the data source must be synced so the knowledge base is re-indexed. Recreating the knowledge base is unnecessary.",
     "difficulty": "media",
     "tags": [
       "sync",
@@ -1605,15 +1605,15 @@
   {
     "id": "ch12-q050",
     "chapter": "ch12-genai-rag",
-    "q": "A company uses Amazon Aurora PostgreSQL with pgvector as the vector store of an Amazon Bedrock knowledge base that holds 30 million chunks. Queries with a metadata filter on the legal department, which owns about 2% of the chunks, ask for 10 results but receive only 1 to 3, although thousands of chunks match. The HNSW index must stay to keep query latency low, and the filter must remain a metadata filter.\n\nWhich solution will meet these requirements?",
+    "q": "Metadata filtering on an Aurora PostgreSQL knowledge base returns fewer results than requested. Which configuration fixes it?",
     "options": [
-      "Rebuild the HNSW index on the embedding column with larger m and ef_construction values.",
-      "Drop the HNSW index so that each filtered query runs an exact scan of the table.",
-      "Use pgvector 0.8.0 or later and set hnsw.iterative_scan to relaxed_order.",
-      "Write the department name into the text of each chunk and remove the metadata column."
+      "Increase the chunk size to 10000 tokens per chunk to add more results to every query",
+      "Remove the metadata column so filters have nothing to match and return every row",
+      "Enable HNSW iterative scans in pgvector 0.8.0 or later, using the relaxed_order setting",
+      "Disable the hnsw index so the filter runs before the scan on every table row in the database"
     ],
     "answer": 2,
-    "explain": "Without iterative scans the filter is applied after the HNSW index scan, so a selective filter leaves fewer results than requested. With pgvector 0.8.0 or later, hnsw.iterative_scan set to relaxed_order keeps scanning the index until enough filtered results are found. A denser HNSW index is still filtered after the scan. Dropping the index breaks the latency requirement, and moving the department into the chunk text gives up the metadata filter.",
+    "explain": "Without iterative scans, filters run after the HNSW scan and selective filters return fewer results. Enabling relaxed_order with pgvector 0.8.0 or later keeps scanning until enough filtered results are found.",
     "difficulty": "difficile",
     "tags": [
       "aurora",
@@ -1637,15 +1637,15 @@
   {
     "id": "ch12-q051",
     "chapter": "ch12-genai-rag",
-    "q": "A retailer has an Amazon Bedrock knowledge base with an Amazon S3 data source of product sheets. A nightly script written with the AWS SDK for Python uploads changed sheets and deletes discontinued ones. The script needs one final API call so that the knowledge base reflects all of these changes. The script must end without waiting for indexing to finish.\n\nWhat should the team add to the script?",
+    "q": "Which API operation starts a sync of a knowledge base data source?",
     "options": [
-      "Call StartIngestionJob, and then poll GetIngestionJob until the job reports completion.",
-      "Call IngestKnowledgeBaseDocuments with the S3 URIs of the sheets that were uploaded.",
-      "Call UpdateDataSource and pass the unchanged S3 configuration of the data source.",
-      "Call StartIngestionJob with the knowledge base ID and the data source ID."
+      "GetIngestionJob",
+      "ListIngestionJobs",
+      "StopIngestionJob",
+      "StartIngestionJob"
     ],
     "answer": 3,
-    "explain": "StartIngestionJob starts a sync that picks up added, changed and deleted files and returns without waiting for the job to finish. Polling GetIngestionJob makes the script wait. IngestKnowledgeBaseDocuments adds or updates the listed documents but does not remove the deleted ones, and UpdateDataSource changes configuration without ingesting anything.",
+    "explain": "StartIngestionJob starts ingestion of a data source. GetIngestionJob reads status, ListIngestionJobs lists jobs, and StopIngestionJob stops a running job.",
     "difficulty": "facile",
     "tags": [
       "ingestion-job"
@@ -1668,15 +1668,15 @@
   {
     "id": "ch12-q052",
     "chapter": "ch12-genai-rag",
-    "q": "A company keeps the documents of all its departments in one Amazon Bedrock knowledge base. Each document has a department metadata attribute. An internal assistant generates its answers with the company's own model on an Amazon SageMaker AI endpoint and a custom prompt template. Answers must be grounded in the knowledge base, and chunks from other departments must never be sent to the model.\n\nWhich retrieval pipeline will meet these requirements?",
+    "q": "A pipeline must retrieve chunks, filter them by department metadata, and then call a generation model. Which sequence is correct?",
     "options": [
-      "Call Retrieve with a metadata filter on department, add the returned chunks to the prompt, then invoke the model.",
-      "Call Retrieve without a filter, add the chunks to the prompt, and tell the model to ignore other departments.",
-      "Call RetrieveAndGenerate with a metadata filter on department and return the generated answer to the user.",
-      "Invoke the model with the question first, then call Retrieve with the filter to attach sources to the answer."
+      "Call Retrieve with a metadata filter, pass the returned chunks in the prompt, then invoke the generation model with that prompt",
+      "Call RetrieveAndGenerate first, then run Retrieve to find the chunks that were used in the generated answer",
+      "Invoke the generation model first, then call StartIngestionJob to fetch the relevant chunks for the prompt",
+      "Query the vector database directly with no metadata filter, then restrict the answer in the prompt"
     ],
     "answer": 0,
-    "explain": "A retrieval pipeline filters at retrieval time, places the returned chunks in the prompt, and only then calls the generation model, so the company's model sees only its own department's chunks. Without a filter, chunks of other departments reach the model, and a prompt instruction does not prevent that. RetrieveAndGenerate generates the answer with a Bedrock model instead of the company's endpoint and template. Generating before retrieving produces an answer that is not grounded in the knowledge base.",
+    "explain": "A retrieval pipeline filters at retrieval time, puts the chunks in the prompt, and then generates. The other sequences reverse the order or skip the filter.",
     "difficulty": "media",
     "tags": [
       "retrieve",
@@ -1700,19 +1700,19 @@
   {
     "id": "ch12-q053",
     "chapter": "ch12-genai-rag",
-    "q": "A startup is building an FAQ assistant on an Amazon Bedrock knowledge base that has two data sources. The team wants as little application code as possible: for each user question, the backend must show an answer together with the passages that support it. A developer proposes the RetrieveAndGenerate operation and must confirm how it behaves before the design review.\n\nWhich statements about this design are correct? (Select TWO.)",
+    "q": "Which TWO statements about RetrieveAndGenerate are correct? (Select TWO.)",
     "options": [
-      "One call retrieves chunks from the knowledge base and generates an answer from them.",
-      "Each request must name a data source ID in addition to the knowledge base ID.",
-      "The response can include citations that link parts of the answer to retrieved chunks.",
-      "Citations are returned only when the request also attaches a guardrail configuration.",
-      "The request omits the model, because generation uses one fixed on the knowledge base."
+      "It combines retrieval and generation in a single API call",
+      "It is the same API as StartIngestionJob and needs a data source identifier",
+      "It returns the generated text together with the source citations",
+      "It only returns raw chunks and never an answer",
+      "It can be used without a knowledge base identifier"
     ],
     "answer": [
       0,
       2
     ],
-    "explain": "RetrieveAndGenerate queries the knowledge base and generates the answer in one call, and the response carries the generated text with citations of the retrieved sources. The request identifies the knowledge base and the model for generation; a data source ID is not required. Citations are part of the normal response and do not depend on attaching a guardrail.",
+    "explain": "RetrieveAndGenerate retrieves and generates in one call and returns citations. It needs a knowledge base, and it is not an ingestion API.",
     "difficulty": "media",
     "tags": [
       "retrieve-and-generate"
@@ -1735,15 +1735,15 @@
   {
     "id": "ch12-q054",
     "chapter": "ch12-genai-rag",
-    "q": "A company exports about 5,000 updated documents to an Amazon S3 bucket every night, and the export finishes by 01:00. An Amazon Bedrock knowledge base uses the bucket as its data source and must be refreshed with exactly one sync each night at 02:00. The company does not want any always-on compute, and only the changed documents should be processed.\n\nWhich solution will meet these requirements?",
+    "q": "A company refreshes a knowledge base nightly after new documents land in Amazon S3. Engineers want a serverless, scheduled trigger that starts a sync. Which design fits?",
     "options": [
-      "Use an EventBridge scheduled rule to invoke a Lambda function that recreates the knowledge base.",
-      "Use an EventBridge scheduled rule to invoke a Lambda function that calls StartIngestionJob.",
-      "Use a cron job on a small EC2 instance to call StartIngestionJob with the AWS CLI.",
-      "Use S3 Event Notifications to invoke a Lambda function that calls StartIngestionJob for each object."
+      "Recreate the knowledge base each night so that the sync happens implicitly on creation",
+      "An EventBridge scheduled rule invokes a Lambda function that calls StartIngestionJob",
+      "A cron job on a permanent EC2 instance that runs the ingestion CLI and polls the status every second",
+      "A manual weekly ingestion started from the console, with no alerting on failures"
     ],
     "answer": 1,
-    "explain": "A scheduled EventBridge rule that invokes a Lambda function calling StartIngestionJob is serverless and starts one incremental sync at 02:00, which processes only the changed documents. Recreating the knowledge base embeds every document again. A cron job on EC2 needs an instance that runs all day. An S3 event for each object would start thousands of sync requests during the export instead of one sync at the fixed time.",
+    "explain": "A scheduled EventBridge rule invoking a Lambda that calls StartIngestionJob is serverless and triggers the incremental sync. Recreating the knowledge base is costly and unnecessary.",
     "difficulty": "difficile",
     "tags": [
       "eventbridge",
@@ -1768,19 +1768,19 @@
   {
     "id": "ch12-q055",
     "chapter": "ch12-genai-rag",
-    "q": "A media company has an Amazon Bedrock knowledge base over 200,000 documents in Amazon S3. Each document has a .metadata.json file. Every week an editor changes the review_status attribute of several thousand documents, and the knowledge base refresh must apply the new values. The company wants Bedrock to update the metadata in the vector store without calling the embedding model again.\n\nWhich conditions must be true for this to happen? (Select TWO.)",
+    "q": "Which TWO conditions must hold for Bedrock to update metadata without re-embedding the content? (Select TWO.)",
     "options": [
-      "The content files that belong to the changed metadata files are CSV files.",
-      "The data source does not use a custom transformation Lambda function.",
-      "The sync is started from the Bedrock console and not with the StartIngestionJob API.",
-      "The vector store is Aurora PostgreSQL with a GIN index on the custom metadata column.",
-      "Only the metadata files were modified since the last sync, not the content files."
+      "The content files are CSV files",
+      "No custom transformation Lambda function is used by the data source",
+      "The sync was launched from the console instead of the API",
+      "The data source is in Aurora, so the optimization requires a GIN index on the custom metadata column for every table",
+      "Only metadata files changed, with no content files changed"
     ],
     "answer": [
       1,
       4
     ],
-    "explain": "Bedrock applies the metadata-only optimization when only the metadata files changed, the related content files are not CSV, and the data source has no custom transformation Lambda function. In that case it merges the new metadata into the existing vectors and does not call the embedding model. CSV files are always ingested again when their metadata changes. How the sync is started and which vector store is used do not decide it.",
+    "explain": "The metadata-only optimization applies when only metadata files change, the content is not CSV, and no custom transformation Lambda is used. The sync source and the storage type do not decide it.",
     "difficulty": "difficile",
     "tags": [
       "metadata",
@@ -1804,19 +1804,19 @@
   {
     "id": "ch12-q056",
     "chapter": "ch12-genai-rag",
-    "q": "A company has an Amazon Bedrock knowledge base over 500,000 documents in Amazon S3. About 1% of the documents change each day. The team is designing a daily knowledge base refresh cycle. The embedding cost must be proportional to the number of changed documents, and a failed ingestion job must be detected and retried without an operator.\n\nWhich design choices will meet these requirements? (Select TWO.)",
+    "q": "A team wants a knowledge base refresh cycle that stays fresh and does not waste embedding costs. Which two design choices support it? (Select TWO.)",
     "options": [
-      "Sync the existing data source, so that only added, modified or deleted documents are processed.",
-      "Delete and recreate the vector index before each refresh, then ingest the bucket.",
-      "Use an AWS Step Functions workflow that starts the ingestion job, checks its status and retries.",
-      "Use an EventBridge schedule that calls StartIngestionJob directly and does not read the job status.",
-      "Copy the documents to a new S3 prefix each day and add a new data source for it."
+      "Incremental sync that re-ingests only added, modified or deleted documents",
+      "Recreating the vector store on every refresh to avoid stale data",
+      "Step Functions to orchestrate sync, status checks and retries",
+      "Deleting the data source before each upload to keep it clean",
+      "Re-embedding the entire corpus every hour, even if nothing changed"
     ],
     "answer": [
       0,
       2
     ],
-    "explain": "A sync of an existing data source is incremental, so Bedrock processes only the documents that were added, modified or deleted, and the embedding cost follows the daily 1%. Step Functions can start the ingestion job, poll its status and retry on failure without an operator. Recreating the vector index or adding a new data source every day embeds all 500,000 documents again. A schedule that never reads the job status cannot detect a failed job.",
+    "explain": "Incremental sync limits work to changed documents, and Step Functions can orchestrate syncs with status checks and retries. Recreating stores or re-embedding everything wastes cost.",
     "difficulty": "media",
     "tags": [
       "refresh",
@@ -1840,15 +1840,15 @@
   {
     "id": "ch12-q057",
     "chapter": "ch12-genai-rag",
-    "q": "A company that has never used Amazon Kendra is designing a RAG assistant over 80,000 internal documents in Amazon S3. An architecture diagram from an older project uses a new Kendra index as the retriever. The company wants a managed retrieval service on AWS and does not want to operate a search cluster or an embedding pipeline of its own.\n\nWhich solution will meet these requirements?",
+    "q": "A company wants to build a new knowledge base for internal documents and finds Amazon Kendra in its legacy design. What is the current guidance?",
     "options": [
-      "Create a Kendra GenAI Enterprise Edition index in us-east-1 and use it as the retriever.",
-      "Create a Kendra Enterprise Edition index with the S3 connector and query it with Retrieve.",
-      "Create an Amazon Bedrock knowledge base over the S3 documents and use it as the retriever.",
-      "Deploy a self-managed OpenSearch cluster on Amazon EC2 with a custom embedding job."
+      "Use Kendra only in us-east-1 with a new GenAI index, which is open to all customers",
+      "Connect Kendra to a new Bedrock agent without any knowledge base",
+      "Kendra is closed to new customers, so use Bedrock Knowledge Bases or a Bedrock Managed Knowledge Base",
+      "Start a new Kendra Developer Edition index for every new project and keep the Developer Edition for production traffic"
     ],
     "answer": 2,
-    "explain": "Amazon Kendra is no longer open to new customers, and AWS points to Amazon Bedrock Knowledge Bases for similar capabilities, so a company that has never used Kendra cannot create a new index of any edition. A Bedrock knowledge base is managed and handles chunking, embeddings and retrieval. A self-managed OpenSearch cluster on EC2 is exactly the search cluster and embedding pipeline that the company does not want to operate.",
+    "explain": "AWS documents that Amazon Kendra has closed to new customers, and recommends Bedrock Knowledge Bases for similar capabilities. The Developer Edition is not for production.",
     "difficulty": "media",
     "tags": [
       "kendra"
@@ -1871,15 +1871,15 @@
   {
     "id": "ch12-q058",
     "chapter": "ch12-genai-rag",
-    "q": "A company already uses Amazon Kendra Enterprise Edition indexes and now wants a Kendra GenAI Enterprise Edition index as the retriever of an Amazon Bedrock knowledge base. Its English documents are stored in eu-west-2, a disaster recovery copy is in us-east-2, most users are in ap-southeast-1, and the analytics platform runs in us-west-2. No data residency rule applies.\n\nIn which Region can the architect create the new index?",
+    "q": "A Kendra GenAI Enterprise Edition index is used as a Bedrock knowledge base retriever. Which Region constraint applies?",
     "options": [
-      "Create it in eu-west-2, where the primary copy of the documents is stored.",
-      "Create it in us-east-2, where the disaster recovery copy of the documents is stored.",
-      "Create it in ap-southeast-1, where most of the users of the assistant are located.",
-      "Create it in us-west-2, where the company's analytics platform already runs."
+      "Only eu-west-1 supports GenAI indexes, so European data must use it",
+      "GenAI indexes are available only in ap-northeast-1 for all customers",
+      "All commercial Regions support GenAI indexes equally, with the same capacity and features everywhere",
+      "Only us-east-1 and us-west-2 support GenAI indexes"
     ],
     "answer": 3,
-    "explain": "Kendra GenAI Enterprise Edition indexes are available only in us-east-1, us-west-2, eu-west-1 and ap-southeast-2. Of the Regions the company uses, only us-west-2 is on that list. eu-west-2, us-east-2 and ap-southeast-1 support Amazon Kendra but not the GenAI Enterprise Edition index.",
+    "explain": "GenAI Enterprise Edition indexes are available only in US East (N. Virginia) and US West (Oregon). The other statements are not documented.",
     "difficulty": "media",
     "tags": [
       "kendra",
@@ -1903,15 +1903,15 @@
   {
     "id": "ch12-q059",
     "chapter": "ch12-genai-rag",
-    "q": "A long-standing Amazon Kendra customer sells appliances worldwide and stores product manuals in English, Japanese, French and German. The team plans to create one Kendra GenAI Enterprise Edition index in us-east-1 and to use it as the retriever of an Amazon Bedrock knowledge base for a multilingual support assistant.\n\nWhich plan matches the language support of this index type?",
+    "q": "Which statement about the language support of a Kendra GenAI Enterprise Edition index is correct?",
     "options": [
-      "Index the English manuals in the GenAI index and plan another retriever for the other languages.",
-      "Index the manuals of all four languages in the GenAI index and pass a language code with each query.",
-      "Index the manuals of all four languages in the GenAI index without any language configuration.",
-      "Index the French and German manuals in the GenAI index and keep English in the current index."
+      "It supports English language content",
+      "It supports any language without any configuration",
+      "It supports only Japanese content",
+      "It supports only French and German content"
     ],
     "answer": 0,
-    "explain": "A Kendra GenAI Enterprise Edition index supports English language content only. The Japanese, French and German manuals therefore need a different retriever, and no language code or automatic detection changes this limit. Putting only the French and German manuals in the GenAI index uses it for exactly the content it does not support.",
+    "explain": "The GenAI Enterprise Edition index supports English content only. The other language statements are not correct for this index.",
     "difficulty": "facile",
     "tags": [
       "kendra",
@@ -1935,15 +1935,15 @@
   {
     "id": "ch12-q060",
     "chapter": "ch12-genai-rag",
-    "q": "A bank uses a foundation model on Amazon Bedrock to assign one of eight routing labels to about 20,000 customer emails each day. During audits, the same email is submitted again, and the auditors expect the same label as in the first run. Today the label of borderline emails changes between runs. The prompt and the model are validated and cannot be changed, so only inference parameters can be tuned.\n\nWhich change will meet these requirements?",
+    "q": "A classifier call must return the same label every time for identical input. Which inference setting is most appropriate?",
     "options": [
-      "Add a stop sequence so that generation ends right after the first line.",
-      "Set the temperature to 0 and leave the other parameters unchanged.",
-      "Set top P to 1.0 and keep the default temperature of the model.",
-      "Set max tokens to 5 so that the response contains only the label."
+      "Random stop sequences inserted into the prompt so the output differs on each call",
+      "Temperature set to 0 or close to 0",
+      "Top P set to 1.0 with temperature set high",
+      "Max tokens set to 4096 for every call"
     ],
     "answer": 1,
-    "explain": "A temperature of 0, or close to 0, makes the model pick the most probable tokens, so identical input gives a repeatable label. A stop sequence and a low max tokens value only cut the response short and leave the sampling random. A top P of 1.0 keeps the whole distribution available, which preserves the variation between runs.",
+    "explain": "A low temperature makes the model choose the most probable tokens, giving repeatable output. High temperature and random stop sequences increase variation.",
     "difficulty": "media",
     "tags": [
       "temperature",
@@ -1968,15 +1968,15 @@
   {
     "id": "ch12-q061",
     "chapter": "ch12-genai-rag",
-    "q": "A marketing team uses a foundation model on Amazon Bedrock to write five slogan variants for each product. The requests use a temperature of 0.1, a top P of 0.3 and a top K of 50, and the five variants are almost identical. The team wants clearly different wording in each variant, but the least probable tokens should still be excluded so that the slogans stay coherent.\n\nWhich change to the inference parameters will meet these requirements?",
+    "q": "A creative writing app wants varied answers. Which combination of inference parameters best fits?",
     "options": [
-      "Keep the temperature at 0.1 and lower top K from 50 to 10.",
-      "Keep the sampling parameters and raise max tokens for each slogan.",
-      "Raise the temperature to about 0.9 and set top P near 0.9.",
-      "Set the temperature to 0 and set top K to 1 for every request."
+      "Stop sequences only, with no sampling parameters configured at all",
+      "A max tokens of 1 so the model cannot repeat itself",
+      "Higher temperature with top P near 0.9",
+      "Temperature 0 with top K 1 for deterministic output"
     ],
     "answer": 2,
-    "explain": "A higher temperature flattens the probability distribution, and a top P around 0.9 keeps a broad set of candidates while cutting the least probable tail, so the variants differ but stay coherent. A lower top K narrows the candidate pool and makes the outputs even more alike. Max tokens changes the length, not the variety. A temperature of 0 with top K 1 always picks the most probable token, which is deterministic.",
+    "explain": "A higher temperature flattens the distribution, and top P around 0.9 keeps a broad candidate set. Temperature 0 with top K 1 gives deterministic output.",
     "difficulty": "media",
     "tags": [
       "temperature",
@@ -2001,19 +2001,19 @@
   {
     "id": "ch12-q062",
     "chapter": "ch12-genai-rag",
-    "q": "A developer tunes a foundation model on Amazon Bedrock that writes product descriptions. Some descriptions contain rare, off-topic words, so the developer wants to narrow the pool of candidate tokens that the model samples from. Before changing any request, the developer drafts a runbook entry for each of these parameters: max tokens, top K, top P, temperature, and stop sequences.\n\nWhich runbook entries are correct? (Select TWO.)",
+    "q": "Which TWO statements about inference parameters are correct? (Select TWO.)",
     "options": [
-      "Max tokens limits how many candidate tokens are considered at each step.",
-      "Top K limits sampling to a set number of the most probable next tokens.",
-      "Top P limits sampling to likely tokens within a cumulative probability.",
-      "A higher temperature shifts more probability to the most likely tokens.",
-      "A stop sequence removes its tokens from the pool that is sampled from."
+      "Max tokens sets the embedding dimension of the output vector",
+      "Top K limits the candidates to the K most probable tokens",
+      "Top P keeps a share of the cumulative probability distribution",
+      "Temperature decides how many results Retrieve returns",
+      "Stop sequences make the model pick higher probability tokens"
     ],
     "answer": [
       1,
       2
     ],
-    "explain": "Top K limits the candidates by count and top P limits them by cumulative probability, so both narrow the pool. Max tokens caps the length of the response, not the candidates. A higher temperature flattens the distribution and favors less likely tokens, and a stop sequence ends generation when it appears instead of banning its tokens.",
+    "explain": "Top K limits candidates by count and top P by cumulative probability. Temperature shapes randomness, stop sequences end generation, and max tokens limits length.",
     "difficulty": "media",
     "tags": [
       "top-k",
@@ -2038,15 +2038,15 @@
   {
     "id": "ch12-q063",
     "chapter": "ch12-genai-rag",
-    "q": "A team tests a story generator on Amazon Bedrock with the prompt \"I hear the hoof beats of\". For the next token, the model assigns a probability of 0.7 to horses, 0.2 to zebras and 0.1 to unicorns. To keep the stories realistic, the team sets top P to 0.7 and leaves the temperature and top K at their default values.\n\nWhich tokens can the model select as the next token?",
+    "q": "Using the candidates horses with probability 0.7, zebras 0.2 and unicorns 0.1, which tokens remain with top P set to 0.7?",
     "options": [
       "Horses and zebras",
       "Horses, zebras and unicorns",
-      "Only zebras and unicorns",
+      "Only unicorns, because a high temperature was applied to the distribution first",
       "Only horses"
     ],
     "answer": 3,
-    "explain": "Top P keeps the most probable tokens until their cumulative probability reaches the threshold. Horses alone already covers 0.7, so a top P of 0.7 leaves only horses. A top P of 0.9 would add zebras, and a top P of 1.0 would keep all three candidates.",
+    "explain": "Horses alone covers 70 per cent of the probability, so top P 0.7 keeps only horses. A top P of 0.9 would add zebras.",
     "difficulty": "media",
     "tags": [
       "top-p",
@@ -2071,15 +2071,15 @@
   {
     "id": "ch12-q064",
     "chapter": "ch12-genai-rag",
-    "q": "A news company summarizes articles with a foundation model on Amazon Bedrock and pays for every output token. The widget that shows the summaries has room for about 150 tokens, but some summaries are 900 tokens long. The company needs a hard upper limit on the length of every response, whatever the article says. The sampling behavior of the model must not change.\n\nWhich solution will meet these requirements?",
+    "q": "Which parameter caps the length of a generated response?",
     "options": [
-      "Set max tokens to 150 in the inference configuration of each request.",
-      "Set top K to 150 in the inference configuration of each request.",
-      "Lower the temperature to 0 so that the model writes more compact summaries.",
-      "Add the instruction to answer in at most 150 tokens to the system prompt."
+      "Max tokens",
+      "Top K",
+      "Temperature",
+      "Top P value applied separately to every request in the batch"
     ],
     "answer": 0,
-    "explain": "Max tokens caps the length of the generated response, so no summary can exceed 150 tokens. Top K limits how many candidate tokens are considered at each step, not how many tokens are produced. Temperature controls randomness and would change the sampling behavior. An instruction in the system prompt is a request that the model can exceed, not a hard limit.",
+    "explain": "Max tokens limits the length of the generated response. Top K and top P control candidate selection, and temperature controls randomness.",
     "difficulty": "facile",
     "tags": [
       "max-tokens"
@@ -2103,15 +2103,15 @@
   {
     "id": "ch12-q065",
     "chapter": "ch12-genai-rag",
-    "q": "A company fine-tunes an open source model with 7 billion parameters on Amazon SageMaker AI. It uses LoRA, a PEFT method, on a single GPU instance. The company now needs three variants for its legal, medical and finance teams. Each variant must be retrained and rolled back independently when the data of its domain changes. Training and storage cost must stay as low as possible.\n\nWhich strategy will meet these requirements?",
+    "q": "A team uses LoRA for a 7 billion parameter model on a single GPU and must serve several domain variants. Which strategy keeps cost lowest?",
     "options": [
-      "Distill the base model into a separate student model for each of the three domains.",
-      "Train one LoRA adapter for each domain on top of the same frozen base model.",
-      "Run full fine-tuning for each domain and store a complete model copy for each.",
-      "Train a single LoRA adapter on the merged data of the three domains."
+      "Distill each domain into a fresh student model with no adapter at all",
+      "One LoRA adapter per domain, on the same frozen base model",
+      "Train a full copy of the model per domain, with every parameter updated",
+      "Retrain the base model from scratch for each domain"
     ],
     "answer": 1,
-    "explain": "Several LoRA adapters can share one frozen base model, so each domain costs only a small adapter that is trained, replaced or rolled back on its own. Full fine-tuning and distillation produce three complete models, which multiplies training and storage cost. A single adapter on merged data is cheap, but a change in one domain forces a retraining that touches all three.",
+    "explain": "Multiple LoRA adapters share one frozen base model, so each variant costs only a small adapter. Full copies and retraining from scratch multiply cost.",
     "difficulty": "media",
     "tags": [
       "lora",
@@ -2135,19 +2135,19 @@
   {
     "id": "ch12-q066",
     "chapter": "ch12-genai-rag",
-    "q": "A distributor runs a RAG assistant on an Amazon Bedrock knowledge base over its spare-parts catalog. Questions with exact part numbers such as KX-4471 often miss the right chunk, because semantic search does not match the codes. In other cases the right chunk is a candidate but is ranked too low. The validated release passes only five chunks to the generator.\n\nWhich combination of actions will address these problems? (Select TWO.)",
+    "q": "Which TWO actions help a RAG system return more relevant chunks without changing the generation model? (Select TWO.)",
     "options": [
-      "Add a reranker model that reorders a larger set of candidates before the top five.",
-      "Enable hybrid search so that keyword matching is combined with vector similarity.",
-      "Raise numberOfResults to 25, and pass every retrieved chunk on to the generator.",
-      "Enable query decomposition so that each question is split into several sub-queries.",
-      "Switch the data source to larger fixed-size chunks, and sync the catalog again."
+      "Add a reranker that reorders the retrieved candidates",
+      "Use hybrid search that combines vector and keyword ranking",
+      "Increase max tokens of the generation model to 4096",
+      "Set temperature to 1.0 on the generator model",
+      "Delete all metadata so filters cannot exclude any chunk"
     ],
     "answer": [
       0,
       1
     ],
-    "explain": "Hybrid search adds keyword matching, which finds exact part numbers, and a reranker moves relevant candidates into the top five. Passing 25 chunks breaks the five-chunk limit of the release. Query decomposition splits complex questions but adds no exact matching, and larger chunks neither match codes nor reorder results.",
+    "explain": "A reranker and hybrid search improve which chunks are returned, without touching the generator. Longer outputs and higher temperature change generation, and deleting metadata removes the filtering ability.",
     "difficulty": "media",
     "tags": [
       "reranker",
@@ -2171,19 +2171,19 @@
   {
     "id": "ch12-q067",
     "chapter": "ch12-genai-rag",
-    "q": "A furniture retailer builds an Amazon Bedrock knowledge base over product photos and descriptions, so that customers can type a text query and find matching images. The team selects Amazon Titan Multimodal Embeddings G1 as the embedding model. The team creates the vector index by hand in Amazon OpenSearch Serverless and must enter the number of dimensions.\n\nWhich statements should guide the configuration? (Select TWO.)",
+    "q": "Which TWO statements about Amazon Titan Multimodal Embeddings G1 in Knowledge Bases are correct? (Select TWO.)",
     "options": [
-      "The model writes a text caption for each image before the image is indexed.",
-      "The vector index for this knowledge base must have 1,024 dimensions.",
-      "The model embeds text only, so the product photos need a separate model.",
-      "The model maps text and images to vectors in one space for cross-modal search.",
-      "The vector index for this knowledge base must have 512 dimensions."
+      "It is a generation model that writes captions for images",
+      "It produces 1024-dimension vectors in Knowledge Bases",
+      "It is a text-only model that cannot process images",
+      "It maps text and images into vectors for cross-modal search",
+      "It supports only 512-dimension vectors in Knowledge Bases"
     ],
     "answer": [
       1,
       3
     ],
-    "explain": "In Knowledge Bases, Amazon Titan Multimodal Embeddings G1 produces vectors with 1,024 dimensions, and the vector index must match that size. It is an embedding model that maps text and images into the same vector space, which makes text-to-image search possible. It does not generate captions, and it is not limited to text.",
+    "explain": "In Knowledge Bases the Titan Multimodal Embeddings G1 model uses 1024 dimensions and maps text and images into one space. It is an embedding model, not a generator, and it accepts images.",
     "difficulty": "media",
     "tags": [
       "titan",
@@ -2207,15 +2207,15 @@
   {
     "id": "ch12-q068",
     "chapter": "ch12-genai-rag",
-    "q": "An analytics company wants to customize a foundation model on Amazon Bedrock that turns business questions into SQL. Many queries return wrong rows, and larger models do no better on the company's schema. The company has 5,000 real questions, a test database, and a QA script that runs a query and scores its result from 0 to 1. Nobody can write reference queries.\n\nWhich customization approach is MOST likely to improve the correctness of the results?",
+    "q": "A team wants a model that writes SQL queries which must run correctly. It can check each generated query automatically against a test database, but it has no labelled answer key. Which customization fits best?",
     "options": [
-      "Run reinforcement fine-tuning with a reward function that executes each query and grades its result.",
-      "Run continued pre-training on the unlabeled database schemas, data dictionary, and documentation.",
-      "Generate a query for each question with the current model, and run supervised fine-tuning on all pairs.",
-      "Run model distillation, with a larger teacher model generating the training queries for each question."
+      "Reinforcement fine-tuning with a reward function that runs the query and grades the result",
+      "Continued pre-training on the company schema documents only",
+      "Supervised fine-tuning on question and SQL pairs that the team must write by hand first",
+      "Few-shot prompting with three example queries and no evaluation"
     ],
     "answer": 0,
-    "explain": "Reinforcement fine-tuning learns from a reward function instead of labeled answers, and here the grading logic that runs each query can serve as the reward. Supervised fine-tuning on every generated pair teaches the wrong queries too. Distillation copies a larger model that is no better on this schema, and continued pre-training on documentation never uses result correctness.",
+    "explain": "Reinforcement fine-tuning learns from a reward function, so it needs no labelled answers. Here the automatic test is the reward. Supervised fine-tuning requires labelled pairs, which the team does not have.",
     "difficulty": "media",
     "tags": [
       "reinforcement-fine-tuning"
@@ -2238,15 +2238,15 @@
   {
     "id": "ch12-q069",
     "chapter": "ch12-genai-rag",
-    "q": "A biotech company wants to use a specialized open foundation model that Amazon Bedrock does not offer as a serverless model. The company's applications already call models through the Amazon Bedrock APIs, and the new model must be invoked the same way. The team does not want to build or operate its own serving container.\n\nWhich solution will meet these requirements?",
+    "q": "A team needs an open model that is not offered as a serverless model in Amazon Bedrock, but it still wants to call it through the Bedrock APIs and use it with Knowledge Bases. Which option fits?",
     "options": [
-      "Subscribe to the model in Amazon Bedrock Marketplace, deploy it to a managed endpoint, and call it with the Bedrock APIs.",
-      "Deploy the model from Amazon SageMaker JumpStart to a real-time endpoint, and call it with InvokeEndpoint.",
-      "Package the model weights in a custom container on Amazon ECS behind an Application Load Balancer.",
-      "Request a service quota increase for the model so that on-demand access is enabled in the Region."
+      "Deploy the model from Amazon Bedrock Marketplace to a managed endpoint and call it through the Bedrock APIs",
+      "Export the weights to Amazon S3 and load them in Lambda for each request",
+      "Train from scratch on SageMaker so Bedrock lists the model automatically",
+      "Request a Bedrock quota increase, since the model is available by default in every Region"
     ],
     "answer": 0,
-    "explain": "Amazon Bedrock Marketplace offers over 100 models that you subscribe to and deploy on an endpoint managed by SageMaker AI, and the deployed model is then called through the Bedrock APIs. A JumpStart endpoint is managed too, but it is invoked with the SageMaker InvokeEndpoint API and not through Bedrock. A container on Amazon ECS is a serving stack that the team would have to build and operate. A quota increase cannot enable a model that Bedrock does not offer serverless.",
+    "explain": "Bedrock Marketplace offers over 100 models that you subscribe to and deploy on an endpoint managed by SageMaker AI. Once deployed, they are reachable through the Bedrock APIs and work with Knowledge Bases.",
     "difficulty": "media",
     "tags": [
       "bedrock-marketplace"
@@ -2269,15 +2269,15 @@
   {
     "id": "ch12-q070",
     "chapter": "ch12-genai-rag",
-    "q": "A company runs a customer chatbot on a foundation model in Amazon Bedrock with on-demand pricing. Users complain that the responses are generated too slowly. The model is on the list of models that support latency-optimized inference. The company must keep the same model, cannot customize it, and does not want a term commitment or a higher cost for reserved capacity.\n\nWhich solution will meet these requirements?",
+    "q": "A chatbot must answer faster on one of its Bedrock models, and the team cannot retrain it. Which Bedrock option lowers latency for a supported model?",
     "options": [
-      "Set latency to optimized in the performanceConfig of the inference requests.",
-      "Purchase Provisioned Throughput for the model and send the chatbot requests to it.",
-      "Move the chatbot to a smaller model from the same provider and model family.",
-      "Fine-tune the model on past chat logs so that it writes shorter responses."
+      "Latency-optimized inference, set with performanceConfig latency optimized on a supported model",
+      "Full fine-tuning of the model on the chat logs to shorten its answers",
+      "Raising the temperature so the model replies sooner",
+      "A larger model with a bigger context window to reduce round trips"
     ],
     "answer": 0,
-    "explain": "Latency-optimized inference is requested per call with performanceConfig, needs no training, and is available only for supported models through cross-Region inference. Provisioned Throughput reserves capacity with a commitment, which the company rules out. A smaller model breaks the requirement to keep the same model, and fine-tuning is a customization.",
+    "explain": "Latency-optimized inference is set in the request, without training, and works only for supported models through cross-region inference. It is in preview. Temperature and model size do not reduce latency.",
     "difficulty": "media",
     "tags": [
       "latency-optimized-inference"

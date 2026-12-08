@@ -3,15 +3,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Amazon Bedrock on-demand inference exposes foundation models through a serverless API and bills per token, so nothing is provisioned and idle hours cost nothing. A SageMaker JumpStart real-time endpoint keeps instances running and billed while traffic is zero. Provisioned Throughput is a time-based capacity commitment, not pay-per-request. Containers on Amazon ECS GPU instances must be provisioned and patched by the team.",
+    "explain": "Bedrock provides serverless API access to foundation models without provisioning infrastructure. The other options require manual hosting, training, or use an unrelated service.",
     "id": "ch6-q01",
     "options": [
-      "Call a foundation model through Amazon Bedrock on-demand inference from the application backend.",
-      "Deploy a foundation model from Amazon SageMaker JumpStart to a real-time endpoint with auto scaling.",
-      "Purchase Amazon Bedrock Provisioned Throughput for a foundation model and call it from the backend.",
-      "Serve an open-source model in containers on Amazon ECS with GPU instances behind a load balancer."
+      "Use Amazon Bedrock to access foundation models via a serverless API",
+      "Train a custom CNN classifier from scratch using SageMaker training",
+      "Launch GPU EC2 instances and manually install open-source LLM software",
+      "Use Amazon Rekognition to host a large language model for chat replies"
     ],
-    "q": "A travel startup wants its booking application to draft short itinerary summaries with a text foundation model. The team has three developers and no ML operations staff. Traffic is unpredictable and often drops to zero for several hours. The company must not provision or patch any compute, and it wants to pay only for the requests that it sends. No model customization is needed.\n\nWhich solution will meet these requirements?",
+    "q": "A company wants to use a foundation model through an API without provisioning servers. Which service should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -33,15 +33,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Amazon Comprehend sentiment analysis is a pretrained API that returns positive, negative, neutral, or mixed for each document, with no training data and no model to manage. BlazingText and Comprehend custom classification are supervised and need labeled reviews, which the company does not have. Topic modeling groups documents by subject, not by opinion.",
+    "explain": "Comprehend performs NLP tasks such as sentiment analysis on unstructured text. Rekognition, Textract, and Transcribe handle images, documents, and speech instead.",
     "id": "ch6-q02",
     "options": [
-      "Train an Amazon SageMaker BlazingText text classification model on the reviews and run batch transform.",
-      "Run an Amazon Comprehend asynchronous sentiment detection job on the reviews in Amazon S3.",
-      "Train an Amazon Comprehend custom classification model with four sentiment classes on the reviews.",
-      "Run an Amazon Comprehend topic modeling job on the reviews and map each topic to a sentiment."
+      "Use Amazon Rekognition to detect sentiment labels inside product photos",
+      "Use Amazon Comprehend to detect sentiment in customer product reviews",
+      "Use Amazon Textract to extract sentiment scores from scanned invoices",
+      "Use Amazon Transcribe to translate sentiment from audio into subtitles"
     ],
-    "q": "A retailer stores about 40,000 new written product reviews each week in Amazon S3, in English and Spanish. The marketing team wants every review marked as positive, negative, neutral, or mixed. The company has no labeled reviews and no ML specialists, and it wants the result with the least development effort.\n\nWhich solution will meet these requirements?",
+    "q": "A retailer wants to detect positive or negative sentiment in thousands of written product reviews. Which service fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "comprehend",
@@ -64,15 +64,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Amazon Rekognition offers pretrained image APIs for content moderation and face detection, so the app gets an automatic answer in seconds with no training data. A SageMaker image classifier and Rekognition Custom Labels both need labeled images and people to build the model. Human review of 2 million photos a day cannot return an automatic decision within seconds.",
+    "explain": "Rekognition analyzes images and videos to detect objects, faces, and unsafe content. The other services process documents, speech, or text rather than photos.",
     "id": "ch6-q03",
     "options": [
-      "Train an Amazon SageMaker image classification model on a labeled set of unsafe photos and deploy it.",
-      "Train an Amazon Rekognition Custom Labels model to recognize the unsafe content categories.",
-      "Call the Amazon Rekognition DetectModerationLabels and DetectFaces APIs for every uploaded photo.",
-      "Send every uploaded photo to an Amazon Augmented AI human review workflow with a private workforce."
+      "Use Amazon Textract to detect faces and objects inside security camera photos",
+      "Use Amazon Comprehend to recognize celebrities and objects in stored images",
+      "Use Amazon Rekognition to detect objects and faces in uploaded user photos",
+      "Use Amazon Transcribe to convert image labels into searchable audio notes"
     ],
-    "q": "A social app receives about 2 million user photos each day in Amazon S3. Before a photo is published, the app must automatically flag explicit or violent content and detect whether the photo contains faces. A decision is needed within a few seconds of the upload. The company has no labeled images and no data scientists.\n\nWhich solution will meet these requirements?",
+    "q": "A social app must detect objects, faces, and unsafe content in user-uploaded photos. Which service should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "rekognition",
@@ -94,15 +94,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Amazon Textract document analysis extracts text plus forms (key-value pairs) and tables from scanned documents, and its asynchronous operations accept multipage PDF files in Amazon S3. The synchronous AnalyzeDocument operation accepts a PDF of only one page, so the files would have to be split. Textract text detection and Rekognition DetectText return only words and lines, so the field-value links and the table structure are lost, and Rekognition also needs the pages converted to images.",
+    "explain": "Textract extracts text, forms, and tables from scanned documents and PDFs. Rekognition identifies image content, Transcribe handles audio, and Polly synthesizes speech.",
     "id": "ch6-q04",
     "options": [
-      "Call the Amazon Textract AnalyzeDocument API on each PDF file with the FORMS and TABLES feature types.",
-      "Start Amazon Textract asynchronous text detection jobs with StartDocumentTextDetection on the PDF files.",
-      "Render each page of the files as an image and call the Amazon Rekognition DetectText API on the images.",
-      "Start Amazon Textract asynchronous document analysis jobs with the FORMS and TABLES feature types."
+      "Use Amazon Rekognition celebrity detection to digitize printed loan forms",
+      "Use Amazon Transcribe streaming to extract tables from scanned PDF pages",
+      "Use Amazon Polly neural voices to read printed mortgage forms into text",
+      "Use Amazon Textract to extract text and tables from scanned loan forms"
     ],
-    "q": "A bank receives about 15,000 scanned loan applications each month as PDF files in Amazon S3, and each file has 10 to 30 pages. Each application contains printed text, form fields such as applicant name and income, and tables of existing debts. The bank must keep the link between each field label and its value and the row and column structure of the tables. The bank does not want to split or convert the files before processing.\n\nWhich solution will meet these requirements?",
+    "q": "A bank must digitize scanned loan applications, including text, forms, and tables. Which service should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "textract",
@@ -125,15 +125,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Amazon Transcribe batch jobs convert recorded audio in Amazon S3 to text, and channel identification transcribes each channel separately, so every sentence is tied to the agent or the customer channel. Speaker partitioning only labels anonymous speakers and does not say which one is the agent. Streaming is meant for live audio and needs a custom client to replay files. A JumpStart endpoint adds hosting and integration work.",
+    "explain": "Transcribe converts speech to text, including batch and streaming audio. Polly does the reverse, while Comprehend and Rekognition process text and images.",
     "id": "ch6-q05",
     "options": [
-      "Start Amazon Transcribe batch transcription jobs with channel identification on the files in Amazon S3.",
-      "Start Amazon Transcribe batch transcription jobs with speaker partitioning on the files in Amazon S3.",
-      "Replay every recording through an Amazon Transcribe streaming session from a custom client application.",
-      "Deploy a speech recognition model from Amazon SageMaker JumpStart to a real-time endpoint."
+      "Use Amazon Transcribe to convert recorded support calls into text logs",
+      "Use Amazon Polly to transcribe recorded agent calls into written notes",
+      "Use Amazon Comprehend to decode audio waveforms directly into transcripts",
+      "Use Amazon Rekognition to transcribe spoken dialogue from video soundtracks"
     ],
-    "q": "A call center stores about 8,000 recorded support calls each day as stereo WAV files in Amazon S3. The agent is recorded on one audio channel and the customer on the other. Supervisors need searchable text of every call by the next morning, and each sentence must be attributed to the agent or to the customer. The company wants the least development effort.\n\nWhich solution will meet these requirements?",
+    "q": "A call center wants to convert recorded customer support calls into searchable text. Which service should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "transcribe",
@@ -155,15 +155,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Amazon Personalize is a managed service that learns from each user's interactions, and the User-Personalization recipe returns recommendations tailored to the individual shopper. Factorization Machines on SageMaker can recommend items, but the team would have to build, tune, and host the model. A sales forecast and the Popularity-Count recipe both return the same popular products to everyone, not a per-shopper list.",
+    "explain": "Personalize builds personalized product and content recommendations from user behavior. Forecast predicts time series, while Bedrock and Lex serve different purposes.",
     "id": "ch6-q06",
     "options": [
-      "Train an Amazon SageMaker Factorization Machines model on the history and host it on a real-time endpoint.",
-      "Import the history into Amazon Personalize and deploy a campaign that uses the User-Personalization recipe.",
-      "Build an Amazon SageMaker Canvas time-series forecast of unit sales and show the top predicted products.",
-      "Import the history into Amazon Personalize and deploy a campaign that uses the Popularity-Count recipe."
+      "Use Amazon Forecast to recommend products from each shopper browsing history",
+      "Use Amazon Personalize to recommend products based on shopper behavior",
+      "Use Amazon Bedrock Guardrails to generate recommendations from purchase logs",
+      "Use Amazon Lex intents and slots to rank personalized product suggestions"
     ],
-    "q": "An online store has 3 million shoppers and keeps their browsing and purchase history in Amazon S3. The store wants a \"Recommended for you\" row on the home page that is different for each shopper and reflects that shopper's own behavior. The team has no data scientists and does not want to build, tune, or host a model itself.\n\nWhich solution will meet these requirements?",
+    "q": "An online store wants personalized product recommendations based on each shopper's browsing and purchase history. Which service fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "personalize",
@@ -185,15 +185,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "SageMaker Canvas builds time-series forecasts through a visual, no-code interface, which fits analysts who do not write code. Amazon Forecast closed to new customers on 29 July 2024, so a company with a new account cannot use it. DeepAR and an Autopilot job started through the API can produce the forecast, but both require code.",
+    "explain": "SageMaker Canvas, or DeepAR for a custom model, replaces Amazon Forecast, which closed to new customers on 29 July 2024. Personalize recommends items and Comprehend analyzes text instead.",
     "id": "ch6-q07",
     "options": [
-      "Create an Amazon Forecast dataset group, import the sales files, and train a predictor.",
-      "Train the Amazon SageMaker DeepAR algorithm from a notebook with the SageMaker Python SDK.",
-      "Import the sales files into Amazon SageMaker Canvas and build a time-series forecasting model.",
-      "Start an Amazon SageMaker Autopilot time-series job with the CreateAutoMLJobV2 API from a script."
+      "Use Amazon Personalize predictors to forecast next-quarter sales quantities",
+      "Use Amazon Comprehend topic modeling to project future inventory demand levels",
+      "Use SageMaker Canvas time-series forecasting to predict product demand",
+      "Use Amazon Textract table extraction to estimate seasonal sales forecasts"
     ],
-    "q": "A retailer has three years of weekly sales for 2,000 products as CSV files in Amazon S3. Business analysts who do not write code must produce a demand forecast for each product for the next 12 weeks. The company opened its first AWS account this year, so it can use only services that accept new customers.\n\nWhich solution will meet these requirements?",
+    "q": "A retailer wants to predict next-quarter product demand from historical sales data. Which service should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "forecast",
@@ -215,15 +215,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Amazon Polly SynthesizeSpeech turns text into speech on demand and returns the audio stream in the response, and SSML say-as tags control how items such as gate codes are pronounced. Plain text leaves the reading of B12 to the voice. StartSpeechSynthesisTask queues the request and uploads its output to an Amazon S3 bucket, which the audio system cannot play. A JumpStart text-to-speech endpoint is a model the airport would have to host and maintain.",
+    "explain": "Polly converts text into lifelike speech for announcements and voice apps. Transcribe does the reverse, while Forecast and Textract handle numbers and documents.",
     "id": "ch6-q08",
     "options": [
-      "Call the Amazon Polly StartSpeechSynthesisTask API with SSML say-as tags around the gate codes.",
-      "Call the Amazon Polly SynthesizeSpeech API with a neural voice and the text of each update as plain text.",
-      "Deploy a text-to-speech model from Amazon SageMaker JumpStart to a GPU-backed real-time endpoint.",
-      "Call the Amazon Polly SynthesizeSpeech API with SSML say-as tags around the gate codes."
+      "Use Amazon Transcribe batch jobs to speak flight updates over loudspeakers",
+      "Use Amazon Forecast predictors to generate spoken gate announcements",
+      "Use Amazon Textract OCR output to vocalize departure boards in terminals",
+      "Use Amazon Polly to convert flight status text into spoken announcements"
     ],
-    "q": "An airport operations system publishes written flight-status updates that change every minute, such as a new gate or a delay. The terminal audio system must play each update within a few seconds, and it can play only an audio stream that the API call returns directly, not a file in storage. Gate codes such as B12 must always be spelled out character by character. The airport does not want to host or maintain any model.\n\nWhich solution will meet these requirements?",
+    "q": "An airport wants to turn written flight-status updates into natural-sounding spoken announcements. Which service should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "polly",
@@ -245,15 +245,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Amazon Lex provides intents to recognize the request, slots with authored prompts to collect the missing details, managed dialogue state across turns, and Lambda fulfillment to perform the booking. A Comprehend classifier only labels a single message, and direct Converse API calls leave the message history to the application, so in both cases the team writes the conversation tracking itself. A Bedrock agent keeps the session and can call the Lambda function, but a foundation model generates its questions, so the wording is not fixed.",
+    "explain": "Lex builds conversational chatbots with intents, slots, and dialog management. Polly only synthesizes speech, while Connect routing and Bedrock agents differ in scope.",
     "id": "ch6-q09",
     "options": [
-      "Build an Amazon Lex V2 bot with one intent per request type, slots, and Lambda fulfillment.",
-      "Classify each message with an Amazon Comprehend custom classifier and track the dialogue in Lambda code.",
-      "Create an Amazon Bedrock agent with an action group that calls the Lambda function to update appointments.",
-      "Call the Amazon Bedrock Converse API with a tool definition and run the tool-use loop in the web application."
+      "Use Amazon Lex to build a chatbot that books appointments with intents",
+      "Use Amazon Polly neural voices to manage booking dialogues and user slots",
+      "Use Amazon Connect contact flows alone to parse free-text booking requests",
+      "Use Amazon Transcribe medical mode to run the appointment booking dialogue"
     ],
-    "q": "A clinic wants a chatbot on its website that lets patients book, reschedule, or cancel appointments in plain language. The bot must recognize which of the three requests the patient is making, ask for a missing doctor, date, or time, and then call an AWS Lambda function that updates the scheduling system. Every question that the bot asks must use fixed wording that the compliance team approved. The team does not want to write its own code to track the state of each conversation.\n\nWhich solution will meet these requirements?",
+    "q": "A clinic wants a website chatbot that books appointments by understanding patient requests. Which service should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "lex",
@@ -275,15 +275,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Bedrock Knowledge Bases manage ingestion, chunking, embedding, and retrieval, and ground the model's answers in the company documents with citations while the model weights stay unchanged. Fine-tuning retrains the model, which is not allowed. A custom Lambda ingestion flow is the pipeline the team does not want to build. Guardrails filter content and can check a response against a supplied source, but they do not retrieve the policy passages.",
+    "explain": "Knowledge Bases connect Bedrock models to company documents for RAG-grounded answers. Fine-tuning retrains weights, while Guardrails filter content rather than retrieve it.",
     "id": "ch6-q10",
     "options": [
-      "Run an Amazon Bedrock fine-tuning job on the policy documents every month and serve the custom model.",
-      "Create an Amazon Bedrock knowledge base on the S3 bucket and query it with RetrieveAndGenerate.",
-      "Write AWS Lambda functions that chunk and embed the files into a self-managed vector index.",
-      "Attach an Amazon Bedrock guardrail with a contextual grounding check to the assistant's requests."
+      "Fine-tune a Bedrock model on manuals so document retrieval becomes unneeded",
+      "Use Bedrock Knowledge Bases to ground answers in company policy documents",
+      "Apply Bedrock Guardrails filters to retrieve relevant manual passages for RAG",
+      "Export the manuals to SageMaker training jobs for nightly batch inference"
     ],
-    "q": "A company runs an HR assistant on Amazon Bedrock. About 6,000 internal policy PDF files are stored in Amazon S3 and are revised every month. The assistant must answer from these documents and cite the source passage. The foundation model must not be retrained or customized, and the team does not want to build its own chunking and embedding pipeline.\n\nWhich solution will meet these requirements?",
+    "q": "A company wants its Bedrock assistant to answer using internal policy documents without retraining the model. What should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -306,15 +306,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Bedrock Guardrails enforce denied topics and sensitive-information (PII) filters on inputs and outputs, independently of the model, so one guardrail gives the same policy for both models with no code. System prompt instructions and fine-tuning only influence the model and are not enforced. A Lambda post-processor with Comprehend is filtering code that the team would have to write and maintain.",
+    "explain": "Guardrails enforce denied topics, content filters, and PII redaction on model inputs and outputs. Knowledge Bases retrieve documents and Agents call tools instead.",
     "id": "ch6-q11",
     "options": [
-      "Add refusal and privacy instructions to the system prompt that is sent to each of the two models.",
-      "Post-process every reply in AWS Lambda with Amazon Comprehend PII detection and keyword rules.",
-      "Create an Amazon Bedrock guardrail with a denied topic and PII filters and apply it to both models.",
-      "Fine-tune both models in Amazon Bedrock on examples of refused diagnoses and redacted replies."
+      "Use Bedrock Agents action groups to block disallowed advice in responses",
+      "Use Bedrock Knowledge Bases chunking to filter out harmful model replies",
+      "Use Bedrock Guardrails to block disallowed topics and redact PII data",
+      "Use Bedrock provisioned throughput to throttle and filter sensitive replies"
     ],
-    "q": "A healthcare company runs a patient chatbot that calls two different foundation models through Amazon Bedrock. The chatbot must never give medical diagnosis advice, and patient phone numbers and email addresses must be removed from replies. The same policy must be enforced for both models regardless of how each model responds, and the team does not want to write filtering code.\n\nWhich solution will meet these requirements?",
+    "q": "A firm must block disallowed advice topics and redact personal data in chatbot replies. Which Bedrock feature should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -337,15 +337,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Bedrock Agents reason over the request, break it into steps, and call the APIs described in their action groups, so the orchestration is managed by the service. Tool use with the Converse API can call the same APIs, but the application must run the loop itself. A knowledge base only retrieves text and cannot act. A Step Functions workflow with a fixed sequence cannot adapt the order of calls to each request.",
+    "explain": "Bedrock Agents decompose tasks, reason, and call tools such as Lambda functions and APIs. A plain model invocation cannot act, while Guardrails only filter content.",
     "id": "ch6-q12",
     "options": [
-      "Call the Amazon Bedrock Converse API with tool definitions and run the tool-use loop in application code.",
-      "Create an Amazon Bedrock knowledge base from the API documentation and call RetrieveAndGenerate.",
-      "Call InvokeModel once, then run an AWS Step Functions workflow that calls the three APIs in sequence.",
-      "Create an Amazon Bedrock agent with an action group that is defined by the OpenAPI schemas."
+      "Use a single Bedrock InvokeModel call with a longer prompt to book tickets",
+      "Use Bedrock Guardrails content filters to execute booking API calls directly",
+      "Use a Bedrock Knowledge Base sync job to place orders through backend APIs",
+      "Use Bedrock Agents to reason over the request and call booking APIs"
     ],
-    "q": "A travel site wants an assistant that checks seat availability and creates bookings through three internal REST APIs that already have OpenAPI schemas. Customer requests are free-form, and the order of the API calls depends on what each customer asks. The team does not want to write the orchestration loop that decides which API to call next.\n\nWhich solution will meet these requirements?",
+    "q": "A travel site wants an assistant that checks availability and books trips by calling backend APIs. Which Bedrock feature fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -367,15 +367,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "SageMaker JumpStart provides pretrained foundation models that deploy to a SageMaker endpoint in the company's account with a few clicks or lines of code. Bedrock on-demand inference runs on service-managed capacity, not on instances that the team selects in its own account. A custom container works but takes far more engineering effort. Fine-tuning is unnecessary because the pretrained model is used as is.",
+    "explain": "JumpStart provides prebuilt foundation models deployable into SageMaker with a few clicks. Training from scratch or hosting on EC2 manually adds unneeded effort.",
     "id": "ch6-q13",
     "options": [
-      "Deploy the pretrained model from Amazon SageMaker JumpStart to a real-time endpoint in the VPC.",
-      "Invoke the model through Amazon Bedrock on-demand inference over an interface VPC endpoint.",
-      "Package the model weights in a custom inference container in Amazon ECR and create an endpoint.",
-      "Run an Amazon SageMaker JumpStart fine-tuning job on the model and deploy the resulting artifact."
+      "Use SageMaker JumpStart to deploy a prebuilt foundation model endpoint",
+      "Train a transformer from random weights on EC2 Spot with custom scripts",
+      "Use Amazon Rekognition labels to deploy a text generation model endpoint",
+      "Export Bedrock Guardrails rules into a SageMaker hosting configuration"
     ],
-    "q": "A team wants to host an open-weights text generation foundation model for an internal tool. Compliance rules require that inference runs on instances in the company's own AWS account, inside its VPC, on an instance type that the team selects. The pretrained model will be used as is. The endpoint must be available within one day, with the least engineering effort.\n\nWhich solution will meet these requirements?",
+    "q": "A team wants to deploy a prebuilt foundation model into SageMaker quickly without training from scratch. What should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "sagemaker",
@@ -398,15 +398,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "Amazon Bedrock does not use customer prompts or responses to train its base models, and it does not share them with other customers or with model providers. This is the default behavior, so no opt-out policy and no Provisioned Throughput purchase is needed to obtain it, and no content is sent to the providers.",
+    "explain": "Bedrock does not use customer inputs or prompts to train its base models. Data stays within the service and is not shared with other customers or model providers.",
     "id": "ch6-q14",
     "options": [
-      "Prompts are sent to the model provider, so a data processing agreement is needed with each provider.",
-      "Prompts and responses are not used to train base models and are not shared with model providers.",
-      "Prompts are used to improve the base models unless an AI services opt-out policy is applied.",
-      "Prompts are kept out of base model training only when the model runs on Provisioned Throughput."
+      "Bedrock adds customer prompts to public training sets to improve base models",
+      "Bedrock does not train base models on customer prompts or private data",
+      "Bedrock shares encrypted customer data with providers for model retraining",
+      "Bedrock publishes customer Knowledge Base content for benchmark datasets"
     ],
-    "q": "A hospital plans to send clinical note excerpts as prompts to a third-party foundation model through Amazon Bedrock on-demand inference. The security team asks whether the prompts and responses will be used to train the base models or will be passed to the model provider, and whether any extra configuration is required to prevent that.\n\nWhich statement should the ML engineer give to the security team?",
+    "q": "A security team asks whether Amazon Bedrock trains shared models on their prompts and documents. What is the correct answer?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -429,15 +429,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "facile",
-    "explain": "On-demand inference in Amazon Bedrock is billed per input token and per output token processed, so the idle night hours cost nothing. Capacity that is billed for every hour is the pricing of Provisioned Throughput, and billing by request duration is how AWS Lambda charges, not Bedrock. The request count alone does not set the price, because requests with more tokens cost more.",
+    "explain": "On-demand Bedrock inference bills per input and output token processed. There is no hourly endpoint charge, unlike provisioned throughput or SageMaker endpoints.",
     "id": "ch6-q15",
     "options": [
-      "The peak number of tokens per minute that the feature needs, billed for every hour of the month.",
-      "The number of API requests that are sent, multiplied by the processing time of each request.",
-      "The number of input tokens and output tokens that the model processes, each at its own price.",
-      "The number of API requests that are sent during the month, at one fixed price for each request."
+      "Bedrock on-demand bills a flat monthly fee per model regardless of usage",
+      "Bedrock on-demand bills per provisioned model unit reserved each month",
+      "Bedrock on-demand bills per input and output token actually processed",
+      "Bedrock on-demand bills per training image indexed in Knowledge Bases"
     ],
-    "q": "A startup is budgeting a summarization feature that calls a text model in Amazon Bedrock through standard on-demand inference. The feature sends about 2,000 requests each day, and each request takes about 4 seconds to complete. Each request has roughly 3,000 tokens of input and 300 tokens of output, and there is no traffic at night. The finance team must build a formula for the monthly inference bill.\n\nWhich usage dimension should the formula be based on?",
+    "q": "How is Amazon Bedrock priced when a team uses on-demand inference with no throughput commitment?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -459,15 +459,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Retrieval Augmented Generation with a knowledge base fetches the current catalog documents at query time, and a sync that starts whenever the files change keeps the answers fresh within the hour without retraining a model. A nightly sync or nightly fine-tuning is up to a day out of date. A catalog of 80,000 products is too large to send with every request.",
+    "explain": "RAG retrieves current documents at query time, so fast-changing catalogs stay fresh without retraining. Fine-tuning suits stable style or domain knowledge instead.",
     "id": "ch6-q16",
     "options": [
-      "Create an Amazon Bedrock knowledge base on the catalog files and schedule a sync for every night.",
-      "Fine-tune the model every night on a full catalog export and serve the resulting custom model.",
-      "Place the full catalog export in the system prompt of every request and enable prompt caching.",
-      "Create an Amazon Bedrock knowledge base on the catalog files and start a sync when files change."
+      "Fine-tune the model nightly on catalog dumps to memorize prices and stock",
+      "Use Bedrock provisioned throughput so the model memorizes product details",
+      "Train a SageMaker classifier that rewrites catalog facts into model weights",
+      "Use RAG with a Knowledge Base so answers cite current catalog documents"
     ],
-    "q": "An electronics retailer runs a support chatbot on Amazon Bedrock. The catalog has 80,000 product description files in Amazon S3, and the catalog system rewrites the files of the products that change throughout every day. Customers ask about any product in the catalog. The chatbot's answers must reflect a change to a product within 1 hour.\n\nWhich solution will meet these requirements?",
+    "q": "A support chatbot must answer from a product catalog that changes daily. Should the team choose RAG or fine-tuning, and why?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "rag",
@@ -490,15 +490,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Fine-tuning on labeled input-output pairs teaches the model a stable vocabulary, tone, and format, so the style no longer depends on a long prompt. Continued pre-training uses unlabeled text and adapts the model to the domain, but it does not teach the contract-to-summary format. Retrieving similar summaries supplies content and adds even more tokens to each request. A temperature of 0 makes output repeatable but does not teach the house style.",
+    "explain": "Fine-tuning teaches stable domain vocabulary, tone, and formats that RAG retrieval alone cannot enforce. Frequently changing facts still belong in a Knowledge Base.",
     "id": "ch6-q17",
     "options": [
-      "Fine-tune the model in Amazon Bedrock on the contract and summary pairs and use the custom model.",
-      "Run continued pre-training in Amazon Bedrock on the contract texts alone and use the custom model.",
-      "Store the approved summaries in a knowledge base and add the most similar ones to each prompt.",
-      "Keep the current prompt and set the temperature to 0 in the inference configuration."
+      "Fine-tune the model so it learns stable legal vocabulary, tone, and format",
+      "Rebuild the Knowledge Base hourly so the model adopts the formal writing tone",
+      "Raise the sampling temperature so outputs randomly match the legal style",
+      "Add Guardrails denied-topic lists to teach the model formal legal phrasing"
     ],
-    "q": "A law firm uses a foundation model in Amazon Bedrock to summarize contracts. Every summary must follow the firm's fixed section order, formal tone, and legal vocabulary, which have not changed in years. The firm has 4,000 contracts paired with partner-approved summaries. A long prompt with instructions and examples still produces inconsistent style and adds tokens to every request.\n\nWhich solution will meet these requirements?",
+    "q": "A law firm wants contract summaries always written in a specific formal style with domain vocabulary. Which approach fits best?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "fine-tuning",
@@ -521,15 +521,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "A Bedrock knowledge base splits documents into chunks, converts them to embeddings in a vector store, and at query time retrieves only the most relevant chunks to add to the prompt; a sync picks up the weekly revisions and the model weights are never modified. A customization job changes the weights. A whole 150-page manual, or the 500 manuals of one line of business, does not fit a context window of about 40 pages, and prompt caching does not enlarge the window.",
+    "explain": "Knowledge Bases split documents into chunks, embed them, and retrieve the most relevant passages at query time. The foundation model weights remain unchanged.",
     "id": "ch6-q18",
     "options": [
-      "Run a model customization job on the manuals after each weekly revision and serve the custom model.",
-      "Create a knowledge base that chunks and embeds the manuals and retrieves the top chunks per query.",
-      "Create a knowledge base with no chunking so that each manual is embedded and retrieved as a whole.",
-      "Load all manuals of the claim's line of business into the system prompt and turn on prompt caching."
+      "Knowledge Bases retrain model weights nightly on newly uploaded documents",
+      "Knowledge Bases chunk and embed documents, retrieving passages at query time",
+      "Knowledge Bases convert PDFs into Guardrails rules that rewrite user prompts",
+      "Knowledge Bases duplicate each document into model context for every request"
     ],
-    "q": "An insurer is building a claims assistant on Amazon Bedrock over 20,000 claim-handling manuals in Amazon S3, about 500 for each line of business. Each manual has about 150 pages, and the context window of the chosen model holds roughly 40 pages. The security team requires that the foundation model's weights never change. Manuals are revised every week, and answers must reflect the revisions.\n\nWhich solution will meet these requirements?",
+    "q": "How does an Amazon Bedrock Knowledge Base make company documents available to a foundation model?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -552,15 +552,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "A Bedrock agent executes actions through action groups: a schema describes the allowed operations, and a Lambda function, running with its own IAM role and VPC access, calls the internal APIs. Credentials in the agent instructions violate the security rule, and the model cannot call a network API by itself. A knowledge base only supplies documents. Return of control hands the call to the mobile app, which cannot reach the internal APIs.",
+    "explain": "Agents use action groups backed by Lambda functions or APIs, with schemas describing available operations. Guardrails filter content and Knowledge Bases supply documents.",
     "id": "ch6-q19",
     "options": [
-      "Put the API endpoint URLs and access keys in the agent instructions so that the model calls the APIs.",
-      "Add the API documentation to a knowledge base and associate the knowledge base with the agent.",
-      "Define an action group with an OpenAPI schema and an AWS Lambda function that calls the APIs.",
-      "Define an action group that returns control so that the mobile app calls the APIs with the parameters."
+      "Agents store API credentials inside the prompt text for each user request",
+      "Agents rely on Guardrails thresholds to decide which Lambda to execute",
+      "Agents call Lambda-backed action groups defined by API schemas they use",
+      "Agents query Knowledge Base embeddings to run database write operations"
     ],
-    "q": "An e-commerce company is building an Amazon Bedrock agent that must look up orders and issue refunds through internal APIs in a private VPC. Customers reach the agent from a public mobile app that has no network path to the internal APIs. The security team forbids placing API credentials in prompts or instructions, and wants an explicit definition of the operations that the agent may use.\n\nWhich solution will meet these requirements?",
+    "q": "A Bedrock Agent must look up orders and issue refunds by calling internal APIs. How does the agent execute these actions?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -583,15 +583,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Bedrock Guardrails combine denied topics, which block a subject however it is phrased, with sensitive-information filters that can redact PII or custom regex patterns. Masking replaces the account number and still delivers the reply, while the block action would stop the whole reply. Content filters cover harmful categories, not investment advice or account numbers. Word filters match exact terms only and miss rephrased requests.",
+    "explain": "Guardrails support denied topics, sensitive-information filters with PII redaction, and word filters. They do not retrain models or manage network access.",
     "id": "ch6-q20",
     "options": [
-      "Content filters set to high strength for every category, with a prompt attack filter on the input.",
-      "A denied topic for investment advice and a regex sensitive information filter with the block action.",
-      "A word filter that lists investment terms and a contextual grounding check on every reply.",
-      "A denied topic for investment advice and a regex sensitive information filter with the mask action."
+      "Configure provisioned throughput quotas to redact names in model responses",
+      "Define Knowledge Base chunk sizes that automatically mask account numbers",
+      "Write agent Lambda code that fine-tunes the model away from advice topics",
+      "Configure Guardrails denied topics plus PII filters to block and redact"
     ],
-    "q": "A bank runs a customer chatbot on Amazon Bedrock. The chatbot must refuse any request for investment advice, however the customer phrases it. Internal account numbers follow a bank-specific pattern and sometimes appear in replies. In that case the reply must still be delivered, with the account number replaced by a placeholder.\n\nWhich guardrail configuration will meet these requirements?",
+    "q": "A bank chatbot must refuse investment advice and mask account numbers in replies. How should the team implement this?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -614,15 +614,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Automatic evaluation scores every report quickly with metrics computed against the reference summaries, and human evaluation on a sample captures the tone and safety nuances that metrics miss. Automatic metrics alone cannot judge those nuances. Human review of all 500 reports for two models does not fit the few reviewer hours. Latency and token usage do not measure quality, and the comparison is needed before launch.",
+    "explain": "Automatic evaluation uses metrics on labeled datasets for speed, while human evaluation judges quality and safety nuances. Guardrails enforce policy but do not score accuracy.",
     "id": "ch6-q21",
     "options": [
-      "Run an automatic model evaluation job on all 500 reports, then a human evaluation job on a sample.",
-      "Run an automatic model evaluation job on all 500 reports and select the model with the higher scores.",
-      "Run a human evaluation job in which the reviewers rate both models on all 500 reports.",
-      "Launch both models to production users and compare latency and token usage in Amazon CloudWatch."
+      "Use automatic metrics for quick scoring plus human review for quality nuance",
+      "Use Guardrails thresholds as the accuracy score for each candidate model",
+      "Use provisioned throughput levels to rank which model answers most safely",
+      "Use Knowledge Base sync frequency as the main measure of model quality"
     ],
-    "q": "A team must choose between two foundation models in Amazon Bedrock for summarizing clinical trial reports before launch. The team has 500 reports with reference summaries. It needs objective scores for both models on all 500 reports within one day. It must also judge tone and subtle safety problems, which only medical reviewers can assess, and the reviewers have a few hours available.\n\nWhich evaluation approach will meet these requirements?",
+    "q": "A team must compare two Bedrock models on summarization quality and safety before launch. Which evaluation approach is sound?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -644,15 +644,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Provisioned Throughput reserves dedicated model capacity for a commitment term, which gives a steady high-volume workload guaranteed throughput and consistent latency. Retries and cross-Region inference remain on-demand: they reduce the effect of throttling but guarantee nothing. Batch inference is asynchronous and cannot answer users within seconds.",
+    "explain": "Provisioned throughput reserves model capacity for steady high-volume workloads needing consistent latency. Sporadic workloads are cheaper on pay-per-token on-demand pricing.",
     "id": "ch6-q22",
     "options": [
-      "Keep on-demand inference and retry throttled requests with exponential backoff and jitter.",
-      "Purchase Amazon Bedrock Provisioned Throughput for the model with a 6-month commitment term.",
-      "Keep on-demand inference and route requests through a cross-Region inference profile.",
-      "Collect the requests in Amazon S3 and process them with Amazon Bedrock batch inference jobs."
+      "Use on-demand inference for steady traffic because reservations lower costs",
+      "Use provisioned throughput for steady high-volume traffic needing stable latency",
+      "Use model evaluation jobs to reserve capacity for production inference traffic",
+      "Use Knowledge Base storage quotas to guarantee model inference throughput"
     ],
-    "q": "A document-processing application sends a steady, high volume of requests to one foundation model in Amazon Bedrock around the clock. With on-demand inference, the application receives throttling errors at peak and its latency varies. Users need responses within seconds. The company is willing to commit to the model for 6 months in exchange for guaranteed throughput.\n\nWhich solution will meet these requirements?",
+    "q": "An app sends steady high-volume Bedrock traffic and needs consistent latency with committed usage. Which option fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -675,15 +675,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Amazon Transcribe streaming returns text in real time for live captions, and a custom vocabulary improves recognition of specific terms such as player names. Batch jobs on 5-minute segments deliver captions minutes late. A vocabulary filter masks or removes the listed words instead of helping to recognize them. Language identification selects the language and does not affect how names are spelled.",
+    "explain": "Transcribe supports real-time streaming transcription for live captioning. Comprehend analyzes text afterward, while Polly and Textract serve other modalities.",
     "id": "ch6-q23",
     "options": [
-      "Save the audio in 5-minute segments to Amazon S3 and run Amazon Transcribe batch jobs.",
-      "Stream the audio to Amazon Transcribe streaming with a vocabulary filter that lists the names.",
-      "Stream the audio to Amazon Transcribe streaming with a custom vocabulary that lists the names.",
-      "Stream the audio to Amazon Transcribe streaming with automatic language identification enabled."
+      "Use Amazon Polly streaming synthesis to caption live broadcasts in real time",
+      "Use Amazon Comprehend streaming entities to transcribe live speech to text",
+      "Use Amazon Transcribe streaming to generate live captions from speech audio",
+      "Use Amazon Textract streaming OCR to transcribe spoken webinar dialogue"
     ],
-    "q": "A media company broadcasts live sports and must show captions within about 3 seconds of the commentator's speech. In tests, the captions often misspell the names of players and teams. The company has a list of those names for each match and does not want to train or host a speech model.\n\nWhich solution will meet these requirements?",
+    "q": "A media company needs real-time captions generated from live broadcast speech. Which service and mode should it use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "transcribe",
@@ -705,15 +705,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Textract AnalyzeDocument with the FORMS and TABLES feature types returns key-value pairs and table cells, while DetectDocumentText returns only raw lines and words. Requesting only TABLES omits the field label and value pairs. Rekognition text detection followed by Comprehend finds words and entities in language, not the layout that links a label to its value or a cell to its row.",
+    "explain": "AnalyzeDocument extracts forms, tables, and key-value pairs, while DetectDocumentText only reads raw text. Comprehend analyzes language rather than document layout.",
     "id": "ch6-q24",
     "options": [
-      "Call the Amazon Textract DetectDocumentText API for each claim form image.",
-      "Call the Amazon Textract AnalyzeDocument API with only the TABLES feature type.",
-      "Call the Amazon Rekognition DetectText API, then run Amazon Comprehend entity detection.",
-      "Call the Amazon Textract AnalyzeDocument API with the FORMS and TABLES feature types."
+      "Use Textract DetectDocumentText to extract key-value pairs from tax forms",
+      "Use Comprehend syntax analysis to reconstruct tables from scanned pages",
+      "Use Rekognition text detection to parse key-value pairs from claim forms",
+      "Use Textract AnalyzeDocument to extract forms, tables, and key-value pairs"
     ],
-    "q": "An insurer receives 30,000 scanned single-page claim forms each day as JPEG images. For each form, a downstream system needs every field label with its value, such as the policy number and the incident date, and the itemized damage table with its rows and columns. Raw lines of text are not sufficient. Each result is needed within a few seconds.\n\nWhich solution will meet these requirements?",
+    "q": "An insurer must extract key-value pairs and tables from scanned claim forms, not just raw text lines. Which operation fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "textract",
@@ -736,15 +736,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Rekognition Video analyzes stored video in Amazon S3 asynchronously and returns labels, faces, and unsafe content with timestamps. Calling image APIs frame by frame works only with custom extraction and timeline code. Stream processors are built for live streaming video, not for an archive of files. Audio transcripts cannot reveal objects, faces, or unsafe scenes in the picture.",
+    "explain": "Rekognition Video handles stored and streaming video for labels, faces, and unsafe content. Image-only APIs cannot process video timelines or streams.",
     "id": "ch6-q25",
     "options": [
-      "Start Amazon Rekognition Video label, face, and content moderation jobs on the files in Amazon S3.",
-      "Extract one frame per second from each video and call Amazon Rekognition Image APIs on every frame.",
-      "Create an Amazon Rekognition stream processor that reads the videos from Amazon Kinesis Video Streams.",
-      "Transcribe each audio track with Amazon Transcribe and run toxicity detection on the transcripts."
+      "Use Rekognition Video to detect labels and unsafe scenes in archived footage",
+      "Use Rekognition still-image calls frame by frame for live stream moderation",
+      "Use Comprehend video mode to label objects across recorded video streams",
+      "Use Textract video OCR to flag unsafe activities in surveillance footage"
     ],
-    "q": "A media platform has 50,000 hours of archived MP4 videos in Amazon S3. It must find objects, faces, and unsafe scenes in every video, with the timestamps at which they appear. Nothing is needed in real time. The team wants the least development effort and will not train any model.\n\nWhich solution will meet these requirements?",
+    "q": "A platform must detect labels, faces, and unsafe scenes across hours of archived video. Which Rekognition capability fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "rekognition",
@@ -766,15 +766,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Comprehend custom classification trains a managed model on the company's labeled examples and assigns new documents to the company's own categories. Topic modeling is unsupervised, so its topics do not correspond to the 14 categories. A BlazingText classifier could learn them, but the firm would have to maintain training code and an endpoint. The pretrained entity and key phrase APIs do not know the company's categories.",
+    "explain": "Comprehend custom classification and entity recognition train on company-labeled examples for domain-specific categories and entities. Generic built-in APIs lack that customization.",
     "id": "ch6-q26",
     "options": [
-      "Run an Amazon Comprehend topic modeling job on the new tickets and route each ticket by its topic.",
-      "Train an Amazon Comprehend custom classification model on the labeled tickets and classify new tickets.",
-      "Train an Amazon SageMaker BlazingText classifier on the labeled tickets and host it on an endpoint.",
-      "Call the Amazon Comprehend entity and key phrase detection APIs and map the results with rules."
+      "Use Comprehend built-in sentiment to classify tickets into company categories",
+      "Use Comprehend custom classification trained on labeled company tickets",
+      "Use Transcribe custom language models to categorize written support tickets",
+      "Use Rekognition custom labels to extract entities from plain text tickets"
     ],
-    "q": "A software firm has 60,000 historical support tickets, each labeled with one of 14 company-specific categories such as billing-dispute or license-transfer. About 5,000 new text tickets arrive each day and must be routed to the same categories. The firm has no ML specialists to maintain training code or inference infrastructure.\n\nWhich solution will meet these requirements?",
+    "q": "A firm needs support tickets classified into its own custom categories using labeled historical tickets. Which approach fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "comprehend",
@@ -796,15 +796,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Events sent in real time with PutEvents update the user's recent behavior, so the campaign's recommendations reflect the current session without retraining. Hourly retraining is slow and is exactly what the team wants to avoid. Bulk imports are used only after the next training, so they do not change recommendations within seconds. Trending-Now shows what is popular across all users, not this viewer's session.",
+    "explain": "Real-time PutEvents updates user behavior so recommendations reflect the current session. Retraining from scratch per click is slow and unnecessary.",
     "id": "ch6-q27",
     "options": [
-      "Schedule a full retraining of the solution version every hour and update the campaign.",
-      "Run a dataset import job with the latest interactions from Amazon S3 every 15 minutes.",
-      "Create an event tracker and send each click to Amazon Personalize with the PutEvents API.",
-      "Change the campaign to a solution version that is trained with the Trending-Now recipe."
+      "Retrain the Personalize solution after every click to refresh recommendations",
+      "Rebuild the entire interactions dataset nightly and ignore live click events",
+      "Send PutEvents in real time so recommendations reflect the current session",
+      "Switch the campaign to Forecast predictors for session-aware recommendations"
     ],
-    "q": "A video service serves recommendations from an Amazon Personalize campaign. Interaction data is loaded once each night with a bulk import. The product team wants the recommendations to change within seconds as a viewer clicks titles during the current session. The team does not want to train a new solution version during the day.\n\nWhich solution will meet these requirements?",
+    "q": "A video service wants recommendations to adapt within the current viewing session as users click. How should it feed the signal?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "personalize",
@@ -826,15 +826,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "SageMaker Canvas supports what-if scenarios on a single-item forecast when the dataset includes future-value columns such as price or promotions: changing those future values shows how the predictions move, with no new model. A second model built on an edited dataset is the build the planner has no time for. A holiday schedule and a group column change how the forecast is produced or broken down, and neither shows the effect of a planned promotion.",
+    "explain": "SageMaker Canvas time-series forecasts support what-if analyses when the dataset includes future-value columns such as price or promotions, so you can see how changing those values alters the predictions. The history stays untouched. Accuracy metrics and backtesting measure quality instead.",
     "id": "ch6-q28",
     "options": [
-      "Add the holiday schedule of the country to the forecast configuration and compare the new forecast.",
-      "Copy the dataset, set the promotion values for next month, build a second model, and compare forecasts.",
-      "Set the promotion column as the group column of the forecast and compare the forecast of each group.",
-      "Run a what-if scenario on the single-item forecast and change the future promotion values."
+      "Run backtesting exports to simulate the effect of a planned price increase",
+      "Retrain the predictor on invented future rows to preview promotion effects",
+      "Change historical sales figures directly to model the upcoming promotion",
+      "Run a what-if analysis in SageMaker Canvas with the promotion as a future-value column"
     ],
-    "q": "A demand planner uses a time-series forecasting model in Amazon SageMaker Canvas. The training dataset contains two years of daily sales for each product and a promotion column whose values are also known for the coming weeks. The planner wants to see how a promotion that is planned for next month would change the forecast of one product. The planner has no time to build another model or to rebuild the current one.\n\nWhich solution will meet these requirements?",
+    "q": "A planner wants to preview how a planned promotion would change the demand forecast without editing history. Which feature fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "forecast",
@@ -856,15 +856,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Lex intents with required slots collect structured details across turns: the bot prompts for each missing slot, and built-in slot types such as AMAZON.Date and AMAZON.Number validate dates and numbers without code. A dialog code hook or regex parsing in Lambda can do the same work, but both are the custom code the team wants to avoid. Custom slot types with sample values do not check that an arbitrary value is a real date or number.",
+    "explain": "Lex intents with slots and dialog management collect structured details like dates and destinations. Plain FAQ retrieval cannot run multi-turn slot filling.",
     "id": "ch6-q29",
     "options": [
-      "Add destination, dates, and passenger count to the intent as required slots with built-in slot types.",
-      "Add the three values as optional slots and elicit and validate them in a dialog code hook Lambda function.",
-      "Parse every utterance with regular expressions in the fulfillment Lambda function and re-prompt from code.",
-      "Add the three values as required slots that use custom slot types with lists of sample values."
+      "Use Lex intents with slots to collect destination, dates, and passengers",
+      "Use Polly lexicon files to parse travel dates from free-text user input",
+      "Use Transcribe vocabulary filters to manage multi-turn booking dialogues",
+      "Use Comprehend sentiment scores to fill booking slots from user replies"
     ],
-    "q": "A travel company has an Amazon Lex V2 bot with a BookTrip intent. Customers often start with partial requests such as \"I want to fly to Lisbon\". The bot must then ask for the missing destination, travel dates, or passenger count over several turns and must reject values that are not valid dates or numbers. The team wants to write as little custom code as possible.\n\nWhich solution will meet these requirements?",
+    "q": "A Lex travel bot must collect destination, dates, and passenger count across multiple turns. Which Lex modeling approach fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "lex",
@@ -887,15 +887,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Amazon Polly neural and long-form voices produce natural narration for books and articles, and an asynchronous synthesis task accepts long texts and writes the audio to Amazon S3. A standard voice is the sound that readers rejected. One synchronous SynthesizeSpeech request cannot take an 80,000-character chapter. A JumpStart endpoint is a model that the publisher would have to host.",
+    "explain": "Polly neural and long-form voices produce natural narration for books and articles. Transcribe converts speech to text, which is the opposite direction.",
     "id": "ch6-q30",
     "options": [
-      "Start an Amazon Polly asynchronous speech synthesis task for each chapter with a standard voice.",
-      "Start an Amazon Polly asynchronous speech synthesis task for each chapter with a neural voice.",
-      "Call the Amazon Polly SynthesizeSpeech API once for each complete chapter with a neural voice.",
-      "Deploy a text-to-speech model from Amazon SageMaker JumpStart to a GPU-backed real-time endpoint."
+      "Use Amazon Transcribe dictation mode to narrate e-books from written text",
+      "Use Amazon Polly neural voices to narrate e-books from written chapters",
+      "Use Amazon Comprehend reading mode to vocalize long-form book chapters",
+      "Use Amazon Rekognition narration to speak book text from cover images"
     ],
-    "q": "A publisher wants to turn 300 written e-books into audiobooks. A single chapter can contain 80,000 characters. In a listening trial, readers rejected the robotic sound of standard synthetic voices and asked for natural narration. The audio files must be written to Amazon S3, and the publisher does not want to host any model.\n\nWhich solution will meet these requirements?",
+    "q": "A publisher wants written e-book chapters converted into natural long-form narration. Which service and voice type fit?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "polly",
@@ -917,15 +917,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Amazon Bedrock hosts Amazon Titan and third-party models such as Claude and Llama behind one managed API, and the Converse API uses the same message format for all of them, so only the model ID changes. Separate provider APIs need one adapter per provider. SageMaker endpoints must be provisioned and are billed while idle. InvokeModel is also a single API, but its request body is specific to each model family.",
+    "explain": "Bedrock hosts third-party models such as Claude and Llama alongside Amazon Titan behind one API. SageMaker endpoints and direct provider contracts add unneeded complexity.",
     "id": "ch6-q31",
     "options": [
-      "Subscribe to each provider's own API and write an adapter for each provider in the application.",
-      "Deploy each model to its own Amazon SageMaker real-time endpoint and call InvokeEndpoint.",
-      "Call all three models through the Amazon Bedrock Converse API with on-demand inference.",
-      "Call all three models through Amazon Bedrock InvokeModel with each provider's native request body."
+      "Sign separate hosting contracts with each provider and build custom gateways",
+      "Deploy each provider model on EC2 GPUs behind a hand-built routing layer",
+      "Use Bedrock to access Titan, Claude, and Llama models through one API",
+      "Use Rekognition model hosting to serve each text model on its own endpoint"
     ],
-    "q": "A team is evaluating Amazon Titan, Anthropic Claude, and Meta Llama models for a summarization feature. During a three-week evaluation, the developers want to switch between models by changing only the model ID, with the same request and response code for all three. The team does not want to provision infrastructure and wants to pay only for what it uses.\n\nWhich solution will meet these requirements?",
+    "q": "A team wants to compare Titan, Claude, and Llama models through a single managed API. How should it access them?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -947,15 +947,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Interface VPC endpoints (AWS PrivateLink) keep Bedrock traffic on the AWS network without internet access, and customer managed KMS keys keep the encryption of stored data under the firm's control. A NAT gateway sends the calls to the public endpoint, which breaks the isolation requirement. AWS owned keys cannot be rotated or disabled by the firm.",
+    "explain": "Private VPC endpoints plus KMS-managed keys keep Bedrock traffic and stored data under customer control. Public endpoints and provider-side logging weaken isolation.",
     "id": "ch6-q32",
     "options": [
-      "Add a NAT gateway for access to the public Bedrock endpoint and use AWS KMS customer managed keys.",
-      "Create interface VPC endpoints for Amazon Bedrock and rely on the default AWS owned keys.",
-      "Add a NAT gateway for access to the public Bedrock endpoint and rely on the default AWS owned keys.",
-      "Create interface VPC endpoints for Amazon Bedrock and use AWS KMS customer managed keys."
+      "Send Bedrock prompts over public internet and store logs in shared buckets",
+      "Allow all IAM principals full Bedrock access without VPC or key controls",
+      "Disable encryption so auditors can read Bedrock payloads more conveniently",
+      "Use VPC endpoints for Bedrock traffic and KMS keys for data encryption"
     ],
-    "q": "A regulated firm runs an application in private subnets that have no internet gateway and no NAT gateway. The application must call Amazon Bedrock, and the traffic must not leave the AWS network. The firm's custom model and knowledge base data must be encrypted with keys that the firm can rotate and disable.\n\nWhich solution will meet these requirements?",
+    "q": "A regulated firm must isolate Bedrock traffic from the public internet and control encryption keys. What should it configure?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -979,15 +979,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Lower temperature and top-p concentrate sampling on the most probable tokens, which makes the output more deterministic and focused. A lower maximum token setting cuts the summaries short, and the length must stay as it is. Raising top-k or temperature widens the pool of candidate tokens and increases randomness, and a stop sequence only decides where generation ends.",
+    "explain": "Lower temperature and top-p make output more deterministic and focused, while higher values increase randomness. Max tokens limits length rather than creativity.",
     "id": "ch6-q33",
     "options": [
-      "Lower the temperature and the top-p values.",
-      "Lower the temperature and the maximum output tokens.",
-      "Raise the top-k value and add a stop sequence.",
-      "Raise the temperature and remove the top-k limit."
+      "Lower temperature and top-p to make Bedrock answers more deterministic",
+      "Raise temperature to maximum to force consistent and repeatable answers",
+      "Increase max tokens so the model becomes more factual and less random",
+      "Disable stop sequences so outputs converge on the single correct answer"
     ],
-    "q": "An operations team uses a text model in Amazon Bedrock to summarize incident reports. The model exposes temperature, top-p, and top-k, and the application sends a temperature of 1.0, a top-p of 0.95, and a top-k of 250. When the same report is submitted several times, the summaries differ noticeably and sometimes drift into side topics. The team wants more consistent and focused summaries that keep their current length, and it cannot change the model or the prompt.\n\nWhich change to the inference parameters will meet these requirements?",
+    "q": "Bedrock summary outputs vary too much between runs and the team wants consistent, focused answers. Which parameter change helps?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -1009,15 +1009,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "Retrieval Augmented Generation grounds each answer in passages retrieved from the company documents, which can be cited and checked, and this reduces hallucinations. A fine-tuned model answers from its weights, so no answer points to a passage and invented clauses remain possible. A contextual grounding check compares the response with a grounding source, and the current request contains only the question. A temperature of 0 makes answers repeatable, not verified, and the model can invent clause numbers as well.",
+    "explain": "RAG grounds answers in retrieved passages that can be cited and checked, reducing hallucinations. Longer prompts and higher temperature do not verify facts.",
     "id": "ch6-q34",
     "options": [
-      "Fine-tune the model each month on question-and-answer pairs written from the warranty documents.",
-      "Retrieve relevant passages from a knowledge base and have the model answer from them with citations.",
-      "Keep the current request and attach a guardrail with a contextual grounding check to the model call.",
-      "Set the temperature to 0 and instruct the model to quote the clause number that supports each answer."
+      "Increase the sampling temperature so the model invents fewer novel facts",
+      "Ground answers with RAG retrieval so outputs cite verifiable source passages",
+      "Lengthen the system prompt so the model memorizes more factual content",
+      "Switch to provisioned throughput so the same model hallucinates less often"
     ],
-    "q": "A manufacturer's assistant on Amazon Bedrock answers warranty questions. Today the application sends only the customer's question to the model, and the model sometimes invents warranty clauses that do not exist in the company's documents. The warranty documents are revised every month. The compliance team requires that every answer can be traced to a passage in the current official warranty documents.\n\nWhich solution will meet these requirements?",
+    "q": "A Bedrock assistant sometimes invents facts when answering from company documents. Which technique best reduces this?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "rag",
@@ -1040,15 +1040,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "media",
-    "explain": "SageMaker JumpStart lets the team select a foundation model, fine-tune it on its own dataset with a provided training script, and deploy the result to a SageMaker endpoint, with the artifacts stored in the team's bucket. A knowledge base and few-shot prompting do not train the model on the pairs. A Bedrock customization job trains it, but the custom model stays inside Bedrock and is not hosted on a SageMaker endpoint.",
+    "explain": "JumpStart supports selecting a foundation model, optionally fine-tuning it, and deploying to a SageMaker endpoint. Bedrock Knowledge Bases and Rekognition do not deploy SageMaker models.",
     "id": "ch6-q35",
     "options": [
-      "Create an Amazon Bedrock knowledge base from the pairs and query the base model through it.",
-      "Deploy the pretrained model from SageMaker JumpStart and add sample pairs to each prompt.",
-      "Fine-tune the model with SageMaker JumpStart on the S3 dataset and deploy it to an endpoint.",
-      "Run an Amazon Bedrock model customization job on the pairs and buy Provisioned Throughput."
+      "Build a Bedrock Knowledge Base sync that provisions SageMaker endpoints",
+      "Train Rekognition Custom Labels and export the weights to an LLM endpoint",
+      "Use JumpStart to fine-tune a foundation model and deploy it on SageMaker",
+      "Configure Lex fulfillment webhooks to host the foundation model endpoint"
     ],
-    "q": "A team has 20,000 domain-specific instruction and response pairs in Amazon S3 and wants an open-weights foundation model to learn from all of them. The resulting model artifacts must stay in the team's own S3 bucket, and the model must be hosted on a SageMaker endpoint with an instance type that the team chooses. The team does not want to write training code from scratch.\n\nWhich solution will meet these requirements?",
+    "q": "A team wants to fine-tune an open foundation model and host it on its own SageMaker endpoint. Which JumpStart workflow fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "jumpstart",
@@ -1071,15 +1071,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "difficile",
-    "explain": "A guardrail that is associated with the agent evaluates the final response, so text derived from tool results and text drafted by the model are both filtered before the user sees the reply. Checking only the user message or only the Lambda tool results leaves the final text unchecked. Agent instructions guide the model but do not enforce a policy.",
+    "explain": "Guardrails apply to the final agent output, so tool results and drafted replies are filtered before the user sees them. Filtering only inputs or tools leaves the final text unchecked.",
     "id": "ch6-q36",
     "options": [
-      "Call the ApplyGuardrail API on each user message before the application invokes the agent.",
-      "Filter each API result inside the action group's AWS Lambda function before it is returned.",
-      "Add a rule to the agent instructions that forbids offensive wording in every drafted reply.",
-      "Associate a guardrail with the agent so that the final response is evaluated before delivery."
+      "Apply Guardrails only to the user input and trust the agent final answer",
+      "Filter each Lambda tool result and skip checking the final agent reply",
+      "Replace Guardrails with Knowledge Base ranking to enforce safety policy",
+      "Apply Guardrails to the final agent output including tool-derived content"
     ],
-    "q": "A wholesale company runs an Amazon Bedrock agent that calls an internal pricing API through an action group and then drafts replies to customers. The API responses sometimes contain internal supplier notes with offensive wording. Replies must never include disallowed content, whether it comes from the user, from the model, or from an API result.\n\nWhere should the ML engineer apply Amazon Bedrock Guardrails?",
+    "q": "A Bedrock Agent calls pricing APIs and drafts replies that must never include disallowed content. Where should Guardrails apply?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -1102,15 +1102,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "difficile",
-    "explain": "Provisioned Throughput is paid by time for reserved capacity, which is worth it for sustained high volume and gives the guaranteed throughput that production needs. On-demand per-token pricing is cheaper for spiky, low-volume traffic and lets the researchers change models freely. Reserving capacity for the experiment pays for idle hours, and on-demand for production gives no throughput guarantee.",
+    "explain": "Provisioned throughput pays a time-based commitment, which wins for sustained high volume, while on-demand per-token pricing wins for spiky low-volume traffic.",
     "id": "ch6-q37",
     "options": [
-      "Provisioned Throughput for the production classifier and on-demand inference for the experiment.",
-      "On-demand inference for the production classifier and Provisioned Throughput for the experiment.",
-      "Provisioned Throughput for the production classifier and Provisioned Throughput for the experiment.",
-      "On-demand inference for the production classifier and on-demand inference for the experiment."
+      "Choose provisioned throughput for sustained volume and on-demand for spiky use",
+      "Choose on-demand reservations for steady traffic and provisioned for trials",
+      "Choose fine-tuning jobs for latency control and evaluation for capacity",
+      "Choose Knowledge Base storage tiers to lock inference capacity pricing"
     ],
-    "q": "A company runs two workloads on Amazon Bedrock. A production classifier sends a sustained, high volume of requests to one model 24 hours a day and needs guaranteed throughput. A research experiment sends a few hundred requests on some days and none on others, and the researchers try a different model each week. The company wants the lowest total cost.\n\nWhich pricing choice will meet these requirements?",
+    "q": "A workload has sustained high-volume inference plus a separate spiky low-volume experiment. How should the team split Bedrock pricing?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -1133,15 +1133,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "difficile",
-    "explain": "ROUGE is recall-oriented: it measures how much of the reference summary is covered by the generated one, and human review judges coherence. BLEU is a precision-oriented translation metric, so it does not show how much of the reference content is covered. A guardrail intervention rate measures policy violations, not coherence, and human review alone gives no automatic score.",
+    "explain": "ROUGE-L measures summarization overlap automatically, while human review judges coherence and safety. BLEU targets translation and Guardrails enforce policy rather than score.",
     "id": "ch6-q38",
     "options": [
-      "Compute BLEU scores against the reference summaries and have analysts rate a sample for coherence.",
-      "Compute ROUGE-L scores against the reference summaries and have analysts rate a sample for coherence.",
-      "Compute ROUGE-L scores against the reference summaries and use the guardrail intervention rate as the coherence score.",
-      "Have analysts rate every generated summary for coherence and skip the comparison with the reference summaries."
+      "Score summaries with BLEU translation metrics and provisioned latency alone",
+      "Score summaries with ROUGE metrics plus structured human review of quality",
+      "Rank summaries using Guardrails block rates as the main accuracy metric",
+      "Compare summaries by token count and Knowledge Base chunk overlap only"
     ],
-    "q": "A company uses Amazon Bedrock to generate summaries of recorded project meetings. Before the production launch, an ML engineer must evaluate the summaries against 500 reference summaries that analysts wrote. The engineer needs an automatic score that shows how much of the content of each reference summary appears in the generated summary. The evaluation must also judge coherence, which word-overlap scores do not capture.\n\nWhich evaluation approach will meet these requirements?",
+    "q": "A team must evaluate Bedrock-generated meeting summaries rigorously before production. Which metric combination is appropriate?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -1164,15 +1164,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "difficile",
-    "explain": "A metadata filter restricts retrieval to the chunks of one customer, and hybrid search adds keyword matching to semantic similarity so that exact part numbers are found. Semantic search alone keeps missing the part numbers. One knowledge base per customer breaks the single knowledge base requirement, and a customer name in the query text does not exclude other customers' chunks.",
+    "explain": "Hybrid search combines semantic embeddings with keyword matching, and metadata filters restrict retrieval to the right tenant or document subset for accuracy.",
     "id": "ch6-q39",
     "options": [
-      "Create one knowledge base for each customer and keep the default semantic search type.",
-      "Add a customer ID metadata attribute, filter on it for each query, and keep semantic search.",
-      "Add a customer ID metadata attribute, filter on it for each query, and use hybrid search.",
-      "Prepend the customer name to the text of each query and switch to hybrid search."
+      "Embed all tenants in one index and return the longest matching document",
+      "Raise the temperature so retrieval ignores tenant boundaries and finds more",
+      "Use hybrid search with metadata filters to scope retrieval per tenant topic",
+      "Disable chunking and pass every tenant document in a single giant prompt"
     ],
-    "q": "A SaaS company stores the support documents of 300 customers in one Amazon Bedrock knowledge base that uses Amazon OpenSearch Serverless. Users ask natural language questions that often include exact part numbers. Answers sometimes cite another customer's documents, and searches for part numbers miss the right passage. The company must keep a single knowledge base.\n\nWhich solution will meet these requirements?",
+    "q": "A multi-tenant Knowledge Base returns irrelevant or cross-tenant passages. How should the team improve retrieval precision?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -1195,15 +1195,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "difficile",
-    "explain": "An action group that defines each function with typed, required parameters lets the model request a specific operation with structured arguments, and the agent elicits missing required parameters from the user. A single free-text parameter, a parsed text reply, or a parsed conversation all move argument extraction into custom parsing code, which the team excludes.",
+    "explain": "Function calling with defined schemas lets the model request specific operations with validated arguments, unlike free-text replies that require fragile parsing.",
     "id": "ch6-q40",
     "options": [
-      "Add the API documentation to a knowledge base and have the application parse the agent's text reply.",
-      "Create one action group whose function accepts a single free-text request parameter for all operations.",
-      "List the three operations in the agent instructions and have the Lambda function parse the conversation.",
-      "Create action groups that define each operation with named, typed, required parameters."
+      "Ask the model to describe the action in prose and parse verbs with regex",
+      "Let the agent guess endpoint URLs from training memory without schemas",
+      "Return all database rows to the model and let it pick the operation",
+      "Define function schemas so the model requests actions with typed arguments"
     ],
-    "q": "An online retailer is building an Amazon Bedrock agent that places orders, issues refunds, and schedules shipments. Each operation already exists in an AWS Lambda function and requires specific arguments, such as an order ID and a refund amount. The agent must ask the customer for any missing argument before it invokes the function. The team does not want to write code that parses free text.\n\nWhich solution will meet these requirements?",
+    "q": "A Bedrock Agent must reliably trigger order, refund, and shipping operations with correct arguments. Which design is most robust?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -1226,15 +1226,15 @@
     "answer": 0,
     "chapter": "ch6-genai",
     "difficulty": "difficile",
-    "explain": "Domain adaptation fine-tuning in SageMaker JumpStart trains on raw domain text without labels and teaches the model industry jargon; it is the same idea that is often called continued pre-training. Instruction-based fine-tuning and Bedrock supervised fine-tuning both need labeled prompt-and-response pairs, which the startup does not have. Distillation makes a student model reproduce a teacher's answers to task prompts, so it does not teach terminology from raw notes.",
+    "explain": "Continued pre-training on domain corpora teaches terminology, then instruction fine-tuning shapes task behavior. A few generic prompts cannot instill deep domain knowledge.",
     "id": "ch6-q41",
     "options": [
-      "Run JumpStart domain adaptation fine-tuning on the notes, supplied as a plain text file.",
-      "Run JumpStart instruction-based fine-tuning on the notes with the default prompt template.",
-      "Run an Amazon Bedrock supervised fine-tuning job with the notes as the training dataset.",
-      "Run an Amazon Bedrock distillation job that uses the notes as the input prompts."
+      "Continue pre-training on domain corpora, then instruction-tune for tasks",
+      "Instruction-tune only on generic chats, then hope medical terms emerge",
+      "Replace training with longer prompts containing the full medical corpus",
+      "Run model evaluation jobs repeatedly until domain vocabulary appears"
     ],
-    "q": "A medical startup wants to adapt an open-weight text generation model for clinical documentation. The startup has 30 GB of unlabeled clinical notes and no prompt-and-response pairs, and its clinicians have no time to write any. The model must become fluent in clinical terminology, which is too extensive to list in a prompt. The team can use Amazon Bedrock model customization or Amazon SageMaker JumpStart.\n\nWhich solution will meet these requirements?",
+    "q": "A medical startup needs a model fluent in clinical terminology that also follows task instructions. Which training sequence fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "fine-tuning",
@@ -1257,15 +1257,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "difficile",
-    "explain": "A Transcribe custom vocabulary improves recognition of domain terms, and automatic PII redaction masks card numbers before the transcript is written. Running Comprehend afterward means that an unredacted transcript is stored first. A vocabulary filter masks or removes listed words, so it neither improves recognition of slang nor can it list every possible card number.",
+    "explain": "Transcribe custom vocabularies fix domain terms during speech recognition, while call redaction masks PII in transcripts. Comprehend analyzes text after transcription instead.",
     "id": "ch6-q42",
     "options": [
-      "Use Amazon Transcribe with a custom vocabulary, then run Amazon Comprehend PII detection on the stored transcripts.",
-      "Use Amazon Transcribe with a custom vocabulary and PII redaction that outputs only the redacted transcript.",
-      "Use Amazon Transcribe with a vocabulary filter for the slang terms and PII redaction of the transcript.",
-      "Use Amazon Transcribe with a custom vocabulary and a vocabulary filter that lists card number formats."
+      "Use Comprehend custom entities to decode trading-floor audio waveforms",
+      "Use Transcribe custom vocabulary plus PII redaction for trading-call audio",
+      "Use Polly lexicons to transcribe shouted orders into timestamped text",
+      "Use Textract AnalyzeDocument to transcribe speech with trader slang"
     ],
-    "q": "A brokerage records phone calls from its trading floor and stores the audio in Amazon S3. Traders use slang and product nicknames that standard speech recognition transcribes incorrectly. Customers sometimes read card numbers aloud during the calls. The compliance team requires that card numbers never appear in any transcript that is written to storage.\n\nWhich solution will meet these requirements?",
+    "q": "Trading-floor recordings contain heavy slang plus sensitive card numbers that must not appear in transcripts. What should the team use?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "transcribe",
@@ -1288,15 +1288,15 @@
     "answer": 2,
     "chapter": "ch6-genai",
     "difficulty": "difficile",
-    "explain": "User-Personalization explores new items according to the exploration weight, and item metadata lets it place listings that have no interactions yet. An exploration weight of 0 turns exploration off, so new listings stay hidden. Popularity-Count ranks by interaction counts and is not personalized, and SIMS relies on co-occurrence in interaction data, which new listings do not have.",
+    "explain": "User-Personalization explores new items, weighted by the exploration setting, and item metadata lets it place them before they have interactions. Popular items are the fallback for new users, not new items.",
     "id": "ch6-q43",
     "options": [
-      "Train a solution with the Popularity-Count recipe and import the new listings every day.",
-      "Train a solution with the User-Personalization recipe and set the exploration weight to 0.",
-      "Train a solution with the User-Personalization recipe, item metadata, and an exploration weight above 0.",
-      "Train a solution with the SIMS recipe and add the listing metadata to the Items dataset."
+      "Exclude new listings from recommendations until a full yearly retraining",
+      "Force random new-item placement and ignore all interaction history signals",
+      "Use item metadata and exploration until new items gain interactions",
+      "Switch the campaign to a Forecast predictor trained only on new items"
     ],
-    "q": "An online marketplace uses Amazon Personalize for its home page recommendations. Sellers add about 800 new listings every day. Each new listing has a category, a price, and a description but no interaction history. New listings must start to appear in recommendations soon after they are imported, and the recommendations must still reflect the past behavior of each user.\n\nWhich solution will meet these requirements?",
+    "q": "A marketplace adds hundreds of new listings daily with no interaction history. How should Personalize handle these cold-start items?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "personalize",
@@ -1318,15 +1318,15 @@
     "answer": 3,
     "chapter": "ch6-genai",
     "difficulty": "difficile",
-    "explain": "A single model that is trained on all the series lets a new product borrow signal from related products, and the item metadata columns tell the model which products are related. A model for each new product has almost no history to learn from. Backfilled zero rows are fabricated data, and waiting for a year of sales does not deliver a forecast now.",
+    "explain": "Cold-start products borrow signal from related time series in the same group, plus item metadata, instead of relying on nonexistent history or fabricating rows.",
     "id": "ch6-q44",
     "options": [
-      "Build a separate forecasting model for each new product from that product's own weeks of sales.",
-      "Backfill 3 years of zero sales for each new product, then build one model on all products.",
-      "Build one model on the established products and add the new products after a year of sales.",
-      "Build one model on all products together and include the category, brand, and price tier columns."
+      "Copy another product history verbatim and present it as the new forecast",
+      "Invent synthetic future sales rows to lengthen the new product history",
+      "Wait two years for history to accumulate before forecasting new items",
+      "Group new products with related series and add metadata for cold start"
     ],
-    "q": "A retailer uses Amazon SageMaker Canvas to forecast weekly demand. The dataset has 3 years of sales for 4,000 products and includes category, brand, and price tier columns. The retailer has just launched 150 products that have fewer than 3 weeks of sales. The forecast must cover the new products now, and the company does not allow fabricated sales rows in the dataset.\n\nWhich approach will meet these requirements?",
+    "q": "SageMaker Canvas must predict demand for brand-new products with almost no sales history. Which cold-start strategy is sound?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "forecast",
@@ -1348,15 +1348,15 @@
     "answer": 1,
     "chapter": "ch6-genai",
     "difficulty": "difficile",
-    "explain": "An agent with a knowledge base grounds answers in the current policies, action groups call the internal APIs, a guardrail enforces the content and PII filters, and an evaluation before launch measures quality. RetrieveAndGenerate alone cannot act on accounts. Policies pasted into the instructions are not retrieved from the monthly updates, and refusal rules in the instructions are not an enforced filter.",
+    "explain": "The robust pattern is retrieval-grounded Agents with tool actions, Guardrails filtering final output, and evaluation before launch. A bare model call lacks grounding, actions, and safety.",
     "id": "ch6-q45",
     "options": [
-      "Use a knowledge base with RetrieveAndGenerate and a guardrail, and run a model evaluation job before launch.",
-      "Use an agent with a knowledge base, action groups, and a guardrail, and evaluate it before launch.",
-      "Use an agent with action groups and a guardrail, paste the policies into the agent instructions, and evaluate it.",
-      "Use an agent with a knowledge base and action groups, add refusal rules to the instructions, and evaluate it."
+      "Call InvokeModel with long prompts and rely on users to verify policy text",
+      "Combine Knowledge Bases, Agents with actions, Guardrails, and evaluation",
+      "Fine-tune nightly on tickets and expose the endpoint without any filters",
+      "Route all questions to Lex slots and skip grounding and safety checks"
     ],
-    "q": "A bank wants a customer support assistant on Amazon Bedrock. Answers must come from 900 pages of policy documents that change every month. The assistant must also freeze cards and update contact details through the bank's internal APIs. Every response must pass an enforced content and PII filter. The bank requires a measured answer quality on a test set before launch.\n\nWhich solution will meet these requirements?",
+    "q": "A bank needs a support assistant grounded in policies, able to act on accounts, with safety filters and tested quality. Which architecture fits?",
     "source": "AI-generated for MLA-C01 Studio",
     "tags": [
       "bedrock",
@@ -1379,15 +1379,15 @@
   {
     "id": "ch6-ext01",
     "chapter": "ch6-genai",
-    "q": "A developer is building a multi-turn chat application on Amazon Bedrock. The product team wants to compare Anthropic Claude, Meta Llama, and Amazon Nova models and to switch between them by changing one configuration value. The developer must not write or maintain request formatting or response parsing code that is specific to a model provider.\n\nWhich solution will meet these requirements?",
+    "q": "A developer wants to switch between Claude, Llama, and Titan models without rewriting request code for each provider format. Which Bedrock API should the developer use?",
     "options": [
-      "Call the Converse API with one common message structure and change only the model ID.",
-      "Call the InvokeModel API and build the native request body of the selected model.",
-      "Create an application inference profile for each model and call InvokeModel with the profile ARN.",
-      "Call InvokeModelWithResponseStream and map each provider's response chunks in a shared adapter module."
+      "Use the Bedrock Converse API, which offers one unified interface for messages across models",
+      "Create a separate SageMaker endpoint with custom SDK request code for each model provider version",
+      "Route inference calls through Amazon Kendra indexes wrapped in provider-specific request templates",
+      "Run Bedrock model evaluation jobs to rewrite every live inference request for each provider format"
     ],
     "answer": 0,
-    "explain": "The Converse API gives one message, system prompt, and inference parameter structure for the Bedrock models that support it, so switching models means changing the model ID. InvokeModel and InvokeModelWithResponseStream use the native body of each provider, which requires provider-specific code. An inference profile changes routing and cost tracking, not the request format.",
+    "explain": "The Converse API normalizes messages, tool use, and parameters across Bedrock models, so switching models needs no per-provider rewrite. The other options add custom code or misuse unrelated services.",
     "difficulty": "facile",
     "tags": [
       "bedrock",
@@ -1410,15 +1410,15 @@
   {
     "id": "ch6-ext02",
     "chapter": "ch6-genai",
-    "q": "A team is creating an Amazon Bedrock knowledge base for 20,000 text-only maintenance manuals in Amazon S3. Technicians describe faults in their own words, so retrieval must match by meaning and not by exact terms. The team has already created the vector index in Amazon OpenSearch Serverless with 1,024 dimensions and cannot recreate it.\n\nWhich configuration will meet these requirements?",
+    "q": "A team building a Bedrock Knowledge Base must convert documents into vectors for semantic search. Which embedding option fits?",
     "options": [
-      "Select Amazon Titan Embeddings G1 - Text as the embeddings model with its fixed vector size.",
-      "Select Amazon Titan Text Embeddings V2 as the embeddings model with 1,024 output dimensions.",
-      "Skip the embeddings model and index the chunks as text fields for keyword search only.",
-      "Select Amazon Titan Text Embeddings V2 as the embeddings model with 256 output dimensions."
+      "Use Amazon Polly lexicons to encode document paragraphs as speech marks",
+      "Use Amazon Titan Embeddings to generate vectors from chunked documents",
+      "Use Bedrock Guardrails word lists to embed each paragraph as filter rules",
+      "Use Amazon Transcribe language models to transcribe documents into vectors"
     ],
     "answer": 1,
-    "explain": "An embeddings model such as Titan Text Embeddings V2 turns each chunk into a dense vector for similarity search, and its 1,024-dimension output matches the existing index. Titan Embeddings G1 - Text produces 1,536 dimensions and a 256-dimension output does not match the index either. Keyword search without embeddings cannot match by meaning.",
+    "explain": "Titan Embeddings (or Cohere Embed) turns text chunks into dense vectors stored in the vector store for similarity search. The other services handle speech, filtering, or transcription, not embeddings.",
     "difficulty": "facile",
     "tags": [
       "bedrock",
@@ -1441,15 +1441,15 @@
   {
     "id": "ch6-ext03",
     "chapter": "ch6-genai",
-    "q": "A consumer brand runs a chatbot on Amazon Bedrock. The legal team maintains a list of 40 competitor brand names that must never appear in a processed customer prompt or in a model response. Profanity must also be blocked. The control must match the exact listed terms and must be enforced outside the prompt.\n\nWhich solution will meet these requirements?",
+    "q": "A brand chatbot must never mention a list of competitor names or profane terms in its replies. Which Guardrails control fits?",
     "options": [
-      "Add an instruction to the system prompt that forbids competitor names and profane language.",
-      "Configure a guardrail denied topic that describes discussions about competitors and offensive language.",
-      "Configure a guardrail word filter with the custom terms and the managed profanity list.",
-      "Configure guardrail content filters at high strength for the hate and insults categories."
+      "Raise the model temperature so banned terms appear less often by chance",
+      "Attach a VPC endpoint policy that deletes banned words from network packets",
+      "Configure a Guardrails word filter with the blocked terms for inputs and outputs",
+      "Enable provisioned throughput quotas that throttle replies containing those words"
     ],
     "answer": 2,
-    "explain": "A guardrail word filter blocks exact custom words and phrases, plus a managed profanity list, in both prompts and responses. A denied topic is matched by meaning from a description, not by an exact term list. Content filters cover harmful categories and cannot hold custom brand names, and a system prompt instruction is not enforced outside the prompt.",
+    "explain": "Word filters block specific terms or phrases in prompts and responses. Temperature and networking controls cannot reliably enforce vocabulary bans.",
     "difficulty": "facile",
     "tags": [
       "bedrock",
@@ -1472,15 +1472,15 @@
   {
     "id": "ch6-ext04",
     "chapter": "ch6-genai",
-    "q": "A support team uses a foundation model on Amazon Bedrock to assign each incoming ticket to one of three categories: Billing, Technical, or Account. The current prompt contains only an instruction that names the three categories, and temperature is 0. The model still returns label text such as \"Payment issue\". The routing code that reads the reply needs exactly one of the three category names. The team has an archive of resolved tickets with their final category, which is too small to customize a model.\n\nWhich solution will meet these requirements?",
+    "q": "A support team wants the model to classify tickets into three categories with consistent labels, without any training. Which prompt technique fits?",
     "options": [
-      "Repeat the instruction with the three category names in the system prompt and in the user message.",
-      "Lower the maximum output tokens and add a stop sequence that ends the reply after one line.",
-      "Add an instruction to reason step by step before the model names the category of the ticket.",
-      "Add a few labeled tickets for each category to the prompt as input and output examples."
+      "Continue pre-training the model on ticket archives with random labels",
+      "Increase max tokens so the model invents its own category names each time",
+      "Use provisioned throughput reservations to lock the model onto three labels",
+      "Add few-shot examples showing one ticket and its correct label per category"
     ],
     "answer": 3,
-    "explain": "Few-shot prompting places labeled input and output examples in the prompt, which fixes the label vocabulary and format without any weight update. The instruction already names the categories and did not hold the model to them, so repeating it adds no new signal. A token limit or a stop sequence shortens the reply but does not turn \"Payment issue\" into \"Billing\", and a reasoning instruction makes the model write more text, not different label strings.",
+    "explain": "Few-shot prompting shows labeled input-output pairs in the prompt, guiding output format with no weight updates. The other options retrain, lengthen output, or confuse pricing with behavior.",
     "difficulty": "facile",
     "tags": [
       "prompt-engineering",
@@ -1503,15 +1503,15 @@
   {
     "id": "ch6-ext05",
     "chapter": "ch6-genai",
-    "q": "A company runs an interactive assistant that calls a foundation model in Amazon Bedrock in one AWS Region with on-demand pricing. During unpredictable traffic peaks, requests fail with throttling errors. Users must not wait for retried requests. The company does not want a capacity commitment, and its data policy allows processing in any US Region.\n\nWhich solution will meet these requirements?",
+    "q": "An application faces Bedrock throttling in one Region during peak traffic and needs higher resilience. Which feature helps?",
     "options": [
-      "Invoke the model through a cross-Region inference profile for the US geography.",
-      "Purchase Provisioned Throughput for the model with a 1-month commitment term.",
-      "Configure the SDK client for adaptive retries with backoff and a higher attempt limit.",
-      "Submit the prompts from peak hours as batch inference jobs that write to Amazon S3."
+      "Use cross-Region inference profiles to route requests across Regions",
+      "Manually fine-tune a separate model copy in each Availability Zone for resilience",
+      "Disable encryption on requests so traffic bypasses Regional Bedrock quotas",
+      "Replace Bedrock with self-hosted models on EC2 instances in a single subnet"
     ],
     "answer": 0,
-    "explain": "A cross-Region inference profile routes on-demand requests across the Regions of a geography, which raises available throughput during peaks with no commitment. Provisioned Throughput requires a commitment. Retries with backoff make users wait, and batch inference is asynchronous, so it cannot serve an interactive assistant.",
+    "explain": "Cross-Region inference distributes qualifying requests across Regions, raising effective quota and availability. The alternatives add ops burden or weaken security without solving throttling.",
     "difficulty": "facile",
     "tags": [
       "bedrock",
@@ -1534,15 +1534,15 @@
   {
     "id": "ch6-ext06",
     "chapter": "ch6-genai",
-    "q": "A company is building a RAG assistant on Amazon Bedrock. Its operating procedures live in an Amazon S3 bucket, in SharePoint Online, and in Confluence Cloud, and the last two are behind authentication. All three sources must be retrievable through one knowledge base and must stay current. The company does not want to write export or ingestion code, and it does not want any vector store in its own account.\n\nWhich solution will meet these requirements?",
+    "q": "A company keeps procedures in SharePoint and Confluence and wants them searchable through RAG without manual exports. What should it configure?",
     "options": [
-      "Schedule an AWS Lambda function that exports the pages to Amazon S3, then sync an S3 data source.",
-      "Create a Bedrock Managed Knowledge Base, add S3, SharePoint, and Confluence connectors, and sync them.",
-      "Create a customer-managed knowledge base on Amazon OpenSearch Serverless and add connectors for the sources.",
-      "Create a customer-managed knowledge base with a custom data source and send the pages to its ingestion API."
+      "Copy each SharePoint and Confluence page by hand into prompt text before every model call",
+      "Add SharePoint and Confluence data source connectors to the Knowledge Base with sync",
+      "Train a Comprehend custom classifier to crawl SharePoint live on every incoming user query",
+      "Save page screenshots into Rekognition collections and search them for procedure text"
     ],
     "answer": 1,
-    "explain": "Native data source connectors ingest SharePoint and Confluence content with stored credentials and refresh it on each sync, and in a Bedrock Managed Knowledge Base the data store is run by Amazon Bedrock. A customer-managed knowledge base needs a vector store such as OpenSearch Serverless in the company's account (and AWS no longer allows new SharePoint or Confluence connectors on it). A Lambda export or a custom data source fed through the ingestion API is code that the company would have to write and maintain.",
+    "explain": "Knowledge Bases offers native connectors for S3, SharePoint, Confluence, Salesforce, and web crawlers with scheduled sync. Manual copying or unrelated AI services cannot keep content fresh.",
     "difficulty": "facile",
     "tags": [
       "bedrock",
@@ -1565,15 +1565,15 @@
   {
     "id": "ch6-ext07",
     "chapter": "ch6-genai",
-    "q": "A travel company runs an Amazon Bedrock agent that plans trips. Customers return days later and expect the agent to recall preferences from earlier conversations, such as seat choice and hotel budget. Each conversation uses a new session ID. The company does not want to build or operate its own store for conversation history or preferences.\n\nWhich solution will meet these requirements?",
+    "q": "A Bedrock Agent should remember user preferences across sessions to personalize follow-up tasks. Which capability enables this?",
     "options": [
-      "Pass the customer's saved preferences in session attributes on each InvokeAgent request.",
-      "Reuse one session ID for all the conversations of a customer and raise the idle session timeout.",
-      "Enable memory for the agent and send the customer's memory ID with each InvokeAgent request.",
-      "Sync each conversation transcript to a knowledge base and associate it with the agent."
+      "Save user facts as Guardrails blocked phrases so content filters recall preferences",
+      "Reserve provisioned throughput capacity so prompts persist in cache between sessions",
+      "Agent memory (short-term and long-term) that retains session and user context",
+      "Set Knowledge Base chunk overlap so previous prompts replay verbatim each session"
     ],
     "answer": 2,
-    "explain": "Agent memory stores summaries of past sessions under a memory ID and supplies them in later sessions, so preferences carry across conversations without a custom store. Session attributes must be saved and supplied by the application, which is a store to operate. Session context is kept only until the session times out, and a transcript ingestion pipeline is also something the company must build.",
+    "explain": "Agent memory persists conversation summaries and user attributes across turns and sessions. Guardrails, throughput, and chunking do not retain conversational state.",
     "difficulty": "facile",
     "tags": [
       "bedrock",
@@ -1596,15 +1596,15 @@
   {
     "id": "ch6-ext08",
     "chapter": "ch6-genai",
-    "q": "A financial services company runs its assistant on Amazon Bedrock and now plans two customization jobs on a Llama 2 model in Amazon SageMaker JumpStart. The research team has 40 GB of unlabeled regulatory filings and wants a model that understands finance jargon. The support team has 5,000 labeled prompt-and-response pairs and wants a model that follows its support instructions. Neither team can create additional labels.\n\nWhich combination of fine-tuning methods should the company use?",
+    "q": "A team debates foundation model customization: learning finance jargon from unlabeled filings versus learning to follow labeled support instructions. Which statement is correct?",
     "options": [
-      "Instruction-based fine-tuning for the research team's filings and also for the support team's labeled pairs.",
-      "Instruction-based fine-tuning for the research team's filings and domain adaptation fine-tuning for the support team's pairs.",
-      "Domain adaptation fine-tuning for the research team's filings and also for the support team's labeled pairs.",
-      "Domain adaptation for the research team's filings and instruction-based fine-tuning for the support team's pairs."
+      "Run both the jargon and instruction tasks on identical RAG pipelines and skip model customization entirely for each case",
+      "Train finance jargon with supervised fine-tuning on unlabeled filings and pre-train on labeled support instructions",
+      "Replace both customization methods with Guardrails denied topics tuned to cover finance vocabulary and support tone",
+      "Continued pre-training suits unlabeled domain text; supervised fine-tuning suits labeled instruction pairs"
     ],
     "answer": 3,
-    "explain": "Domain adaptation fine-tuning (the idea also known as continued pre-training) adapts a model to domain language with unlabeled text, and instruction-based fine-tuning teaches task behavior with labeled prompt-and-response pairs. Instruction-based fine-tuning cannot use the filings because they have no labels and no more labels can be created. Domain adaptation on the pairs would read them as plain text and would not train the model to answer a prompt with the expected response.",
+    "explain": "Continued pre-training adapts to domain language with unlabeled corpora, while supervised fine-tuning teaches task behavior with prompt-response pairs. The other options swap the methods or misstate Guardrails.",
     "difficulty": "facile",
     "tags": [
       "bedrock",
@@ -1627,15 +1627,15 @@
   {
     "id": "ch6-ext09",
     "chapter": "ch6-genai",
-    "q": "A law firm ingests long contracts into an Amazon Bedrock knowledge base. The default fixed-size chunking splits clauses in the middle of sentences, and answers miss conditions that appear elsewhere in the same clause. Retrieval must match on small, precise passages. The model must then receive the larger surrounding section as context.\n\nWhich chunking strategy will meet these requirements?",
+    "q": "A legal Knowledge Base splits long contract clauses mid-sentence with fixed-size chunking, hurting retrieval. Which strategy preserves clause context?",
     "options": [
-      "Use hierarchical chunking with small child chunks and larger parent chunks.",
-      "Use semantic chunking with a breakpoint threshold that groups similar sentences.",
-      "Use fixed-size chunking with a larger maximum token size and more overlap.",
-      "Use no chunking so that each contract file is embedded as a single chunk."
+      "Use hierarchical chunking so small child chunks retrieve with parent context",
+      "Raise sampling temperature so the model reassembles split clauses at query time",
+      "Disable vector embeddings and match contracts using exact keyword length only",
+      "Shard the search index by token count and always return the single longest chunk"
     ],
     "answer": 0,
-    "explain": "Hierarchical chunking matches the query against small child chunks and then returns the larger parent chunk, so the model receives the surrounding section. Semantic chunking improves the boundaries but returns only the matched chunk. Larger fixed-size chunks still split clauses and make matches less precise, and one chunk for each contract removes precise matching altogether.",
+    "explain": "Hierarchical (parent-child) chunking retrieves precise child passages while supplying the parent section as context, fixing mid-clause splits. Temperature and keyword tricks cannot restore structure.",
     "difficulty": "media",
     "tags": [
       "bedrock",
@@ -1658,15 +1658,15 @@
   {
     "id": "ch6-ext10",
     "chapter": "ch6-genai",
-    "q": "A company has an orchestration layer that builds its own prompts and generates answers with a model that is hosted on an Amazon SageMaker AI endpoint. The company now wants this layer to get the most relevant passages from an existing Amazon Bedrock knowledge base. The team wants Bedrock to embed each query and does not want to change how answers are generated.\n\nWhich solution will meet these requirements?",
+    "q": "A team already has a custom orchestration layer with its own foundation model calls and only needs top passages from the Knowledge Base. Which API fits?",
     "options": [
-      "Call the RetrieveAndGenerate API and pass the generated answer to the orchestration layer.",
-      "Call the Retrieve API and insert the returned passages into the existing prompts.",
-      "Embed each query in the orchestration layer and search the vector index directly.",
-      "Associate the knowledge base with a Bedrock agent and call the InvokeAgent API."
+      "Call InvokeModel with the entire document corpus pasted into every single user prompt",
+      "Use the Retrieve API to fetch relevant chunks and generate with their own pipeline",
+      "Serve live end-user retrieval traffic through scheduled Bedrock model evaluation jobs",
+      "Rank and return document passages by calling ApplyGuardrail on each candidate chunk"
     ],
     "answer": 1,
-    "explain": "The Retrieve API embeds the query, searches the knowledge base, and returns scored passages, which leaves generation to the existing pipeline. RetrieveAndGenerate and an agent both generate the answer with a Bedrock model, which changes how answers are generated. Searching the vector index directly makes the team embed each query itself.",
+    "explain": "Retrieve returns scored passages for custom pipelines, while RetrieveAndGenerate adds managed generation. Evaluation and Guardrails APIs serve different purposes.",
     "difficulty": "media",
     "tags": [
       "bedrock",
@@ -1689,15 +1689,15 @@
   {
     "id": "ch6-ext11",
     "chapter": "ch6-genai",
-    "q": "A company keeps support articles for 12 sales regions in one Amazon Bedrock knowledge base backed by Amazon S3. Each article applies to one or more regions, and the assignments change often. For users in the EU, only articles that are tagged for the EU may reach the model. The company wants to keep one knowledge base and one copy of each article.\n\nWhich solution will meet these requirements?",
+    "q": "A support Knowledge Base mixes regions, and EU users must only see EU-tagged articles. How should retrieval enforce this?",
     "options": [
-      "Create a separate knowledge base for each region and route each user by location.",
-      "Add an instruction to the prompt template to use only articles for the user's region.",
-      "Store a region attribute in a metadata file for each article and filter on it in each query.",
-      "Add the user's region to the query text and apply a reranking model to the results."
+      "Deploy one foundation model per region and hope routing stays correct",
+      "Fine-tune the model to memorize which article belongs to each region",
+      "Attach region metadata at ingestion and apply retrieval filters on each query",
+      "Increase top-K to maximum so regional articles appear somewhere in results"
     ],
     "answer": 2,
-    "explain": "Metadata attributes that are ingested with each article, plus a retrieval filter on each query, exclude other regions' chunks before anything reaches the model. A knowledge base for each region breaks the single knowledge base requirement and duplicates articles that apply to several regions. A prompt instruction or a reranker changes how retrieved chunks are used or ordered, but chunks from other regions still reach the model.",
+    "explain": "Metadata attributes plus query-time filters scope retrieval to the right subset, which separate models or larger top-K cannot guarantee. Filters are the supported mechanism.",
     "difficulty": "media",
     "tags": [
       "bedrock",
@@ -1720,15 +1720,15 @@
   {
     "id": "ch6-ext12",
     "chapter": "ch6-genai",
-    "q": "A retailer has an Amazon Bedrock agent that handles refund requests in a customer chat. Refunds above $500 must be approved by a supervisor in the retailer's internal console before they run. The refund API is reachable only from the application backend, so the agent must hand the refund parameters to the application instead of calling the API. The conversation must continue after the decision.\n\nWhich solution will meet these requirements?",
+    "q": "A refund Agent must pause before executing high-value refunds so a human can approve the action. Which design fits?",
     "options": [
-      "Enable user confirmation on the refund action that an AWS Lambda function fulfills.",
-      "Add an instruction that tells the agent to refuse large refunds without supervisor approval.",
-      "Configure a guardrail denied topic that blocks requests for refunds above $500.",
-      "Configure the refund action group to return control to the application."
+      "Hardcode refund approvals inside the system prompt and trust the model",
+      "Let the Agent call the refund API directly with no checkpoint step",
+      "Use Knowledge Base reranking scores as the approval decision signal",
+      "Configure an Action Group with return of control to pause for human approval"
     ],
     "answer": 3,
-    "explain": "With return of control, the agent returns the action and its parameters in the InvokeAgent response, the application gets the supervisor's approval and calls the refund API, and it then sends the result back so that the conversation continues. User confirmation asks the customer in the chat, not a supervisor, and the action still runs in Lambda. An instruction is not an enforced checkpoint, and a denied topic blocks the request instead of pausing it.",
+    "explain": "Return of control lets the Agent pause, hand payload control back to the application for review, then resume. Prompt-only or direct-call designs skip the required human checkpoint.",
     "difficulty": "media",
     "tags": [
       "bedrock",
@@ -1751,15 +1751,15 @@
   {
     "id": "ch6-ext13",
     "chapter": "ch6-genai",
-    "q": "A company runs a RAG assistant on Amazon Bedrock that answers from retrieved policy documents. The prompt already tells the model to answer only from the retrieved passages, and temperature is 0. Some responses still contain claims that the passages do not support. The company must stop such a response at run time, before it reaches the user, whenever its support in the retrieved passages falls below a level that the company can tune.\n\nWhich solution will meet these requirements?",
+    "q": "A RAG assistant cites documents yet sometimes adds unsupported claims. Which Guardrails feature checks grounding against sources?",
     "options": [
-      "Add a guardrail contextual grounding check and set its grounding threshold.",
-      "Add a guardrail contextual grounding check and set only its relevance threshold.",
-      "Run a RAG evaluation job with the faithfulness metric on a sample of logged questions.",
-      "Enable a reranker model for retrieval and return fewer passages to the model."
+      "Enable the contextual grounding check with grounding and relevance thresholds",
+      "Route responses through VPC endpoints that compare tokens against source bytes",
+      "Buy provisioned throughput to slow outputs until every claim is manually verified",
+      "Rotate KMS keys to cryptographically sign each sentence with its source document"
     ],
     "answer": 0,
-    "explain": "The grounding filter of the contextual grounding check scores each response against the source passages and blocks responses below the configured threshold. The relevance filter scores whether the response answers the user query, so a relevant but unsupported claim passes it. A RAG evaluation job measures faithfulness offline and blocks nothing at run time, and a reranker improves the passages but does not check the response.",
+    "explain": "The contextual grounding check scores whether responses are grounded in the provided source and relevant to the query, flagging hallucinations. Networking, throughput, and encryption do not validate factual grounding.",
     "difficulty": "media",
     "tags": [
       "bedrock",
@@ -1782,15 +1782,15 @@
   {
     "id": "ch6-ext14",
     "chapter": "ch6-genai",
-    "q": "An ML engineer is preparing a fine-tuning job in Amazon Bedrock so that a Meta Llama model writes summaries of support tickets. The engineer has 8,000 tickets, each with a human-written summary, in a CSV export. The engineer wants to control how many passes the job makes over the data and how large each weight update is.\n\nWhich preparation will result in a valid job?",
+    "q": "An engineer prepares a Bedrock supervised fine-tuning job for ticket summarization. Which data and setting combination is valid?",
     "options": [
-      "Upload JSONL records that contain only the ticket text, and set the epoch count and the learning rate.",
-      "Upload JSONL records with prompt and completion fields, and set the epoch count and the learning rate.",
-      "Upload the CSV file with its ticket and summary columns, and set the epoch count and the learning rate.",
-      "Upload JSONL records with prompt and completion fields, and set the temperature and the top-p values."
+      "Upload recorded MP3 call audio and list sampling temperature with top-p as training columns",
+      "Provide JSONL prompt-response pairs and tune epochs, batch size, and learning rate",
+      "Submit Guardrails block logs as labels and enter provisioned throughput units as epoch counts",
+      "Pass raw contract PDFs plus vector index shard counts as the full hyperparameter set"
     ],
     "answer": 1,
-    "explain": "Supervised fine-tuning takes JSONL records of prompt and completion pairs, and for Meta Llama models the tunable hyperparameters are the epoch count (passes over the data) and the learning rate (size of each update); the batch size is fixed at 1. Records with only the ticket text carry no label to learn from. A CSV file is not a valid training file, and temperature and top-p are inference parameters, not training hyperparameters.",
+    "explain": "Supervised fine-tuning consumes JSONL instruction pairs plus hyperparameters such as epochs, batch size, and learning rate. Audio files, block logs, and PDFs are not valid training inputs.",
     "difficulty": "media",
     "tags": [
       "bedrock",
@@ -1813,15 +1813,15 @@
   {
     "id": "ch6-ext15",
     "chapter": "ch6-genai",
-    "q": "An insurance company generates about 6,000 claim summaries every week with Amazon Bedrock. Each summary must be graded for tone and for factual consistency with the claim file. No reference summaries exist. Two claims specialists can review about 200 summaries each week, and the company requires that automated scores be checked regularly against the specialists' judgment.\n\nWhich evaluation approach will meet these requirements?",
+    "q": "A team must grade thousands of draft summaries weekly for tone and factuality, but human review alone is too slow. Which evaluation mix fits?",
     "options": [
-      "Run automatic evaluation jobs that compute BERTScore for all the summaries each week.",
-      "Run human-based evaluation jobs in which the specialists rate all the summaries each week.",
-      "Run LLM-as-a-judge evaluation jobs on all the summaries, and have the specialists rate a random sample.",
-      "Run LLM-as-a-judge evaluation jobs on all the summaries, and track the judge scores in a dashboard."
+      "Score only token counts and provisioned latency as quality proxies",
+      "Count Knowledge Base sync runs as the weekly summary quality score",
+      "Use LLM-as-a-judge scoring for scale plus sampled human review for nuance",
+      "Replace evaluation with higher temperature to auto-improve tone"
     ],
     "answer": 2,
-    "explain": "LLM-as-a-judge grades tone and factual consistency at scale without reference summaries, and a human-rated sample calibrates the judge. BERTScore needs reference summaries, which do not exist. The specialists cannot rate 6,000 summaries each week, and judge scores alone are never checked against human judgment.",
+    "explain": "LLM-as-a-judge scales judging of style and factuality, while sampled human review calibrates quality. Token counts, sync frequency, and temperature do not measure correctness.",
     "difficulty": "media",
     "tags": [
       "bedrock",
@@ -1844,15 +1844,15 @@
   {
     "id": "ch6-ext16",
     "chapter": "ch6-genai",
-    "q": "A company's chatbot calls the Amazon Bedrock Converse API. The application currently concatenates the brand voice rules, the formatting rules, and the customer's text into a single user message. In long conversations the chatbot drifts from the brand voice, and customers can override the rules by typing new instructions. The rules must apply to every turn and stay separate from customer input.\n\nWhich solution will meet these requirements?",
+    "q": "A chatbot leaks internal reasoning steps and ignores brand voice rules. Which prompt structure fixes this?",
     "options": [
-      "Repeat the rules at the end of every user message, after the customer's text.",
-      "Add example replies in the brand voice to the first user message of each conversation.",
-      "Lower the temperature and the maximum output tokens for every request.",
-      "Send the rules in the system prompt and only the customer's text in user messages."
+      "Merge all instructions into one user message with no role separation",
+      "Embed secret keys in the prompt so the model obeys formatting rules",
+      "Set max tokens to zero so reasoning steps cannot fit in the output",
+      "Define a system prompt with role rules and keep user input in the user role"
     ],
     "answer": 3,
-    "explain": "A system prompt sets persistent behavior, voice, and output rules for the whole conversation and keeps them in a role that is separate from user content. Rules or examples inside user messages stay mixed with customer input, so they can still be overridden. Temperature and token limits change randomness and length, not which instructions the model follows.",
+    "explain": "System prompts set persistent behavior, voice, and output constraints separate from user content. Merging roles or tweaking token limits cannot enforce role discipline.",
     "difficulty": "media",
     "tags": [
       "prompt-engineering",
@@ -1875,15 +1875,15 @@
   {
     "id": "ch6-ext17",
     "chapter": "ch6-genai",
-    "q": "A company runs its order management system on Amazon Aurora PostgreSQL. The company is building an Amazon Bedrock knowledge base for about 200,000 product documents, and the knowledge base will be queried only a few times each hour. Analysts must join the stored document vectors with the order tables in a single SQL query.\n\nWhich vector store should the company use for the knowledge base?",
+    "q": "A company already runs Aurora PostgreSQL and wants RAG vectors alongside transactional data with SQL joins. Which vector store fits?",
     "options": [
-      "Amazon Aurora PostgreSQL with the pgvector extension, in the order database cluster.",
-      "Amazon OpenSearch Serverless with a vector search collection and a vector index.",
-      "Amazon RDS for PostgreSQL with the pgvector extension, on a dedicated DB instance.",
-      "Amazon S3 Vectors with a vector index in a dedicated S3 vector bucket for the documents."
+      "Use Aurora with the pgvector extension as the Knowledge Base vector store",
+      "Use Rekognition collections to index document embeddings as face vectors",
+      "Use Transcribe vocabularies to store embeddings as custom phrases",
+      "Use Forecast datasets to hold vectors as related time series rows"
     ],
     "answer": 0,
-    "explain": "Aurora PostgreSQL with pgvector is a supported Knowledge Bases vector store, and a vector table in the order management cluster keeps the vectors next to the business tables so that SQL joins work. OpenSearch Serverless and S3 Vectors are also supported, and S3 Vectors suits infrequent queries, but neither can be joined with the order tables in SQL. A dedicated RDS for PostgreSQL instance is a separate database from the order tables, so one query cannot join them, and the Knowledge Bases documentation lists Aurora, not RDS for PostgreSQL.",
+    "explain": "Aurora PostgreSQL with pgvector is a supported Knowledge Base vector store and allows SQL over vectors plus business data. The other services cannot serve embedding similarity search.",
     "difficulty": "media",
     "tags": [
       "bedrock",
@@ -1906,15 +1906,15 @@
   {
     "id": "ch6-ext18",
     "chapter": "ch6-genai",
-    "q": "A company hosts an open source LLM on an Amazon SageMaker AI endpoint. The company's Amazon Bedrock applications already use a guardrail that the compliance team maintains. The same policies must screen prompts and responses for the SageMaker model. Auditors require that each application references a fixed, numbered policy version and that intervention counts are available as metrics.\n\nWhich solution will meet these requirements?",
+    "q": "A team wants safety checks on a non-Bedrock model plus versioned policies with audit metrics. Which Guardrails approach fits?",
     "options": [
-      "Pass the guardrail ID and a numbered guardrail version as parameters of each InvokeEndpoint request.",
-      "Call ApplyGuardrail with a numbered guardrail version on inputs and outputs, and use the CloudWatch metrics.",
-      "Call ApplyGuardrail with the DRAFT guardrail version on inputs and outputs, and use the CloudWatch metrics.",
-      "Call Amazon Comprehend toxicity and PII detection on inputs and outputs, and log the results."
+      "Paste the Guardrails policy text into every prompt and have reviewers check each blocked reply by hand",
+      "Call the standalone ApplyGuardrail API with published Guardrails versions and CloudWatch metrics",
+      "Attach IAM permission boundaries to the outside model and treat them as inline request content filters",
+      "Stream model tokens through SageMaker Model Monitor baselines to block each toxic completion inline"
     ],
     "answer": 1,
-    "explain": "ApplyGuardrail evaluates any text against a guardrail version without a Bedrock model invocation, and guardrail activity is published as CloudWatch metrics. The working draft changes with every edit, so it is not a fixed version. A SageMaker InvokeEndpoint request has no guardrail parameters, and Comprehend does not apply the compliance team's guardrail policies.",
+    "explain": "ApplyGuardrail evaluates any text against a versioned guardrail independently of Bedrock inference, with CloudWatch metrics for auditing. Prompt copies and IAM policies cannot enforce or version content policy.",
     "difficulty": "media",
     "tags": [
       "bedrock",
@@ -1937,15 +1937,15 @@
   {
     "id": "ch6-ext19",
     "chapter": "ch6-genai",
-    "q": "An engineer maintains an Amazon Bedrock knowledge base of troubleshooting guides on Amazon OpenSearch Serverless. Queries that contain exact error codes, such as E-4412, often miss the matching guide. For other queries, the best passage is retrieved but ranks near position 8. A latency budget limits the prompt to the top 3 passages.\n\nWhich solution will meet these requirements?",
+    "q": "A Knowledge Base misses paraphrased queries and returns keyword-only matches with weak ranking. How should the engineer improve retrieval?",
     "options": [
-      "Switch to hybrid search and pass the top 25 retrieved passages to the model.",
-      "Keep semantic search and add a reranking model to reorder the retrieved passages.",
-      "Switch to hybrid search and add a reranking model to reorder the retrieved passages.",
-      "Keep semantic search and reingest the guides with smaller fixed-size chunks."
+      "Disable embeddings and rely on exact keyword overlap for every query",
+      "Lower top-K to one result so ranking problems disappear from view",
+      "Enable hybrid search combining semantic and keyword signals plus reranking",
+      "Raise temperature so the generator invents better matching passages"
     ],
     "answer": 2,
-    "explain": "Hybrid search adds keyword matching to vector similarity, which finds exact error codes, and a reranking model moves the most relevant passages into the top 3. Reranking on semantic search alone still misses the codes. Passing 25 passages breaks the prompt limit, and smaller chunks fix neither the keyword gap nor the ranking.",
+    "explain": "Hybrid search merges vector similarity with lexical matching, and reranking reorders candidates for precision. Pure keyword search, tiny top-K, or temperature changes do not fix semantic gaps.",
     "difficulty": "difficile",
     "tags": [
       "bedrock",
@@ -1968,15 +1968,15 @@
   {
     "id": "ch6-ext20",
     "chapter": "ch6-genai",
-    "q": "A support application on Amazon Bedrock places the same 50,000-token product manual at the start of every request, followed by a short customer question. Answers often depend on cross-references between distant sections, so the model must see the whole manual. The manual changes every week. The company wants to reduce inference cost and latency without a capacity commitment.\n\nWhich solution will meet these requirements?",
+    "q": "An app sends the same 50K-token product manual with every request, causing high cost and latency. Which technique reduces this?",
     "options": [
-      "Fine-tune the model on the manual every week and remove the manual from the prompt.",
-      "Ingest the manual into a knowledge base and send only the top retrieved chunks.",
-      "Purchase Provisioned Throughput for the model and keep the prompt unchanged.",
-      "Enable prompt caching with a cache checkpoint placed after the manual."
+      "Fine-tune nightly on the manual so the prompt cache becomes unnecessary",
+      "Duplicate the manual twice in each prompt to improve cache hit rates",
+      "Increase temperature to skip reading repeated manual sections faster",
+      "Enable prompt caching so the repeated manual prefix is reused across calls"
     ],
     "answer": 3,
-    "explain": "Prompt caching stores the repeated manual prefix and reuses it on later calls, which cuts the tokens processed, the cost, and the latency while the model still sees the whole manual. Retrieved chunks do not give the model the whole manual. Weekly fine-tuning is costly and also removes the manual from the context, and Provisioned Throughput is a commitment that does not reduce the tokens processed.",
+    "explain": "Prompt caching stores the repeated long prefix once and reuses it, cutting tokens processed, cost, and latency. Duplication, temperature, or retraining do not address repeated-prefix cost.",
     "difficulty": "difficile",
     "tags": [
       "bedrock",
@@ -1999,15 +1999,15 @@
   {
     "id": "ch6-ext21",
     "chapter": "ch6-genai",
-    "q": "An insurer is automating claim intake with Amazon Bedrock. Every claim must go through the same steps in the same order: validate the input, retrieve policy text from a knowledge base, summarize the claim, and escalate when a condition is met. The model must not decide which step runs next. The team wants a managed visual builder and no orchestration code.\n\nWhich solution will meet these requirements?",
+    "q": "A claims workflow needs deterministic multi-step orchestration: validate input, retrieve policy text, summarize, then escalate. No ad-hoc tool reasoning is wanted. Which service fits?",
     "options": [
-      "Build an Amazon Bedrock flow with prompt, knowledge base, and condition nodes.",
-      "Build an Amazon Bedrock agent with a knowledge base and instructions that list the steps.",
-      "Build a supervisor agent that delegates each step to a specialized collaborator agent.",
-      "Build an AWS Lambda function that calls the Retrieve and Converse APIs in sequence."
+      "Build the flow with Bedrock Flows linking validation, retrieval, and generation steps",
+      "Launch a Bedrock Agent with open-ended reasoning and no predefined step definitions at all",
+      "Schedule SageMaker training pipelines to retrain a model live on every incoming user claim",
+      "Chain Guardrails word filters together to retrieve policy text and draft claim summaries"
     ],
     "answer": 0,
-    "explain": "Amazon Bedrock Flows defines an explicit sequence of prompt, knowledge base, and condition nodes in a visual builder, so the order is fixed by the flow. In an agent, with or without collaborators, the model decides which step to take next. A Lambda function gives a fixed order but is orchestration code that the team must write.",
+    "explain": "Bedrock Flows (Prompt Flows) models explicit multi-step prompt chains with conditions and integrations. Agents add autonomous reasoning overhead, while training pipelines and filters cannot orchestrate prompts.",
     "difficulty": "difficile",
     "tags": [
       "bedrock",
@@ -2030,15 +2030,15 @@
   {
     "id": "ch6-ext22",
     "chapter": "ch6-genai",
-    "q": "A team runs an automatic model evaluation job in Amazon Bedrock with prompt datasets that contain reference answers. One task is text summarization, where a good summary can use different words than the reference. The other is question answering with short answers, where partial word overlap should earn partial credit. The team must set pass thresholds on the accuracy metrics that the job reports.\n\nWhich metrics should the team expect for accuracy?",
+    "q": "A team runs a Bedrock model evaluation job comparing summarization and extractive Q&A outputs against references. Which metric pairing is sound?",
     "options": [
-      "ROUGE-L for the summarization task and exact match for the question answering task.",
-      "BERTScore for the summarization task and F1 for the question answering task.",
-      "F1 for the summarization task and BERTScore for the question answering task.",
-      "BLEU for the summarization task and perplexity for the question answering task."
+      "Use BLEU for translation only and ignore Q&A because metrics never apply",
+      "Use BERTScore for summary accuracy and token-level F1 for extractive Q&A answers",
+      "Use Guardrails block rate as accuracy and token count as relevance",
+      "Use provisioned throughput utilization as the correctness score for both tasks"
     ],
     "answer": 1,
-    "explain": "In Bedrock automatic evaluation jobs, accuracy is BERTScore for summarization, which compares meaning through embeddings, and a token-level F1 score for question answering, which gives partial credit for overlap. ROUGE-L and BLEU count matching words, so they penalize a summary that uses different wording. Exact match gives no partial credit, and perplexity does not compare an answer with a reference.",
+    "explain": "In Bedrock automatic evaluation jobs, accuracy uses BERTScore for summarization and NLP-F1 for question answering. Block rates, token counts and throughput reflect policy or operations, not answer correctness.",
     "difficulty": "difficile",
     "tags": [
       "bedrock",
@@ -2061,15 +2061,15 @@
   {
     "id": "ch6-ext23",
     "chapter": "ch6-genai",
-    "q": "A team fine-tuned a Meta Llama model on premises and stored the weights in Amazon S3 in a supported format. The team wants its applications to call the model through the Amazon Bedrock runtime API. The model must not be retrained, and the team does not want to manage endpoint instances.\n\nWhich solution will meet these requirements?",
+    "q": "A team has custom Llama weights fine-tuned on-premises and wants to serve them through Bedrock serverless APIs. Which path fits?",
     "options": [
-      "Deploy the weights to a SageMaker AI real-time endpoint with a large model inference container.",
-      "Run a Bedrock fine-tuning job on the Llama base model with the original training data.",
-      "Run a Bedrock Custom Model Import job from Amazon S3 and invoke the imported model.",
-      "Subscribe to a Llama model in Bedrock Marketplace and deploy it to a managed endpoint."
+      "Upload the weights to a Knowledge Base vector index for direct inference",
+      "Register Guardrails rules that reconstruct model weights at request time",
+      "Use Bedrock custom model import to bring the weights as an imported model",
+      "Convert weights into Lex intents and serve chat through slot filling"
     ],
     "answer": 2,
-    "explain": "Custom Model Import brings compatible open weights into Bedrock, where the imported model is served without endpoint instances to manage. A SageMaker endpoint means instances to manage and is not the Bedrock API. A new fine-tuning job retrains the model, and a Bedrock Marketplace model is a base model on an endpoint, not the team's own weights.",
+    "explain": "Custom model import brings compatible open weights into Bedrock for managed inference. Knowledge Bases, Guardrails, and Lex cannot host or serve model weights.",
     "difficulty": "difficile",
     "tags": [
       "bedrock",
@@ -2092,15 +2092,15 @@
   {
     "id": "ch6-ext24",
     "chapter": "ch6-genai",
-    "q": "A brokerage is building an Amazon Bedrock agent. Answers about companies must be based on filings that are updated every quarter. The agent places trades through an AWS Lambda function that needs a validated ticker, quantity, and order type. Compliance requires that every reply shown to a customer, including text that comes from tool results, is screened.\n\nWhich design will meet these requirements?",
+    "q": "A finance Agent grounds answers in filings, executes trades via Lambda, and must stay compliant. Which ordering of controls is correct?",
     "options": [
-      "Associate a guardrail with the agent, add a filings knowledge base, and pass each trade request to Lambda as free text.",
-      "Call ApplyGuardrail on each customer message only, add a filings knowledge base, and define the trade parameters in an action group.",
-      "Associate a guardrail with the agent, fine-tune the model on the filings, and define the trade parameters in an action group.",
-      "Associate a guardrail with the agent, add a filings knowledge base, and define the trade parameters in an action group."
+      "Skip Knowledge Base grounding and invoke trading Lambda functions first, then store raw prompts with no Guardrails screening",
+      "Apply Guardrails only to tool inputs and publish each new Agent version directly without any testing or human approval step",
+      "Raise sampling temperature instead of adding grounding or Guardrails controls and rely on end users to catch every trading error",
+      "Ground retrieval in the filings Knowledge Base, act via schema-defined actions, filter final output with Guardrails"
     ],
     "answer": 3,
-    "explain": "The robust pattern retrieves grounded context from a knowledge base, runs actions with typed parameters, and filters the final composed output, including tool results, with a guardrail. Free text passed to Lambda gives no validated arguments. Screening only the customer message leaves replies unscreened, and a model that is fine-tuned on the filings is out of date after each quarter.",
+    "explain": "The robust pattern retrieves grounded context, executes typed actions, then filters the final composed output including tool results. The alternatives skip grounding, final-output filtering, or versioned safety.",
     "difficulty": "difficile",
     "tags": [
       "bedrock",
@@ -2124,15 +2124,15 @@
   {
     "id": "ch6-ext25",
     "chapter": "ch6-genai",
-    "q": "An order service calls a foundation model in Amazon Bedrock to turn customer emails into JSON order records. Downstream code requires the same field names on every run. Repeated runs on the same email must return the same record. The response must end at the closing delimiter of the record, with no text after it.\n\nWhich configuration will meet these requirements?",
+    "q": "A team needs strict JSON order records from Bedrock with stable field names across runs. Which inference setup is most reliable?",
     "options": [
-      "Set temperature to 0, list the JSON fields in the prompt, and add a stop sequence.",
-      "Set temperature to 0, ask for a JSON summary of the order, and add a stop sequence.",
-      "Set temperature to 1, list the JSON fields in the prompt, and add a stop sequence.",
-      "Set temperature to 0, list the JSON fields in the prompt, and raise the maximum tokens."
+      "Use low temperature with stop sequences and explicit JSON schema instructions",
+      "Use maximum temperature with top-K sampling for creative field naming",
+      "Use high top-p plus long rambling prompts to discover new JSON keys",
+      "Use greedy truncation of the prompt so the model guesses missing fields"
     ],
     "answer": 0,
-    "explain": "Low temperature makes repeated runs consistent, explicit schema instructions fix the field names, and a stop sequence ends the output at the delimiter. Without the field list the model chooses its own key names. A temperature of 1 adds randomness between runs, and a higher token limit does not stop the model from adding text after the record.",
+    "explain": "Low temperature plus stop sequences and schema-constrained instructions yields deterministic structured output. High randomness settings increase format drift instead of stability.",
     "difficulty": "difficile",
     "tags": [
       "bedrock",
@@ -2155,12 +2155,12 @@
   {
     "id": "ch6-ext26",
     "chapter": "ch6-genai",
-    "q": "A retailer generates product descriptions with a model in Amazon Bedrock that supports penalty parameters. Long descriptions repeat the same phrase many times. The team wants each additional use of a token to be discouraged more strongly than the previous use, while a word that appears only once or twice is barely affected. Descriptions must not be cut short.\n\nWhich change will meet these requirements?",
+    "q": "A Bedrock model keeps repeating the same word in a loop. Which parameter addresses repetition proportionally to how often a token already appeared?",
     "options": [
-      "Increase the frequency penalty and leave the presence penalty unchanged.",
-      "Increase the presence penalty and leave the frequency penalty unchanged.",
-      "Add the repeated phrase as a stop sequence for every request.",
-      "Reduce top-k to 1 so that only the most likely token is chosen."
+      "Frequency penalty",
+      "Presence penalty",
+      "Top K truncation of the candidate pool",
+      "A larger maximum token budget"
     ],
     "answer": 0,
     "difficulty": "media",
@@ -2171,7 +2171,7 @@
       "inference-parameters",
       "frequency-penalty"
     ],
-    "explain": "Frequency penalty scales with the number of occurrences, so a token is suppressed more each time it is repeated. Presence penalty is a flat penalty that applies once a token has appeared at all, whatever the count. A stop sequence ends the description at the phrase, and a top-k of 1 makes the output greedy, which does not discourage loops.",
+    "explain": "Frequency penalty scales with the number of occurrences, so repeated tokens are suppressed more each time. Presence penalty is a flat penalty applied once a token has appeared at all, which pushes the model toward new topics instead.",
     "exam": [
       "C01",
       "C02"
@@ -2186,12 +2186,12 @@
   {
     "id": "ch6-ext27",
     "chapter": "ch6-genai",
-    "q": "A marketing team uses a model in Amazon Bedrock that supports penalty parameters to brainstorm campaign ideas. The ideas keep circling the same few themes. To push the model toward new themes, the team wants any token that has already appeared to receive the same one-time penalty, regardless of how often it appeared. Temperature must stay low because higher values produced off-brief ideas.\n\nWhich change will meet these requirements?",
+    "q": "A team wants to widen the topics a generative model covers instead of fixing verbatim loops. Which parameter encourages tokens that have not appeared yet?",
     "options": [
-      "Increase the presence penalty and leave the frequency penalty unchanged.",
-      "Increase the frequency penalty and leave the presence penalty unchanged.",
-      "Increase the temperature and the top-p value for every request.",
-      "Add the themes that were already covered as stop sequences."
+      "Presence penalty",
+      "Frequency penalty",
+      "Temperature set to zero",
+      "A longer stop sequence list"
     ],
     "answer": 0,
     "difficulty": "media",
@@ -2202,7 +2202,7 @@
       "inference-parameters",
       "presence-penalty"
     ],
-    "explain": "Presence penalty applies a flat penalty to any token that was already produced, regardless of how often, which steers the model toward new words and topics. Frequency penalty grows with the number of repetitions, so it targets repetition volume instead. Higher temperature is excluded by the team, and stop sequences end the output instead of redirecting it.",
+    "explain": "Presence penalty applies a flat penalty to any token already produced, regardless of how often, which steers the model toward new words and topics. Frequency penalty targets repetition volume instead.",
     "exam": [
       "C01",
       "C02"
@@ -2217,12 +2217,12 @@
   {
     "id": "ch6-ext28",
     "chapter": "ch6-genai",
-    "q": "A developer is choosing a foundation model in Amazon Bedrock for a new feature. Before writing any application code, the developer wants to try the same prompt interactively against two models side by side and adjust temperature and top-p. The developer has no prompt dataset and does not want to deploy any infrastructure.\n\nWhich solution will meet these requirements?",
+    "q": "Before writing application code, a developer wants to compare prompts and inference parameters across Bedrock models. Which console feature is intended for that?",
     "options": [
-      "Use the Amazon Bedrock chat playground in compare mode in the console.",
-      "Create an automatic model evaluation job in Amazon Bedrock for the two models.",
-      "Call the Converse API for each model from a SageMaker Studio notebook.",
-      "Deploy both models from SageMaker JumpStart and test the endpoints in Studio."
+      "Amazon Bedrock Playgrounds",
+      "SageMaker Studio notebooks",
+      "Bedrock Guardrails policy checks",
+      "AWS CloudFormation templates"
     ],
     "answer": 0,
     "difficulty": "facile",
@@ -2232,7 +2232,7 @@
       "bedrock",
       "playgrounds"
     ],
-    "explain": "Bedrock Playgrounds is the console surface for trying prompts and inference parameters against models interactively, with no code and nothing to deploy. A model evaluation job is not interactive and needs a prompt dataset. A notebook means writing code, and JumpStart endpoints are infrastructure to deploy.",
+    "explain": "Bedrock Playgrounds is the console surface for trying prompts and parameters against a model interactively, which is why the course starts there before any API integration.",
     "exam": [
       "C01",
       "C02"
