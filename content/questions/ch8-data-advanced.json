@@ -3977,5 +3977,99 @@
       "chapter": "ch8-data-advanced",
       "slide": 20
     }
+  },
+  {
+    "id": "ch8-ext01",
+    "chapter": "ch8-data-advanced",
+    "q": "A computer vision team has 500,000 unlabeled images in Amazon S3 and a budget to label only 20,000 of them. A model trained on the first 8,000 labels performs well on common products but is unreliable on rare defects. The team wants each labeling dollar to target the images that will improve the model most, without reviewing all 500,000 images.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Label a uniform random sample of 20,000 images, then retrain the model on all labels.",
+      "Run a SageMaker Ground Truth job with active learning, which sends low-confidence images to labelers.",
+      "Label the first 20,000 images in the S3 listing, then retrain the model on the new labels.",
+      "Send all 500,000 images to Amazon Rekognition for automatic labels, then train on them."
+    ],
+    "answer": 1,
+    "explain": "Active learning labels the images where the current model is least confident or most uncertain, so the budget improves the decision boundary instead of confirming easy cases. Picking images blindly, or in storage order, spends the budget on easy cases, and Rekognition output does not follow the defect taxonomy the team needs.",
+    "difficulty": "media",
+    "tags": [
+      "ground-truth",
+      "active-learning",
+      "labeling"
+    ],
+    "source": "Adattata da esperienze di candidati MLA-C02, CertSafari (Data, Algorithms) — https://www.certsafari.com/exam-experiences/aws/machine-learning-engineer-associate",
+    "origin": "esterna",
+    "domain": "1",
+    "task": "1.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch8-data-advanced",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch8-ext02",
+    "chapter": "ch8-data-advanced",
+    "q": "A retailer must label 1.2 million shelf images with product bounding boxes before a spring launch. The company has no labeling team, cannot hire and train one in time, and requires that the images stay in AWS and that every labeler signs a confidentiality agreement. The retailer wants AWS to run the workforce and the quality audits.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Create a Ground Truth job that uses the company's own employees as a private workforce.",
+      "Use Ground Truth Plus, with an AWS-managed labeling workforce and quality process.",
+      "Use Amazon Mechanical Turk workers through Ground Truth with the default qualifications.",
+      "Have the data engineering team draw the boxes in the Ground Truth console."
+    ],
+    "answer": 1,
+    "explain": "Ground Truth Plus provides an AWS-managed labeling workforce and quality management, so the retailer does not recruit, train, or audit labelers itself, and the data stays in the AWS labeling workflow under confidentiality terms. A private workforce requires the company's own staff, Mechanical Turk workers are not vetted for this task, and the engineering team is not a labeling workforce.",
+    "difficulty": "facile",
+    "tags": [
+      "ground-truth-plus",
+      "labeling",
+      "workforce"
+    ],
+    "source": "Adattata da esperienze di candidati MLA-C02, CertSafari (Data, Algorithms) — https://www.certsafari.com/exam-experiences/aws/machine-learning-engineer-associate",
+    "origin": "esterna",
+    "domain": "1",
+    "task": "1.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch8-data-advanced",
+      "slide": 16
+    }
+  },
+  {
+    "id": "ch8-ext03",
+    "chapter": "ch8-data-advanced",
+    "q": "A fintech company streams card-transaction events from its payment service. A fraud-scoring application and a feature-computation application must each read every event independently. When the feature logic changes, the team must replay the previous 24 hours of events for the feature application. The team wants the least operational overhead.\n\nWhich ingestion design will meet these requirements?",
+    "options": [
+      "Write the events to an Amazon Kinesis data stream that both applications consume independently.",
+      "Send the events to one Amazon SQS standard queue, and have both applications poll that queue.",
+      "Write the events to an Amazon Data Firehose stream and have both applications read from it.",
+      "Run a self-managed Apache Kafka cluster on Amazon EC2 for the two applications."
+    ],
+    "answer": 0,
+    "explain": "A Kinesis data stream keeps records for a retention period, 24 hours by default and up to 365 days, and several consumers read the same records independently, so both applications see every event and can replay the window. An SQS queue gives each message to only one competing consumer, Firehose delivers records to a destination instead of serving two readers, and self-managed Kafka adds the most operational work.",
+    "difficulty": "media",
+    "tags": [
+      "kinesis",
+      "streaming",
+      "retention",
+      "consumers"
+    ],
+    "source": "Adattata da VMExam – MLA-C02 sample questions — https://www.vmexam.com/aws/aws-mla-c02-certification-exam-sample-questions",
+    "origin": "esterna",
+    "domain": "1",
+    "task": "1.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch2-data-prep",
+      "slide": 5
+    }
   }
 ]

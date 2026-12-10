@@ -2241,5 +2241,129 @@
       "chapter": "ch13-genai-agents",
       "slide": 10
     }
+  },
+  {
+    "id": "ch13-ext01",
+    "chapter": "ch13-genai-agents",
+    "q": "A support agent on Amazon Bedrock AgentCore answers from a knowledge base and can open tickets and read customer records. A supplier page ingested into the knowledge base now contains hidden text that tells the agent to ignore its instructions and send customer data to an external address. The agent has no email tool.\n\nWhich change best reduces the risk of this indirect prompt injection?",
+    "options": [
+      "Add a guardrail prompt attack filter to model calls and give each tool only the permissions it needs.",
+      "Add a denied topic for the supplier name and re-ingest the page with larger chunks.",
+      "Lower the model temperature and add a system prompt that forbids hidden instructions.",
+      "Enable model invocation logging and review the agent traces every morning."
+    ],
+    "answer": 0,
+    "explain": "Injected instructions arrive inside retrieved content, so the defense is to detect them and to limit what a fooled agent can do: the prompt attack filter inspects the text sent to the model, and least privilege keeps each tool away from data it does not need. A denied topic targets user requests, not document text; temperature and prompt wording do not stop injections; logging detects them after the fact.",
+    "difficulty": "difficile",
+    "tags": [
+      "prompt-injection",
+      "guardrails",
+      "least-privilege",
+      "agents"
+    ],
+    "source": "Adattata da esperienze di candidati MLA-C02, CertSafari (Security) — https://www.certsafari.com/exam-experiences/aws/machine-learning-engineer-associate",
+    "origin": "esterna",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 19
+    }
+  },
+  {
+    "id": "ch13-ext02",
+    "chapter": "ch13-genai-agents",
+    "q": "A team compares two prompt variants with an LLM-as-a-judge job in Amazon Bedrock. For each test question, the judge sees the two answers side by side and picks the better one. It picks variant B in 70 percent of pairs. A reviewer re-runs 200 pairs with the two answers swapped, and the judge then picks variant A in most of them.\n\nWhich change will make the comparison reliable?",
+    "options": [
+      "Evaluate every pair in both orders and count a win only when the choice is consistent.",
+      "Replace the judge with BLEU scores computed against one reference answer per question.",
+      "Raise the temperature of the judge model so that its choices vary less between runs.",
+      "Use the model that generated the answers as the judge, and average the two runs."
+    ],
+    "answer": 0,
+    "explain": "The judge prefers the answer that appears in a given position, so a single order measures position instead of quality. Judging each pair in both orders and keeping only consistent wins removes that bias. BLEU needs references and ignores meaning, higher temperature adds noise, and using the generator as the judge adds self-preference bias.",
+    "difficulty": "difficile",
+    "tags": [
+      "llm-as-a-judge",
+      "evaluation",
+      "position-bias"
+    ],
+    "source": "Adattata da esperienze di candidati MLA-C02, CertSafari (GenAI) — https://www.certsafari.com/exam-experiences/aws/machine-learning-engineer-associate",
+    "origin": "esterna",
+    "domain": "2",
+    "task": "2.3",
+    "exam": [
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 3,
+      "approx": true
+    }
+  },
+  {
+    "id": "ch13-ext03",
+    "chapter": "ch13-genai-agents",
+    "q": "A market research agent on Amazon Bedrock AgentCore must read prices from several competitor websites. The pages render prices with JavaScript, and each lookup needs several clicks through a cookie banner and a region selector. The team does not want to run or patch browser infrastructure, and each user session must stay isolated.\n\nWhich AgentCore capability should the agent use?",
+    "options": [
+      "AgentCore Browser, which gives each session a managed isolated browser.",
+      "AgentCore Code Interpreter, which runs Python code that downloads the pages.",
+      "AgentCore Gateway, which converts the competitor APIs into MCP tools.",
+      "AgentCore Memory, which stores the pages that earlier sessions visited."
+    ],
+    "answer": 0,
+    "explain": "AgentCore Browser runs a managed browser in an isolated session, so it executes the page JavaScript and can click through banners and selectors without browser infrastructure to operate. Code Interpreter downloads static responses and cannot drive the page, Gateway exposes APIs rather than rendering pages, and Memory stores context instead of browsing.",
+    "difficulty": "facile",
+    "tags": [
+      "agentcore",
+      "browser",
+      "tools",
+      "agents"
+    ],
+    "source": "Adattata da esperienze di candidati MLA-C02, CertSafari (AgentCore) — https://www.certsafari.com/exam-experiences/aws/machine-learning-engineer-associate",
+    "origin": "esterna",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 11
+    }
+  },
+  {
+    "id": "ch13-ext04",
+    "chapter": "ch13-genai-agents",
+    "q": "A platform team exposes 280 internal REST APIs to agents through Amazon Bedrock AgentCore Gateway. Every agent receives all the tool definitions in its prompt, and the list consumes most of the context window. Agents increasingly choose the wrong tool, and the team wants each request to see only the tools that fit it.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Enable semantic tool search on the Gateway so that a request returns only relevant tools.",
+      "Create one Gateway per team and give every agent access to all of the Gateways.",
+      "Increase the context window of the model and keep sending every tool definition.",
+      "Replace the Gateway with one Lambda function that forwards every call to the right API."
+    ],
+    "answer": 0,
+    "explain": "AgentCore Gateway can search its tools semantically and return only the tools that match the request, which keeps the prompt small and improves tool selection. Splitting the Gateways still exposes every tool, a larger context window does not fix wrong choices, and a forwarding function removes the managed authentication and MCP layer the team relies on.",
+    "difficulty": "media",
+    "tags": [
+      "agentcore",
+      "gateway",
+      "tools",
+      "context"
+    ],
+    "source": "Adattata da esperienze di candidati MLA-C02, CertSafari (AgentCore) — https://www.certsafari.com/exam-experiences/aws/machine-learning-engineer-associate",
+    "origin": "esterna",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 13
+    }
   }
 ]

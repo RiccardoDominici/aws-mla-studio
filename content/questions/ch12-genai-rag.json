@@ -2201,5 +2201,66 @@
       "chapter": "ch12-genai-rag",
       "slide": 16
     }
+  },
+  {
+    "id": "ch12-ext01",
+    "chapter": "ch12-genai-rag",
+    "q": "A procurement team builds an Amazon Bedrock knowledge base over 60,000 scanned supplier contracts. Many pages contain multi-column tables and charts. After ingestion, answers cite the correct contract but misstate the amounts, because the extracted text loses the table structure. The team wants a managed parser that preserves tables and figures, without running its own OCR pipeline.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Set the parsing strategy of the data source to Amazon Bedrock Data Automation.",
+      "Keep the default parser and increase the maximum chunk size of the data source.",
+      "Convert every page to text with Amazon Textract DetectDocumentText before ingestion.",
+      "Store the contracts in Amazon S3 Vectors and let a vision model read the pages at query time."
+    ],
+    "answer": 0,
+    "explain": "The default parser extracts text and loses the layout of tables and charts, so amounts reach the index without their columns. Amazon Bedrock Data Automation parses documents with layout awareness and is a selectable parsing strategy for a knowledge base data source. DetectDocumentText returns plain text without table structure, and reading pages with a vision model at query time does not fix the index.",
+    "difficulty": "media",
+    "tags": [
+      "knowledge-base",
+      "parser",
+      "multimodal",
+      "tables"
+    ],
+    "source": "Adattata da esperienze di candidati MLA-C02, CertSafari (GenAI) — https://www.certsafari.com/exam-experiences/aws/machine-learning-engineer-associate",
+    "origin": "esterna",
+    "domain": "1",
+    "task": "1.2",
+    "exam": [
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch12-genai-rag",
+      "slide": 10
+    }
+  },
+  {
+    "id": "ch12-ext02",
+    "chapter": "ch12-genai-rag",
+    "q": "A media company has an Amazon Bedrock knowledge base over 2 million chunks. The vectors were produced with Amazon Titan Text Embeddings V2. The team changes the embedding model of the knowledge base to Cohere Embed English for better retrieval on its corpus. The vector index accepts vectors of the same dimension, so the team expects the stored vectors to remain valid.\n\nWhat must the team do for retrieval to work correctly?",
+    "options": [
+      "Re-ingest every document so that all chunks are embedded again with the new model.",
+      "Keep the stored vectors and embed only the new documents with the new model.",
+      "Recreate the index with a different distance metric and keep the stored vectors.",
+      "Reduce the number of dimensions of the index so that the stored vectors fit."
+    ],
+    "answer": 0,
+    "explain": "An embedding model defines its own vector space, so vectors from two different models are not comparable even when both have 1,024 dimensions. Every chunk must be embedded again with the new model, which means re-ingesting the documents. Mixing vectors from both models, or changing only the metric or the dimensions, leaves the index inconsistent with the queries.",
+    "difficulty": "media",
+    "tags": [
+      "embeddings",
+      "knowledge-base",
+      "reindex"
+    ],
+    "source": "Adattata da esperienze di candidati MLA-C02, CertSafari (GenAI) — https://www.certsafari.com/exam-experiences/aws/machine-learning-engineer-associate",
+    "origin": "esterna",
+    "domain": "3",
+    "task": "3.2",
+    "exam": [
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch12-genai-rag",
+      "slide": 8
+    }
   }
 ]

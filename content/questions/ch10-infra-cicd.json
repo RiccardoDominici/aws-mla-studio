@@ -2301,5 +2301,37 @@
       "chapter": "ch10-infra-cicd",
       "slide": 15
     }
+  },
+  {
+    "id": "ch10-ext01",
+    "chapter": "ch10-infra-cicd",
+    "q": "A manufacturing company serves an open-weight foundation model on a SageMaker AI real-time endpoint with a single GPU. The deployment fails while the model loads, and the container logs show that the GPU runs out of memory before the first request. Throughput requirements are modest, the model must not be changed or retrained, and callers need synchronous responses.\n\nWhich change will let the endpoint serve the model?",
+    "options": [
+      "Use an instance type with several GPUs, and shard the model across them for serving.",
+      "Raise the instance count to four single-GPU instances behind the same endpoint.",
+      "Distill the model into a smaller student model and deploy the student on one GPU.",
+      "Switch the endpoint to asynchronous inference so that requests queue during loading."
+    ],
+    "answer": 0,
+    "explain": "The failure is GPU memory for the weights, so the model must be spread over more GPU memory; an instance type with several GPUs lets the serving stack shard the model across them. Four single-GPU instances each try to load the whole model and fail the same way, distillation produces a different model, and asynchronous inference changes the response contract without solving the load failure.",
+    "difficulty": "media",
+    "tags": [
+      "sagemaker",
+      "gpu",
+      "inference",
+      "out-of-memory"
+    ],
+    "source": "Adattata da VMExam – MLA-C02 sample questions — https://www.vmexam.com/aws/aws-mla-c02-certification-exam-sample-questions",
+    "origin": "esterna",
+    "domain": "3",
+    "task": "3.1",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 1
+    }
   }
 ]
