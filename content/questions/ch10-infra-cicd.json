@@ -2333,5 +2333,36 @@
       "chapter": "ch10-infra-cicd",
       "slide": 1
     }
+  },
+  {
+    "id": "ch10-ext02",
+    "chapter": "ch10-infra-cicd",
+    "q": "A life sciences company deploys a molecule-property model with AWS CodePipeline. A CodeBuild stage packages the trained model, and a deploy action updates the SageMaker AI endpoint. An engineer renamed the build output in the build project, and now every run stops at the deploy stage with this message: \"Deploy action failed: input artifact 'ModelPackage' was not found. Available artifacts: 'BuildOutput', 'SourceCode'.\" The build stage still succeeds.\n\nWhat should the ML engineer do to fix the pipeline?",
+    "options": [
+      "Set the input artifact of the deploy action to BuildOutput.",
+      "Increase the compute size of the CodeBuild project so that the build finishes.",
+      "Recreate the CodeConnection to the repository and rerun the pipeline from source.",
+      "Grant the pipeline role read access to every object in the artifact bucket."
+    ],
+    "answer": 0,
+    "explain": "The error lists the artifacts that the execution actually produced: BuildOutput and SourceCode. The deploy action still asks for an artifact named ModelPackage, which no longer exists after the rename, so its input artifact must point to BuildOutput. CodeBuild succeeded, so compute size is irrelevant, and the connection and bucket permissions do not change artifact names.",
+    "difficulty": "media",
+    "tags": [
+      "codepipeline",
+      "codebuild",
+      "artifacts",
+      "sagemaker"
+    ],
+    "source": "Adattata da VMExam – MLA-C02 sample questions — https://www.vmexam.com/aws/aws-mla-c02-certification-exam-sample-questions",
+    "origin": "esterna",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch10-infra-cicd",
+      "slide": 15
+    }
   }
 ]
