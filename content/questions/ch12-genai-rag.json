@@ -2262,5 +2262,37 @@
       "chapter": "ch12-genai-rag",
       "slide": 8
     }
+  },
+  {
+    "id": "ch12-ext03",
+    "chapter": "ch12-genai-rag",
+    "q": "A company refreshes an Amazon Bedrock knowledge base from Amazon S3 every week. The deployment pipeline currently syncs the production data source as soon as the new documents are approved. Last month, a change to the chunking settings lowered retrieval quality, and customers received wrong answers for two days before anyone noticed. The team must block a refresh when retrieval quality drops, using the same fixed question set to compare the new index with the current one.\n\nWhich change to the pipeline will meet these requirements?",
+    "options": [
+      "Sync the production data source as before, and add CloudWatch alarms on the generation model's latency, throttling, and error rate, with a dashboard for the on-call engineer.",
+      "Add a guardrail contextual grounding check to the assistant, block responses whose grounding score is below a threshold, and re-ingest the documents whenever the alarm fires.",
+      "Increase the number of retrieved chunks per query and lower the similarity threshold, so that more passages, including weaker matches, are sent to the model.",
+      "Build a separate knowledge base with the new settings, run a retrieve-only evaluation against the fixed question set, and sync production only if context relevance and coverage do not regress."
+    ],
+    "answer": 3,
+    "explain": "A separate knowledge base lets the pipeline evaluate the new chunking and embedding settings before production changes: a retrieve-only job reports context relevance and coverage on the same questions, and a gate compares them with the current baseline. Syncing first exposes customers. Latency and error alarms do not measure retrieval quality, a grounding check evaluates generated answers after the change, and returning more chunks does not test whether they are relevant.",
+    "difficulty": "media",
+    "tags": [
+      "rag",
+      "evaluation",
+      "ci-cd",
+      "knowledge-base"
+    ],
+    "source": "Adattata da ReadRoost – MLA-C02 practice questions — https://readroo.st/blog/mla-c02-practice-questions-free",
+    "origin": "esterna",
+    "domain": "3",
+    "task": "3.3",
+    "exam": [
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 6,
+      "approx": true
+    }
   }
 ]

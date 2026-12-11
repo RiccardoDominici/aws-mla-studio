@@ -4071,5 +4071,38 @@
       "chapter": "ch2-data-prep",
       "slide": 5
     }
+  },
+  {
+    "id": "ch8-ext04",
+    "chapter": "ch8-data-advanced",
+    "q": "A bank records about three million customer calls as plain-text transcripts in Amazon S3. Before the transcripts are used to fine-tune a support model, every customer name, phone number, and account number must be removed. The team wants a managed batch job that writes redacted copies of the transcripts to a separate S3 prefix, with no custom redaction code and no servers to manage.\n\nWhich solution will meet these requirements?",
+    "options": [
+      "Run an Amazon Macie sensitive data discovery job on the bucket, review its findings, and train on the objects that the job does not flag as sensitive.",
+      "Run an Amazon Comprehend PII entities detection job in ONLY_REDACTION mode with a redaction configuration, and write the output to the new prefix.",
+      "Encrypt the bucket with an AWS KMS customer managed key, and grant the training role permission to decrypt the objects while they are read.",
+      "Run Amazon Textract DetectDocumentText on every transcript, store the extracted text in the new prefix, and train on that text."
+    ],
+    "answer": 1,
+    "explain": "An asynchronous Comprehend PII entities detection job scans objects in S3 and, with Mode set to ONLY_REDACTION and a RedactionConfig that lists the PII entity types, writes redacted copies to the output prefix. Macie reports where sensitive data is but does not redact it, encryption leaves the PII readable to the training job, and Textract extracts text without removing personal data.",
+    "difficulty": "media",
+    "tags": [
+      "comprehend",
+      "pii",
+      "redaction",
+      "batch"
+    ],
+    "source": "Adattata da StudyTech AI – 15 MLA-C02 practice questions — https://studytech.ai/blog/aws-machine-learning-engineer-associate-practice-questions",
+    "origin": "esterna",
+    "domain": "1",
+    "task": "1.3",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch14-ai-services",
+      "slide": 2,
+      "approx": true
+    }
   }
 ]

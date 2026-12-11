@@ -2365,5 +2365,36 @@
       "chapter": "ch13-genai-agents",
       "slide": 13
     }
+  },
+  {
+    "id": "ch13-ext05",
+    "chapter": "ch13-genai-agents",
+    "q": "A RAG assistant on Amazon Bedrock sends a long system prompt, the retrieved knowledge base passages, and the current user message in one InvokeModel request with a guardrail. The system prompt and the retrieved passages are trusted. The security team wants the prompt attack filter to evaluate only the user message, and it wants the rest of the request to skip guardrail processing to reduce latency and cost.\n\nWhat should the ML engineer do?",
+    "options": [
+      "Move the system prompt and the retrieved passages into a second guardrail, and keep the existing guardrail only for the current user message.",
+      "Disable the prompt attack filter on requests that contain retrieved documents, and keep the other guardrail filters enabled for the same request.",
+      "Wrap the user message in guardrail input tags with a random tag suffix per request, and pass the same suffix in the guardrail configuration.",
+      "Place the user message after the retrieved passages, and rely on the guardrail to process only the last part of the prompt that follows them."
+    ],
+    "answer": 2,
+    "explain": "Input tags mark exactly which text a guardrail processes, and content outside the tags is skipped; the prompt attack filter requires input tags to be present. A fresh random tag suffix for each request prevents a user from closing the tag and appending instructions. A second guardrail cannot split one request, disabling the filter removes the protection, and position in the prompt does not scope the filter.",
+    "difficulty": "media",
+    "tags": [
+      "guardrails",
+      "prompt-attack",
+      "input-tags"
+    ],
+    "source": "Adattata da getnivaro (dev.to) – MLA-C02 practice questions — https://dev.to/getnivaro/mla-c02-practice-questions-2026-8-exam-style-questions-with-full-explanations-4jgc",
+    "origin": "esterna",
+    "domain": "4",
+    "task": "4.3",
+    "exam": [
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch13-genai-agents",
+      "slide": 19,
+      "approx": true
+    }
   }
 ]

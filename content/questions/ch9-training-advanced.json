@@ -2493,5 +2493,37 @@
       "chapter": "ch9-training-advanced",
       "slide": 7
     }
+  },
+  {
+    "id": "ch9-ext04",
+    "chapter": "ch9-training-advanced",
+    "q": "A team fine-tunes an image classifier with stochastic gradient descent and a constant learning rate. For the first 40 epochs the training and validation losses fall together, then both flatten while the validation curve oscillates slightly around its best value. Training from the start with a much lower constant rate was too slow, and the team cannot run a new hyperparameter search or change the architecture. The team wants the current run to settle into a better minimum.\n\nWhich change is MOST likely to help?",
+    "options": [
+      "Raise the learning rate after the plateau so that the optimizer leaves the flat region faster and reaches a lower loss sooner.",
+      "Add dropout and increase weight decay, then continue training with the same constant learning rate until the validation curve stops moving.",
+      "Keep the constant learning rate and train for many more epochs so that the oscillation around the plateau averages out.",
+      "Decay the learning rate when the validation metric stops improving, for example with a reduce-on-plateau schedule."
+    ],
+    "answer": 3,
+    "explain": "A schedule that lowers the learning rate when validation loss plateaus takes smaller steps near the minimum, which lets the optimizer settle instead of bouncing around it. Raising the rate overshoots; dropout and weight decay reduce capacity and do not address the step size; and more epochs at the same rate keep the same oscillation.",
+    "difficulty": "media",
+    "tags": [
+      "learning-rate",
+      "scheduler",
+      "training"
+    ],
+    "source": "Adattata da getnivaro (dev.to) – MLA-C02 practice questions — https://dev.to/getnivaro/mla-c02-practice-questions-2026-8-exam-style-questions-with-full-explanations-4jgc",
+    "origin": "esterna",
+    "domain": "2",
+    "task": "2.2",
+    "exam": [
+      "C01",
+      "C02"
+    ],
+    "lesson": {
+      "chapter": "ch9-training-advanced",
+      "slide": 6,
+      "approx": true
+    }
   }
 ]
