@@ -5326,1901 +5326,1901 @@
   },
   "ch4-deploy": {
    "audio": "audio/ch4-deploy.mp3",
-   "duration": 2075.15,
+   "duration": 1802.57,
    "sentences": [
     {
      "t0": 0.0,
-     "t1": 4.03,
+     "t1": 3.12,
      "slide": 0,
      "text": "Questo capitolo porta il modello dal training al servizio."
     },
     {
-     "t0": 4.28,
-     "t1": 8.72,
+     "t0": 3.37,
+     "t1": 7.05,
      "slide": 0,
      "text": "Il training produce pesi numerici, ma nessuno può ancora usarli."
     },
     {
-     "t0": 8.97,
-     "t1": 14.17,
+     "t0": 7.3,
+     "t1": 11.42,
      "slide": 0,
      "text": "Usare un modello per produrre predizioni su dati nuovi si chiama inferenza."
     },
     {
-     "t0": 14.42,
-     "t1": 19.49,
+     "t0": 11.67,
+     "t1": 15.91,
      "slide": 0,
      "text": "In SageMaker l'inferenza si configura con tre oggetti collegati tra loro."
     },
     {
-     "t0": 19.74,
-     "t1": 30.09,
+     "t0": 16.16,
+     "t1": 26.06,
      "slide": 0,
      "text": "Il primo è il file model.tar.gz, un archivio compresso su Amazon S3 che contiene i pesi addestrati e, se serve, il codice per caricarli ed eseguirli."
     },
     {
-     "t0": 30.34,
-     "t1": 38.25,
+     "t0": 26.31,
+     "t1": 33.15,
      "slide": 0,
      "text": "Il secondo è l'oggetto Model, che dice quale container usare, dove si trova l'archivio e quale ruolo IAM assumere."
     },
     {
-     "t0": 38.5,
-     "t1": 46.76,
+     "t0": 33.4,
+     "t1": 41.1,
      "slide": 0,
      "text": "Il terzo è l'EndpointConfig, che descrive l'infrastruttura: quante istanze, di quale tipo, e come dividere il traffico."
     },
     {
-     "t0": 47.01,
-     "t1": 53.74,
+     "t0": 41.35,
+     "t1": 47.85,
      "slide": 0,
      "text": "Con l'EndpointConfig si crea l'Endpoint, cioè l'istanza in esecuzione che riceve richieste HTTPS."
     },
     {
-     "t0": 53.99,
-     "t1": 58.09,
+     "t0": 48.1,
+     "t1": 51.6,
      "slide": 0,
      "text": "Ogni voce dell'EndpointConfig si chiama production variant."
     },
     {
-     "t0": 58.34,
-     "t1": 63.47,
+     "t0": 51.85,
+     "t1": 55.83,
      "slide": 0,
      "text": "Una variante lega un Model a un numero di istanze e a un peso di traffico."
     },
     {
-     "t0": 63.72,
-     "t1": 70.67,
+     "t0": 56.08,
+     "t1": 61.86,
      "slide": 0,
      "text": "Per questo l'A/B test, che vedremo più avanti, si costruisce con più varianti sullo stesso endpoint."
     },
     {
-     "t0": 70.92,
-     "t1": 77.51,
+     "t0": 62.11,
+     "t1": 68.33,
      "slide": 0,
      "text": "Ricordate la distinzione: il Model è il cosa, l'EndpointConfig è il come, l'Endpoint è il dove."
     },
     {
-     "t0": 77.76,
-     "t1": 84.56,
+     "t0": 68.58,
+     "t1": 73.84,
      "slide": 0,
      "text": "Quando una domanda chiede di cambiare il modello senza toccare l'infrastruttura, pensate al Model."
     },
     {
-     "t0": 84.81,
-     "t1": 90.3,
+     "t0": 74.09,
+     "t1": 78.81,
      "slide": 0,
      "text": "Quando chiede di cambiare tipo o numero di istanze, pensate all'EndpointConfig."
     },
     {
-     "t0": 90.55,
-     "t1": 96.38,
+     "t0": 79.06,
+     "t1": 83.84,
      "slide": 0,
      "text": "Nelle slide successive vedremo le cinque opzioni di inferenza e come sceglierne una."
     },
     {
-     "t0": 96.63,
-     "t1": 105.03,
+     "t0": 84.09,
+     "t1": 91.99,
      "slide": 1,
      "text": "L'endpoint real-time è un endpoint HTTPS sempre attivo, che gira su istanze dedicate e resta acceso anche senza traffico."
     },
     {
-     "t0": 105.28,
-     "t1": 111.66,
+     "t0": 92.24,
+     "t1": 97.34,
      "slide": 1,
      "text": "Quando una domanda parla di traffico costante e di risposte immediate, questa è la risposta."
     },
     {
-     "t0": 111.91,
-     "t1": 117.54,
+     "t0": 97.59,
+     "t1": 102.89,
      "slide": 1,
      "text": "Il limite del payload è di 25 MB e il tempo di risposta regolare è di 60 secondi."
     },
     {
-     "t0": 117.79,
-     "t1": 125.98,
+     "t0": 103.14,
+     "t1": 109.9,
      "slide": 1,
      "text": "Per le risposte in streaming, cioè il modello che manda pezzi di output mentre li produce, il tempo arriva a 8 minuti."
     },
     {
-     "t0": 126.23,
-     "t1": 130.95,
+     "t0": 110.15,
+     "t1": 114.45,
      "slide": 1,
      "text": "Alcuni materiali più vecchi indicano 6 MB come limite del real-time."
     },
     {
-     "t0": 131.2,
-     "t1": 137.1,
+     "t0": 114.7,
+     "t1": 120.3,
      "slide": 1,
      "text": "Il valore attuale è 25 MB, e una domanda che cita un numero va letta con questo dato."
     },
     {
-     "t0": 137.35,
-     "t1": 146.16,
+     "t0": 120.55,
+     "t1": 128.25,
      "slide": 1,
      "text": "Il container dentro l'endpoint deve ascoltare sulla porta 8080, accettare richieste POST su /invocations e rispondere su /ping."
     },
     {
-     "t0": 146.41,
-     "t1": 149.75,
+     "t0": 128.5,
+     "t1": 131.4,
      "slide": 1,
      "text": "SageMaker chiama /ping come controllo di salute."
     },
     {
-     "t0": 150.0,
-     "t1": 156.45,
+     "t0": 131.65,
+     "t1": 137.29,
      "slide": 1,
      "text": "Il container deve rispondere con 200 in modo costante, altrimenti l'istanza viene sostituita."
     },
     {
-     "t0": 156.7,
-     "t1": 166.84,
+     "t0": 137.54,
+     "t1": 145.92,
      "slide": 1,
      "text": "Un controllo che risponde sempre 200, anche quando il modello non è caricato, nasconde il guasto e continua a mandare traffico a un'istanza rotta."
     },
     {
-     "t0": 167.09,
-     "t1": 177.5,
+     "t0": 146.17,
+     "t1": 155.05,
      "slide": 1,
      "text": "Sull'endpoint si possono attivare l'auto scaling e il data capture, cioè la registrazione di richieste e risposte su S3, che alimenta il monitoraggio."
     },
     {
-     "t0": 177.75,
-     "t1": 184.34,
+     "t0": 155.3,
+     "t1": 161.08,
      "slide": 1,
      "text": "Il costo segue le istanze: si paga finché l'endpoint è acceso, anche se non arrivano richieste."
     },
     {
-     "t0": 184.59,
-     "t1": 196.88,
+     "t0": 161.33,
+     "t1": 171.37,
      "slide": 1,
      "text": "Esempio concreto: un sistema antifrode che deve rispondere in meno di 100 millisecondi a ogni transazione costante usa un real-time endpoint con almeno un'istanza sempre pronta."
     },
     {
-     "t0": 197.13,
-     "t1": 203.79,
+     "t0": 171.62,
+     "t1": 176.98,
      "slide": 1,
      "text": "Il real-time è la scelta giusta quando il costo fisso delle istanze è giustificato dal traffico."
     },
     {
-     "t0": 204.04,
-     "t1": 208.97,
+     "t0": 177.23,
+     "t1": 181.15,
      "slide": 2,
      "text": "L'inferenza serverless non richiede di scegliere né di gestire istanze."
     },
     {
-     "t0": 209.22,
-     "t1": 216.37,
+     "t0": 181.4,
+     "t1": 187.26,
      "slide": 2,
      "text": "SageMaker crea le risorse quando arrivano richieste e le scala fino a zero quando il traffico si ferma."
     },
     {
-     "t0": 216.62,
-     "t1": 225.02,
+     "t0": 187.51,
+     "t1": 194.49,
      "slide": 2,
      "text": "Si paga solo per il tempo di calcolo, misurato in millisecondi, e per i dati elaborati, e non per il tempo di inattività."
     },
     {
-     "t0": 225.27,
-     "t1": 229.99,
+     "t0": 194.74,
+     "t1": 198.9,
      "slide": 2,
      "text": "È perfetta per traffico intermittente, prototipi e ambienti di test."
     },
     {
-     "t0": 230.24,
-     "t1": 234.89,
+     "t0": 199.15,
+     "t1": 203.85,
      "slide": 2,
      "text": "I limiti da ricordare sono 4 MB di payload e 60 secondi di timeout."
     },
     {
-     "t0": 235.14,
-     "t1": 243.06,
+     "t0": 204.1,
+     "t1": 216.9,
      "slide": 2,
      "text": "La memoria si sceglie tra 1024, 2048, 3072, 4096, 5120 e 6144 MB, e le risorse di calcolo crescono in proporzione."
     },
     {
-     "t0": 243.31,
-     "t1": 247.54,
+     "t0": 217.15,
+     "t1": 221.21,
      "slide": 2,
      "text": "Il disco effimero è di 5 GB, indipendentemente dalla memoria."
     },
     {
-     "t0": 247.79,
-     "t1": 250.01,
+     "t0": 221.46,
+     "t1": 223.38,
      "slide": 2,
      "text": "Il punto debole è il cold start."
     },
     {
-     "t0": 250.26,
-     "t1": 261.09,
+     "t0": 223.63,
+     "t1": 232.81,
      "slide": 2,
      "text": "Quando l'endpoint non riceve traffico per un po' e arriva una richiesta, SageMaker deve avviare le risorse, scaricare il modello e far partire il container."
     },
     {
-     "t0": 261.34,
-     "t1": 265.99,
+     "t0": 233.06,
+     "t1": 236.74,
      "slide": 2,
      "text": "Questo ritardo si misura con la metrica CloudWatch OverheadLatency."
     },
     {
-     "t0": 266.24,
-     "t1": 272.97,
+     "t0": 236.99,
+     "t1": 242.21,
      "slide": 2,
      "text": "Un cold start può capitare anche quando le richieste concorrenti superano la concorrenza attuale."
     },
     {
-     "t0": 273.22,
-     "t1": 282.8,
+     "t0": 242.46,
+     "t1": 250.06,
      "slide": 2,
      "text": "La concorrenza massima per un singolo endpoint arriva a 200, mentre il totale condiviso tra gli endpoint serverless dipende dalla regione."
     },
     {
-     "t0": 283.05,
-     "t1": 293.12,
+     "t0": 250.31,
+     "t1": 258.49,
      "slide": 2,
      "text": "Per ridurre i cold start si usa la provisioned concurrency: SageMaker tiene pronto un numero definito di risorse, che rispondono in millisecondi."
     },
     {
-     "t0": 293.37,
-     "t1": 299.34,
+     "t0": 258.74,
+     "t1": 263.68,
      "slide": 2,
      "text": "Si paga anche la capacità riservata, quindi conviene quando i picchi sono prevedibili."
     },
     {
-     "t0": 299.59,
-     "t1": 309.24,
+     "t0": 263.93,
+     "t1": 272.09,
      "slide": 2,
      "text": "Il tranello è questo: se la domanda chiede una latenza costante sotto una soglia rigida, il serverless è escluso, anche con traffico basso."
     },
     {
-     "t0": 309.49,
-     "t1": 318.03,
+     "t0": 272.34,
+     "t1": 278.88,
      "slide": 3,
      "text": "Prima di scegliere il serverless bisogna controllare che la funzione richiesta sia supportata, perché l'esclusione è netta."
     },
     {
-     "t0": 318.28,
-     "t1": 324.59,
+     "t0": 279.13,
+     "t1": 285.19,
      "slide": 3,
      "text": "Il serverless non supporta GPU, i prodotti del marketplace AWS e i registry Docker privati."
     },
     {
-     "t0": 324.84,
-     "t1": 331.37,
+     "t0": 285.44,
+     "t1": 291.04,
      "slide": 3,
      "text": "Non supporta il multi-model endpoint, né la configurazione VPC e nemmeno la network isolation."
     },
     {
-     "t0": 331.62,
-     "t1": 334.74,
+     "t0": 291.29,
+     "t1": 294.01,
      "slide": 3,
      "text": "Non supporta il data capture e Model Monitor."
     },
     {
-     "t0": 334.99,
-     "t1": 342.84,
+     "t0": 294.26,
+     "t1": 300.3,
      "slide": 3,
      "text": "Se una domanda chiede il monitoraggio della qualità dei dati su un endpoint serverless, la risposta non è quella."
     },
     {
-     "t0": 343.09,
-     "t1": 350.79,
+     "t0": 300.55,
+     "t1": 306.63,
      "slide": 3,
      "text": "Non supporta le varianti multiple, cioè l'A/B test sullo stesso endpoint, e non supporta le inference pipeline."
     },
     {
-     "t0": 351.04,
-     "t1": 354.16,
+     "t0": 306.88,
+     "t1": 309.46,
      "slide": 3,
      "text": "Ci sono due regole di passaggio da ricordare."
     },
     {
-     "t0": 354.41,
-     "t1": 362.33,
+     "t0": 309.71,
+     "t1": 315.99,
      "slide": 3,
      "text": "Un endpoint real-time non si può convertire in serverless: l'aggiornamento viene rifiutato con un ValidationError."
     },
     {
-     "t0": 362.58,
-     "t1": 370.56,
+     "t0": 316.24,
+     "t1": 322.92,
      "slide": 3,
      "text": "Un endpoint serverless si può invece convertire in real-time, ma una volta fatta la modifica non si torna indietro."
     },
     {
-     "t0": 370.81,
-     "t1": 380.18,
+     "t0": 323.17,
+     "t1": 330.85,
      "slide": 3,
      "text": "È un tranello tipico: un team che parte dal serverless per risparmiare e poi ha bisogno di GPU deve creare un nuovo endpoint real-time."
     },
     {
-     "t0": 380.43,
-     "t1": 387.23,
+     "t0": 331.1,
+     "t1": 336.94,
      "slide": 3,
      "text": "Model Monitor, che compare in questa lista, va trattato con attenzione: è chiuso ai nuovi clienti."
     },
     {
-     "t0": 387.48,
-     "t1": 392.83,
+     "t0": 337.19,
+     "t1": 342.79,
      "slide": 3,
      "text": "Secondo l'annuncio AWS, dal 30 luglio 2026 non è più aperto ai nuovi clienti."
     },
     {
-     "t0": 393.08,
-     "t1": 397.59,
+     "t0": 343.04,
+     "t1": 347.4,
      "slide": 3,
      "text": "Chi lo usa già può continuare, ma AWS non prevede nuove funzioni."
     },
     {
-     "t0": 397.84,
-     "t1": 407.0,
+     "t0": 347.65,
+     "t1": 355.91,
      "slide": 3,
      "text": "AWS indica come alternativa una combinazione di soluzioni di monitoraggio open source pubblicate su GitHub, QuickSight e CloudWatch."
     },
     {
-     "t0": 407.25,
-     "t1": 413.57,
+     "t0": 356.16,
+     "t1": 361.9,
      "slide": 3,
      "text": "Il concetto di monitoraggio resta utile anche per la MLA-C02, anche se lo strumento cambia."
     },
     {
-     "t0": 413.82,
-     "t1": 416.74,
+     "t0": 362.15,
+     "t1": 364.73,
      "slide": 3,
      "text": "Il monitoraggio è trattato nel capitolo 5."
     },
     {
-     "t0": 416.99,
-     "t1": 426.43,
+     "t0": 364.98,
+     "t1": 372.94,
      "slide": 4,
      "text": "L'inferenza asincrona è pensata per richieste con payload grandi e tempi di elaborazione lunghi, fino a 1 GB di payload e fino a un'ora."
     },
     {
-     "t0": 426.68,
-     "t1": 429.04,
+     "t0": 373.19,
+     "t1": 375.31,
      "slide": 4,
      "text": "Il flusso è diverso dal real-time."
     },
     {
-     "t0": 429.29,
-     "t1": 436.09,
+     "t0": 375.56,
+     "t1": 381.88,
      "slide": 4,
      "text": "Il client scrive il payload su S3 e chiama InvokeEndpointAsync, passando il puntatore a quel file."
     },
     {
-     "t0": 436.34,
-     "t1": 445.64,
+     "t0": 382.13,
+     "t1": 389.93,
      "slide": 4,
      "text": "SageMaker mette la richiesta in una coda interna, risponde subito con un identificatore e con la posizione dell'output, e poi elabora."
     },
     {
-     "t0": 445.89,
-     "t1": 448.18,
+     "t0": 390.18,
+     "t1": 392.52,
      "slide": 4,
      "text": "Il risultato viene scritto su S3."
     },
     {
-     "t0": 448.43,
-     "t1": 453.99,
+     "t0": 392.77,
+     "t1": 397.71,
      "slide": 4,
      "text": "Se si configurano le notifiche SNS, arriva un messaggio di successo o di errore."
     },
     {
-     "t0": 454.24,
-     "t1": 461.25,
+     "t0": 397.96,
+     "t1": 404.42,
      "slide": 4,
      "text": "Il client quindi non aspetta una risposta HTTP che dura minuti: aspetta una notifica oppure legge S3."
     },
     {
-     "t0": 461.5,
-     "t1": 464.41,
+     "t0": 404.67,
+     "t1": 407.15,
      "slide": 4,
      "text": "Il vantaggio economico è lo scale to zero."
     },
     {
-     "t0": 464.66,
-     "t1": 472.02,
+     "t0": 407.4,
+     "t1": 413.08,
      "slide": 4,
      "text": "Quando non ci sono richieste il numero di istanze scende a zero, e si paga solo mentre l'endpoint elabora."
     },
     {
-     "t0": 472.27,
-     "t1": 481.99,
+     "t0": 413.33,
+     "t1": 421.71,
      "slide": 4,
      "text": "La configurazione è un AsyncInferenceConfig nell'EndpointConfig, e un endpoint con questa configurazione accetta solo invocazioni asincrone."
     },
     {
-     "t0": 482.24,
-     "t1": 496.47,
+     "t0": 421.96,
+     "t1": 435.24,
      "slide": 4,
      "text": "Nei casi tipici rientrano documenti NLP lunghi, immagini e video di grandi dimensioni, e in generale tutto ciò che supera i 25 MB del real-time o i 4 MB del serverless, purché la risposta non serva subito."
     },
     {
-     "t0": 496.72,
-     "t1": 500.05,
+     "t0": 435.49,
+     "t1": 438.17,
      "slide": 4,
      "text": "Il tranello più frequente è sbagliare il limite."
     },
     {
-     "t0": 500.3,
-     "t1": 507.31,
+     "t0": 438.42,
+     "t1": 445.28,
      "slide": 4,
      "text": "Un file da 800 MB con elaborazione di minuti va in asincrono, non nel real-time e non nel serverless."
     },
     {
-     "t0": 507.56,
-     "t1": 517.28,
+     "t0": 445.53,
+     "t1": 453.41,
      "slide": 4,
      "text": "Se invece l'input è un dataset intero che non ha bisogno di un endpoint, la risposta è il batch transform, che vediamo nella prossima slide."
     },
     {
-     "t0": 517.53,
-     "t1": 520.31,
+     "t0": 453.66,
+     "t1": 455.98,
      "slide": 5,
      "text": "Il batch transform non crea un endpoint."
     },
     {
-     "t0": 520.56,
-     "t1": 527.5,
+     "t0": 456.23,
+     "t1": 462.69,
      "slide": 5,
      "text": "È un job offline che legge uno o più dataset da S3, applica il modello e scrive le predizioni su S3."
     },
     {
-     "t0": 527.75,
-     "t1": 537.81,
+     "t0": 462.94,
+     "t1": 470.8,
      "slide": 5,
      "text": "Non c'è nulla da tenere acceso tra un'esecuzione e l'altra, quindi per lo scoring notturno di milioni di record è spesso l'opzione più economica."
     },
     {
-     "t0": 538.06,
-     "t1": 546.46,
+     "t0": 471.05,
+     "t1": 478.41,
      "slide": 5,
      "text": "Il job suddivide il lavoro tra le istanze, ma con una regola precisa: ogni file dell'input viene elaborato separatamente."
     },
     {
-     "t0": 546.71,
-     "t1": 552.06,
+     "t0": 478.66,
+     "t1": 483.4,
      "slide": 5,
      "text": "Se c'è un solo file grande, una sola istanza lavora e le altre restano ferme."
     },
     {
-     "t0": 552.31,
-     "t1": 561.68,
+     "t0": 483.65,
+     "t1": 491.91,
      "slide": 5,
      "text": "Per parallelizzare servono più file in input: un file grande, anche diviso in mini-batch, viene comunque elaborato da una sola istanza."
     },
     {
-     "t0": 561.93,
-     "t1": 566.93,
+     "t0": 492.16,
+     "t1": 496.32,
      "slide": 5,
      "text": "Il parametro SplitType impostato a Line suddivide il file riga per riga."
     },
     {
-     "t0": 567.18,
-     "t1": 573.91,
+     "t0": 496.57,
+     "t1": 502.73,
      "slide": 5,
      "text": "Il parametro MaxPayloadInMB controlla la dimensione di ogni richiesta, e non può superare 100 MB."
     },
     {
-     "t0": 574.16,
-     "t1": 580.62,
+     "t0": 502.98,
+     "t1": 508.14,
      "slide": 5,
      "text": "Il parametro BatchStrategy controlla come vengono raggruppati i record in ciascuna richiesta."
     },
     {
-     "t0": 580.87,
-     "t1": 591.0,
+     "t0": 508.39,
+     "t1": 517.91,
      "slide": 5,
      "text": "Se si usa MaxConcurrentTransforms, il valore ideale è pari al numero di worker del job, e il prodotto con MaxPayloadInMB non deve superare 100 MB."
     },
     {
-     "t0": 591.25,
-     "t1": 599.79,
+     "t0": 518.16,
+     "t1": 525.44,
      "slide": 5,
      "text": "L'output ha lo stesso nome del file di input con estensione .out, e le predizioni compaiono nello stesso ordine dei record."
     },
     {
-     "t0": 600.04,
-     "t1": 610.1,
+     "t0": 525.69,
+     "t1": 534.17,
      "slide": 5,
      "text": "Con AssembleWith impostato a Line le predizioni vengono concatenate con un a capo, ma il numero di file di output resta uguale a quello di input."
     },
     {
-     "t0": 610.35,
-     "t1": 615.28,
+     "t0": 534.42,
+     "t1": 538.66,
      "slide": 5,
      "text": "Il batch transform può elaborare dataset da gigabyte e tempi di giorni."
     },
     {
-     "t0": 615.53,
-     "t1": 624.63,
+     "t0": 538.91,
+     "t1": 546.53,
      "slide": 5,
      "text": "È il candidato naturale per predizioni precalcolate, per il preprocessing dei dati e per confrontare varianti su un validation set."
     },
     {
-     "t0": 624.88,
-     "t1": 635.29,
+     "t0": 546.78,
+     "t1": 555.18,
      "slide": 5,
      "text": "Il tranello: se la domanda chiede una risposta per ogni richiesta che arriva, il batch non è adatto, perché le predizioni vengono calcolate in blocco."
     },
     {
-     "t0": 635.54,
-     "t1": 643.24,
+     "t0": 555.43,
+     "t1": 561.19,
      "slide": 6,
      "text": "Mettiamo insieme le opzioni in un albero di decisione, che si legge partendo dalle parole chiave della domanda."
     },
     {
-     "t0": 643.49,
-     "t1": 646.13,
+     "t0": 561.44,
+     "t1": 563.52,
      "slide": 6,
      "text": "Il primo bivio è se serve un endpoint."
     },
     {
-     "t0": 646.38,
-     "t1": 659.02,
+     "t0": 563.77,
+     "t1": 575.17,
      "slide": 6,
      "text": "Se la domanda parla di dataset già in S3, di risultati notturni, di predizioni precalcolate o di milioni di record senza fretta, non serve un endpoint: si sceglie il batch transform."
     },
     {
-     "t0": 659.27,
-     "t1": 665.3,
+     "t0": 575.42,
+     "t1": 580.42,
      "slide": 6,
      "text": "Se invece serve una risposta per ogni richiesta, il secondo bivio riguarda il traffico."
     },
     {
-     "t0": 665.55,
-     "t1": 673.12,
+     "t0": 580.67,
+     "t1": 587.41,
      "slide": 6,
      "text": "Traffico costante, latenza sotto i 100 millisecondi, sistemi di frodi o raccomandazioni portano al real-time."
     },
     {
-     "t0": 673.37,
-     "t1": 686.84,
+     "t0": 587.66,
+     "t1": 599.46,
      "slide": 6,
      "text": "Traffico intermittente o imprevedibile, con periodi di inattività e tolleranza al cold start, porta al serverless, purché il modello non abbia bisogno di GPU, VPC o delle altre funzioni escluse."
     },
     {
-     "t0": 687.09,
-     "t1": 698.06,
+     "t0": 599.71,
+     "t1": 609.71,
      "slide": 6,
      "text": "Se il payload supera 4 MB, oppure l'elaborazione è lunga e la risposta può arrivare dopo minuti, il ramo giusto è l'asincrono, con limiti di 1 GB e di un'ora."
     },
     {
-     "t0": 698.31,
-     "t1": 704.97,
+     "t0": 609.96,
+     "t1": 615.86,
      "slide": 6,
      "text": "Se i modelli sono molti, poco usati e dello stesso framework, il ramo è il multi-model endpoint."
     },
     {
-     "t0": 705.22,
-     "t1": 717.3,
+     "t0": 616.11,
+     "t1": 625.83,
      "slide": 6,
      "text": "Se la domanda descrive container di framework diversi o una catena di preprocessing e predizione, il ramo è il multi-container o l'inference pipeline, che vedremo più avanti."
     },
     {
-     "t0": 717.55,
-     "t1": 723.1,
+     "t0": 626.08,
+     "t1": 630.66,
      "slide": 6,
      "text": "Il metodo è sempre lo stesso: partite dal vincolo più restrittivo della domanda."
     },
     {
-     "t0": 723.35,
-     "t1": 729.32,
+     "t0": 630.91,
+     "t1": 635.85,
      "slide": 6,
      "text": "Un requisito di latenza rigida esclude il serverless anche quando il traffico è basso."
     },
     {
-     "t0": 729.57,
-     "t1": 735.68,
+     "t0": 636.1,
+     "t1": 640.87,
      "slide": 6,
      "text": "Un requisito di payload grandi esclude il real-time anche quando il traffico è costante."
     },
     {
-     "t0": 735.93,
-     "t1": 743.5,
+     "t0": 641.12,
+     "t1": 646.82,
      "slide": 6,
      "text": "Solo dopo aver escluso le opzioni incompatibili con i vincoli si sceglie quella più economica tra le rimaste."
     },
     {
-     "t0": 743.75,
-     "t1": 750.83,
+     "t0": 647.07,
+     "t1": 652.69,
      "slide": 7,
      "text": "Le domande dell'esame usano parole chiave che sembrano indicare una risposta e ne nascondono un'altra."
     },
     {
-     "t0": 751.08,
-     "t1": 756.07,
+     "t0": 652.94,
+     "t1": 656.74,
      "slide": 7,
      "text": "Il primo tranello è il traffico imprevedibile con tolleranza ai ritardi."
     },
     {
-     "t0": 756.32,
-     "t1": 762.92,
+     "t0": 656.99,
+     "t1": 663.07,
      "slide": 7,
      "text": "La risposta sembra il serverless, ma se la domanda aggiunge GPU o VPC, il serverless è escluso."
     },
     {
-     "t0": 763.17,
-     "t1": 769.76,
+     "t0": 663.32,
+     "t1": 669.0,
      "slide": 7,
      "text": "Il secondo è il payload da 6 MB, che sembra il limite del real-time di una versione precedente."
     },
     {
-     "t0": 770.01,
-     "t1": 774.94,
+     "t0": 669.25,
+     "t1": 674.59,
      "slide": 7,
      "text": "Oggi il real-time arriva a 25 MB, mentre il serverless si ferma a 4 MB."
     },
     {
-     "t0": 775.19,
-     "t1": 781.93,
+     "t0": 674.84,
+     "t1": 681.16,
      "slide": 7,
      "text": "Il terzo è il file da 800 MB con elaborazione di minuti, che va in asincrono e non nel real-time."
     },
     {
-     "t0": 782.18,
-     "t1": 789.81,
+     "t0": 681.41,
+     "t1": 688.13,
      "slide": 7,
      "text": "Il quarto è il dataset di cinquanta milioni di transazioni salvate in S3, senza bisogno di risposte immediate."
     },
     {
-     "t0": 790.06,
-     "t1": 796.31,
+     "t0": 688.38,
+     "t1": 693.58,
      "slide": 7,
      "text": "La risposta è il batch transform, non l'asincrono, perché non serve una coda di richieste."
     },
     {
-     "t0": 796.56,
-     "t1": 803.57,
+     "t0": 693.83,
+     "t1": 699.67,
      "slide": 7,
      "text": "Il quinto è un'azienda che serve centinaia di modelli dello stesso framework, ciascuno usato di rado."
     },
     {
-     "t0": 803.82,
-     "t1": 810.21,
+     "t0": 699.92,
+     "t1": 705.36,
      "slide": 7,
      "text": "La risposta è un multi-model endpoint, non un endpoint per modello e non un job per modello."
     },
     {
-     "t0": 810.46,
-     "t1": 815.11,
+     "t0": 705.61,
+     "t1": 709.99,
      "slide": 7,
      "text": "Il sesto è un payload oltre 1 GB o un'elaborazione che dura giorni."
     },
     {
-     "t0": 815.36,
-     "t1": 819.45,
+     "t0": 710.24,
+     "t1": 713.76,
      "slide": 7,
      "text": "Qui l'asincrono non basta e la strada è il batch transform."
     },
     {
-     "t0": 819.7,
-     "t1": 826.92,
+     "t0": 714.01,
+     "t1": 719.77,
      "slide": 7,
      "text": "Quando leggete una domanda, cercate il vincolo più forte e verificate che l'opzione scelta non lo violi."
     },
     {
-     "t0": 827.17,
-     "t1": 836.47,
+     "t0": 720.02,
+     "t1": 727.98,
      "slide": 7,
      "text": "Spesso la domanda contiene due vincoli, uno di costo e uno di latenza, e la risposta giusta è quella che rispetta il vincolo più duro."
     },
     {
-     "t0": 836.72,
-     "t1": 839.22,
+     "t0": 728.23,
+     "t1": 730.33,
      "slide": 7,
      "text": "Un'altra trappola riguarda i numeri."
     },
     {
-     "t0": 839.47,
-     "t1": 847.04,
+     "t0": 730.58,
+     "t1": 736.92,
      "slide": 7,
      "text": "Se un'opzione sembra corretta ma il numero citato non corrisponde ai limiti attuali, la risposta è sbagliata."
     },
     {
-     "t0": 847.29,
-     "t1": 850.97,
+     "t0": 737.17,
+     "t1": 740.27,
      "slide": 8,
      "text": "Il multi-model endpoint risolve un problema di costo."
     },
     {
-     "t0": 851.22,
-     "t1": 859.34,
+     "t0": 740.52,
+     "t1": 747.46,
      "slide": 8,
      "text": "Centinaia di modelli dello stesso framework, ciascuno usato di rado, non devono occupare ciascuno la propria istanza."
     },
     {
-     "t0": 859.59,
-     "t1": 865.28,
+     "t0": 747.71,
+     "t1": 751.91,
      "slide": 8,
      "text": "Tutti i modelli condividono un gruppo di istanze e un container di serving comune."
     },
     {
-     "t0": 865.53,
-     "t1": 869.83,
+     "t0": 752.16,
+     "t1": 755.52,
      "slide": 8,
      "text": "I modelli non vengono scaricati tutti quando l'endpoint parte."
     },
     {
-     "t0": 870.08,
-     "t1": 881.75,
+     "t0": 755.77,
+     "t1": 765.63,
      "slide": 8,
      "text": "Quando arriva una richiesta per un modello, SageMaker la instrada a un'istanza, scarica il modello da S3 sul volume dell'istanza se non c'è già, e lo carica in memoria."
     },
     {
-     "t0": 882.0,
-     "t1": 888.66,
+     "t0": 765.88,
+     "t1": 771.02,
      "slide": 8,
      "text": "Le richieste successive allo stesso modello sono più veloci, perché il modello è già in memoria."
     },
     {
-     "t0": 888.91,
-     "t1": 894.32,
+     "t0": 771.27,
+     "t1": 776.11,
      "slide": 8,
      "text": "Se la memoria si riempie, SageMaker scarica dalla memoria i modelli non usati."
     },
     {
-     "t0": 894.57,
-     "t1": 900.96,
+     "t0": 776.36,
+     "t1": 781.08,
      "slide": 8,
      "text": "Questi restano sul volume dell'istanza e possono tornare in memoria senza un nuovo download."
     },
     {
-     "t0": 901.21,
-     "t1": 906.9,
+     "t0": 781.33,
+     "t1": 785.95,
      "slide": 8,
      "text": "Il modello si indica con il parametro TargetModel nella chiamata a InvokeEndpoint."
     },
     {
-     "t0": 907.15,
-     "t1": 911.94,
+     "t0": 786.2,
+     "t1": 790.76,
      "slide": 8,
      "text": "La chiave di condizione IAM sagemaker:TargetModel usa lo stesso nome."
     },
     {
-     "t0": 912.19,
-     "t1": 918.79,
+     "t0": 791.01,
+     "t1": 796.65,
      "slide": 8,
      "text": "Aggiungere un modello non richiede di aggiornare l'endpoint: basta caricarlo su S3 e invocarlo."
     },
     {
-     "t0": 919.04,
-     "t1": 927.02,
+     "t0": 796.9,
+     "t1": 803.22,
      "slide": 8,
      "text": "Il costo di questa soluzione è il primo accesso a un modello, che può essere lento, cioè il cold start del modello."
     },
     {
-     "t0": 927.27,
-     "t1": 931.5,
+     "t0": 803.47,
+     "t1": 806.77,
      "slide": 8,
      "text": "Per questo l'applicazione deve tollerare ritardi occasionali."
     },
     {
-     "t0": 931.75,
-     "t1": 937.31,
+     "t0": 807.02,
+     "t1": 811.4,
      "slide": 8,
      "text": "Il multi-model funziona bene quando i modelli hanno dimensioni e latenze simili."
     },
     {
-     "t0": 937.56,
-     "t1": 943.32,
+     "t0": 811.65,
+     "t1": 816.65,
      "slide": 8,
      "text": "Se un modello riceve molto più traffico degli altri, conviene un endpoint dedicato."
     },
     {
-     "t0": 943.57,
-     "t1": 948.01,
+     "t0": 816.9,
+     "t1": 822.42,
      "slide": 8,
      "text": "Supporta VPC, auto scaling, A/B test, e istanze sia CPU sia GPU."
     },
     {
-     "t0": 948.26,
-     "t1": 956.94,
+     "t0": 822.67,
+     "t1": 830.59,
      "slide": 8,
      "text": "La regola d'esame è semplice: stesso framework, molti modelli, traffico frammentato, e la risposta è il multi-model endpoint."
     },
     {
-     "t0": 957.19,
-     "t1": 965.03,
+     "t0": 830.84,
+     "t1": 837.72,
      "slide": 9,
      "text": "Quando i modelli usano framework diversi, il multi-model non basta, perché ogni container ha un ambiente diverso."
     },
     {
-     "t0": 965.28,
-     "t1": 973.06,
+     "t0": 837.97,
+     "t1": 844.79,
      "slide": 9,
      "text": "Il multi-container endpoint mette fino a 15 container diversi sullo stesso endpoint, e offre due modi di usarli."
     },
     {
-     "t0": 973.31,
-     "t1": 977.89,
+     "t0": 845.04,
+     "t1": 848.88,
      "slide": 9,
      "text": "Nel primo, i container girano in sequenza come inference pipeline."
     },
     {
-     "t0": 978.14,
-     "t1": 988.69,
+     "t0": 849.13,
+     "t1": 857.65,
      "slide": 9,
      "text": "Nel secondo si invoca un singolo container con la direct invocation: il campo TargetContainerHostname indica quale container deve ricevere la richiesta."
     },
     {
-     "t0": 988.94,
-     "t1": 995.4,
+     "t0": 857.9,
+     "t1": 863.26,
      "slide": 9,
      "text": "Di default, chi ha il permesso InvokeEndpoint può chiamare qualsiasi container dell'endpoint."
     },
     {
-     "t0": 995.65,
-     "t1": 1005.92,
+     "t0": 863.51,
+     "t1": 872.93,
      "slide": 9,
      "text": "Per limitarlo si usa la condition key sagemaker:TargetContainerHostname, che è diversa da sagemaker:TargetModel, la chiave dei multi-model endpoint."
     },
     {
-     "t0": 1006.17,
-     "t1": 1011.31,
+     "t0": 873.18,
+     "t1": 877.58,
      "slide": 9,
      "text": "L'inference pipeline è invece una sequenza lineare di da 2 a 15 container."
     },
     {
-     "t0": 1011.56,
-     "t1": 1016.0,
+     "t0": 877.83,
+     "t1": 881.63,
      "slide": 9,
      "text": "SageMaker gestisce la chiamata come una serie di richieste HTTP."
     },
     {
-     "t0": 1016.25,
-     "t1": 1024.23,
+     "t0": 881.88,
+     "t1": 888.68,
      "slide": 9,
      "text": "Il primo container riceve l'input, il suo output diventa l'input del secondo, e così via fino alla risposta finale."
     },
     {
-     "t0": 1024.48,
-     "t1": 1033.51,
+     "t0": 888.93,
+     "t1": 896.31,
      "slide": 9,
      "text": "I container girano sulle stesse istanze, quindi il passaggio tra loro è rapido, e non ci sono costi aggiuntivi oltre alle istanze."
     },
     {
-     "t0": 1033.76,
-     "t1": 1038.41,
+     "t0": 896.56,
+     "t1": 900.0,
      "slide": 9,
      "text": "È il modo classico di combinare il preprocessing con la predizione."
     },
     {
-     "t0": 1038.66,
-     "t1": 1047.61,
+     "t0": 900.25,
+     "t1": 907.93,
      "slide": 9,
      "text": "Per esempio, si possono usare i container di Spark ML o scikit-learn, che riusano i trasformatori sviluppati durante il training."
     },
     {
-     "t0": 1047.86,
-     "t1": 1056.54,
+     "t0": 908.18,
+     "t1": 915.52,
      "slide": 9,
      "text": "Un vincolo da ricordare: un multi-model endpoint può entrare in una inference pipeline solo come unico container multi-model."
     },
     {
-     "t0": 1056.79,
-     "t1": 1064.63,
+     "t0": 915.77,
+     "t1": 922.27,
      "slide": 9,
      "text": "In sintesi: container diversi che servono richieste indipendenti sono un multi-container con invocazione diretta."
     },
     {
-     "t0": 1064.88,
-     "t1": 1071.13,
+     "t0": 922.52,
+     "t1": 927.94,
      "slide": 9,
      "text": "Container in catena, dove ogni output alimenta il successivo, sono una inference pipeline."
     },
     {
-     "t0": 1071.38,
-     "t1": 1077.21,
+     "t0": 928.19,
+     "t1": 933.23,
      "slide": 9,
      "text": "Modelli simili dello stesso framework, in gran numero, sono un multi-model endpoint."
     },
     {
-     "t0": 1077.46,
-     "t1": 1085.44,
+     "t0": 933.48,
+     "t1": 940.16,
      "slide": 10,
      "text": "Le production variant servono a confrontare modelli, istanze o container sullo stesso endpoint, con traffico reale."
     },
     {
-     "t0": 1085.69,
-     "t1": 1090.76,
+     "t0": 940.41,
+     "t1": 944.63,
      "slide": 10,
      "text": "Ogni variante ha un peso, e il traffico si divide in proporzione ai pesi."
     },
     {
-     "t0": 1091.01,
-     "t1": 1095.66,
+     "t0": 944.88,
+     "t1": 949.2,
      "slide": 10,
      "text": "Con due varianti di peso 1 ciascuna, ognuna riceve il 50 per cento."
     },
     {
-     "t0": 1095.91,
-     "t1": 1100.42,
+     "t0": 949.45,
+     "t1": 953.37,
      "slide": 10,
      "text": "I pesi si impostano con InitialVariantWeight nell'EndpointConfig."
     },
     {
-     "t0": 1100.67,
-     "t1": 1108.1,
+     "t0": 953.62,
+     "t1": 959.5,
      "slide": 10,
      "text": "Si può anche mandare una richiesta a una variante precisa con il parametro TargetVariant di InvokeEndpoint."
     },
     {
-     "t0": 1108.35,
-     "t1": 1113.07,
+     "t0": 959.75,
+     "t1": 963.73,
      "slide": 10,
      "text": "In quel caso il routing mirato sostituisce la distribuzione casuale."
     },
     {
-     "t0": 1113.32,
-     "t1": 1122.21,
+     "t0": 963.98,
+     "t1": 971.2,
      "slide": 10,
      "text": "Per spostare il traffico senza aggiornare l'endpoint si usa UpdateEndpointWeightsAndCapacities, che cambia i pesi e la capacità."
     },
     {
-     "t0": 1122.46,
-     "t1": 1132.31,
+     "t0": 971.45,
+     "t1": 981.77,
      "slide": 10,
      "text": "La documentazione mostra la sequenza: prima 50 e 50, poi 25 e 75, poi 0 e 1 quando la variante nuova è migliore e la vecchia si può rimuovere."
     },
     {
-     "t0": 1132.56,
-     "t1": 1138.05,
+     "t0": 982.02,
+     "t1": 986.8,
      "slide": 10,
      "text": "Su CloudWatch si controllano le invocazioni e la latenza per ciascuna variante."
     },
     {
-     "t0": 1138.3,
-     "t1": 1141.0,
+     "t0": 987.05,
+     "t1": 989.47,
      "slide": 10,
      "text": "Lo shadow test è una strategia diversa."
     },
     {
-     "t0": 1141.25,
-     "t1": 1148.75,
+     "t0": 989.72,
+     "t1": 995.64,
      "slide": 10,
      "text": "Con ShadowProductionVariants nell'EndpointConfig si affianca alla variante di produzione una variante ombra."
     },
     {
-     "t0": 1149.0,
-     "t1": 1163.58,
+     "t0": 995.89,
+     "t1": 1007.49,
      "slide": 10,
      "text": "La documentazione la descrive come una variante di lunga durata, usata per validare un nuovo componente dello stack di serving, per esempio un container o un tipo di istanza, prima di promuoverlo in produzione."
     },
     {
-     "t0": 1163.83,
-     "t1": 1171.81,
+     "t0": 1007.74,
+     "t1": 1014.7,
      "slide": 10,
      "text": "Le strategie di rilascio graduale, cioè blue/green, canary e linear, con i relativi rollback, sono nel capitolo 10."
     },
     {
-     "t0": 1172.06,
-     "t1": 1176.3,
+     "t0": 1014.95,
+     "t1": 1018.37,
      "slide": 10,
      "text": "Il tranello è confondere l'A/B test con il rilascio graduale."
     },
     {
-     "t0": 1176.55,
-     "t1": 1181.89,
+     "t0": 1018.62,
+     "t1": 1023.3,
      "slide": 10,
      "text": "Nell'A/B test due varianti ricevono traffico reale e il peso decide la quota."
     },
     {
-     "t0": 1182.14,
-     "t1": 1188.53,
+     "t0": 1023.55,
+     "t1": 1028.43,
      "slide": 10,
      "text": "Nel rilascio graduale si sposta il traffico verso una nuova versione con meccanismi diversi."
     },
     {
-     "t0": 1188.78,
-     "t1": 1193.71,
+     "t0": 1028.68,
+     "t1": 1032.82,
      "slide": 11,
      "text": "Un endpoint esegue un container, e il container può essere di tre tipi."
     },
     {
-     "t0": 1193.96,
-     "t1": 1204.37,
+     "t0": 1033.07,
+     "t1": 1042.85,
      "slide": 11,
      "text": "Il primo è un Deep Learning Container prebuilt di AWS, cioè un'immagine con PyTorch, TensorFlow, MXNet, Hugging Face o altri framework già installati."
     },
     {
-     "t0": 1204.62,
-     "t1": 1211.14,
+     "t0": 1043.1,
+     "t1": 1048.66,
      "slide": 11,
      "text": "Il secondo è il container del framework scelto, dove si inserisce solo lo script di inferenza."
     },
     {
-     "t0": 1211.39,
-     "t1": 1219.65,
+     "t0": 1048.91,
+     "t1": 1057.73,
      "slide": 11,
      "text": "Il terzo è un container custom, portato su ECR, che rispetta il contratto di serving: porta 8080, /ping e /invocations."
     },
     {
-     "t0": 1219.9,
-     "t1": 1225.94,
+     "t0": 1057.98,
+     "t1": 1062.8,
      "slide": 11,
      "text": "Per i container di framework, lo script di inferenza definisce funzioni con nomi fissi."
     },
     {
-     "t0": 1226.19,
-     "t1": 1230.84,
+     "t0": 1063.05,
+     "t1": 1067.21,
      "slide": 11,
      "text": "La funzione model_fn riceve la cartella con il modello e lo carica."
     },
     {
-     "t0": 1231.09,
-     "t1": 1234.36,
+     "t0": 1067.46,
+     "t1": 1070.28,
      "slide": 11,
      "text": "Viene chiamata una volta, all'avvio del server."
     },
     {
-     "t0": 1234.61,
-     "t1": 1247.24,
+     "t0": 1070.53,
+     "t1": 1081.73,
      "slide": 11,
      "text": "Per ogni richiesta, il server chiama input_fn con il corpo e il tipo di contenuto, poi predict_fn con l'oggetto ottenuto e il modello, e infine output_fn, che serializza la risposta."
     },
     {
-     "t0": 1247.49,
-     "t1": 1253.81,
+     "t0": 1081.98,
+     "t1": 1089.16,
      "slide": 11,
      "text": "Nel container PyTorch, il default di input_fn accetta JSON, CSV o NPY e produce un tensore."
     },
     {
-     "t0": 1254.06,
-     "t1": 1259.54,
+     "t0": 1089.41,
+     "t1": 1096.13,
      "slide": 11,
      "text": "Il default di output_fn accetta application/json, text/csv e application/x-npy."
     },
     {
-     "t0": 1259.79,
-     "t1": 1266.39,
+     "t0": 1096.38,
+     "t1": 1102.56,
      "slide": 11,
      "text": "Per PyTorch, model_fn non ha un default, a meno di Elastic Inference, quindi va sempre scritto."
     },
     {
-     "t0": 1266.64,
-     "t1": 1272.74,
+     "t0": 1102.81,
+     "t1": 1108.09,
      "slide": 11,
      "text": "Nel container scikit-learn l'input diventa un array NumPy, e il comportamento è analogo."
     },
     {
-     "t0": 1272.99,
-     "t1": 1279.17,
+     "t0": 1108.34,
+     "t1": 1114.96,
      "slide": 11,
      "text": "Il modello è copiato in /opt/ml/model in sola lettura, dopo la decompressione del tar.gz."
     },
     {
-     "t0": 1279.42,
-     "t1": 1286.71,
+     "t0": 1115.21,
+     "t1": 1121.85,
      "slide": 11,
      "text": "Il contratto BYOC, cioè il container tutto proprio con i dettagli di ECR e Dockerfile, è nel capitolo 10."
     },
     {
-     "t0": 1286.96,
-     "t1": 1295.43,
+     "t0": 1122.1,
+     "t1": 1129.38,
      "slide": 11,
      "text": "Qui basta ricordare che il container deve rispondere sulla porta 8080, e che /ping deve dare un controllo di salute reale."
     },
     {
-     "t0": 1295.68,
-     "t1": 1300.82,
+     "t0": 1129.63,
+     "t1": 1133.47,
      "slide": 12,
      "text": "L'auto scaling aggiunge e toglie istanze da un endpoint in base al carico."
     },
     {
-     "t0": 1301.07,
-     "t1": 1303.77,
+     "t0": 1133.72,
+     "t1": 1136.03,
      "slide": 12,
      "text": "Così non si paga capacità inutilizzata."
     },
     {
-     "t0": 1304.02,
-     "t1": 1315.96,
+     "t0": 1136.28,
+     "t1": 1146.36,
      "slide": 12,
      "text": "Il meccanismo tipico è la target tracking policy: si fissa un valore obiettivo per una metrica, e SageMaker regola il numero di istanze per mantenerla vicina a quel valore."
     },
     {
-     "t0": 1316.21,
-     "t1": 1324.75,
+     "t0": 1146.61,
+     "t1": 1153.93,
      "slide": 12,
      "text": "La metrica predefinita per le varianti è SageMakerVariantInvocationsPerInstance, cioè il numero di invocazioni per istanza."
     },
     {
-     "t0": 1325.0,
-     "t1": 1330.42,
+     "t0": 1154.18,
+     "t1": 1158.92,
      "slide": 12,
      "text": "La documentazione usa come esempio un obiettivo di 70 invocazioni per istanza."
     },
     {
-     "t0": 1330.67,
-     "t1": 1338.79,
+     "t0": 1159.17,
+     "t1": 1165.61,
      "slide": 12,
      "text": "Per i carichi con molte richieste concorrenti esistono metriche ad alta risoluzione, come ConcurrentRequestsPerModel."
     },
     {
-     "t0": 1339.04,
-     "t1": 1345.98,
+     "t0": 1165.86,
+     "t1": 1171.38,
      "slide": 12,
      "text": "Queste emettono dati ogni 10 secondi, mentre le metriche standard emettono dati una volta al minuto."
     },
     {
-     "t0": 1346.23,
-     "t1": 1352.75,
+     "t0": 1171.63,
+     "t1": 1176.67,
      "slide": 12,
      "text": "Con le metriche ad alta risoluzione la policy reagisce più in fretta all'aumento del traffico."
     },
     {
-     "t0": 1353.0,
-     "t1": 1362.31,
+     "t0": 1176.92,
+     "t1": 1185.02,
      "slide": 12,
      "text": "Le policy hanno anche periodi di cooldown: ScaleOutCooldown regola l'aumento e ScaleInCooldown la riduzione, per evitare oscillazioni."
     },
     {
-     "t0": 1362.56,
-     "t1": 1364.57,
+     "t0": 1185.27,
+     "t1": 1187.03,
      "slide": 12,
      "text": "Per l'esame bastano due idee."
     },
     {
-     "t0": 1364.82,
-     "t1": 1372.59,
+     "t0": 1187.28,
+     "t1": 1193.66,
      "slide": 12,
      "text": "La prima è che l'auto scaling di un endpoint si basa su metriche di invocazione per istanza, non solo sulla CPU."
     },
     {
-     "t0": 1372.84,
-     "t1": 1380.48,
+     "t0": 1193.91,
+     "t1": 1200.39,
      "slide": 12,
      "text": "La seconda è che l'asincrono e il serverless scalano a zero, mentre il real-time è pensato per restare attivo."
     },
     {
-     "t0": 1380.73,
-     "t1": 1389.06,
+     "t0": 1200.64,
+     "t1": 1207.2,
      "slide": 12,
      "text": "Il dettaglio di minimo e massimo, delle policy programmate e della scelta delle metriche per il costo è nel capitolo 10."
     },
     {
-     "t0": 1389.31,
-     "t1": 1396.32,
+     "t0": 1207.45,
+     "t1": 1213.69,
      "slide": 13,
      "text": "SageMaker Pipelines è il servizio MLOps per definire il ciclo di vita del modello come grafo di step."
     },
     {
-     "t0": 1396.57,
-     "t1": 1400.6,
+     "t0": 1213.94,
+     "t1": 1217.6,
      "slide": 13,
      "text": "Un pipeline è un DAG, cioè un grafo orientato senza cicli."
     },
     {
-     "t0": 1400.85,
-     "t1": 1405.5,
+     "t0": 1217.85,
+     "t1": 1221.91,
      "slide": 13,
      "text": "Ogni nodo è uno step, e le frecce nascono dalle dipendenze di dati."
     },
     {
-     "t0": 1405.75,
-     "t1": 1415.12,
+     "t0": 1222.16,
+     "t1": 1229.58,
      "slide": 13,
      "text": "Se lo step di training usa l'output dello step di preprocessing, la dipendenza è creata dal riferimento alla proprietà di quell'output."
     },
     {
-     "t0": 1415.37,
-     "t1": 1420.16,
+     "t0": 1229.83,
+     "t1": 1233.71,
      "slide": 13,
      "text": "SageMaker esegue gli step nell'ordine che rispetta queste dipendenze."
     },
     {
-     "t0": 1420.41,
-     "t1": 1423.67,
+     "t0": 1233.96,
+     "t1": 1236.74,
      "slide": 13,
      "text": "I parametri rendono il pipeline riutilizzabile."
     },
     {
-     "t0": 1423.92,
-     "t1": 1431.76,
+     "t0": 1236.99,
+     "t1": 1243.99,
      "slide": 13,
      "text": "Si dichiarano con ParameterString, ParameterInteger, ParameterFloat o ParameterBoolean, con un valore di default."
     },
     {
-     "t0": 1432.01,
-     "t1": 1439.72,
+     "t0": 1244.24,
+     "t1": 1251.36,
      "slide": 13,
      "text": "Si usano al posto dei valori fissi, per esempio per il tipo di istanza, il percorso S3 o una soglia di qualità."
     },
     {
-     "t0": 1439.97,
-     "t1": 1446.98,
+     "t0": 1251.61,
+     "t1": 1257.41,
      "slide": 13,
      "text": "Al momento dell'esecuzione si può cambiare il valore con pipeline.start e un dizionario di parametri."
     },
     {
-     "t0": 1447.23,
-     "t1": 1450.22,
+     "t0": 1257.66,
+     "t1": 1259.98,
      "slide": 13,
      "text": "Quelli non specificati prendono il default."
     },
     {
-     "t0": 1450.47,
-     "t1": 1458.17,
+     "t0": 1260.23,
+     "t1": 1266.3,
      "slide": 13,
      "text": "Nel pipeline questi valori non sono ancora numeri, quindi non si possono concatenare con operazioni di stringa."
     },
     {
-     "t0": 1458.42,
-     "t1": 1460.09,
+     "t0": 1266.55,
+     "t1": 1268.19,
      "slide": 13,
      "text": "Si usa la funzione Join."
     },
     {
-     "t0": 1460.34,
-     "t1": 1466.65,
+     "t0": 1268.44,
+     "t1": 1273.24,
      "slide": 13,
      "text": "Il caching riusa l'output di uno step precedente quando configurazione e input sono uguali."
     },
     {
-     "t0": 1466.9,
-     "t1": 1474.61,
+     "t0": 1273.49,
+     "t1": 1280.91,
      "slide": 13,
      "text": "Si attiva con CacheConfig, con Enabled impostato a true e un tempo di scadenza ExpireAfter in formato ISO 8601."
     },
     {
-     "t0": 1474.86,
-     "t1": 1477.01,
+     "t0": 1281.16,
+     "t1": 1283.48,
      "slide": 13,
      "text": "Per esempio PT1H indica un'ora."
     },
     {
-     "t0": 1477.26,
-     "t1": 1479.83,
+     "t0": 1283.73,
+     "t1": 1285.81,
      "slide": 13,
      "text": "Il caching è disattivato per default."
     },
     {
-     "t0": 1480.08,
-     "t1": 1486.33,
+     "t0": 1286.06,
+     "t1": 1291.4,
      "slide": 13,
      "text": "Riusa solo esecuzioni riuscite, mai quelle fallite, e vale solo dentro lo stesso pipeline."
     },
     {
-     "t0": 1486.58,
-     "t1": 1493.59,
+     "t0": 1291.65,
+     "t1": 1299.23,
      "slide": 13,
      "text": "È disponibile per Processing, Training, Tuning, AutoML, Transform, ClarifyCheck, QualityCheck ed EMR."
     },
     {
-     "t0": 1493.84,
-     "t1": 1500.85,
+     "t0": 1299.48,
+     "t1": 1305.24,
      "slide": 13,
      "text": "Il risultato è meno costo e iterazioni più rapide, perché gli step invariati non vengono ricalcolati."
     },
     {
-     "t0": 1501.1,
-     "t1": 1507.76,
+     "t0": 1305.49,
+     "t1": 1311.45,
      "slide": 14,
      "text": "Gli step disponibili in SageMaker Pipelines sono diversi, ed è utile riconoscerli nelle domande."
     },
     {
-     "t0": 1508.01,
-     "t1": 1513.36,
+     "t0": 1311.7,
+     "t1": 1316.02,
      "slide": 14,
      "text": "Processing esegue codice di preprocessing o di valutazione in un job gestito."
     },
     {
-     "t0": 1513.61,
-     "t1": 1515.62,
+     "t0": 1316.27,
+     "t1": 1317.93,
      "slide": 14,
      "text": "Training addestra un modello."
     },
     {
-     "t0": 1515.87,
-     "t1": 1519.41,
+     "t0": 1318.18,
+     "t1": 1320.86,
      "slide": 14,
      "text": "Tuning esegue l'ottimizzazione degli iperparametri."
     },
     {
-     "t0": 1519.66,
-     "t1": 1521.6,
+     "t0": 1321.11,
+     "t1": 1323.59,
      "slide": 14,
      "text": "AutoML lancia un job AutoML."
     },
     {
-     "t0": 1521.85,
-     "t1": 1531.23,
+     "t0": 1323.84,
+     "t1": 1332.81,
      "slide": 14,
      "text": "Model, Create model e Register model gestiscono il modello: lo definiscono, lo creano in SageMaker, o lo registrano nel Model Registry."
     },
     {
-     "t0": 1531.48,
-     "t1": 1533.56,
+     "t0": 1333.06,
+     "t1": 1335.12,
      "slide": 14,
      "text": "Deploy model crea un endpoint."
     },
     {
-     "t0": 1533.81,
-     "t1": 1536.31,
+     "t0": 1335.37,
+     "t1": 1337.51,
      "slide": 14,
      "text": "Transform esegue un batch transform."
     },
     {
-     "t0": 1536.56,
-     "t1": 1540.65,
+     "t0": 1337.76,
+     "t1": 1340.96,
      "slide": 14,
      "text": "Condition confronta valori e sceglie il ramo da percorrere."
     },
     {
-     "t0": 1540.9,
-     "t1": 1543.61,
+     "t0": 1341.21,
+     "t1": 1343.53,
      "slide": 14,
      "text": "Fail termina la pipeline con un errore."
     },
     {
-     "t0": 1543.86,
-     "t1": 1547.26,
+     "t0": 1343.78,
+     "t1": 1346.5,
      "slide": 14,
      "text": "Callback si ferma e attende una risposta esterna."
     },
     {
-     "t0": 1547.51,
-     "t1": 1549.39,
+     "t0": 1346.75,
+     "t1": 1348.57,
      "slide": 14,
      "text": "Lambda esegue una funzione."
     },
     {
-     "t0": 1549.64,
-     "t1": 1559.98,
+     "t0": 1348.82,
+     "t1": 1357.78,
      "slide": 14,
      "text": "ClarifyCheck e QualityCheck confrontano il modello con una baseline: il primo per bias e spiegabilità, il secondo per qualità dei dati e del modello."
     },
     {
-     "t0": 1560.23,
-     "t1": 1572.1,
+     "t0": 1358.03,
+     "t1": 1368.47,
      "slide": 14,
      "text": "Model Monitor e Clarify sono chiusi ai nuovi clienti: per un progetto nuovo, la strada indicata da AWS è la combinazione di soluzioni open source, QuickSight e CloudWatch."
     },
     {
-     "t0": 1572.35,
-     "t1": 1577.07,
+     "t0": 1368.72,
+     "t1": 1373.52,
      "slide": 14,
      "text": "EMR, EMR serverless e Notebook job eseguono altri carichi di lavoro."
     },
     {
-     "t0": 1577.32,
-     "t1": 1582.11,
+     "t0": 1373.77,
+     "t1": 1377.73,
      "slide": 14,
      "text": "Un tranello frequente è lo step Evaluation, che non esiste come tipo."
     },
     {
-     "t0": 1582.36,
-     "t1": 1588.26,
+     "t0": 1377.98,
+     "t1": 1382.54,
      "slide": 14,
      "text": "La valutazione si fa con uno step Processing che scrive un file JSON con le metriche."
     },
     {
-     "t0": 1588.51,
-     "t1": 1593.02,
+     "t0": 1382.79,
+     "t1": 1386.79,
      "slide": 14,
      "text": "La Condition legge quel file con JsonGet tramite un PropertyFile."
     },
     {
-     "t0": 1593.27,
-     "t1": 1600.07,
+     "t0": 1387.04,
+     "t1": 1392.48,
      "slide": 14,
      "text": "Lo step Callback serve quando la pipeline deve aspettare una decisione umana o un sistema esterno."
     },
     {
-     "t0": 1600.32,
-     "t1": 1611.57,
+     "t0": 1392.73,
+     "t1": 1402.35,
      "slide": 14,
      "text": "Pipelines invia un messaggio su una coda SQS con un token, e il processo esterno risponde con SendPipelineExecutionStepSuccess o SendPipelineExecutionStepFailure."
     },
     {
-     "t0": 1611.82,
-     "t1": 1621.68,
+     "t0": 1402.6,
+     "t1": 1411.4,
      "slide": 14,
      "text": "Lo step Lambda ha un timeout di default di 120 secondi e un massimo di 10 minuti, e non può essere fermato mentre la funzione è in esecuzione."
     },
     {
-     "t0": 1621.93,
-     "t1": 1624.98,
+     "t0": 1411.65,
+     "t1": 1413.97,
      "slide": 14,
      "text": "Per le attese lunghe la risposta è Callback."
     },
     {
-     "t0": 1625.23,
-     "t1": 1630.78,
+     "t0": 1414.22,
+     "t1": 1418.94,
      "slide": 15,
      "text": "Vediamo una pipeline completa, seguendo l'esempio classico della documentazione."
     },
     {
-     "t0": 1631.03,
-     "t1": 1632.84,
+     "t0": 1419.19,
+     "t1": 1421.09,
      "slide": 15,
      "text": "Primo step, un Processing."
     },
     {
-     "t0": 1633.09,
-     "t1": 1638.5,
+     "t0": 1421.34,
+     "t1": 1425.98,
      "slide": 15,
      "text": "Prende il dataset grezzo da S3, pulisce i dati e lo divide in training e test."
     },
     {
-     "t0": 1638.75,
-     "t1": 1640.56,
+     "t0": 1426.23,
+     "t1": 1428.19,
      "slide": 15,
      "text": "Secondo step, un Training."
     },
     {
-     "t0": 1640.81,
-     "t1": 1646.43,
+     "t0": 1428.44,
+     "t1": 1433.38,
      "slide": 15,
      "text": "Addestra il modello sul dataset di training, e il risultato è un artefatto su S3."
     },
     {
-     "t0": 1646.68,
-     "t1": 1654.59,
+     "t0": 1433.63,
+     "t1": 1439.91,
      "slide": 15,
      "text": "Il passo successivo fa riferimento a quell'artefatto tramite una proprietà dello step, e così nasce la dipendenza."
     },
     {
-     "t0": 1654.84,
-     "t1": 1657.06,
+     "t0": 1440.16,
+     "t1": 1442.48,
      "slide": 15,
      "text": "Terzo step, un altro Processing."
     },
     {
-     "t0": 1657.31,
-     "t1": 1666.34,
+     "t0": 1442.73,
+     "t1": 1450.49,
      "slide": 15,
      "text": "Carica il modello e il test set, calcola le metriche, per esempio l'errore quadratico medio, e scrive un file JSON di valutazione."
     },
     {
-     "t0": 1666.59,
-     "t1": 1668.46,
+     "t0": 1450.74,
+     "t1": 1452.74,
      "slide": 15,
      "text": "Quarto step, una Condition."
     },
     {
-     "t0": 1668.71,
-     "t1": 1676.28,
+     "t0": 1452.99,
+     "t1": 1459.55,
      "slide": 15,
      "text": "Legge il valore dell'errore da quel file con JsonGet, tramite un PropertyFile, e lo confronta con una soglia."
     },
     {
-     "t0": 1676.53,
-     "t1": 1683.19,
+     "t0": 1459.8,
+     "t1": 1465.22,
      "slide": 15,
      "text": "La soglia è un ParameterFloat, quindi può cambiare a ogni esecuzione senza modificare il codice."
     },
     {
-     "t0": 1683.44,
-     "t1": 1688.93,
+     "t0": 1465.47,
+     "t1": 1470.23,
      "slide": 15,
      "text": "Se l'errore è sotto soglia, il ramo vero registra il modello e crea il modello."
     },
     {
-     "t0": 1689.18,
-     "t1": 1695.56,
+     "t0": 1470.48,
+     "t1": 1475.6,
      "slide": 15,
      "text": "Altrimenti il ramo falso esegue uno step Fail, che chiude la run con un messaggio di errore."
     },
     {
-     "t0": 1695.81,
-     "t1": 1697.69,
+     "t0": 1475.85,
+     "t1": 1477.99,
      "slide": 15,
      "text": "Quinto step, RegisterModel."
     },
     {
-     "t0": 1697.94,
-     "t1": 1704.18,
+     "t0": 1478.24,
+     "t1": 1483.52,
      "slide": 15,
      "text": "Crea un model package nel Model Registry, con stato di approvazione PendingManualApproval."
     },
     {
-     "t0": 1704.43,
-     "t1": 1710.27,
+     "t0": 1483.77,
+     "t1": 1488.39,
      "slide": 15,
      "text": "A questo punto la pipeline di training è finita, e il modello attende una decisione."
     },
     {
-     "t0": 1710.52,
-     "t1": 1716.35,
+     "t0": 1488.64,
+     "t1": 1493.8,
      "slide": 15,
      "text": "Ogni step è tracciato: si vede quale è riuscito, quale è fallito e con quali output."
     },
     {
-     "t0": 1716.6,
-     "t1": 1723.47,
+     "t0": 1494.05,
+     "t1": 1499.57,
      "slide": 15,
      "text": "Il vantaggio è che lo stesso ciclo si rilancia cambiando solo i parametri, senza toccare il codice."
     },
     {
-     "t0": 1723.72,
-     "t1": 1729.55,
+     "t0": 1499.82,
+     "t1": 1504.3,
      "slide": 15,
      "text": "Il caching evita di ripetere il preprocessing se dati e configurazione non cambiano."
     },
     {
-     "t0": 1729.8,
-     "t1": 1735.63,
+     "t0": 1504.55,
+     "t1": 1508.89,
      "slide": 15,
      "text": "Per l'esame ricordate che approvazione e deploy non sono nella pipeline di training."
     },
     {
-     "t0": 1735.88,
-     "t1": 1739.21,
+     "t0": 1509.14,
+     "t1": 1511.92,
      "slide": 15,
      "text": "Partono dopo, quando il modello viene approvato."
     },
     {
-     "t0": 1739.46,
-     "t1": 1743.28,
+     "t0": 1512.17,
+     "t1": 1515.37,
      "slide": 16,
      "text": "Il Model Registry è il catalogo versionato dei modelli."
     },
     {
-     "t0": 1743.53,
-     "t1": 1750.19,
+     "t0": 1515.62,
+     "t1": 1520.7,
      "slide": 16,
      "text": "Un model package group raccoglie tutte le versioni di un modello che risolve lo stesso problema."
     },
     {
-     "t0": 1750.44,
-     "t1": 1756.69,
+     "t0": 1520.95,
+     "t1": 1525.87,
      "slide": 16,
      "text": "Ogni esecuzione di training che registra un modello aggiunge una nuova versione al gruppo."
     },
     {
-     "t0": 1756.94,
-     "t1": 1762.77,
+     "t0": 1526.12,
+     "t1": 1530.94,
      "slide": 16,
      "text": "Ogni versione porta con sé metadati e metriche, per esempio l'errore di validazione."
     },
     {
-     "t0": 1763.02,
-     "t1": 1767.81,
+     "t0": 1531.19,
+     "t1": 1535.15,
      "slide": 16,
      "text": "Porta anche il lineage, cioè da quali dati e da quale training nasce."
     },
     {
-     "t0": 1768.06,
-     "t1": 1771.53,
+     "t0": 1535.4,
+     "t1": 1538.26,
      "slide": 16,
      "text": "Lo stato di approvazione è il cancello di qualità."
     },
     {
-     "t0": 1771.78,
-     "t1": 1776.92,
+     "t0": 1538.51,
+     "t1": 1542.81,
      "slide": 16,
      "text": "Alla registrazione si imposta ModelApprovalStatus a PendingManualApproval."
     },
     {
-     "t0": 1777.17,
-     "t1": 1782.79,
+     "t0": 1543.06,
+     "t1": 1547.96,
      "slide": 16,
      "text": "Poi una persona, o una regola automatica, lo porta ad Approved oppure a Rejected."
     },
     {
-     "t0": 1783.04,
-     "t1": 1787.62,
+     "t0": 1548.21,
+     "t1": 1551.95,
      "slide": 16,
      "text": "Nei template di Projects le transizioni hanno conseguenze precise."
     },
     {
-     "t0": 1787.87,
-     "t1": 1793.71,
+     "t0": 1552.2,
+     "t1": 1556.98,
      "slide": 16,
      "text": "Da PendingManualApproval ad Approved parte il deploy CI/CD della versione approvata."
     },
     {
-     "t0": 1793.96,
-     "t1": 1797.7,
+     "t0": 1557.23,
+     "t1": 1560.45,
      "slide": 16,
      "text": "Da PendingManualApproval a Rejected non succede nulla."
     },
     {
-     "t0": 1797.95,
-     "t1": 1801.36,
+     "t0": 1560.7,
+     "t1": 1563.42,
      "slide": 16,
      "text": "Da Rejected ad Approved parte di nuovo il deploy."
     },
     {
-     "t0": 1801.61,
-     "t1": 1806.95,
+     "t0": 1563.67,
+     "t1": 1567.83,
      "slide": 16,
      "text": "Da Approved a Rejected parte un deploy dell'ultima versione ancora approvata."
     },
     {
-     "t0": 1807.2,
-     "t1": 1808.8,
+     "t0": 1568.08,
+     "t1": 1569.66,
      "slide": 16,
      "text": "Dove entra EventBridge?"
     },
     {
-     "t0": 1809.05,
-     "t1": 1817.52,
+     "t0": 1569.91,
+     "t1": 1576.77,
      "slide": 16,
      "text": "Una regola EventBridge può osservare il cambio di stato nel registry e avviare il passo successivo, per esempio il deploy."
     },
     {
-     "t0": 1817.77,
-     "t1": 1826.1,
+     "t0": 1577.02,
+     "t1": 1583.5,
      "slide": 16,
      "text": "Il template con Jenkins lo fa esattamente così, con una regola che controlla il registry per i modelli appena approvati."
     },
     {
-     "t0": 1826.35,
-     "t1": 1830.23,
+     "t0": 1583.75,
+     "t1": 1586.67,
      "slide": 16,
      "text": "Il tranello dell'esame riguarda l'attesa di una persona."
     },
     {
-     "t0": 1830.48,
-     "t1": 1835.48,
+     "t0": 1586.92,
+     "t1": 1591.24,
      "slide": 16,
      "text": "Se la pipeline deve aspettare un'approvazione umana, usate CallbackStep."
     },
     {
-     "t0": 1835.73,
-     "t1": 1842.6,
+     "t0": 1591.49,
+     "t1": 1597.15,
      "slide": 16,
      "text": "Una LambdaStep non può aspettare una decisione umana, perché il suo timeout massimo è di 10 minuti."
     },
     {
-     "t0": 1842.85,
-     "t1": 1854.86,
+     "t0": 1597.4,
+     "t1": 1607.88,
      "slide": 16,
      "text": "Il modo più pulito è spesso non tenere la pipeline aperta: la pipeline registra il modello con PendingManualApproval, e l'approvazione, tramite EventBridge, avvia il deploy."
     },
     {
-     "t0": 1855.11,
-     "t1": 1858.86,
+     "t0": 1608.13,
+     "t1": 1611.87,
      "slide": 17,
      "text": "SageMaker Projects automatizza l'MLOps con i template."
     },
     {
-     "t0": 1859.11,
-     "t1": 1867.44,
+     "t0": 1612.12,
+     "t1": 1618.92,
      "slide": 17,
      "text": "Un template è un prodotto di Service Catalog che Studio rende disponibile agli utenti, e crea l'infrastruttura di CI/CD."
     },
     {
-     "t0": 1867.69,
-     "t1": 1875.46,
+     "t0": 1619.17,
+     "t1": 1625.65,
      "slide": 17,
      "text": "Il template con repository Git di terze parti e CodePipeline ha un primo tipo, che riguarda building e training."
     },
     {
-     "t0": 1875.71,
-     "t1": 1881.2,
+     "t0": 1625.9,
+     "t1": 1630.58,
      "slide": 17,
      "text": "Crea una pipeline SageMaker, la esegue e la aggiorna dal codice nel repository."
     },
     {
-     "t0": 1881.45,
-     "t1": 1884.16,
+     "t0": 1630.83,
+     "t1": 1632.9,
      "slide": 17,
      "text": "Il secondo tipo riguarda il deployment."
     },
     {
-     "t0": 1884.41,
-     "t1": 1893.36,
+     "t0": 1633.15,
+     "t1": 1640.03,
      "slide": 17,
      "text": "Distribuisce il modello in staging e in produzione con CloudFormation, e tra i due ambienti c'è un passo di approvazione manuale."
     },
     {
-     "t0": 1893.61,
-     "t1": 1899.93,
+     "t0": 1640.28,
+     "t1": 1645.68,
      "slide": 17,
      "text": "Esiste anche un template che combina i due, e uno che usa Jenkins al posto di CodePipeline."
     },
     {
-     "t0": 1900.18,
-     "t1": 1906.49,
+     "t0": 1645.93,
+     "t1": 1651.09,
      "slide": 17,
      "text": "Un template aggiunge i monitor di qualità dei dati, di qualità del modello e di bias drift."
     },
     {
-     "t0": 1906.74,
-     "t1": 1912.85,
+     "t0": 1651.34,
+     "t1": 1656.38,
      "slide": 17,
      "text": "Questi monitor fanno parte di Model Monitor e Clarify, che sono chiusi ai nuovi clienti."
     },
     {
-     "t0": 1913.1,
-     "t1": 1921.71,
+     "t0": 1656.63,
+     "t1": 1663.87,
      "slide": 17,
      "text": "Esiste anche un template per il build delle immagini: aggiunge una pipeline che costruisce i container e li registra su ECR."
     },
     {
-     "t0": 1921.96,
-     "t1": 1929.04,
+     "t0": 1664.12,
+     "t1": 1671.66,
      "slide": 17,
      "text": "Un dettaglio da non dimenticare: i template con AWS CodeCommit sono stati rimossi dal 28 ottobre 2024."
     },
     {
-     "t0": 1929.29,
-     "t1": 1932.97,
+     "t0": 1671.91,
+     "t1": 1675.21,
      "slide": 17,
      "text": "I nuovi progetti usano repository Git di terze parti."
     },
     {
-     "t0": 1933.22,
-     "t1": 1935.02,
+     "t0": 1675.46,
+     "t1": 1676.9,
      "slide": 17,
      "text": "Il flusso tipico è questo."
     },
     {
-     "t0": 1935.27,
-     "t1": 1939.86,
+     "t0": 1677.15,
+     "t1": 1680.81,
      "slide": 17,
      "text": "Un push nel repository lancia la build della pipeline di training."
     },
     {
-     "t0": 1940.11,
-     "t1": 1942.95,
+     "t0": 1681.06,
+     "t1": 1683.44,
      "slide": 17,
      "text": "Il modello viene registrato nel registry."
     },
     {
-     "t0": 1943.2,
-     "t1": 1946.74,
+     "t0": 1683.69,
+     "t1": 1686.79,
      "slide": 17,
      "text": "Una persona approva la versione, e il deploy parte."
     },
     {
-     "t0": 1946.99,
-     "t1": 1955.32,
+     "t0": 1687.04,
+     "t1": 1694.96,
      "slide": 17,
      "text": "Il dettaglio di CodePipeline, CodeBuild e CodeDeploy, insieme ai rilasci blue/green, canary e linear, è nel capitolo 10."
     },
     {
-     "t0": 1955.57,
-     "t1": 1958.56,
+     "t0": 1695.21,
+     "t1": 1697.85,
      "slide": 18,
      "text": "Non tutto il workflow sta dentro SageMaker."
     },
     {
-     "t0": 1958.81,
-     "t1": 1965.05,
+     "t0": 1698.1,
+     "t1": 1703.22,
      "slide": 18,
      "text": "Per orchestrare più servizi abbiamo tre strumenti, e la scelta dipende da cosa coordinano."
     },
     {
-     "t0": 1965.3,
-     "t1": 1973.36,
+     "t0": 1703.47,
+     "t1": 1711.09,
      "slide": 18,
      "text": "Step Functions è un orchestratore a stati, con integrazioni dirette verso oltre 200 servizi AWS tramite le loro API."
     },
     {
-     "t0": 1973.61,
-     "t1": 1979.09,
+     "t0": 1711.34,
+     "t1": 1716.12,
      "slide": 18,
      "text": "Ha retry e gestione degli errori nativi, con try, catch e percorsi di fallback."
     },
     {
-     "t0": 1979.34,
-     "t1": 1981.49,
+     "t0": 1716.37,
+     "t1": 1718.21,
      "slide": 18,
      "text": "Ha tre pattern di integrazione."
     },
     {
-     "t0": 1981.74,
-     "t1": 1985.42,
+     "t0": 1718.46,
+     "t1": 1721.64,
      "slide": 18,
      "text": "Request-response va avanti appena arriva la risposta."
     },
     {
-     "t0": 1985.67,
-     "t1": 1990.6,
+     "t0": 1721.89,
+     "t1": 1726.15,
      "slide": 18,
      "text": "Il pattern .sync aspetta la fine di un job, come un training SageMaker."
     },
     {
-     "t0": 1990.85,
-     "t1": 2000.64,
+     "t0": 1726.4,
+     "t1": 1734.28,
      "slide": 18,
      "text": "Il pattern waitForTaskToken mette in pausa la macchina finché un processo esterno restituisce il token, ed è utile per le approvazioni umane."
     },
     {
-     "t0": 2000.89,
-     "t1": 2004.29,
+     "t0": 1734.53,
+     "t1": 1737.69,
      "slide": 18,
      "text": "EventBridge non esegue passi, ma instrada eventi."
     },
     {
-     "t0": 2004.54,
-     "t1": 2014.33,
+     "t0": 1737.94,
+     "t1": 1746.06,
      "slide": 18,
      "text": "Una regola può avviare una pipeline SageMaker con StartPipelineExecution quando arriva un file su S3 o quando cambia lo stato di un endpoint."
     },
     {
-     "t0": 2014.58,
-     "t1": 2020.13,
+     "t0": 1746.31,
+     "t1": 1750.63,
      "slide": 18,
      "text": "Oppure la regola può partire secondo una pianificazione con un'espressione cron."
     },
     {
-     "t0": 2020.38,
-     "t1": 2023.3,
+     "t0": 1750.88,
+     "t1": 1753.26,
      "slide": 18,
      "text": "Una regola può avere fino a cinque target."
     },
     {
-     "t0": 2023.55,
-     "t1": 2025.63,
+     "t0": 1753.51,
+     "t1": 1756.27,
      "slide": 18,
      "text": "MWAA è Apache Airflow gestito."
     },
     {
-     "t0": 2025.88,
-     "t1": 2036.22,
+     "t0": 1756.52,
+     "t1": 1766.25,
      "slide": 18,
      "text": "Si scrivono DAG in Python per workflow complessi che toccano molti sistemi, anche fuori da AWS, come ETL, reportistica o pipeline dati multi-sistema."
     },
     {
-     "t0": 2036.47,
-     "t1": 2038.62,
+     "t0": 1766.5,
+     "t1": 1768.18,
      "slide": 18,
      "text": "Il criterio di scelta è questo."
     },
     {
-     "t0": 2038.87,
-     "t1": 2043.73,
+     "t0": 1768.43,
+     "t1": 1773.21,
      "slide": 18,
      "text": "Se tutto il workflow sta dentro SageMaker, si usa SageMaker Pipelines."
     },
     {
-     "t0": 2043.98,
-     "t1": 2050.37,
+     "t0": 1773.46,
+     "t1": 1780.26,
      "slide": 18,
      "text": "Se si coordinano servizi AWS con stati, retry, attese e approvazioni, si usa Step Functions."
     },
     {
-     "t0": 2050.62,
-     "t1": 2056.73,
+     "t0": 1780.51,
+     "t1": 1785.63,
      "slide": 18,
      "text": "Se il workflow deve reagire a un evento o a una pianificazione, si aggiunge EventBridge."
     },
     {
-     "t0": 2056.98,
-     "t1": 2063.85,
+     "t0": 1785.88,
+     "t1": 1792.12,
      "slide": 18,
      "text": "Se il workflow è un grafo complesso su molti sistemi e il team lavora già con Airflow, si usa MWAA."
     },
     {
-     "t0": 2064.1,
-     "t1": 2068.12,
+     "t0": 1792.37,
+     "t1": 1795.57,
      "slide": 18,
      "text": "Lambda resta per la logica leggera tra un passo e l'altro."
     },
     {
-     "t0": 2068.37,
-     "t1": 2071.5,
+     "t0": 1795.82,
+     "t1": 1799.2,
      "slide": 18,
      "text": "In esame, la parola chiave di MWAA è Airflow."
     },
     {
-     "t0": 2071.75,
-     "t1": 2075.15,
+     "t0": 1799.45,
+     "t1": 1802.57,
      "slide": 18,
      "text": "Quella di Step Functions è stato, retry e attesa."
     }
