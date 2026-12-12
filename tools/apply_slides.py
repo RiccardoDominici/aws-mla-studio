@@ -9,7 +9,7 @@ elencate restano com'erano.
 
 Lo script **non** riscrive le narrazioni e ricostruisce `script` dall'unione
 delle narrazioni: se il risultato differisce, esce senza scrivere. L'audio è
-sintetizzato dalle narrazioni (`tools/tts_chatterbox_batch.py`), quindi un
+sintetizzato dalle narrazioni (`tools/tts_batch.py`), quindi un
 `.json` con la voce cambiata richiederebbe una nuova sintesi; arricchire solo i
 bullet non la richiede.
 

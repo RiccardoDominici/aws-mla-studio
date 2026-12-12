@@ -26,7 +26,7 @@ Lo stato della copertura rispetto all'esame è in `docs/TODO.md` (generato da `d
 ## Caratteristiche
 
 - **Mappa SVG** dei capitoli con stato di avanzamento (da fare / in corso / completato)
-- **Audio-lezioni TTS** in italiano (voce Chatterbox femminile, sintesi locale — nessun servizio esterno)
+- **Audio-lezioni TTS** in italiano con i termini tecnici in inglese (Qwen3-TTS, voce femminile clonata, sintesi locale — nessun servizio esterno)
 - **Slide sincronizzate** con l'audio: navigare le slide sposta il punto di ascolto
 - **Slide con schemi**: oltre alle parole chiave, tabelle comparative, flussi,
   alberi di decisione, matrici di confusione e grafici — disegnati in DOM e SVG
@@ -106,7 +106,11 @@ npx wrangler pages dev .
 │   └── manifest.json     # hash del copione sintetizzato per ogni capitolo
 └── tools/
     ├── make_timing.py            # rigenera content/timing.json (narrazioni → slide)
-    ├── tts_chatterbox_batch.py   # sintesi vocale con cache per frase e --stale
+    ├── tts_batch.py              # sintesi vocale: cache per frase, verifica Whisper, --stale
+    ├── tts_engine.py             # motore TTS (Qwen3-TTS 1.7B, voce clonata)
+    ├── tts_text.py               # forma parlata per la voce (create_endpoint, model.tar.gz)
+    ├── tts_verify.py             # Whisper riascolta ogni frase e la confronta col testo
+    ├── check_sync.py             # verifica timing.json sull'mp3 vero, frase per frase
     ├── apply_slides.py           # applica bullet arricchiti senza toccare la narrazione
     ├── check_slides.py           # schema degli schemi, narrazione intatta, leggibilità
     ├── prune_echoes.mjs          # toglie dal JSON le schede che ripetono uno schema
@@ -120,41 +124,32 @@ npx wrangler pages dev .
 
 ## Narrazione, timing e sintesi vocale
 
-Ogni slide ha il suo testo parlato (`narration`). Da lì:
+Ogni slide ha il suo testo parlato (`narration`); il copione `script` è l'unione delle narrazioni.
 
-- `content/timing.json` mappa ogni frase alla slide e al tempo nell'audio. Lo rigenera
-  `tools/make_timing.py`, che legge la durata degli mp3 e ricava i salti di slide dalle
-  narrazioni, senza tabelle a mano:
-
-  ```bash
-  python3 tools/make_timing.py                          # tutti i capitoli con audio
-  python3 tools/make_timing.py --chapter ch3-model-dev  # un solo capitolo
-  ```
-
-  Regole (identiche alla sintesi TTS): splitter frasi su `[.!?…]`, pausa di 0,25s tra frasi,
-  durata ripartita in proporzione ai caratteri. Dettagli nel docstring di `tools/make_timing.py`.
-
-- L'audio si genera con `tools/tts_chatterbox_batch.py` (Chatterbox, voce locale). Le frasi
-  già sintetizzate restano in cache (`.tts-cache/`, ignorata da git): un'interruzione riprende
-  da dove era, e un capitolo modificato risintetizza solo le frasi cambiate. `audio/manifest.json`
-  registra il copione di ogni capitolo sintetizzato; `--stale` sintetizza solo quelli cambiati:
+- **Sintesi** con `tools/tts_batch.py`: Qwen3-TTS 1.7B via mlx-audio, voce clonata dal clip
+  italiano di persona4 (`PERSONA4_SRC`, default `../persona4/src`). Legge in italiano e pronuncia
+  in inglese i termini tecnici, senza spezzare la frase. Ogni frase si sintetizza a parte, si
+  tolgono i silenzi ai bordi e Whisper la riascolta: se il testo non torna (parole italiane o
+  inglesi storpiate, frase troncata, ripetizioni) si riprova con un altro seme, fino a 4 volte.
+  Le frasi restano in cache (`.tts-cache/`, ignorata da git): un'interruzione riprende da dove
+  era, e un capitolo modificato risintetizza solo le frasi cambiate.
 
   ```bash
-  PY=<cartella di persona4>/.venv/bin/python   # la cartella si imposta con la variabile PERSONA4_SRC
-  $PY tools/tts_chatterbox_batch.py --stale --dry-run   # quali capitoli cambierebbero
-  $PY tools/tts_chatterbox_batch.py --stale             # sintetizza quelli cambiati
-  $PY tools/tts_chatterbox_batch.py --chapter quick-ref  # un capitolo
-
-  Flusso completo: si modifica il copione (`narration` nelle slide), si lancia `--stale`
-  e, per ogni capitolo sintetizzato, lo script rigenera da solo `content/timing.json`
-  con `make_timing.py --chapter <id>`. Per rigenerare tutto il timing: `python3 tools/make_timing.py`.
+  /opt/homebrew/bin/python3.12 -m venv .venv-tts
+  .venv-tts/bin/pip install mlx-audio==0.4.5 mlx-whisper soundfile structlog numpy
+  .venv-tts/bin/python tools/tts_batch.py --stale --dry-run      # quali capitoli cambierebbero
+  .venv-tts/bin/python tools/tts_batch.py --stale                # copione o voce cambiati
+  .venv-tts/bin/python tools/tts_batch.py --chapter quick-ref    # un capitolo
   ```
 
-  Il Python è quello del progetto persona4 (mlx-audio e soundfile). Dopo ogni capitolo
-  lo script rigenera anche `timing.json`.
+- **Timing**: `audio/manifest.json` registra per ogni capitolo copione, voce, durata esatta di
+  ogni frase (`sentence_sec`) e le frasi rimaste sotto soglia (`unverified`, da riascoltare).
+  `tools/make_timing.py` (lanciato da solo dopo ogni capitolo) ricava da lì `content/timing.json`:
+  ogni frase dura quanto il suo audio, più 0,25 s di pausa. Senza quelle durate ripiega sulla
+  stima in proporzione ai caratteri, che sbaglia di parecchi secondi, e lo dice nel log.
 
-  La cartella `src` di persona4 si imposta con la variabile d'ambiente `PERSONA4_SRC`.
-  Il default è `../VibeCoding/persona4/src`, rispetto alla cartella del repo.
+- **Verifica** con `tools/check_sync.py <id>`: taglia dall'mp3 ogni intervallo del timing, lo fa
+  trascrivere a Whisper e controlla che contenga la sua frase e che le pause siano silenzio.
 
 > Nota: i file `.wav` intermedi della sintesi vocale **non** sono nel repo (vedi `.gitignore`):
 > il player usa solo gli `.mp3`.

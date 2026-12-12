@@ -22,9 +22,11 @@ Contratto di output (consumato dal player, rispettarlo esattamente):
 Regole di temporizzazione (identiche alla sintesi TTS):
   - splitter frasi: re.split(r"(?<=[.!?…])\\s+", ...) + ri-split a >300ch su [,;:]
   - pausa tra frasi nel wav: GAP_SEC = 0.25s
-  - speech = durata_reale - (n-1) * GAP_SEC, ripartita sulle frasi in
-    proporzione ai caratteri; tempi arrotondati a 2 decimali, prima frase
-    t0 = 0.0, ultima frase t1 == duration.
+  - tempi ESATTI: tools/tts_batch.py scrive in audio/manifest.json la durata di
+    ogni frase (`sentence_sec`); ogni frase dura quanto il suo audio, poi GAP_SEC.
+  - ripiego (manifest senza durate o di un copione diverso): speech =
+    durata_reale - (n-1) * GAP_SEC ripartita in proporzione ai caratteri.
+    È una stima che sbaglia di parecchi secondi: il log lo segnala.
 
 Mappatura frasi -> slide: dalla narrazione di ogni slide (campo `narration`).
 Ripiego per i capitoli senza narrazioni: SLIDE_BREAKS, coppie
@@ -48,6 +50,7 @@ CONTENT_DIR = ROOT / "content"
 CHAPTERS_DIR = CONTENT_DIR / "chapters"
 AUDIO_DIR = ROOT / "audio"
 OUT_PATH = CONTENT_DIR / "timing.json"
+MANIFEST_PATH = AUDIO_DIR / "manifest.json"
 log = logging.getLogger("make-timing")
 
 GAP_SEC = 0.25
@@ -181,6 +184,34 @@ def probe_duration(mp3_path):
     return float(proc.stdout.strip())
 
 
+def exact_timing(cid, chapter, sentences, slides, duration):
+    """Tempi esatti dalle durate per frase che tts_batch.py scrive nel manifest.
+
+    Ritorna None se il manifest non le ha o se non corrispondono al copione attuale.
+    Ogni frase dura quanto il suo audio; tra due frasi c'è GAP_SEC di pausa.
+    """
+    import hashlib
+
+    if not MANIFEST_PATH.exists():
+        return None
+    entry = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["chapters"].get(cid) or {}
+    secs = entry.get("sentence_sec")
+    script_sha = hashlib.sha256(chapter["script"].encode("utf-8")).hexdigest()
+    if not secs or entry.get("script_sha256") != script_sha or len(secs) != len(sentences):
+        return None
+    expected = sum(secs) + GAP_SEC * (len(secs) - 1)
+    # L'mp3 può durare qualche centesimo in più (padding dell'encoder), mai di più.
+    if abs(duration - expected) > 0.15:
+        raise ValueError(f"[{cid}] mp3 di {duration:.2f}s, le frasi del manifest ne fanno {expected:.2f}")
+    out, t = [], 0.0
+    for i, (text, sec) in enumerate(zip(sentences, secs)):
+        out.append({"t0": round(t, 2), "t1": round(t + sec, 2), "slide": slides[i], "text": text})
+        t += sec + GAP_SEC
+    out[-1]["t1"] = round(duration, 2)
+    log.info("%s: %d frasi, tempi esatti dal manifest (durata %.2fs)", cid, len(out), duration)
+    return {"audio": f"audio/{cid}.mp3", "duration": round(duration, 2), "sentences": out}
+
+
 def build_chapter(chapter):
     """Costruisce il blocco timing di un capitolo. Ritorna None se manca l'audio."""
     cid = chapter["id"]
@@ -196,6 +227,10 @@ def build_chapter(chapter):
         raise ValueError(f"[{cid}] nessuna frase da sincronizzare.")
 
     duration = probe_duration(mp3)
+    exact = exact_timing(cid, chapter, sentences, slides, duration)
+    if exact is not None:
+        return exact
+    log.warning("%s: niente durate per frase nel manifest, tempi STIMATI dai caratteri", cid)
     speech = duration - (n - 1) * GAP_SEC
     if speech <= 0:
         raise ValueError(f"[{cid}] durata {duration}s insufficiente per {n} frasi.")

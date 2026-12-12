@@ -4,8 +4,11 @@
 # Wav intermedi della sintesi TTS: rigenerabili, il player usa solo gli mp3
 audio/*.wav
 
-# Cache per frase della sintesi TTS (tools/tts_chatterbox_batch.py): riprende le sintesi interrotte
+# Cache per frase della sintesi TTS (tools/tts_batch.py): riprende le sintesi interrotte
 .tts-cache/
+
+# Ambiente Python della sintesi TTS (mlx-audio, mlx-whisper, soundfile)
+.venv-tts/
 
 # File di sistema
 .DS_Store
@@ -22,3 +25,4 @@ session-*.md
 
 __pycache__/
 *.pyc
+audio/manifest.lock

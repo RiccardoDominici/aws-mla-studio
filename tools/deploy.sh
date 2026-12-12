@@ -22,6 +22,7 @@ rsync -a \
   --exclude '.git' \
   --exclude '.wrangler' \
   --exclude '.tts-cache' \
+  --exclude '.venv-tts' \
   --exclude 'node_modules' \
   --exclude '__pycache__' \
   --exclude '.DS_Store' \
@@ -31,6 +32,7 @@ rsync -a \
   --exclude 'wrangler.toml' \
   --exclude 'docs' \
   --exclude 'audio/*.wav' \
+  --exclude 'audio/*.lock' \
   --exclude '*.md' \
   --exclude 'session-*' \
   --exclude 'opencode.json' \
