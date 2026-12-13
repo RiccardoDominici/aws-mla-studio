@@ -21256,1235 +21256,1235 @@
   },
   "ch8-data-advanced": {
    "audio": "audio/ch8-data-advanced.mp3",
-   "duration": 1981.36,
+   "duration": 1796.17,
    "sentences": [
     {
      "t0": 0.0,
-     "t1": 9.14,
+     "t1": 7.2,
      "slide": 0,
      "text": "Questo capitolo approfondisce il capitolo sulla preparazione dei dati e copre il primo dominio dell'esame, quello con il peso più alto."
     },
     {
-     "t0": 9.39,
-     "t1": 17.51,
+     "t0": 7.45,
+     "t1": 18.33,
      "slide": 0,
      "text": "Nella guida MLA-C01 il dominio pesa 28 per cento, mentre nella guida MLA-C02 i pesi diventano 28, 24, 24 e 24 per cento."
     },
     {
-     "t0": 17.76,
-     "t1": 22.5,
+     "t0": 18.58,
+     "t1": 22.56,
      "slide": 0,
      "text": "Quando un argomento vale per un solo esame, te lo dico esplicitamente."
     },
     {
-     "t0": 22.75,
-     "t1": 34.66,
+     "t0": 22.81,
+     "t1": 36.33,
      "slide": 0,
      "text": "La MLA-C01 si è potuta sostenere in inglese fino al 28 settembre 2026, e dal 29 settembre 2026 si sostiene la beta della MLA-C02, che aggiunge GenAI e agenti in tutti i domini."
     },
     {
-     "t0": 34.91,
-     "t1": 41.67,
+     "t0": 36.58,
+     "t1": 44.28,
      "slide": 0,
      "text": "La MLA-C01 resta disponibile in giapponese, coreano e cinese semplificato fino alla GA dell'MLA-C02."
     },
     {
-     "t0": 41.92,
-     "t1": 47.0,
+     "t0": 44.53,
+     "t1": 48.53,
      "slide": 0,
      "text": "Le domande su questo tema quasi mai chiedono la definizione di un servizio."
     },
     {
-     "t0": 47.25,
-     "t1": 59.57,
+     "t0": 48.78,
+     "t1": 59.14,
      "slide": 0,
      "text": "Chiedono quale storage scegliere, quale modalità di input usare per l'addestramento, come trasformare uno stream, come etichettare i dati e come proteggere le informazioni personali."
     },
     {
-     "t0": 59.82,
-     "t1": 65.98,
+     "t0": 59.39,
+     "t1": 64.93,
      "slide": 0,
      "text": "Il criterio è sempre lo stesso: la struttura dei dati, il costo e le prestazioni richieste."
     },
     {
-     "t0": 66.23,
-     "t1": 77.39,
+     "t0": 65.18,
+     "t1": 77.1,
      "slide": 0,
      "text": "Nelle prossime slide attraversiamo formati, storage, database, trasferimento, streaming, EMR, feature engineering, pulizia, qualità, etichettatura, bias e sicurezza."
     },
     {
-     "t0": 77.64,
-     "t1": 86.24,
+     "t0": 77.35,
+     "t1": 84.71,
      "slide": 0,
      "text": "Quando una risposta dipende da un numero, il numero viene dalla documentazione AWS, e trovi la pagina nelle fonti del capitolo."
     },
     {
-     "t0": 86.49,
-     "t1": 89.87,
+     "t0": 84.96,
+     "t1": 87.74,
      "slide": 1,
      "text": "Il primo punto da fissare sono i formati di input."
     },
     {
-     "t0": 90.12,
-     "t1": 96.89,
+     "t0": 87.99,
+     "t1": 93.49,
      "slide": 1,
      "text": "Per i built-in di SageMaker la documentazione elenca i tipi di contenuto che ogni algoritmo accetta."
     },
     {
-     "t0": 97.14,
-     "t1": 109.73,
+     "t0": 93.74,
+     "t1": 105.94,
      "slide": 1,
      "text": "Il CSV, cioè il tipo text/csv, va bene per XGBoost, K-Means, Linear Learner e altri, ma con due regole precise: il file non ha la riga di intestazione e la colonna del target è la prima."
     },
     {
-     "t0": 109.98,
-     "t1": 118.3,
+     "t0": 106.19,
+     "t1": 113.51,
      "slide": 1,
      "text": "Se l'esame ti mostra un CSV con intestazione e il target in fondo, la risposta è preparare il file, non cambiare algoritmo."
     },
     {
-     "t0": 118.55,
-     "t1": 124.3,
+     "t0": 113.76,
+     "t1": 119.52,
      "slide": 1,
      "text": "Il tipo application/jsonlines, cioè JSON Lines, è il formato di BlazingText e DeepAR."
     },
     {
-     "t0": 124.55,
-     "t1": 133.49,
+     "t0": 119.77,
+     "t1": 128.59,
      "slide": 1,
      "text": "Per molti algoritmi built-in, come Linear Learner, K-Means, k-NN e Factorization Machines, il formato preferito è RecordIO-protobuf."
     },
     {
-     "t0": 133.74,
-     "t1": 141.66,
+     "t0": 128.84,
+     "t1": 136.2,
      "slide": 1,
      "text": "Ogni osservazione diventa una serie di float a 32 bit nel campo values, e il formato supporta vettori densi e sparsi."
     },
     {
-     "t0": 141.91,
-     "t1": 153.34,
+     "t0": 136.45,
+     "t1": 146.33,
      "slide": 1,
      "text": "Parquet e ORC sono formati colonnari: leggono solo le colonne richieste e comprimono bene, quindi sono la scelta naturale per un data lake interrogato con Athena o Glue."
     },
     {
-     "t0": 153.59,
-     "t1": 166.45,
+     "t0": 146.58,
+     "t1": 156.42,
      "slide": 1,
      "text": "La tabella dei tipi di contenuto della documentazione però non li elenca tra quelli dei built-in, quindi prima di usarli per l'addestramento conviene verificare l'algoritmo nella sua pagina."
     },
     {
-     "t0": 166.7,
-     "t1": 175.5,
+     "t0": 156.67,
+     "t1": 163.83,
      "slide": 1,
      "text": "Avro è un formato a righe con schema, spesso usato nelle pipeline di streaming, e non compare nella tabella dei tipi dei built-in."
     },
     {
-     "t0": 175.75,
-     "t1": 183.67,
+     "t0": 164.08,
+     "t1": 171.08,
      "slide": 1,
      "text": "La regola pratica è questa: formati colonnari per analisi e archivio, formati di riga o protobuf per l'addestramento."
     },
     {
-     "t0": 183.92,
-     "t1": 193.53,
+     "t0": 171.33,
+     "t1": 179.23,
      "slide": 2,
      "text": "S3 ha più classi di storage, e l'esame chiede di scegliere quella giusta in base a quanto spesso leggi i dati e a quanto in fretta ti servono."
     },
     {
-     "t0": 193.78,
-     "t1": 199.94,
+     "t0": 179.48,
+     "t1": 185.14,
      "slide": 2,
      "text": "S3 Standard è la classe predefinita, con accesso in millisecondi e nessun minimo di durata."
     },
     {
-     "t0": 200.19,
-     "t1": 213.11,
+     "t0": 185.39,
+     "t1": 195.85,
      "slide": 2,
      "text": "S3 Intelligent-Tiering non richiede di prevedere l'accesso: sposta ogni oggetto nel livello più economico, passando dal livello frequente a quello poco frequente dopo 30 giorni senza accessi."
     },
     {
-     "t0": 213.36,
-     "t1": 223.99,
+     "t0": 196.1,
+     "t1": 204.5,
      "slide": 2,
      "text": "Dopo 90 giorni senza accessi l'oggetto passa al livello Archive Instant Access, e la documentazione dice che per questa classe non ci sono costi di recupero."
     },
     {
-     "t0": 224.24,
-     "t1": 231.14,
+     "t0": 204.75,
+     "t1": 210.51,
      "slide": 2,
      "text": "I livelli Archive Access e Deep Archive si possono attivare a parte, per dati letti in modo asincrono."
     },
     {
-     "t0": 231.39,
-     "t1": 242.56,
+     "t0": 210.76,
+     "t1": 221.04,
      "slide": 2,
      "text": "Ci sono però due dettagli da ricordare: gli oggetti sotto i 128 KB restano al tariffario frequente, e il servizio ha una piccola commissione mensile di monitoraggio."
     },
     {
-     "t0": 242.81,
-     "t1": 249.31,
+     "t0": 221.29,
+     "t1": 227.15,
      "slide": 2,
      "text": "Standard-IA e One Zone-IA sono per dati letti di rado, con un minimo di 30 giorni di permanenza."
     },
     {
-     "t0": 249.56,
-     "t1": 257.81,
+     "t0": 227.4,
+     "t1": 235.8,
      "slide": 2,
      "text": "Glacier Instant Retrieval ha un minimo di 90 giorni e richiede oggetti di almeno 128 KB, ma il recupero è in millisecondi."
     },
     {
-     "t0": 258.06,
-     "t1": 266.39,
+     "t0": 236.05,
+     "t1": 243.63,
      "slide": 2,
      "text": "Glacier Flexible Retrieval ha lo stesso minimo di 90 giorni, con recupero in minuti o ore, e i recuperi bulk sono gratuiti."
     },
     {
-     "t0": 266.64,
-     "t1": 272.19,
+     "t0": 243.88,
+     "t1": 249.36,
      "slide": 2,
      "text": "Deep Archive ha il minimo più lungo, 180 giorni, e recupero nell'ordine delle ore."
     },
     {
-     "t0": 272.44,
-     "t1": 280.29,
+     "t0": 249.61,
+     "t1": 256.35,
      "slide": 2,
      "text": "S3 Express One Zone non ha un minimo di durata, ed è la classe a bassa latenza in una singola zona di disponibilità."
     },
     {
-     "t0": 280.54,
-     "t1": 292.85,
+     "t0": 256.6,
+     "t1": 267.86,
      "slide": 2,
      "text": "La regola di esame: se la domanda parla di dati letti spesso, la risposta è Standard; di dati imprevedibili, Intelligent-Tiering; di archivi che si leggono una volta l'anno, Glacier."
     },
     {
-     "t0": 293.1,
-     "t1": 302.58,
+     "t0": 268.11,
+     "t1": 275.77,
      "slide": 3,
      "text": "EBS è il disco a blocchi che di norma si collega a una sola istanza, e quindi serve quando un solo server deve leggere e scrivere un volume."
     },
     {
-     "t0": 302.83,
-     "t1": 309.46,
+     "t0": 276.02,
+     "t1": 281.9,
      "slide": 3,
      "text": "Solo io1 e io2 supportano il Multi-Attach, cioè il collegamento dello stesso volume a più istanze."
     },
     {
-     "t0": 309.71,
-     "t1": 315.73,
+     "t0": 282.15,
+     "t1": 290.15,
      "slide": 3,
      "text": "gp3 è il tipo generico: arriva a 80.000 IOPS e 2.000 MiB/s, con volumi da 1 GiB a 64 TiB."
     },
     {
-     "t0": 315.98,
-     "t1": 328.03,
+     "t0": 290.4,
+     "t1": 302.88,
      "slide": 3,
      "text": "Quando il carico richiede IOPS sostenuti, la documentazione indica i volumi Provisioned IOPS: io2 Block Express arriva a 256.000 IOPS, con latenza media sotto i 500 microsecondi."
     },
     {
-     "t0": 328.28,
-     "t1": 333.29,
+     "t0": 303.13,
+     "t1": 308.65,
      "slide": 3,
      "text": "io1 arriva a 64.000 IOPS, ed è indicato quando servono più di 16.000 IOPS."
     },
     {
-     "t0": 333.54,
-     "t1": 344.91,
+     "t0": 308.9,
+     "t1": 319.74,
      "slide": 3,
      "text": "EFS è un file system NFS condiviso: molte istanze, container o funzioni leggono lo stesso file system nello stesso momento, e la scelta Regional lo replica su più zone."
     },
     {
-     "t0": 345.16,
-     "t1": 353.35,
+     "t0": 319.99,
+     "t1": 327.15,
      "slide": 3,
      "text": "Per i dati di training, EFS va bene se i file sono già lì, perché il training job deve collegarsi a una VPC per montarlo."
     },
     {
-     "t0": 353.6,
-     "t1": 365.31,
+     "t0": 327.4,
+     "t1": 340.52,
      "slide": 3,
      "text": "FSx for NetApp ONTAP serve quando hai applicazioni aziendali che parlano NFS, SMB, iSCSI o NVMe, e vuoi snapshot, cloni e tiering automatico verso uno storage più economico."
     },
     {
-     "t0": 365.56,
-     "t1": 376.65,
+     "t0": 340.77,
+     "t1": 350.35,
      "slide": 3,
      "text": "FSx for Lustre è pensato per carichi ad alto throughput e si collega a un bucket S3 tramite un data repository, che è il pezzo che l'esame ti chiede di riconoscere."
     },
     {
-     "t0": 376.9,
-     "t1": 386.45,
+     "t0": 350.6,
+     "t1": 360.86,
      "slide": 3,
      "text": "Il tradeoff è semplice: EBS per un solo nodo con IOPS dedicati, EFS per la condivisione generica, FSx per prestazioni o protocolli specifici."
     },
     {
-     "t0": 386.7,
-     "t1": 393.53,
+     "t0": 361.11,
+     "t1": 366.91,
      "slide": 4,
      "text": "Per il machine learning i dati spesso stanno in un database, e prima del training li estrai verso S3."
     },
     {
-     "t0": 393.78,
-     "t1": 400.21,
+     "t0": 367.16,
+     "t1": 372.6,
      "slide": 4,
      "text": "Quale database scegliere dipende dalla forma dei dati, e l'esame lo usa come filtro principale."
     },
     {
-     "t0": 400.46,
-     "t1": 411.16,
+     "t0": 372.85,
+     "t1": 386.33,
      "slide": 4,
      "text": "RDS è il servizio relazionale gestito: supporta motori come MySQL, PostgreSQL, Oracle, SQL Server, MariaDB e Db2, con backup, patch e failover gestiti da AWS."
     },
     {
-     "t0": 411.41,
-     "t1": 420.88,
+     "t0": 386.58,
+     "t1": 394.98,
      "slide": 4,
      "text": "DynamoDB è un database NoSQL serverless con chiave e documento, pensato per letture e scritture a latenza di millisecondi a qualsiasi scala."
     },
     {
-     "t0": 421.13,
-     "t1": 430.74,
+     "t0": 395.23,
+     "t1": 403.93,
      "slide": 4,
      "text": "Non ha l'operatore JOIN, quindi i dati si modellano per query, e per il training si esportano verso S3, sia in modo completo sia incrementale."
     },
     {
-     "t0": 430.99,
-     "t1": 440.94,
+     "t0": 404.18,
+     "t1": 412.88,
      "slide": 4,
      "text": "Redshift è il data warehouse per analisi SQL su grandi volumi: se la domanda parla di aggregazioni su tutto lo storico, la risposta non è DynamoDB."
     },
     {
-     "t0": 441.19,
-     "t1": 447.28,
+     "t0": 413.13,
+     "t1": 419.17,
      "slide": 4,
      "text": "DocumentDB è compatibile con MongoDB e i suoi cluster hanno fino a 15 repliche di lettura."
     },
     {
-     "t0": 447.53,
-     "t1": 458.02,
+     "t0": 419.42,
+     "t1": 429.08,
      "slide": 4,
      "text": "Neptune è un database a grafo: se i dati sono relazioni fra entità, come frodi o raccomandazioni, e le query attraversano connessioni, la scelta è Neptune."
     },
     {
-     "t0": 458.27,
-     "t1": 465.31,
+     "t0": 429.33,
+     "t1": 435.09,
      "slide": 4,
      "text": "ElastiCache è una cache in memoria, quindi non è una sorgente di training ma un acceleratore di letture."
     },
     {
-     "t0": 465.56,
-     "t1": 474.9,
+     "t0": 435.34,
+     "t1": 444.48,
      "slide": 4,
      "text": "OpenSearch Service serve per ricerca e analisi di log e testi, e può ricevere dati da S3, Kinesis e DynamoDB tramite OpenSearch Ingestion."
     },
     {
-     "t0": 475.15,
-     "t1": 481.92,
+     "t0": 444.73,
+     "t1": 451.41,
      "slide": 4,
      "text": "La regola d'esame è riconoscere la forma: relazionale, documento, grafo, colonne per analisi, cache."
     },
     {
-     "t0": 482.17,
-     "t1": 490.9,
+     "t0": 451.66,
+     "t1": 458.94,
      "slide": 5,
      "text": "Prima di addestrare un modello bisogna portare i dati dal posto in cui nascono verso AWS, e ogni strumento copre un caso diverso."
     },
     {
-     "t0": 491.15,
-     "t1": 500.96,
+     "t0": 459.19,
+     "t1": 467.63,
      "slide": 5,
      "text": "S3 Transfer Acceleration si attiva sul bucket e fa passare l'upload dalla rete degli edge di CloudFront, poi verso S3 su un percorso ottimizzato."
     },
     {
-     "t0": 501.21,
-     "t1": 509.94,
+     "t0": 467.88,
+     "t1": 475.16,
      "slide": 5,
      "text": "È utile quando molti utenti in continenti diversi caricano nello stesso bucket, o quando trasferisci terabyte su lunghe distanze."
     },
     {
-     "t0": 510.19,
-     "t1": 518.99,
+     "t0": 475.41,
+     "t1": 482.62,
      "slide": 5,
      "text": "Il nome del bucket non deve contenere punti, e dopo l'attivazione possono passare fino a 20 minuti prima che la velocità migliori."
     },
     {
-     "t0": 519.24,
-     "t1": 531.15,
+     "t0": 482.87,
+     "t1": 497.15,
      "slide": 5,
      "text": "AWS DataSync è un servizio di trasferimento automatizzato: copia da NFS, SMB, HDFS o storage a oggetti verso S3, EFS e FSx, con cifratura e validazione dell'integrità dei dati."
     },
     {
-     "t0": 531.4,
-     "t1": 541.28,
+     "t0": 497.4,
+     "t1": 507.24,
      "slide": 5,
      "text": "Storage Gateway è la scelta ibrida: un'appliance locale presenta un file system, un volume o una libreria di nastri, e dietro ci sono servizi AWS."
     },
     {
-     "t0": 541.53,
-     "t1": 552.63,
+     "t0": 507.49,
+     "t1": 517.19,
      "slide": 5,
      "text": "Direct Connect è un collegamento fisico dedicato dalla rete aziendale a una location AWS, che evita i provider di internet e dà banda stabile e latenza prevedibile."
     },
     {
-     "t0": 552.88,
-     "t1": 561.68,
+     "t0": 517.44,
+     "t1": 525.61,
      "slide": 5,
      "text": "Le virtual interface decidono cosa raggiungi: pubbliche per servizi come S3, private per una VPC, transit per più transit gateway."
     },
     {
-     "t0": 561.93,
-     "t1": 568.69,
+     "t0": 525.86,
+     "t1": 532.34,
      "slide": 5,
      "text": "Il servizio DMS, già trattato nel sito, copia i database; questi strumenti coprono i file e la rete."
     },
     {
-     "t0": 568.94,
-     "t1": 580.11,
+     "t0": 532.59,
+     "t1": 544.25,
      "slide": 5,
      "text": "La regola d'esame: lunghe distanze e upload globali, Transfer Acceleration; copia automatizzata di file verso AWS, DataSync; rete stabile e dedicata, Direct Connect."
     },
     {
-     "t0": 580.36,
-     "t1": 589.7,
+     "t0": 544.5,
+     "t1": 552.28,
      "slide": 6,
      "text": "Quando lanci un training job, la modalità di input decide come i dati arrivano al container, e l'esame la confronta spesso con lo storage."
     },
     {
-     "t0": 589.95,
-     "t1": 599.9,
+     "t0": 552.53,
+     "t1": 560.97,
      "slide": 6,
      "text": "File mode è la predefinita: SageMaker scarica l'intero dataset nella directory locale del container e il training parte solo a download completato."
     },
     {
-     "t0": 600.15,
-     "t1": 608.74,
+     "t0": 561.22,
+     "t1": 568.44,
      "slide": 6,
      "text": "Richiede quindi spazio sul volume per tutto il dataset, e con l'opzione ShardedByS3Key puoi distribuire i file tra più istanze."
     },
     {
-     "t0": 608.99,
-     "t1": 618.13,
+     "t0": 568.69,
+     "t1": 576.59,
      "slide": 6,
      "text": "Pipe mode streama i dati direttamente da S3 in pipe FIFO: il training parte prima e il volume serve solo per gli artefatti del modello."
     },
     {
-     "t0": 618.38,
-     "t1": 627.31,
+     "t0": 576.84,
+     "t1": 584.74,
      "slide": 6,
      "text": "Ogni pipe ha un solo lettore, e la documentazione dice che Pipe è in gran parte sostituita da FastFile, che è più semplice da usare."
     },
     {
-     "t0": 627.56,
-     "t1": 636.7,
+     "t0": 584.99,
+     "t1": 593.51,
      "slide": 6,
      "text": "FastFile espone gli oggetti S3 come file POSIX: all'avvio identifica i file senza scaricarli, e li trasmette mentre lo script li legge."
     },
     {
-     "t0": 636.95,
-     "t1": 648.25,
+     "t0": 593.76,
+     "t1": 603.76,
      "slide": 6,
      "text": "Il limite da ricordare è che FastFile supporta solo prefissi S3, quindi se il dataset è descritto da un manifest o da un augmented manifest la risposta non è FastFile."
     },
     {
-     "t0": 648.5,
-     "t1": 653.85,
+     "t0": 604.01,
+     "t1": 608.65,
      "slide": 6,
      "text": "FastFile funziona con accessi casuali, ma rende meglio con letture in sequenza."
     },
     {
-     "t0": 654.1,
-     "t1": 664.45,
+     "t0": 608.9,
+     "t1": 617.92,
      "slide": 6,
      "text": "Il tranello più comune è il dataset più grande del disco: la risposta è Pipe o FastFile, a seconda che serva un manifest e a seconda del tipo di lettura."
     },
     {
-     "t0": 664.7,
-     "t1": 669.78,
+     "t0": 618.17,
+     "t1": 622.65,
      "slide": 6,
      "text": "La sezione sui formati CSV ricorda che il file non deve avere intestazione."
     },
     {
-     "t0": 670.03,
-     "t1": 676.66,
+     "t0": 622.9,
+     "t1": 628.98,
      "slide": 7,
      "text": "Oltre a S3, SageMaker può leggere il training da un file system, e l'esame chiede quando conviene."
     },
     {
-     "t0": 676.91,
-     "t1": 686.59,
+     "t0": 629.23,
+     "t1": 637.27,
      "slide": 7,
      "text": "Con EFS il dataset deve essere già dentro il file system prima del training: SageMaker monta il file system sull'istanza e poi avvia lo script."
     },
     {
-     "t0": 686.84,
-     "t1": 694.35,
+     "t0": 637.52,
+     "t1": 644.48,
      "slide": 7,
      "text": "Il job deve connettersi a una VPC per raggiungere EFS, quindi la configurazione di rete è parte della risposta."
     },
     {
-     "t0": 694.6,
-     "t1": 708.68,
+     "t0": 644.73,
+     "t1": 657.23,
      "slide": 7,
      "text": "FSx for Lustre è la scelta per carichi ad alto throughput: il file system si collega a un bucket S3 tramite una data repository, e il training legge i dati già sincronizzati, senza il download iniziale da S3."
     },
     {
-     "t0": 708.93,
-     "t1": 721.38,
+     "t0": 657.48,
+     "t1": 668.46,
      "slide": 7,
      "text": "Per configurarlo prepari il dataset in S3, crei il file system collegato al bucket, aggiungi un endpoint VPC per S3 e indichi come data repository path la cartella che contiene i dati."
     },
     {
-     "t0": 721.63,
-     "t1": 730.77,
+     "t0": 668.71,
+     "t1": 676.07,
      "slide": 7,
      "text": "Poi recuperi il mount name e il path del file system, che nel job diventano directory_path con file_system_access_mode in sola lettura."
     },
     {
-     "t0": 731.02,
-     "t1": 741.24,
+     "t0": 676.32,
+     "t1": 685.36,
      "slide": 7,
      "text": "Il file system FSx usa una singola zona di disponibilità, quindi la subnet del job deve corrispondere a quella zona per evitare costi di trasferimento."
     },
     {
-     "t0": 741.49,
-     "t1": 749.47,
+     "t0": 685.61,
+     "t1": 691.93,
      "slide": 7,
      "text": "Il dataset e il training devono stare nella stessa Regione: è un vincolo che spesso compare nelle domande di scenario."
     },
     {
-     "t0": 749.72,
-     "t1": 756.83,
+     "t0": 692.18,
+     "t1": 700.47,
      "slide": 7,
      "text": "Riassunto: dati già in EFS, input EFS; dati in S3 e necessità di velocità, FSx for Lustre collegato a S3."
     },
     {
-     "t0": 757.08,
-     "t1": 766.08,
+     "t0": 700.72,
+     "t1": 707.76,
      "slide": 8,
      "text": "Kinesis Data Streams è il servizio di streaming su cui si appoggiano molte domande di scenario, e la capacità è il punto più testato."
     },
     {
-     "t0": 766.33,
-     "t1": 778.38,
+     "t0": 708.01,
+     "t1": 718.65,
      "slide": 8,
      "text": "In modalità provisioned scegli il numero di shard, e ogni shard scrive fino a 1 MB al secondo o 1.000 record al secondo, e legge fino a 2 MB al secondo o 2.000 record al secondo."
     },
     {
-     "t0": 778.63,
-     "t1": 791.49,
+     "t0": 718.9,
+     "t1": 731.22,
      "slide": 8,
      "text": "La documentazione dà una formula: il numero di shard è il massimo tra la banda di scrittura divisa per 1.024 e la banda di lettura divisa per 2.048, espresse in KiB, arrotondato per eccesso."
     },
     {
-     "t0": 791.74,
-     "t1": 805.2,
+     "t0": 731.47,
+     "t1": 742.77,
      "slide": 8,
      "text": "Quando il traffico supera la capacità, il producer riceve errori di throttling, tipicamente ProvisionedThroughputExceededException, e la risposta corretta è riprovare con backoff e scalare gli shard."
     },
     {
-     "t0": 805.45,
-     "t1": 817.3,
+     "t0": 743.02,
+     "t1": 752.62,
      "slide": 8,
      "text": "La modalità on-demand Standard non richiede di scegliere gli shard: il servizio scala da solo e accetta fino al doppio del picco di scrittura osservato negli ultimi 30 giorni."
     },
     {
-     "t0": 817.55,
-     "t1": 823.57,
+     "t0": 752.87,
+     "t1": 758.41,
      "slide": 8,
      "text": "Esiste anche una variante, On-demand Advantage, con regole diverse che qui non trattiamo."
     },
     {
-     "t0": 823.82,
-     "t1": 833.29,
+     "t0": 758.66,
+     "t1": 766.78,
      "slide": 8,
      "text": "Se il traffico più che raddoppia in un intervallo di 15 minuti, può arrivare throttling, e la documentazione dice di riprovare le richieste."
     },
     {
-     "t0": 833.54,
-     "t1": 847.96,
+     "t0": 767.03,
+     "t1": 778.71,
      "slide": 8,
      "text": "Il problema dello hot shard non si risolve con on-demand: se una chiave di partizione concentra il traffico, il servizio non isola quella chiave, e l'indicazione è passare a provisioned e dividere lo shard a mano."
     },
     {
-     "t0": 848.21,
-     "t1": 854.71,
+     "t0": 778.96,
+     "t1": 785.4,
      "slide": 8,
      "text": "Le nuove stream on-demand partono con 4 MB al secondo in scrittura e 8 MB al secondo in lettura."
     },
     {
-     "t0": 854.96,
-     "t1": 866.19,
+     "t0": 785.65,
+     "t1": 795.89,
      "slide": 8,
      "text": "Nell'esame la domanda tipica è: traffico imprevedibile, nessuna pianificazione, risposta on-demand; traffico prevedibile e controllo della distribuzione, provisioned."
     },
     {
-     "t0": 866.44,
-     "t1": 874.83,
+     "t0": 796.14,
+     "t1": 802.98,
      "slide": 9,
      "text": "Quando i dati arrivano in streaming, spesso devi trasformarli prima di usarli, e l'esame chiede quale servizio fa il lavoro."
     },
     {
-     "t0": 875.08,
-     "t1": 886.45,
+     "t0": 803.23,
+     "t1": 814.83,
      "slide": 9,
      "text": "Amazon Data Firehose è completamente gestito: non scrivi applicazioni, configuri i producer, e il servizio consegna i record a S3, Redshift, OpenSearch o endpoint HTTP."
     },
     {
-     "t0": 886.7,
-     "t1": 899.49,
+     "t0": 815.08,
+     "t1": 826.32,
      "slide": 9,
      "text": "Può trasformare i dati prima della consegna, e raccoglie i record in buffer che si chiudono per dimensione, in MB, o per intervallo, in secondi: sono le due leve che determinano la latenza."
     },
     {
-     "t0": 899.74,
-     "t1": 902.38,
+     "t0": 826.57,
+     "t1": 828.99,
      "slide": 9,
      "text": "Un record può arrivare fino a 1.000 KB."
     },
     {
-     "t0": 902.63,
-     "t1": 913.06,
+     "t0": 829.24,
+     "t1": 838.65,
      "slide": 9,
      "text": "Amazon MSK è Apache Kafka gestito: ti serve quando hai già applicazioni e strumenti costruiti su Kafka e vuoi restare compatibile, senza gestire i broker."
     },
     {
-     "t0": 913.31,
-     "t1": 924.61,
+     "t0": 838.9,
+     "t1": 850.02,
      "slide": 9,
      "text": "Managed Service for Apache Flink esegue applicazioni Flink, in Java, Scala, Python o SQL, per trasformazioni stateful, finestre temporali e analisi di serie temporali."
     },
     {
-     "t0": 924.86,
-     "t1": 935.15,
+     "t0": 850.27,
+     "t1": 859.51,
      "slide": 9,
      "text": "Flink offre quattro livelli di API, da SQL alla DataStream con Process Function, e la scelta del livello dipende dal controllo che ti serve sullo stato."
     },
     {
-     "t0": 935.4,
-     "t1": 945.82,
+     "t0": 859.76,
+     "t1": 869.28,
      "slide": 9,
      "text": "Le trasformazioni leggere, record per record, si fanno anche con una funzione Lambda, mentre con Spark Streaming su EMR riusi il codice Spark che già hai."
     },
     {
-     "t0": 946.07,
-     "t1": 956.08,
+     "t0": 869.53,
+     "t1": 879.45,
      "slide": 9,
      "text": "La regola d'esame: consegna semplice con trasformazione leggera, Firehose; finestre e stato su stream a bassa latenza, Flink; ecosistema Kafka, MSK."
     },
     {
-     "t0": 956.33,
-     "t1": 964.05,
+     "t0": 879.7,
+     "t1": 886.64,
      "slide": 10,
      "text": "Amazon EMR esegue Spark e Hadoop su un cluster, e la domanda di esame tipica riguarda i ruoli dei nodi e il costo."
     },
     {
-     "t0": 964.3,
-     "t1": 971.68,
+     "t0": 886.89,
+     "t1": 894.39,
      "slide": 10,
      "text": "Il primary node gestisce il cluster: esegue il ResourceManager di YARN, il NameNode di HDFS e monitora i job."
     },
     {
-     "t0": 971.93,
-     "t1": 979.44,
+     "t0": 894.64,
+     "t1": 902.16,
      "slide": 10,
      "text": "Il core node esegue il DataNode di HDFS, quindi memorizza dati, e anche gli esecutori Spark e i task MapReduce."
     },
     {
-     "t0": 979.69,
-     "t1": 990.31,
+     "t0": 902.41,
+     "t1": 911.97,
      "slide": 10,
      "text": "Il task node aggiunge solo potenza di calcolo: non esegue il DataNode e non memorizza dati in HDFS, quindi lo puoi aggiungere o rimuovere senza perdere dati."
     },
     {
-     "t0": 990.56,
-     "t1": 998.28,
+     "t0": 912.22,
+     "t1": 918.76,
      "slide": 10,
      "text": "Per questo i task node sono la scelta classica per le istanze Spot, che costano meno ma possono essere interrotte."
     },
     {
-     "t0": 998.53,
-     "t1": 1010.17,
+     "t0": 919.01,
+     "t1": 929.25,
      "slide": 10,
      "text": "La documentazione spiega che, con le node labels di YARN, i processi che coordinano il job restano sui core node, così l'interruzione di un task node non fa fallire il job."
     },
     {
-     "t0": 1010.42,
-     "t1": 1019.56,
+     "t0": 929.5,
+     "t1": 938.1,
      "slide": 10,
      "text": "Attenzione alla regola opposta: rimuovere demoni HDFS da un core node in esecuzione, o terminare core node, rischia la perdita di dati."
     },
     {
-     "t0": 1019.81,
-     "t1": 1028.74,
+     "t0": 938.35,
+     "t1": 947.55,
      "slide": 10,
      "text": "Dalla versione 5.23.0 puoi lanciare un cluster con tre primary node per l'alta disponibilità, e se uno cade EMR passa a uno standby."
     },
     {
-     "t0": 1028.99,
-     "t1": 1037.25,
+     "t0": 947.8,
+     "t1": 956.44,
      "slide": 10,
      "text": "Nella pratica: calcolo elastico e a basso costo sui task node, storage HDFS sui core node, coordinamento sul primary node."
     },
     {
-     "t0": 1037.5,
-     "t1": 1047.85,
+     "t0": 956.69,
+     "t1": 964.59,
      "slide": 11,
      "text": "Il feature engineering trasforma le colonne grezze in input utili, e l'esame chiede di scegliere la tecnica giusta in base alla distribuzione dei valori."
     },
     {
-     "t0": 1048.1,
-     "t1": 1058.66,
+     "t0": 964.84,
+     "t1": 974.24,
      "slide": 11,
      "text": "La standardizzazione sottrae la media e divide per la deviazione standard: lo Standard Scaler di Data Wrangler lo fa, ed è utile per modelli lineari e reti."
     },
     {
-     "t0": 1058.91,
-     "t1": 1066.49,
+     "t0": 974.49,
+     "t1": 981.21,
      "slide": 11,
      "text": "Il min-max riporta i valori in un intervallo fisso, come zero e uno, e il Min Max Scaler di Data Wrangler lo fa."
     },
     {
-     "t0": 1066.74,
-     "t1": 1077.9,
+     "t0": 981.46,
+     "t1": 990.66,
      "slide": 11,
      "text": "Il binning trasforma un numero continuo in fasce, per esempio età in classi, e serve quando la relazione con il target non è lineare o quando vuoi ridurre il rumore."
     },
     {
-     "t0": 1078.15,
-     "t1": 1088.64,
+     "t0": 990.91,
+     "t1": 999.95,
      "slide": 11,
      "text": "Il log transform comprime le code lunghe, come prezzi o conteggi, e in Data Wrangler si scrive con una formula Spark SQL o con un transform personalizzato."
     },
     {
-     "t0": 1088.89,
-     "t1": 1100.53,
+     "t0": 1000.2,
+     "t1": 1010.1,
      "slide": 11,
      "text": "Il feature splitting divide un campo composto, per esempio data e ora o indirizzo, usando un delimitatore: in Data Wrangler esiste lo split di una stringa per delimitatore."
     },
     {
-     "t0": 1100.78,
-     "t1": 1115.06,
+     "t0": 1010.35,
+     "t1": 1022.97,
      "slide": 11,
      "text": "Il label encoding, nella forma ordinal encode di Data Wrangler, assegna a ogni categoria un intero da zero al numero di categorie meno uno: va bene per alberi, male per modelli lineari se non c'è un ordine vero."
     },
     {
-     "t0": 1115.31,
-     "t1": 1128.71,
+     "t0": 1023.22,
+     "t1": 1035.1,
      "slide": 11,
      "text": "L'one-hot crea una colonna per categoria, è corretto per categorie senza ordine, ma esplode con molte categorie: per quel caso Data Wrangler offre la similarity encoding, basata su token e min-hash."
     },
     {
-     "t0": 1128.96,
-     "t1": 1139.32,
+     "t0": 1035.35,
+     "t1": 1044.85,
      "slide": 11,
      "text": "La tokenizzazione spezza il testo in parole, di solito in minuscolo e separando sugli spazi, e poi la vettorizzazione conta i token o li pesa con TF-IDF."
     },
     {
-     "t0": 1139.57,
-     "t1": 1147.76,
+     "t0": 1045.1,
+     "t1": 1052.74,
      "slide": 11,
      "text": "La regola d'esame è legare la tecnica alla forma dei dati: ordine, numero di categorie, distribuzione asimmetrica, testo."
     },
     {
-     "t0": 1148.01,
-     "t1": 1156.6,
+     "t0": 1052.99,
+     "t1": 1060.07,
      "slide": 12,
      "text": "La pulizia prepara i dati prima dell'addestramento, e le domande la trattano come un insieme di scelte con conseguenze diverse."
     },
     {
-     "t0": 1156.85,
-     "t1": 1170.46,
+     "t0": 1060.32,
+     "t1": 1071.42,
      "slide": 12,
      "text": "Un outlier è un valore anomalo che può spostare il modello: lo rilevi con soglie che conosci, con la deviazione standard, con i quantili o con la robust standard deviation, più resistente agli estremi."
     },
     {
-     "t0": 1170.71,
-     "t1": 1180.32,
+     "t0": 1071.67,
+     "t1": 1080.77,
      "slide": 12,
      "text": "Una volta rilevato, puoi fare clip, cioè riportarlo al limite, rimuovere la riga, o sostituirlo con un valore invalido, che poi gestisci dopo."
     },
     {
-     "t0": 1180.57,
-     "t1": 1189.23,
+     "t0": 1081.02,
+     "t1": 1088.49,
      "slide": 12,
      "text": "Per i valori mancanti Data Wrangler offre fill missing, con un valore fisso, e impute missing, con una statistica come la media."
     },
     {
-     "t0": 1189.48,
-     "t1": 1197.8,
+     "t0": 1088.74,
+     "t1": 1095.46,
      "slide": 12,
      "text": "Conviene anche aggiungere un indicatore del valore mancante, perché l'assenza di un dato può essere essa stessa un segnale."
     },
     {
-     "t0": 1198.05,
-     "t1": 1210.37,
+     "t0": 1095.71,
+     "t1": 1106.07,
      "slide": 12,
      "text": "La deduplicazione elimina le righe ripetute: in Data Wrangler puoi usare un transform personalizzato in PySpark con dropDuplicates, indicando le colonne che definiscono il duplicato."
     },
     {
-     "t0": 1210.62,
-     "t1": 1216.17,
+     "t0": 1106.32,
+     "t1": 1111.04,
      "slide": 12,
      "text": "DataBrew offre rimozione dei null e sostituzione dei valori mancanti senza codice."
     },
     {
-     "t0": 1216.42,
-     "t1": 1224.47,
+     "t0": 1111.29,
+     "t1": 1118.07,
      "slide": 12,
      "text": "Il bilanciamento è un caso particolare: se una classe è rara, il transform Balance Data di Data Wrangler la ribilancia."
     },
     {
-     "t0": 1224.72,
-     "t1": 1236.91,
+     "t0": 1118.32,
+     "t1": 1128.88,
      "slide": 12,
      "text": "La regola d'esame: prima capire perché il dato è sporco, poi scegliere la correzione; eliminare non è sempre la risposta giusta, perché puoi perdere informazione o introdurre bias."
     },
     {
-     "t0": 1237.16,
-     "t1": 1244.94,
+     "t0": 1129.13,
+     "t1": 1136.47,
      "slide": 13,
      "text": "I dati multimodali sono testo, immagini e audio insieme, e l'esame chiede come entrano in AWS e dove si conservano."
     },
     {
-     "t0": 1245.19,
-     "t1": 1254.46,
+     "t0": 1136.72,
+     "t1": 1146.88,
      "slide": 13,
      "text": "Il testo va bene in S3 come JSON Lines o CSV: BlazingText e DeepAR leggono JSON Lines, e i prefissi S3 separano train, validation e test."
     },
     {
-     "t0": 1254.71,
-     "t1": 1263.78,
+     "t0": 1147.13,
+     "t1": 1155.83,
      "slide": 13,
      "text": "Le immagini stanno in S3 con i tipi image/jpeg e image/png, che i built-in di object detection e segmentazione accettano direttamente."
     },
     {
-     "t0": 1264.03,
-     "t1": 1279.19,
+     "t0": 1156.08,
+     "t1": 1170.02,
      "slide": 13,
      "text": "Per i flussi continui, come telecamere o microfoni, Kinesis Video Streams è il servizio di ingest: accetta video da dispositivi, webcam o telecamere RTSP, ma anche dati seriali non video, come l'audio o i dati di profondità."
     },
     {
-     "t0": 1279.44,
-     "t1": 1289.66,
+     "t0": 1170.27,
+     "t1": 1178.51,
      "slide": 13,
      "text": "Il servizio conserva i dati per il periodo di retention, li cifra a riposo e li indicizza in base al timestamp del produttore e a quello di ingestione."
     },
     {
-     "t0": 1289.91,
-     "t1": 1300.06,
+     "t0": 1178.76,
+     "t1": 1187.0,
      "slide": 13,
      "text": "Da lì puoi costruire applicazioni che leggono i frame in tempo reale o elaborano i dati in batch, anche su istanze EC2 con algoritmi di deep learning."
     },
     {
-     "t0": 1300.31,
-     "t1": 1312.09,
+     "t0": 1187.25,
+     "t1": 1196.77,
      "slide": 13,
      "text": "Il punto da ricordare è che ogni modalità ha un formato e un ritmo diversi, quindi la pipeline di ingest è una per tipo, e poi il dataset viene allineato sulle stesse chiavi."
     },
     {
-     "t0": 1312.34,
-     "t1": 1317.48,
+     "t0": 1197.02,
+     "t1": 1202.08,
      "slide": 13,
      "text": "La regola d'esame: file statici su S3, flussi live su Kinesis Video Streams."
     },
     {
-     "t0": 1317.73,
-     "t1": 1328.35,
+     "t0": 1202.33,
+     "t1": 1213.46,
      "slide": 14,
      "text": "La qualità dei dati si misura con regole, e AWS offre due strumenti: Glue Data Quality, basato su DQDL, e DataBrew, per profilazione e trasformazione visiva."
     },
     {
-     "t0": 1328.6,
-     "t1": 1337.4,
+     "t0": 1213.71,
+     "t1": 1222.21,
      "slide": 14,
      "text": "DQDL è un linguaggio dichiarativo: un ruleset è una lista chiamata Rules, e ogni regola ha un tipo, un parametro e un'espressione."
     },
     {
-     "t0": 1337.65,
-     "t1": 1347.13,
+     "t0": 1222.46,
+     "t1": 1230.64,
      "slide": 14,
      "text": "Per esempio, IsComplete sulla colonna dell'ordine verifica che non ci siano valori mancanti, e IsUnique verifica che non ci siano duplicati."
     },
     {
-     "t0": 1347.38,
-     "t1": 1360.64,
+     "t0": 1230.89,
+     "t1": 1241.45,
      "slide": 14,
      "text": "Le regole possono essere composte con and e or, e possono avere un filtro where o una soglia con with threshold, per esempio per dire che almeno il 90 per cento delle righe rispetta la condizione."
     },
     {
-     "t0": 1360.89,
-     "t1": 1371.25,
+     "t0": 1241.7,
+     "t1": 1250.74,
      "slide": 14,
      "text": "Glue Data Quality funziona su tabelle del Data Catalog, e in alternativa dentro un job ETL, dove puoi anche identificare i singoli record che falliscono."
     },
     {
-     "t0": 1371.5,
-     "t1": 1379.55,
+     "t0": 1250.99,
+     "t1": 1257.67,
      "slide": 14,
      "text": "Il servizio può raccomandare regole analizzando i dati, e il data quality score è la percentuale di regole che passano."
     },
     {
-     "t0": 1379.8,
-     "t1": 1386.23,
+     "t0": 1257.92,
+     "t1": 1264.32,
      "slide": 14,
      "text": "Il ruleset ha un limite di 2.000 regole e 65 KB, e superarlo significa dividere in più ruleset."
     },
     {
-     "t0": 1386.48,
-     "t1": 1400.35,
+     "t0": 1264.57,
+     "t1": 1277.85,
      "slide": 14,
      "text": "DataBrew invece è visuale e senza codice: crea un progetto, esplora distribuzioni e grafici del dataset per capirne la qualità, e poi applica ricette di trasformazione scegliendo tra più di 250 operazioni."
     },
     {
-     "t0": 1400.6,
-     "t1": 1407.57,
+     "t0": 1278.1,
+     "t1": 1285.38,
      "slide": 14,
      "text": "La regola d'esame: controllo dichiarativo e ripetibile, DQDL; esplorazione e pulizia visuale, DataBrew."
     },
     {
-     "t0": 1407.82,
-     "t1": 1416.69,
+     "t0": 1285.63,
+     "t1": 1293.05,
      "slide": 15,
      "text": "Un buon modello richiede etichette affidabili, e SageMaker Ground Truth organizza il lavoro di etichettatura tra persone e modello."
     },
     {
-     "t0": 1416.94,
-     "t1": 1427.3,
+     "t0": 1293.3,
+     "t1": 1302.08,
      "slide": 15,
      "text": "Un labeling job legge gli oggetti da S3 tramite un manifest di input e scrive i risultati in un manifest di output, con gli eventi nei log di CloudWatch."
     },
     {
-     "t0": 1427.55,
-     "t1": 1439.93,
+     "t0": 1302.33,
+     "t1": 1314.19,
      "slide": 15,
      "text": "La forza lavoro può essere Amazon Mechanical Turk, con oltre 500.000 collaboratori indipendenti, una forza lavoro privata dei tuoi dipendenti, o un fornitore preso da AWS Marketplace."
     },
     {
-     "t0": 1440.18,
-     "t1": 1450.74,
+     "t0": 1314.44,
+     "t1": 1323.34,
      "slide": 15,
      "text": "Per dati sensibili conviene guardare alla forza lavoro privata: la lista HIPAA di SageMaker esclude infatti la forza lavoro pubblica e quella dei fornitori."
     },
     {
-     "t0": 1450.99,
-     "t1": 1463.17,
+     "t0": 1323.59,
+     "t1": 1333.91,
      "slide": 15,
      "text": "L'automated data labeling usa l'active learning: un campione va agli umani, un modello viene addestrato e produce confidenze, e solo gli oggetti sopra la soglia restano automatici."
     },
     {
-     "t0": 1463.42,
-     "t1": 1473.1,
+     "t0": 1334.16,
+     "t1": 1342.94,
      "slide": 15,
      "text": "La documentazione chiede almeno 1.250 oggetti, e suggerisce 5.000 o più, perché con meno dati il modello non raggiunge la precisione richiesta."
     },
     {
-     "t0": 1473.35,
-     "t1": 1485.87,
+     "t0": 1343.19,
+     "t1": 1354.95,
      "slide": 15,
      "text": "Le soglie fissate da Ground Truth richiedono una precisione di almeno 95 per cento per la classificazione, e un'IoU media attesa di 0,6 per i bounding box e di 0,7 per la segmentazione."
     },
     {
-     "t0": 1486.12,
-     "t1": 1494.78,
+     "t0": 1355.2,
+     "t1": 1362.32,
      "slide": 15,
      "text": "Il servizio supporta l'automazione solo su quattro tipi di task, e ti addebita i costi di addestramento e inferenza del modello."
     },
     {
-     "t0": 1495.03,
-     "t1": 1508.77,
+     "t0": 1362.57,
+     "t1": 1376.07,
      "slide": 15,
      "text": "Attenzione però, perché la pagina ufficiale di SageMaker indica una data precisa: dal 30 luglio 2026 Mechanical Turk, Ground Truth, Augmented AI e altre funzionalità non sono più aperte ai nuovi clienti."
     },
     {
-     "t0": 1509.02,
-     "t1": 1515.04,
+     "t0": 1376.32,
+     "t1": 1381.76,
      "slide": 15,
      "text": "La pagina chiedeva di registrarsi prima del 30 luglio 2026 per usare queste funzionalità."
     },
     {
-     "t0": 1515.29,
-     "t1": 1518.95,
+     "t0": 1382.01,
+     "t1": 1386.31,
      "slide": 15,
      "text": "Amazon Mechanical Turk ha chiuso il 29 settembre 2026."
     },
     {
-     "t0": 1519.2,
-     "t1": 1525.76,
+     "t0": 1386.56,
+     "t1": 1393.34,
      "slide": 15,
      "text": "Ground Truth Plus, il servizio gestito di etichettatura, è stato dismesso già dal 30 giugno 2026."
     },
     {
-     "t0": 1526.01,
-     "t1": 1531.7,
+     "t0": 1393.59,
+     "t1": 1399.11,
      "slide": 15,
      "text": "Per l'esame MLA-C01 questi argomenti restano in programma, quindi vanno capiti bene."
     },
     {
-     "t0": 1531.95,
-     "t1": 1541.35,
+     "t0": 1399.36,
+     "t1": 1408.04,
      "slide": 15,
      "text": "Per l'esame MLA-C02 la guida non li nomina più, ma chiede ancora di saper etichettare e annotare i dati, e le domande sul concetto restano."
     },
     {
-     "t0": 1541.6,
-     "t1": 1553.85,
+     "t0": 1408.29,
+     "t1": 1418.81,
      "slide": 15,
      "text": "A2I serve invece per la revisione umana di risultati già prodotti da un modello: un human review workflow definisce il team, l'interfaccia e le condizioni che avviano una revisione."
     },
     {
-     "t0": 1554.1,
-     "t1": 1562.97,
+     "t0": 1419.06,
+     "t1": 1426.8,
      "slide": 15,
      "text": "Textract e Rekognition hanno integrazioni built-in, mentre con un task personalizzato chiami StartHumanLoop dalla tua applicazione."
     },
     {
-     "t0": 1563.22,
-     "t1": 1572.9,
+     "t0": 1427.05,
+     "t1": 1434.57,
      "slide": 16,
      "text": "Il bias nei dati nasce prima del modello, e Clarify lo misura prima dell'addestramento con metriche pre-training che non dipendono dal modello."
     },
     {
-     "t0": 1573.15,
-     "t1": 1583.3,
+     "t0": 1434.82,
+     "t1": 1442.65,
      "slide": 16,
      "text": "Il selection bias compare quando il campione non rappresenta la popolazione che il modello dovrà servire, per esempio dati raccolti solo da una città."
     },
     {
-     "t0": 1583.55,
-     "t1": 1593.77,
+     "t0": 1442.9,
+     "t1": 1450.86,
      "slide": 16,
      "text": "Il measurement bias compare quando una feature o un'etichetta viene misurata in modo diverso fra gruppi, per esempio sensori più precisi per un gruppo."
     },
     {
-     "t0": 1594.02,
-     "t1": 1601.12,
+     "t0": 1451.11,
+     "t1": 1457.23,
      "slide": 16,
      "text": "Sono concetti generali di statistica, e le metriche di Clarify elencate qui non li misurano direttamente."
     },
     {
-     "t0": 1601.37,
-     "t1": 1613.22,
+     "t0": 1457.48,
+     "t1": 1468.04,
      "slide": 16,
      "text": "La prima metrica, Class Imbalance, misura lo squilibrio di numero: la formula confronta i campioni del gruppo favorito e del gruppo svantaggiato, e il valore va da meno 1 a 1."
     },
     {
-     "t0": 1613.47,
-     "t1": 1623.01,
+     "t0": 1468.29,
+     "t1": 1476.27,
      "slide": 16,
      "text": "Un valore vicino a zero indica un bilanciamento, mentre valori vicini a uno o a meno uno indicano un rischio concreto di predizioni distorte."
     },
     {
-     "t0": 1623.26,
-     "t1": 1636.25,
+     "t0": 1476.52,
+     "t1": 1487.64,
      "slide": 16,
      "text": "La seconda, Difference in Proportions of Labels, misura lo squilibrio negli esiti: confronta la quota di etichette positive dei due gruppi, e un valore vicino a zero indica parità demografica."
     },
     {
-     "t0": 1636.5,
-     "t1": 1649.57,
+     "t0": 1487.89,
+     "t1": 1500.93,
      "slide": 16,
      "text": "Le altre metriche confrontano le distribuzioni delle etichette: KL e JS misurano la divergenza, LP e TVD la distanza, KS il massimo scarto, e CDD misura la disparità condizionata a sottogruppi."
     },
     {
-     "t0": 1649.82,
-     "t1": 1659.43,
+     "t0": 1501.18,
+     "t1": 1508.48,
      "slide": 16,
      "text": "Il punto d'esame è che un modello addestrato su dati sbilanciati tende a riprodurre lo squilibrio, quindi la correzione va prima del training."
     },
     {
-     "t0": 1659.68,
-     "t1": 1669.83,
+     "t0": 1508.73,
+     "t1": 1517.25,
      "slide": 16,
      "text": "Per i dati multimodali il principio resta lo stesso: i gruppi vanno definiti sulle stesse etichette e confrontati fra testo, immagini e dati numerici."
     },
     {
-     "t0": 1670.08,
-     "t1": 1678.33,
+     "t0": 1517.5,
+     "t1": 1525.14,
      "slide": 16,
      "text": "Ricorda infine che Clarify ha chiuso ai nuovi clienti dal 30 luglio 2026, mentre chi lo usa già può continuare come prima."
     },
     {
-     "t0": 1678.58,
-     "t1": 1689.28,
+     "t0": 1525.39,
+     "t1": 1535.23,
      "slide": 16,
      "text": "La documentazione AWS indica come alternativa di calcolare le metriche standard, come CI e DPL, con pandas e scikit-learn, e di usare SHAP per le spiegazioni."
     },
     {
-     "t0": 1689.53,
-     "t1": 1695.69,
+     "t0": 1535.48,
+     "t1": 1541.44,
      "slide": 17,
      "text": "Dopo la pulizia e prima del training, i dati vanno divisi, mescolati e, se serve, ampliati."
     },
     {
-     "t0": 1695.94,
-     "t1": 1703.79,
+     "t0": 1541.69,
+     "t1": 1548.33,
      "slide": 17,
      "text": "Lo split randomizzato crea sottoinsiemi casuali e non sovrapposti, con un seed che rende la divisione riproducibile."
     },
     {
-     "t0": 1704.04,
-     "t1": 1715.88,
+     "t0": 1548.58,
+     "t1": 1558.66,
      "slide": 17,
      "text": "L'ordered split, invece, prende i primi dati per il training e gli ultimi per il test: è corretto per serie temporali, ma se l'ordine non conta può creare un falso squilibrio."
     },
     {
-     "t0": 1716.13,
-     "t1": 1724.59,
+     "t0": 1558.91,
+     "t1": 1566.17,
      "slide": 17,
      "text": "Lo stratified split mantiene in ogni sottoinsieme la stessa proporzione di classi, ed è la risposta quando una classe è rara."
     },
     {
-     "t0": 1724.84,
-     "t1": 1734.79,
+     "t0": 1566.42,
+     "t1": 1574.74,
      "slide": 17,
      "text": "Lo split by key evita che la stessa chiave, per esempio lo stesso cliente, compaia sia nel training sia nel test, che sarebbe una forma di leakage."
     },
     {
-     "t0": 1735.04,
-     "t1": 1744.45,
+     "t0": 1574.99,
+     "t1": 1582.73,
      "slide": 17,
      "text": "Lo shuffling mescola l'ordine dei campioni: se i dati sono ordinati per classe, senza shuffling il modello vede tutte le classi in blocchi."
     },
     {
-     "t0": 1744.7,
-     "t1": 1753.36,
+     "t0": 1582.98,
+     "t1": 1590.42,
      "slide": 17,
      "text": "L'augmentation crea varianti dei campioni, come ritagli o rotazioni di immagini, o sinonimi nel testo, per aumentare la varietà."
     },
     {
-     "t0": 1753.61,
-     "t1": 1763.69,
+     "t0": 1590.67,
+     "t1": 1599.23,
      "slide": 17,
      "text": "Il resampling agisce sul numero: sovracampiona la classe minoritaria o sottocampiona la maggioritaria, e Data Wrangler offre Balance Data per questo."
     },
     {
-     "t0": 1763.94,
-     "t1": 1770.84,
+     "t0": 1599.48,
+     "t1": 1605.96,
      "slide": 17,
      "text": "La regola d'esame: prima dividi, poi aumenti; l'augmentation si applica solo al training, mai al test."
     },
     {
-     "t0": 1771.09,
-     "t1": 1777.93,
+     "t0": 1606.21,
+     "t1": 1611.79,
      "slide": 18,
      "text": "I dati sensibili richiedono un trattamento preciso, e l'esame distingue tecniche che sembrano simili."
     },
     {
-     "t0": 1778.18,
-     "t1": 1787.38,
+     "t0": 1612.04,
+     "t1": 1620.1,
      "slide": 18,
      "text": "Il primo passo è la classificazione: etichetti ogni dataset per livello di sensibilità, così il resto della pipeline sa cosa proteggere."
     },
     {
-     "t0": 1787.63,
-     "t1": 1795.08,
+     "t0": 1620.35,
+     "t1": 1626.83,
      "slide": 18,
      "text": "Il masking sostituisce il valore con una stringa fissa, come xxx, e il dato resta nella forma ma non si legge."
     },
     {
-     "t0": 1795.33,
-     "t1": 1804.33,
+     "t0": 1627.08,
+     "t1": 1635.06,
      "slide": 18,
      "text": "La redazione rimuove il dato sensibile dal testo, sostituendolo con un segnaposto, ed è la tecnica usata su documenti e trascrizioni."
     },
     {
-     "t0": 1804.58,
-     "t1": 1815.95,
+     "t0": 1635.31,
+     "t1": 1644.83,
      "slide": 18,
      "text": "La pseudonimizzazione sostituisce l'identificativo con un codice, e il collegamento fra codice e persona resta in un'altra posizione, quindi il dato è ancora personale."
     },
     {
-     "t0": 1816.2,
-     "t1": 1824.59,
+     "t0": 1645.08,
+     "t1": 1652.2,
      "slide": 18,
      "text": "L'anonimizzazione va oltre: elimina il collegamento in modo irreversibile, quindi il dato non si riconduce più alla persona."
     },
     {
-     "t0": 1824.84,
-     "t1": 1836.28,
+     "t0": 1652.45,
+     "t1": 1663.35,
      "slide": 18,
      "text": "Amazon Macie scopre dati sensibili nei bucket S3, con identificatori gestiti da AWS e identificatori personalizzati basati su regex, e pubblica i finding su EventBridge."
     },
     {
-     "t0": 1836.53,
-     "t1": 1843.23,
+     "t0": 1663.6,
+     "t1": 1669.02,
      "slide": 18,
      "text": "In Glue Studio il transform Detect PII scansiona ogni cella oppure solo i campi che contengono PII."
     },
     {
-     "t0": 1843.48,
-     "t1": 1856.54,
+     "t0": 1669.27,
+     "t1": 1681.79,
      "slide": 18,
      "text": "Solo in questa seconda modalità una soglia di percentuale di righe decide quando un campo viene segnalato, e poi si applica un'azione: redact, partial redact, hash SHA-256 o solo arricchimento."
     },
     {
-     "t0": 1856.79,
-     "t1": 1868.09,
+     "t0": 1682.04,
+     "t1": 1692.28,
      "slide": 18,
      "text": "La regola d'esame: se il dato deve restare utilizzabile per join, pseudonimizza; se non deve mai tornare alla persona, anonimizza; per cercare dove sta il dato, Macie."
     },
     {
-     "t0": 1868.34,
-     "t1": 1876.33,
+     "t0": 1692.53,
+     "t1": 1699.63,
      "slide": 19,
      "text": "La compliance trasforma le scelte tecniche in obblighi, e l'esame la testa con domande su servizi, regioni e permessi."
     },
     {
-     "t0": 1876.58,
-     "t1": 1892.35,
+     "t0": 1699.88,
+     "t1": 1714.12,
      "slide": 19,
      "text": "Le PII sono i dati personali identificabili, come nome, indirizzo o numero di carta, e Amazon Comprehend le rileva nel testo in inglese e spagnolo, in tempo reale per un documento fino a 100 KB o in batch per un insieme di documenti."
     },
     {
-     "t0": 1892.6,
-     "t1": 1900.11,
+     "t0": 1714.37,
+     "t1": 1721.67,
      "slide": 19,
      "text": "Il PHI è l'informazione sanitaria protetta, e la sigla ePHI indica la stessa informazione in forma elettronica."
     },
     {
-     "t0": 1900.36,
-     "t1": 1915.05,
+     "t0": 1721.92,
+     "t1": 1735.32,
      "slide": 19,
      "text": "La lista dei servizi HIPAA eleggibili dice quali servizi AWS possono trattare ePHI, ma non basta: il cliente deve firmare un business associate agreement, un BAA, e configurare i servizi in modo coerente con la norma."
     },
     {
-     "t0": 1915.3,
-     "t1": 1926.87,
+     "t0": 1735.57,
+     "t1": 1747.45,
      "slide": 19,
      "text": "Nella lista compaiono S3, DynamoDB, EFS, Bedrock e SageMaker, ma per SageMaker sono esclusi Studio Lab, Ground Truth Plus, la forza lavoro pubblica e quella dei fornitori."
     },
     {
-     "t0": 1927.12,
-     "t1": 1937.61,
+     "t0": 1747.7,
+     "t1": 1756.66,
      "slide": 19,
      "text": "La residenza dei dati si gestisce scegliendo la Regione, oppure opzioni come le Local Zone o S3 on Outposts, quando il dato non può lasciare un territorio."
     },
     {
-     "t0": 1937.86,
-     "t1": 1950.45,
+     "t0": 1756.91,
+     "t1": 1768.45,
      "slide": 19,
      "text": "Sul fronte dei permessi, Lake Formation usa LF-Tags: coppie chiave-valore come department uguale a sales, assegnate a database, tabelle e colonne, con ereditarietà dal livello superiore."
     },
     {
-     "t0": 1950.7,
-     "t1": 1958.28,
+     "t0": 1768.7,
+     "t1": 1775.5,
      "slide": 19,
      "text": "Concedi permessi sul tag, non sul singolo oggetto, e se il catalogo cresce il numero di concessioni resta basso."
     },
     {
-     "t0": 1958.53,
-     "t1": 1968.34,
+     "t0": 1775.75,
+     "t1": 1784.47,
      "slide": 19,
      "text": "I data filter arrivano dove serve un controllo più fine: per colonne, per righe con un'espressione WHERE, o per celle, che combinano le due cose."
     },
     {
-     "t0": 1968.59,
-     "t1": 1972.85,
+     "t0": 1784.72,
+     "t1": 1788.56,
      "slide": 19,
      "text": "I filtri si applicano solo alle letture, quindi concedi SELECT."
     },
     {
-     "t0": 1973.1,
-     "t1": 1981.36,
+     "t0": 1788.81,
+     "t1": 1796.17,
      "slide": 19,
      "text": "La regola d'esame: tag per scalare, filtro di cella per il caso preciso, e sempre la verifica della lista HIPAA e del BAA."
     }
