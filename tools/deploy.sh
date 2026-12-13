@@ -46,4 +46,4 @@ sed 's|^pages_build_output_dir = .*|pages_build_output_dir = "./site"|' "$repo/w
 
 echo "Deploy di $(du -sh "$site" | cut -f1) di sito da $site"
 cd "$stage"
-npx wrangler pages deploy --project-name mla-c01-studio --branch main --commit-dirty=true "$@"
+npx wrangler pages deploy --project-name mla-studio --branch main --commit-dirty=true "$@"

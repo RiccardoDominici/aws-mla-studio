@@ -273,7 +273,7 @@ Ogni voce di teoria è chiusa solo se compare nella teoria del capitolo (copione
 - [ ] **E18** F1 e AUC ideali su dati sbilanciati — ch3 (parole chiave, copione): con sbilanciamento forte la ROC-AUC è ottimista; meglio PR-AUC e F1.
 - [ ] **E19** Range XGBoost presentati come limiti — ch3 (slide 2): eta 0,05-0,3 e max_depth 3-10 sono range tipici di tuning; default eta 0,3, max_depth 6.
 - [ ] **E20** Quiz in inglese e scheda rapida nei JSON — content/chapters-*.json: il contratto chiede quiz di fine capitolo in italiano; la scheda rapida sta in chapters-2.json mentre il README dice il contrario.
-- [ ] **X05** Home e README aggiornati — Conteggi (capitoli, minuti audio, domande), MLA-C02, fonti, nome progetto Pages mla-c01-studio.
+- [ ] **X05** Home e README aggiornati — Conteggi (capitoli, minuti audio, domande), MLA-C02, fonti, nome progetto Pages mla-studio.
 - [ ] **N01** Funzionalità SageMaker chiuse ai nuovi clienti dal 30/07/2026 — Mechanical Turk, Ground Truth, Augmented AI, Studio Lab, Model Monitor, Clarify, Debugger, Role Manager, Geospatial e Profiler non accettano nuovi clienti dal 30/07/2026 (chi li usava prima continua); Ground Truth Plus dismesso dal 30/06/2026. Restano materia d'esame MLA-C01; la guida MLA-C02 non li nomina più. Alternative indicate da AWS: MLflow su SageMaker AI, soluzioni di monitoraggio open source AWS (Evidently), CloudWatch, QuickSight, libreria SHAP, Bedrock Evaluations e Guardrails, IAM Access Analyzer al posto di Role Manager.
 - [ ] **N03** Servizi chiusi o ritirati: tabella e tattica d'esame — Una slide nel capitolo 7 (e una riga nella scheda rapida) con lo stato dei servizi al 22/10/2026: funzionalità SageMaker chiuse ai nuovi clienti dal 30/07/2026, Kendra chiuso ai nuovi clienti, Forecast chiuso dal 29/07/2024, CodeGuru Security dismesso il 20/11/2025, CodeGuru Reviewer in maintenance mode dal 07/11/2025, DevOps Guru chiuso ai nuovi clienti dal 29/10/2026 (fine il 30/09/2027), più gli stati verificati nel capitolo 14. Tattica: l'esame valuta le competenze della guida, quindi se una domanda nomina un servizio della guida si risponde sulla sua funzione.
 
@@ -296,7 +296,7 @@ Ogni voce di teoria è chiusa solo se compare nella teoria del capitolo (copione
 - [ ] **X02** Un file JSON per capitolo — content/chapters/<id>.json (proprietà chiara per ogni capitolo), loader, tools TTS e timing aggiornati.
 - [ ] **X03** Narrazione per slide e timing automatico — slides[].narration; script = narrazioni unite; make_timing ricava i salti di slide senza tabelle a mano.
 - [ ] **X04** Fonti online visibili per capitolo — Campo sources[] mostrato nella pagina capitolo.
-- [ ] **X05** Home e README aggiornati — Conteggi (capitoli, minuti audio, domande), MLA-C02, fonti, nome progetto Pages mla-c01-studio.
+- [ ] **X05** Home e README aggiornati — Conteggi (capitoli, minuti audio, domande), MLA-C02, fonti, nome progetto Pages mla-studio.
 
 ## Sintesi vocale e timing (`audio`) — 2 voci
 

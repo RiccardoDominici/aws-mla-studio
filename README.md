@@ -1,4 +1,4 @@
-# MLA-C01 Studio
+# MLA Studio
 
 Sito di studio interattivo per l'esame **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** — appunti in italiano, audio-lezioni con sintesi vocale locale, slide sincronizzate, quiz e tracciamento dei progressi.
 
@@ -54,7 +54,7 @@ Lo stato della copertura rispetto all'esame è in `docs/TODO.md` (generato da `d
 Serve un server HTTP (il `fetch` dei JSON non funziona da `file://`):
 
 ```bash
-cd aws-mla-c01-studio
+cd aws-mla-studio
 python3 -m http.server 8000
 # apri http://localhost:8000
 ```
@@ -290,7 +290,7 @@ node tools/check_traps.mjs
 
 ## Deploy
 
-Deploy su **Cloudflare Pages** (progetto `mla-c01-studio`, solo file necessari, `.wav` esclusi):
+Deploy su **Cloudflare Pages** (progetto `mla-studio`, solo file necessari, `.wav` esclusi):
 
 ```bash
 tools/deploy.sh
@@ -305,7 +305,7 @@ l'uno), che il player non usa — gli bastano gli `.mp3`. Restano fuori anche
 Solo la prima volta, per creare il progetto:
 
 ```bash
-npx wrangler pages project create mla-c01-studio
+npx wrangler pages project create mla-studio
 ```
 
 ## Fonti dei contenuti

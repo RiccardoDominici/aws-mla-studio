@@ -4395,7 +4395,7 @@
    "id": "X05",
    "group": "Struttura del sito",
    "title": "Home e README aggiornati",
-   "detail": "Conteggi (capitoli, minuti audio, domande), MLA-C02, fonti, nome progetto Pages mla-c01-studio.",
+   "detail": "Conteggi (capitoli, minuti audio, domande), MLA-C02, fonti, nome progetto Pages mla-studio.",
    "targets": [
     "site",
     "fix"
