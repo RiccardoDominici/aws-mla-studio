@@ -66,6 +66,8 @@ def _spell_numbers(text):
 
 def letters(text):
     """Solo lettere e cifre, minuscole e senza accenti; i numeri scritti in parole."""
+    # Whisper scrive "%" dove la voce dice "per cento": si confronta la forma parlata.
+    text = text.replace("%", " per cento ")
     text = unicodedata.normalize("NFKD", _spell_numbers(text).lower())
     text = "".join(c for c in text if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]", "", text)
