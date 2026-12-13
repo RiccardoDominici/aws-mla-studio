@@ -22504,1433 +22504,1433 @@
   },
   "ch9-training-advanced": {
    "audio": "audio/ch9-training-advanced.mp3",
-   "duration": 1734.69,
+   "duration": 1504.52,
    "sentences": [
     {
      "t0": 0.0,
-     "t1": 7.14,
+     "t1": 5.64,
      "slide": 0,
      "text": "Prima di scegliere un algoritmo, l'ingegnere di machine learning verifica che la soluzione sia fattibile."
     },
     {
-     "t0": 7.39,
-     "t1": 10.51,
+     "t0": 5.89,
+     "t1": 8.67,
      "slide": 0,
      "text": "Le domande da porsi sono semplici ma decisive."
     },
     {
-     "t0": 10.76,
-     "t1": 13.41,
+     "t0": 8.92,
+     "t1": 11.08,
      "slide": 0,
      "text": "Il problema è descritto con precisione?"
     },
     {
-     "t0": 13.66,
-     "t1": 17.27,
+     "t0": 11.33,
+     "t1": 14.57,
      "slide": 0,
      "text": "Esistono dati storici sufficienti e di buona qualità?"
     },
     {
-     "t0": 17.52,
-     "t1": 25.54,
+     "t0": 14.82,
+     "t1": 21.66,
      "slide": 0,
      "text": "Per un problema supervisionato, le etichette, cioè la risposta giusta per ogni esempio, sono disponibili e affidabili?"
     },
     {
-     "t0": 25.79,
-     "t1": 35.37,
+     "t0": 21.91,
+     "t1": 29.64,
      "slide": 0,
      "text": "Senza etichette non c'è apprendimento supervisionato, e una domanda che descrive dati senza target va letta come problema non supervisionato."
     },
     {
-     "t0": 35.62,
-     "t1": 44.73,
+     "t0": 29.89,
+     "t1": 37.57,
      "slide": 0,
      "text": "Poi serve una baseline semplice, per esempio una regola o un modello lineare, per capire quanto il modello complesso aggiunge davvero."
     },
     {
-     "t0": 44.98,
-     "t1": 51.77,
+     "t0": 37.82,
+     "t1": 43.18,
      "slide": 0,
      "text": "Infine bisogna stimare il valore: quanto vale migliorare la metrica in termini di denaro o di tempo."
     },
     {
-     "t0": 52.02,
-     "t1": 55.22,
+     "t0": 43.43,
+     "t1": 46.07,
      "slide": 0,
      "text": "Il criterio di scelta comprende anche il costo."
     },
     {
-     "t0": 55.47,
-     "t1": 59.61,
+     "t0": 46.32,
+     "t1": 49.94,
      "slide": 0,
      "text": "Il costo è spesso citato come vincolo generico nelle domande."
     },
     {
-     "t0": 59.86,
-     "t1": 69.38,
+     "t0": 50.19,
+     "t1": 58.55,
      "slide": 0,
      "text": "Un modello più semplice, più economico da addestrare e da ospitare, può essere la risposta corretta anche quando ne esiste uno più accurato."
     },
     {
-     "t0": 69.63,
-     "t1": 72.76,
+     "t0": 58.8,
+     "t1": 61.52,
      "slide": 0,
      "text": "L'interpretabilità va trattata con attenzione."
     },
     {
-     "t0": 73.01,
-     "t1": 79.39,
+     "t0": 61.77,
+     "t1": 67.27,
      "slide": 0,
      "text": "In SageMaker la spiegazione dei risultati arriva dopo il training, con strumenti come Clarify."
     },
     {
-     "t0": 79.64,
-     "t1": 82.36,
+     "t0": 67.52,
+     "t1": 69.74,
      "slide": 0,
      "text": "Non è una voce del menu degli algoritmi."
     },
     {
-     "t0": 82.61,
-     "t1": 92.74,
+     "t0": 69.99,
+     "t1": 78.64,
      "slide": 0,
      "text": "Quindi, se la domanda chiede un modello spiegabile, ragiona prima sul tipo di modello e sul requisito di business, poi verifica con l'explainability."
     },
     {
-     "t0": 92.99,
-     "t1": 102.71,
+     "t0": 78.89,
+     "t1": 86.61,
      "slide": 1,
      "text": "Gli algoritmi built-in tabellari sono il primo gruppo da conoscere, perché i dati in forma di tabella sono la situazione più comune nell'esame."
     },
     {
-     "t0": 102.96,
-     "t1": 113.36,
+     "t0": 86.86,
+     "t1": 96.24,
      "slide": 1,
      "text": "XGBoost è un'implementazione di gradient boosted trees: combina un insieme di modelli più semplici e più deboli, di solito alberi, costruiti in sequenza."
     },
     {
-     "t0": 113.61,
-     "t1": 121.9,
+     "t0": 96.49,
+     "t1": 103.05,
      "slide": 1,
      "text": "È la scelta da considerare quando la domanda parla di dati tabellari, classificazione o regressione con buone prestazioni."
     },
     {
-     "t0": 122.15,
-     "t1": 129.69,
+     "t0": 103.3,
+     "t1": 109.12,
      "slide": 1,
      "text": "Linear Learner impara una funzione lineare per la regressione oppure una soglia lineare per la classificazione."
     },
     {
-     "t0": 129.94,
-     "t1": 137.62,
+     "t0": 109.37,
+     "t1": 117.02,
      "slide": 1,
      "text": "Accetta formati recordIO-protobuf o CSV, e può ottimizzare obiettivi come accuratezza, F1, precisione o richiamo."
     },
     {
-     "t0": 137.87,
-     "t1": 145.69,
+     "t0": 117.27,
+     "t1": 123.67,
      "slide": 1,
      "text": "È la risposta quando la domanda chiede un modello semplice, veloce e facile da leggere nella sua struttura lineare."
     },
     {
-     "t0": 145.94,
-     "t1": 153.55,
+     "t0": 123.92,
+     "t1": 130.62,
      "slide": 1,
      "text": "Il k-NN è un metodo non parametrico: per classificare un nuovo punto guarda le etichette dei k punti più vicini."
     },
     {
-     "t0": 153.8,
-     "t1": 160.4,
+     "t0": 130.87,
+     "t1": 136.25,
      "slide": 1,
      "text": "Factorization Machines modella le interazioni tra feature in dataset sparsi e ad alta dimensione."
     },
     {
-     "t0": 160.65,
-     "t1": 164.93,
+     "t0": 136.5,
+     "t1": 141.02,
      "slide": 1,
      "text": "LightGBM usa GOSS ed EFB per essere più efficiente e scalabile."
     },
     {
-     "t0": 165.18,
-     "t1": 170.55,
+     "t0": 141.27,
+     "t1": 145.69,
      "slide": 1,
      "text": "CatBoost introduce il boosting ordinato e gestisce bene le feature categoriche."
     },
     {
-     "t0": 170.8,
-     "t1": 175.35,
+     "t0": 145.94,
+     "t1": 149.82,
      "slide": 1,
      "text": "TabTransformer usa l'attenzione dei Transformer sui dati tabellari."
     },
     {
-     "t0": 175.6,
-     "t1": 180.15,
+     "t0": 150.07,
+     "t1": 153.79,
      "slide": 1,
      "text": "AutoGluon-Tabular combina molti modelli e li impila in più livelli."
     },
     {
-     "t0": 180.4,
-     "t1": 191.48,
+     "t0": 154.04,
+     "t1": 163.54,
      "slide": 1,
      "text": "Il suggerimento d'esame è semplice: se la domanda chiede un modello da provare velocemente su tabelle, pensa a XGBoost o a Linear Learner, non a una rete profonda."
     },
     {
-     "t0": 191.73,
-     "t1": 198.53,
+     "t0": 163.79,
+     "t1": 169.53,
      "slide": 2,
      "text": "Gli algoritmi non supervisionati non ricevono la risposta giusta, quindi cercano struttura nei dati."
     },
     {
-     "t0": 198.78,
-     "t1": 206.26,
+     "t0": 169.78,
+     "t1": 175.4,
      "slide": 2,
      "text": "K-Means divide i dati in gruppi in modo che i membri di un gruppo siano simili tra loro e diversi dagli altri."
     },
     {
-     "t0": 206.51,
-     "t1": 209.7,
+     "t0": 175.65,
+     "t1": 178.27,
      "slide": 2,
      "text": "È il classico clustering dei clienti per spesa."
     },
     {
-     "t0": 209.95,
-     "t1": 219.87,
+     "t0": 178.52,
+     "t1": 186.47,
      "slide": 2,
      "text": "PCA riduce il numero di feature proiettando i dati sulle componenti principali, cioè le direzioni che conservano la maggiore variazione possibile."
     },
     {
-     "t0": 220.12,
-     "t1": 229.43,
+     "t0": 186.72,
+     "t1": 194.16,
      "slide": 2,
      "text": "Serve quando la domanda parla di troppe colonne, di feature molto correlate o di riduzione della dimensionalità prima dell'addestramento."
     },
     {
-     "t0": 229.68,
-     "t1": 235.6,
+     "t0": 194.41,
+     "t1": 199.59,
      "slide": 2,
      "text": "Random Cut Forest rileva le anomalie, cioè i punti che si discostano dai dati regolari."
     },
     {
-     "t0": 235.85,
-     "t1": 247.74,
+     "t0": 199.84,
+     "t1": 209.6,
      "slide": 2,
      "text": "Non richiede esempi etichettati di anomalia, e per questo è la risposta tipica quando la domanda descrive eventi rari e sconosciuti, per esempio letture anomale di un sensore."
     },
     {
-     "t0": 247.99,
-     "t1": 257.37,
+     "t0": 209.85,
+     "t1": 218.41,
      "slide": 2,
      "text": "IP Insights impara i pattern di utilizzo degli indirizzi IPv4 e le loro associazioni con utenti o account, per segnalare accessi sospetti."
     },
     {
-     "t0": 257.62,
-     "t1": 259.32,
+     "t0": 218.66,
+     "t1": 220.2,
      "slide": 2,
      "text": "Attenzione alla trappola."
     },
     {
-     "t0": 259.57,
-     "t1": 269.36,
+     "t0": 220.45,
+     "t1": 228.73,
      "slide": 2,
      "text": "Se la domanda dice che l'obiettivo è assegnare una categoria nota a ogni elemento, si tratta di classificazione supervisionata, non di anomalia."
     },
     {
-     "t0": 269.61,
-     "t1": 279.46,
+     "t0": 228.98,
+     "t1": 237.78,
      "slide": 2,
      "text": "Il verbo della domanda conta: raggruppare, ridurre, rilevare anomalie e classificare sono algoritmi diversi, anche quando i dati sono gli stessi."
     },
     {
-     "t0": 279.71,
-     "t1": 284.88,
+     "t0": 238.03,
+     "t1": 242.19,
      "slide": 3,
      "text": "Il gruppo testo contiene algoritmi per il linguaggio naturale e i documenti."
     },
     {
-     "t0": 285.13,
-     "t1": 294.17,
+     "t0": 242.44,
+     "t1": 250.75,
      "slide": 3,
      "text": "BlazingText è un'implementazione ottimizzata di Word2vec e della classificazione del testo, utile come base per molti compiti di NLP."
     },
     {
-     "t0": 294.42,
-     "t1": 305.09,
+     "t0": 251.0,
+     "t1": 259.86,
      "slide": 3,
      "text": "Sequence-to-Sequence è un algoritmo supervisionato usato per la traduzione automatica, per il riassunto del testo e per la trascrizione del parlato in testo."
     },
     {
-     "t0": 305.34,
-     "t1": 315.26,
+     "t0": 260.11,
+     "t1": 268.91,
      "slide": 3,
      "text": "LDA e NTM sono algoritmi non supervisionati per il topic modeling: scoprono argomenti in un insieme di documenti senza che siano noti in anticipo."
     },
     {
-     "t0": 315.51,
-     "t1": 318.98,
+     "t0": 269.16,
+     "t1": 273.04,
      "slide": 3,
      "text": "LDA è di tipo statistico, NTM usa una rete neurale."
     },
     {
-     "t0": 319.23,
-     "t1": 330.51,
+     "t0": 273.29,
+     "t1": 282.77,
      "slide": 3,
      "text": "Object2Vec produce embedding densi di oggetti ad alta dimensione, utili per trovare ticket di supporto duplicati o per instradarli in base alla somiglianza del testo."
     },
     {
-     "t0": 330.76,
-     "t1": 342.04,
+     "t0": 283.02,
+     "t1": 293.02,
      "slide": 3,
      "text": "La serie temporale è coperta da DeepAR, un algoritmo supervisionato che prevede valori scalari nel tempo con reti ricorrenti, addestrato su file JSON Lines o Parquet."
     },
     {
-     "t0": 342.29,
-     "t1": 357.79,
+     "t0": 293.27,
+     "t1": 306.89,
      "slide": 3,
      "text": "Per la visione ci sono Image Classification, che classifica immagini con il transfer learning, Object Detection, che individua e classifica oggetti nelle immagini, e Semantic Segmentation, che assegna una categoria a ogni pixel."
     },
     {
-     "t0": 358.04,
-     "t1": 359.81,
+     "t0": 307.14,
+     "t1": 308.74,
      "slide": 3,
      "text": "Il formato di input conta."
     },
     {
-     "t0": 360.06,
-     "t1": 368.14,
+     "t0": 308.99,
+     "t1": 316.55,
      "slide": 3,
      "text": "Molti algoritmi accettano recordIO-protobuf, con modalità File o Pipe, mentre le immagini arrivano come file jpg o png."
     },
     {
-     "t0": 368.39,
-     "t1": 375.46,
+     "t0": 316.8,
+     "t1": 323.58,
      "slide": 3,
      "text": "Ricorda: per un'immagine serve la visione, per un testo serve NLP, per una serie temporale serve DeepAR."
     },
     {
-     "t0": 375.71,
-     "t1": 382.71,
+     "t0": 323.83,
+     "t1": 330.07,
      "slide": 4,
      "text": "Quando il modello è scritto in TensorFlow, PyTorch, Hugging Face o scikit-learn, si usa la script mode."
     },
     {
-     "t0": 382.96,
-     "t1": 390.37,
+     "t0": 330.32,
+     "t1": 336.57,
      "slide": 4,
      "text": "Il codice di training è uno script Python, e l'estimator del framework lo esegue dentro un container gestito."
     },
     {
-     "t0": 390.62,
-     "t1": 397.83,
+     "t0": 336.82,
+     "t1": 343.26,
      "slide": 4,
      "text": "Il container è un Deep Learning Container di AWS, cioè un'immagine già pronta con il framework installato."
     },
     {
-     "t0": 398.08,
-     "t1": 402.02,
+     "t0": 343.51,
+     "t1": 346.79,
      "slide": 4,
      "text": "Le dipendenze extra si dichiarano in un file requirements."
     },
     {
-     "t0": 402.27,
-     "t1": 417.36,
+     "t0": 347.04,
+     "t1": 360.9,
      "slide": 4,
      "text": "Per l'esame, la distinzione è questa: se usi un framework supportato, non costruisci un'immagine; se usi un ambiente tuo, costruisci un container e lo carichi su Amazon ECR, il percorso BYOC, cioè bring your own container."
     },
     {
-     "t0": 417.61,
-     "t1": 420.87,
+     "t0": 361.15,
+     "t1": 363.87,
      "slide": 4,
      "text": "Il secondo tema è il modello addestrato altrove."
     },
     {
-     "t0": 421.12,
-     "t1": 430.91,
+     "t0": 364.12,
+     "t1": 372.82,
      "slide": 4,
      "text": "SageMaker accetta un modello addestrato fuori dal servizio solo se lo impacchetti in un file model.tar.gz con la struttura attesa dal container."
     },
     {
-     "t0": 431.16,
-     "t1": 439.65,
+     "t0": 373.07,
+     "t1": 381.23,
      "slide": 4,
      "text": "Il file viene estratto nella cartella /opt/ml/model dentro il container, e non deve contenere link simbolici né file inutili."
     },
     {
-     "t0": 439.9,
-     "t1": 447.58,
+     "t0": 381.48,
+     "t1": 389.26,
      "slide": 4,
      "text": "Per PyTorch, per esempio, il file del modello va insieme a una cartella code con inference.py e requirements.txt."
     },
     {
-     "t0": 447.83,
-     "t1": 458.64,
+     "t0": 389.51,
+     "t1": 399.41,
      "slide": 4,
      "text": "Quindi la domanda che descrive un modello già addestrato su un altro server ha come risposta: impacchetta in model.tar.gz, carica su S3 e importa in SageMaker."
     },
     {
-     "t0": 458.89,
-     "t1": 462.02,
+     "t0": 399.66,
+     "t1": 402.3,
      "slide": 4,
      "text": "Non serve rifare il training dentro SageMaker."
     },
     {
-     "t0": 462.27,
-     "t1": 469.4,
+     "t0": 402.55,
+     "t1": 408.47,
      "slide": 5,
      "text": "Gli elementi del training si confondono facilmente, quindi conviene fissarli con una definizione precisa."
     },
     {
-     "t0": 469.65,
-     "t1": 474.07,
+     "t0": 408.72,
+     "t1": 412.54,
      "slide": 5,
      "text": "Un'epoch è un passaggio completo su tutto il dataset di training."
     },
     {
-     "t0": 474.32,
-     "t1": 480.16,
+     "t0": 412.79,
+     "t1": 417.55,
      "slide": 5,
      "text": "Un mini-batch è un sottoinsieme dei dati con cui si calcola un aggiornamento dei pesi."
     },
     {
-     "t0": 480.41,
-     "t1": 490.81,
+     "t0": 417.8,
+     "t1": 426.84,
      "slide": 5,
      "text": "Il batch size è il numero di esempi di quel sottoinsieme, e l'iterazione, chiamata anche step, è un singolo passaggio avanti e indietro su un mini-batch."
     },
     {
-     "t0": 491.06,
-     "t1": 497.93,
+     "t0": 427.09,
+     "t1": 432.37,
      "slide": 5,
      "text": "Il numero di iterazioni per epoch dipende quindi dalla dimensione del dataset rispetto al batch size."
     },
     {
-     "t0": 498.18,
-     "t1": 507.35,
+     "t0": 432.62,
+     "t1": 441.27,
      "slide": 5,
      "text": "La documentazione AWS fa un esempio chiaro: con 5000 campioni e un batch globale di 500, servono 10 iterazioni per completare un'epoch."
     },
     {
-     "t0": 507.6,
-     "t1": 513.79,
+     "t0": 441.52,
+     "t1": 446.16,
      "slide": 5,
      "text": "Il learning rate è la dimensione del passo che l'ottimizzatore compie a ogni aggiornamento."
     },
     {
-     "t0": 514.04,
-     "t1": 521.31,
+     "t0": 446.41,
+     "t1": 452.05,
      "slide": 5,
      "text": "Se è troppo grande il modello può oscillare o divergere, se è troppo piccolo l'apprendimento diventa lento."
     },
     {
-     "t0": 521.56,
-     "t1": 525.71,
+     "t0": 452.3,
+     "t1": 455.78,
      "slide": 5,
      "text": "Linear Learner mostra questi concetti nei suoi iperparametri."
     },
     {
-     "t0": 525.96,
-     "t1": 532.69,
+     "t0": 456.03,
+     "t1": 461.75,
      "slide": 5,
      "text": "Il parametro epochs ha valore predefinito 15, cioè il numero massimo di passaggi completi sui dati."
     },
     {
-     "t0": 532.94,
-     "t1": 536.4,
+     "t0": 462.0,
+     "t1": 465.2,
      "slide": 5,
      "text": "Il parametro mini_batch_size vale 1000 per default."
     },
     {
-     "t0": 536.65,
-     "t1": 542.7,
+     "t0": 465.45,
+     "t1": 470.89,
      "slide": 5,
      "text": "Il learning_rate, se impostato su auto, viene calcolato in base all'ottimizzatore scelto."
     },
     {
-     "t0": 542.95,
-     "t1": 550.56,
+     "t0": 471.14,
+     "t1": 477.26,
      "slide": 5,
      "text": "Nelle domande d'esame, un batch molto grande rende il gradiente più stabile ma gli aggiornamenti meno frequenti."
     },
     {
-     "t0": 550.81,
-     "t1": 553.6,
+     "t0": 477.51,
+     "t1": 479.81,
      "slide": 5,
      "text": "Sono questi i compromessi da riconoscere."
     },
     {
-     "t0": 553.85,
-     "t1": 559.15,
+     "t0": 480.06,
+     "t1": 484.06,
      "slide": 6,
      "text": "Gli iperparametri sono le manopole che l'ingegnere imposta prima del training."
     },
     {
-     "t0": 559.4,
-     "t1": 563.41,
+     "t0": 484.31,
+     "t1": 488.01,
      "slide": 6,
      "text": "Nei modelli ad albero di XGBoost le principali sono cinque."
     },
     {
-     "t0": 563.66,
-     "t1": 573.11,
+     "t0": 488.26,
+     "t1": 496.38,
      "slide": 6,
      "text": "Il parametro num_round indica quanti round di boosting eseguire, ed è obbligatorio: in pratica è il numero di alberi costruiti in sequenza."
     },
     {
-     "t0": 573.36,
-     "t1": 580.83,
+     "t0": 496.63,
+     "t1": 503.83,
      "slide": 6,
      "text": "Il parametro eta è il fattore di riduzione dello step: il valore predefinito è 0,3 e l'intervallo va da 0 a 1."
     },
     {
-     "t0": 581.08,
-     "t1": 586.05,
+     "t0": 504.08,
+     "t1": 508.22,
      "slide": 6,
      "text": "Un eta più piccolo rende il processo più prudente, ma richiede più round."
     },
     {
-     "t0": 586.3,
-     "t1": 592.28,
+     "t0": 508.47,
+     "t1": 513.97,
      "slide": 6,
      "text": "Il parametro max_depth è la profondità massima di ogni albero, con valore predefinito 6."
     },
     {
-     "t0": 592.53,
-     "t1": 597.42,
+     "t0": 514.22,
+     "t1": 518.2,
      "slide": 6,
      "text": "Aumentarlo rende il modello più complesso e più esposto all'overfitting."
     },
     {
-     "t0": 597.67,
-     "t1": 610.58,
+     "t0": 518.45,
+     "t1": 529.77,
      "slide": 6,
      "text": "Il parametro subsample è la frazione di istanze campionate per ogni albero: impostarlo a 0,5 significa usare metà dei dati per costruire ciascun albero, il che aiuta a evitare l'overfitting."
     },
     {
-     "t0": 610.83,
-     "t1": 615.46,
+     "t0": 530.02,
+     "t1": 533.86,
      "slide": 6,
      "text": "Gli iperparametri alpha e lambda sono i termini di regolarizzazione."
     },
     {
-     "t0": 615.71,
-     "t1": 622.64,
+     "t0": 534.11,
+     "t1": 541.57,
      "slide": 6,
      "text": "Alpha è la penalità L1, con valore predefinito 0, e lambda è la penalità L2, con valore predefinito 1."
     },
     {
-     "t0": 622.89,
-     "t1": 625.95,
+     "t0": 541.82,
+     "t1": 544.44,
      "slide": 6,
      "text": "Aumentarli rende il modello più conservativo."
     },
     {
-     "t0": 626.2,
-     "t1": 632.18,
+     "t0": 544.69,
+     "t1": 549.53,
      "slide": 6,
      "text": "Nelle reti neurali le manopole sono il numero di layer e il numero di neuroni per layer."
     },
     {
-     "t0": 632.43,
-     "t1": 640.72,
+     "t0": 549.78,
+     "t1": 556.6,
      "slide": 6,
      "text": "Più layer e più neuroni aumentano la capacità del modello, quindi il rischio di overfitting, e anche il tempo di training."
     },
     {
-     "t0": 640.97,
-     "t1": 654.02,
+     "t0": 556.85,
+     "t1": 567.89,
      "slide": 6,
      "text": "La regola per l'esame: se la domanda chiede di ridurre l'overfitting di un albero, pensa a un max_depth più basso, a subsample sotto 1, a un eta più piccolo e a una regolarizzazione più forte."
     },
     {
-     "t0": 654.27,
-     "t1": 662.36,
+     "t0": 568.14,
+     "t1": 574.24,
      "slide": 7,
      "text": "La regolarizzazione è l'insieme di tecniche che limitano la complessità del modello per migliorare la generalizzazione."
     },
     {
-     "t0": 662.61,
-     "t1": 669.2,
+     "t0": 574.49,
+     "t1": 579.83,
      "slide": 7,
      "text": "Il problema di fondo è l'overfitting: il modello memorizza il training e fallisce sui dati nuovi."
     },
     {
-     "t0": 669.45,
-     "t1": 676.25,
+     "t0": 580.08,
+     "t1": 585.42,
      "slide": 7,
      "text": "L'underfitting è il caso opposto, con un modello troppo semplice che non impara nemmeno il training."
     },
     {
-     "t0": 676.5,
-     "t1": 682.61,
+     "t0": 585.67,
+     "t1": 590.63,
      "slide": 7,
      "text": "Il segnale da controllare è la differenza tra la loss di training e quella di validazione."
     },
     {
-     "t0": 682.86,
-     "t1": 692.24,
+     "t0": 590.88,
+     "t1": 599.01,
      "slide": 7,
      "text": "Ridge applica una penalità L2 sulla somma dei quadrati dei coefficienti: più alto è il parametro alpha, più i coefficienti si restringono."
     },
     {
-     "t0": 692.49,
-     "t1": 700.92,
+     "t0": 599.26,
+     "t1": 606.32,
      "slide": 7,
      "text": "Lasso applica una penalità L1 e può portare alcuni coefficienti esattamente a zero, quindi fa anche selezione delle feature."
     },
     {
-     "t0": 701.17,
-     "t1": 709.26,
+     "t0": 606.57,
+     "t1": 614.53,
      "slide": 7,
      "text": "In Linear Learner i parametri sono l1 per la regolarizzazione L1 e wd per il weight decay, cioè la regolarizzazione L2."
     },
     {
-     "t0": 709.51,
-     "t1": 712.84,
+     "t0": 614.78,
+     "t1": 618.02,
      "slide": 7,
      "text": "Se non vuoi regolarizzare, imposti il valore a 0."
     },
     {
-     "t0": 713.09,
-     "t1": 722.94,
+     "t0": 618.27,
+     "t1": 626.99,
      "slide": 7,
      "text": "Il dropout, nelle reti neurali, azzera a caso una frazione di elementi durante il training, con probabilità p, e in valutazione non azzera nulla."
     },
     {
-     "t0": 723.19,
-     "t1": 731.69,
+     "t0": 627.24,
+     "t1": 634.04,
      "slide": 7,
      "text": "Il catastrophic forgetting è un problema diverso: una rete che impara un nuovo compito dimentica in gran parte il precedente."
     },
     {
-     "t0": 731.94,
-     "t1": 738.47,
+     "t0": 634.29,
+     "t1": 639.81,
      "slide": 7,
      "text": "Non è un iperparametro, ma un sintomo da riconoscere quando si fa fine-tuning senza precauzioni."
     },
     {
-     "t0": 738.72,
-     "t1": 742.25,
+     "t0": 640.06,
+     "t1": 643.5,
      "slide": 7,
      "text": "La trappola d'esame più comune è confondere L1 e L2."
     },
     {
-     "t0": 742.5,
-     "t1": 743.93,
+     "t0": 643.75,
+     "t1": 646.33,
      "slide": 7,
      "text": "L1 azzera, L2 riduce."
     },
     {
-     "t0": 744.18,
-     "t1": 751.31,
+     "t0": 646.58,
+     "t1": 651.78,
      "slide": 8,
      "text": "L'ensembling combina più modelli per ottenere una predizione più robusta di quella di un singolo modello."
     },
     {
-     "t0": 751.56,
-     "t1": 761.15,
+     "t0": 652.03,
+     "t1": 659.67,
      "slide": 8,
      "text": "Il bagging addestra più istanze dello stesso modello su campioni casuali del training set, con reinserimento, e poi ne aggrega le predizioni."
     },
     {
-     "t0": 761.4,
-     "t1": 767.45,
+     "t0": 659.92,
+     "t1": 664.68,
      "slide": 8,
      "text": "Serve soprattutto a ridurre la varianza di un modello complesso, come un albero profondo."
     },
     {
-     "t0": 767.7,
-     "t1": 776.12,
+     "t0": 664.93,
+     "t1": 672.03,
      "slide": 8,
      "text": "Il boosting fa il contrario: costruisce modelli deboli in sequenza, e ogni nuovo modello corregge gli errori dei precedenti."
     },
     {
-     "t0": 776.37,
-     "t1": 784.46,
+     "t0": 672.28,
+     "t1": 679.44,
      "slide": 8,
      "text": "Il gradient boosting, come quello di XGBoost, adatta ogni nuovo albero ai gradienti negativi della funzione di perdita."
     },
     {
-     "t0": 784.71,
-     "t1": 792.94,
+     "t0": 679.69,
+     "t1": 686.77,
      "slide": 8,
      "text": "Lo stacking usa le predizioni di più modelli base come input di un modello finale, addestrato con validazione incrociata."
     },
     {
-     "t0": 793.19,
-     "t1": 798.28,
+     "t0": 687.02,
+     "t1": 691.16,
      "slide": 8,
      "text": "A volte batte il migliore dei modelli base, ma il costo di training è alto."
     },
     {
-     "t0": 798.53,
-     "t1": 811.51,
+     "t0": 691.41,
+     "t1": 702.21,
      "slide": 8,
      "text": "Il voting combina modelli diversi con un voto di maggioranza, cioè hard voting, oppure con la media delle probabilità, cioè soft voting, che richiede modelli capaci di restituire probabilità."
     },
     {
-     "t0": 811.76,
-     "t1": 815.3,
+     "t0": 702.46,
+     "t1": 705.66,
      "slide": 8,
      "text": "Nell'esame, la domanda sul costo è spesso la chiave."
     },
     {
-     "t0": 815.55,
-     "t1": 821.46,
+     "t0": 705.91,
+     "t1": 710.73,
      "slide": 8,
      "text": "Un ensemble migliora la performance, ma moltiplica il tempo di training e di inferenza."
     },
     {
-     "t0": 821.71,
-     "t1": 827.69,
+     "t0": 710.98,
+     "t1": 716.16,
      "slide": 8,
      "text": "Se il vincolo è il costo, la risposta giusta può essere un singolo modello ben regolato."
     },
     {
-     "t0": 827.94,
-     "t1": 833.92,
+     "t0": 716.41,
+     "t1": 721.37,
      "slide": 9,
      "text": "Quando un modello non basta, la domanda d'esame chiede il passo successivo più efficace."
     },
     {
-     "t0": 834.17,
-     "t1": 840.09,
+     "t0": 721.62,
+     "t1": 727.22,
      "slide": 9,
      "text": "Il primo strumento è quasi sempre il dato: più esempi, più varietà, etichette migliori."
     },
     {
-     "t0": 840.34,
-     "t1": 846.39,
+     "t0": 727.47,
+     "t1": 732.99,
      "slide": 9,
      "text": "Il secondo sono le feature: selezionare quelle utili, crearne di migliori, normalizzarle."
     },
     {
-     "t0": 846.64,
-     "t1": 853.98,
+     "t0": 733.24,
+     "t1": 739.68,
      "slide": 9,
      "text": "Linear Learner, per esempio, ha normalize_data attivo per default, quindi la normalizzazione è già prevista."
     },
     {
-     "t0": 854.23,
-     "t1": 859.6,
+     "t0": 739.93,
+     "t1": 744.61,
      "slide": 9,
      "text": "Il terzo strumento è il tuning degli iperparametri, con Automatic Model Tuning."
     },
     {
-     "t0": 859.85,
-     "t1": 869.16,
+     "t0": 744.86,
+     "t1": 752.42,
      "slide": 9,
      "text": "Il quarto è cambiare algoritmo, per esempio passare da un modello lineare a un albero di boosting, se i dati hanno relazioni non lineari."
     },
     {
-     "t0": 869.41,
-     "t1": 874.98,
+     "t0": 752.67,
+     "t1": 757.29,
      "slide": 9,
      "text": "Il quinto è l'ensemble, utile quando i modelli diversi sbagliano in punti diversi."
     },
     {
-     "t0": 875.23,
-     "t1": 877.75,
+     "t0": 757.54,
+     "t1": 759.74,
      "slide": 9,
      "text": "Questi passi non vanno scelti a caso."
     },
     {
-     "t0": 878.0,
-     "t1": 879.42,
+     "t0": 759.99,
+     "t1": 761.33,
      "slide": 9,
      "text": "Prima si diagnostica."
     },
     {
-     "t0": 879.67,
-     "t1": 890.21,
+     "t0": 761.58,
+     "t1": 770.4,
      "slide": 9,
      "text": "Se la loss di validazione sale mentre quella di training scende, il problema è overfitting, e il rimedio è più dati, più regolarizzazione o early stopping."
     },
     {
-     "t0": 890.46,
-     "t1": 895.89,
+     "t0": 770.65,
+     "t1": 775.01,
      "slide": 9,
      "text": "Se entrambe restano alte, il modello è troppo semplice o le feature non bastano."
     },
     {
-     "t0": 896.14,
-     "t1": 900.97,
+     "t0": 775.26,
+     "t1": 779.14,
      "slide": 9,
      "text": "Lasso mostra come selezionare le feature quando molte sono irrilevanti."
     },
     {
-     "t0": 901.22,
-     "t1": 911.35,
+     "t0": 779.39,
+     "t1": 787.88,
      "slide": 9,
      "text": "Il consiglio pratico è misurare, cambiare una leva alla volta, confrontare i risultati sullo stesso set di validazione e registrare ogni esperimento."
     },
     {
-     "t0": 911.6,
-     "t1": 919.01,
+     "t0": 788.13,
+     "t1": 794.11,
      "slide": 10,
      "text": "La dimensione del modello è la quantità di memoria e di spazio su disco che occupa, e dipende da tre fattori."
     },
     {
-     "t0": 919.26,
-     "t1": 923.2,
+     "t0": 794.36,
+     "t1": 798.0,
      "slide": 10,
      "text": "Il primo sono i parametri: più pesi significa più memoria."
     },
     {
-     "t0": 923.45,
-     "t1": 928.21,
+     "t0": 798.25,
+     "t1": 802.25,
      "slide": 10,
      "text": "Il secondo è la precisione numerica, cioè quanti bit occupa ogni peso."
     },
     {
-     "t0": 928.46,
-     "t1": 935.39,
+     "t0": 802.5,
+     "t1": 810.08,
      "slide": 10,
      "text": "SageMaker Neo può ottimizzare un modello in FP32 oppure in versioni a precisione ridotta, FP16 e INT8."
     },
     {
-     "t0": 935.64,
-     "t1": 940.46,
+     "t0": 810.33,
+     "t1": 814.37,
      "slide": 10,
      "text": "Il terzo è l'architettura, cioè quanti layer ha la rete e che forma ha."
     },
     {
-     "t0": 940.71,
-     "t1": 943.91,
+     "t0": 814.62,
+     "t1": 817.16,
      "slide": 10,
      "text": "Per ridurre la dimensione ci sono quattro leve."
     },
     {
-     "t0": 944.16,
-     "t1": 953.88,
+     "t0": 817.41,
+     "t1": 825.61,
      "slide": 10,
      "text": "Il cambio di data type riduce il numero di byte per peso, ma va valutato sul risultato, perché la precisione più bassa può costare accuratezza."
     },
     {
-     "t0": 954.13,
-     "t1": 958.27,
+     "t0": 825.86,
+     "t1": 829.38,
      "slide": 10,
      "text": "Il pruning azzera pesi o canali tramite una maschera binaria."
     },
     {
-     "t0": 958.52,
-     "t1": 965.32,
+     "t0": 829.63,
+     "t1": 835.63,
      "slide": 10,
      "text": "In PyTorch i valori originali restano memorizzati, e il metodo remove rende permanente il risultato."
     },
     {
-     "t0": 965.57,
-     "t1": 975.76,
+     "t0": 835.88,
+     "t1": 844.2,
      "slide": 10,
      "text": "La distillazione addestra un modello piccolo a imitare un modello grande o un ensemble, come nel lavoro del 2015 sulla distillazione della conoscenza."
     },
     {
-     "t0": 976.01,
-     "t1": 984.51,
+     "t0": 844.45,
+     "t1": 851.65,
      "slide": 10,
      "text": "La compilazione con SageMaker Neo ottimizza il modello per il dispositivo o l'istanza di destinazione, nel cloud o sull'edge."
     },
     {
-     "t0": 984.76,
-     "t1": 993.46,
+     "t0": 851.9,
+     "t1": 859.82,
      "slide": 10,
      "text": "La quantizzazione con analisi d'impatto non è un tema di questo ruolo per la guida MLA-C01, e va solo riconosciuta come termine."
     },
     {
-     "t0": 993.71,
-     "t1": 1003.77,
+     "t0": 860.07,
+     "t1": 868.05,
      "slide": 10,
      "text": "Nella domanda d'esame, se il vincolo è la memoria dell'endpoint, cerca la risposta che cambia precisione o modello, non quella che aggiunge risorse."
     },
     {
-     "t0": 1004.02,
-     "t1": 1012.85,
+     "t0": 868.3,
+     "t1": 875.8,
      "slide": 11,
      "text": "Ridurre il tempo di training significa agire su tre cose: quando fermarsi, quante macchine usare e come non pagare il tempo perso."
     },
     {
-     "t0": 1013.1,
-     "t1": 1015.69,
+     "t0": 876.05,
+     "t1": 878.13,
      "slide": 11,
      "text": "Il primo strumento è l'early stopping."
     },
     {
-     "t0": 1015.94,
-     "t1": 1026.95,
+     "t0": 878.38,
+     "t1": 887.4,
      "slide": 11,
      "text": "Linear Learner lo controlla con il parametro early_stopping_patience, che ha valore predefinito 3: se per tre epoch la metrica non migliora, il training si ferma."
     },
     {
-     "t0": 1027.2,
-     "t1": 1036.92,
+     "t0": 887.65,
+     "t1": 896.13,
      "slide": 11,
      "text": "Nel tuning, Automatic Model Tuning può fermare i job peggiori confrontando il loro valore con la mediana dei job precedenti, alla stessa epoch."
     },
     {
-     "t0": 1037.17,
-     "t1": 1040.36,
+     "t0": 896.38,
+     "t1": 899.08,
      "slide": 11,
      "text": "Il secondo strumento è il training distribuito."
     },
     {
-     "t0": 1040.61,
-     "t1": 1052.37,
+     "t0": 899.33,
+     "t1": 909.09,
      "slide": 11,
      "text": "Nella data parallelism il dataset viene diviso tra più dispositivi, ognuno con una copia del modello, e i gradienti vengono mediati tra tutti con un'operazione di allreduce."
     },
     {
-     "t0": 1052.62,
-     "t1": 1054.39,
+     "t0": 909.34,
+     "t1": 910.94,
      "slide": 11,
      "text": "È la strategia più comune."
     },
     {
-     "t0": 1054.64,
-     "t1": 1062.45,
+     "t0": 911.19,
+     "t1": 917.57,
      "slide": 11,
      "text": "Nella model parallelism il modello viene partizionato tra più dispositivi, perché non entra in memoria su uno solo."
     },
     {
-     "t0": 1062.7,
-     "t1": 1072.15,
+     "t0": 917.82,
+     "t1": 925.94,
      "slide": 11,
      "text": "La libreria SageMaker distributed data parallelism ottimizza le operazioni di comunicazione AllReduce e AllGather per l'infrastruttura AWS."
     },
     {
-     "t0": 1072.4,
-     "t1": 1077.23,
+     "t0": 926.19,
+     "t1": 930.03,
      "slide": 11,
      "text": "La trappola è pensare che più istanze significhino sempre più velocità."
     },
     {
-     "t0": 1077.48,
-     "t1": 1085.63,
+     "t0": 930.28,
+     "t1": 937.0,
      "slide": 11,
      "text": "Il dataset distribuito richiede comunicazione tra i nodi, e se questa non è ottimizzata il tempo di training può salire."
     },
     {
-     "t0": 1085.88,
-     "t1": 1093.77,
+     "t0": 937.25,
+     "t1": 943.95,
      "slide": 11,
      "text": "Il terzo strumento, cioè il costo del tempo di attesa, è trattato nella slide successiva con le warm pool e lo spot."
     },
     {
-     "t0": 1094.02,
-     "t1": 1100.61,
+     "t0": 944.2,
+     "t1": 949.96,
      "slide": 12,
      "text": "Le warm pool e lo spot risolvono due problemi diversi, e le domande d'esame li confondono spesso."
     },
     {
-     "t0": 1100.86,
-     "t1": 1109.83,
+     "t0": 950.21,
+     "t1": 957.75,
      "slide": 12,
      "text": "Una managed warm pool mantiene l'infrastruttura provisionata dopo un job, per ridurre la latenza di avvio dei job successivi simili."
     },
     {
-     "t0": 1110.08,
-     "t1": 1118.17,
+     "t0": 958.0,
+     "t1": 966.06,
      "slide": 12,
      "text": "Si imposta KeepAlivePeriodInSeconds nella configurazione delle risorse, con un massimo di 3600 secondi, cioè 60 minuti."
     },
     {
-     "t0": 1118.42,
-     "t1": 1128.27,
+     "t0": 966.31,
+     "t1": 974.37,
      "slide": 12,
      "text": "Il job successivo riutilizza la pool solo se ha lo stesso ruolo, lo stesso tipo e numero di istanze, e la stessa configurazione di rete e volume."
     },
     {
-     "t0": 1128.52,
-     "t1": 1133.21,
+     "t0": 974.62,
+     "t1": 978.6,
      "slide": 12,
      "text": "Una pool può passare da un job all'altro per un massimo di 28 giorni."
     },
     {
-     "t0": 1133.46,
-     "t1": 1141.14,
+     "t0": 978.85,
+     "t1": 985.45,
      "slide": 12,
      "text": "Le warm pool sono una risorsa fatturabile, e non possono essere usate con istanze spot né con cluster eterogenei."
     },
     {
-     "t0": 1141.39,
-     "t1": 1144.66,
+     "t0": 985.7,
+     "t1": 988.58,
      "slide": 12,
      "text": "Il Managed Spot Training è il secondo strumento."
     },
     {
-     "t0": 1144.91,
-     "t1": 1151.84,
+     "t0": 988.83,
+     "t1": 995.13,
      "slide": 12,
      "text": "Usa istanze EC2 Spot, con un risparmio fino al 90 per cento rispetto al prezzo on-demand di SageMaker."
     },
     {
-     "t0": 1152.09,
-     "t1": 1160.72,
+     "t0": 995.38,
+     "t1": 1002.78,
      "slide": 12,
      "text": "Per attivarlo si imposta EnableManagedSpotTraining a True e MaxWaitTimeInSeconds a un valore più grande di MaxRuntimeInSeconds."
     },
     {
-     "t0": 1160.97,
-     "t1": 1167.7,
+     "t0": 1003.03,
+     "t1": 1009.23,
      "slide": 12,
      "text": "Non c'è un ritorno automatico all'on-demand: se manca capacità spot, il job aspetta fino al limite."
     },
     {
-     "t0": 1167.95,
-     "t1": 1171.01,
+     "t0": 1009.48,
+     "t1": 1012.08,
      "slide": 12,
      "text": "Per non perdere lavoro si usano i checkpoint."
     },
     {
-     "t0": 1171.26,
-     "t1": 1182.0,
+     "t0": 1012.33,
+     "t1": 1023.01,
      "slide": 12,
      "text": "Il container salva lo stato nella cartella /opt/ml/checkpoints, SageMaker lo sincronizza con S3, e dopo un'interruzione il job riparte dall'ultimo checkpoint."
     },
     {
-     "t0": 1182.25,
-     "t1": 1189.45,
+     "t0": 1023.26,
+     "t1": 1029.82,
      "slide": 12,
      "text": "Gli algoritmi built-in che non salvano checkpoint sono limitati a un MaxWaitTimeInSeconds di 3600 secondi."
     },
     {
-     "t0": 1189.7,
-     "t1": 1196.5,
+     "t0": 1030.07,
+     "t1": 1035.57,
      "slide": 13,
      "text": "Automatic Model Tuning cerca la combinazione migliore di iperparametri provando più job di training."
     },
     {
-     "t0": 1196.75,
-     "t1": 1198.51,
+     "t0": 1035.82,
+     "t1": 1037.34,
      "slide": 13,
      "text": "Le strategie sono quattro."
     },
     {
-     "t0": 1198.76,
-     "t1": 1202.57,
+     "t0": 1037.59,
+     "t1": 1040.79,
      "slide": 13,
      "text": "Grid search prova le combinazioni dei valori categorici."
     },
     {
-     "t0": 1202.82,
-     "t1": 1210.64,
+     "t0": 1041.04,
+     "t1": 1047.84,
      "slide": 13,
      "text": "Funziona solo con parametri categorici, e il numero di job deve coincidere con il numero di combinazioni possibili."
     },
     {
-     "t0": 1210.89,
-     "t1": 1222.51,
+     "t0": 1048.09,
+     "t1": 1057.33,
      "slide": 13,
      "text": "Random search sceglie combinazioni a caso in modo indipendente dai risultati precedenti, quindi può lanciare il massimo numero di job in parallelo senza perdere efficacia."
     },
     {
-     "t0": 1222.76,
-     "t1": 1234.79,
+     "t0": 1057.58,
+     "t1": 1067.58,
      "slide": 13,
      "text": "Bayesian optimization tratta il tuning come un problema di regressione: usa i risultati passati per scegliere la prossima combinazione, bilanciando sfruttamento ed esplorazione."
     },
     {
-     "t0": 1235.04,
-     "t1": 1237.83,
+     "t0": 1067.83,
+     "t1": 1070.63,
      "slide": 13,
      "text": "Hyperband è una strategia multi-fidelity."
     },
     {
-     "t0": 1238.08,
-     "t1": 1251.46,
+     "t0": 1070.88,
+     "t1": 1081.48,
      "slide": 13,
      "text": "Rialloca le epoch alle configurazioni promettenti e interrompe quelle deboli, ma va usata solo con algoritmi iterativi che pubblicano la metrica a ogni livello di risorse, per esempio a ogni epoch."
     },
     {
-     "t0": 1251.71,
-     "t1": 1261.43,
+     "t0": 1081.73,
+     "t1": 1089.43,
      "slide": 13,
      "text": "Con Hyperband l'early stopping interno richiede TrainingJobEarlyStoppingType impostato su OFF, quindi non si combina con l'early stopping AUTO."
     },
     {
-     "t0": 1261.68,
-     "t1": 1271.34,
+     "t0": 1089.68,
+     "t1": 1098.08,
      "slide": 13,
      "text": "Con AUTO, invece, un job viene fermato se la sua metrica, a una certa epoch, è peggiore della mediana delle medie correnti dei job precedenti."
     },
     {
-     "t0": 1271.59,
-     "t1": 1275.26,
+     "t0": 1098.33,
+     "t1": 1101.85,
      "slide": 13,
      "text": "Il warm start usa job di tuning precedenti come padri."
     },
     {
-     "t0": 1275.51,
-     "t1": 1283.66,
+     "t0": 1102.1,
+     "t1": 1109.06,
      "slide": 13,
      "text": "IDENTICAL_DATA_AND_ALGORITHM richiede stessi dati e stesso algoritmo, e permette di cambiare intervalli e numero di job."
     },
     {
-     "t0": 1283.91,
-     "t1": 1289.21,
+     "t0": 1109.31,
+     "t1": 1113.93,
      "slide": 13,
      "text": "TRANSFER_LEARNING permette dati, intervalli e versione dell'algoritmo diversi."
     },
     {
-     "t0": 1289.46,
-     "t1": 1298.71,
+     "t0": 1114.18,
+     "t1": 1122.58,
      "slide": 13,
      "text": "I limiti sono al massimo 5 job padre, la stessa metrica obiettivo, e il fatto che i job dei padri contano nel tetto di 500 training job."
     },
     {
-     "t0": 1298.96,
-     "t1": 1305.75,
+     "t0": 1122.83,
+     "t1": 1128.17,
      "slide": 14,
      "text": "Quando un training non converge, la domanda d'esame chiede di riconoscere il sintomo e lo strumento."
     },
     {
-     "t0": 1306.0,
-     "t1": 1311.24,
+     "t0": 1128.42,
+     "t1": 1132.44,
      "slide": 14,
      "text": "Il gradiente vanishing è un gradiente così piccolo da non muovere più i pesi."
     },
     {
-     "t0": 1311.49,
-     "t1": 1315.97,
+     "t0": 1132.69,
+     "t1": 1136.21,
      "slide": 14,
      "text": "Il gradiente exploding è così grande da far divergere il training."
     },
     {
-     "t0": 1316.22,
-     "t1": 1322.88,
+     "t0": 1136.46,
+     "t1": 1142.06,
      "slide": 14,
      "text": "SageMaker Debugger fornisce regole built-in che analizzano tensori e metriche durante il training."
     },
     {
-     "t0": 1323.13,
-     "t1": 1332.92,
+     "t0": 1142.31,
+     "t1": 1151.25,
      "slide": 14,
      "text": "La regola VanishingGradient segnala quando la media dei valori assoluti dei gradienti scende sotto una soglia, con valore predefinito 0,0000001."
     },
     {
-     "t0": 1333.17,
-     "t1": 1338.13,
+     "t0": 1151.5,
+     "t1": 1156.26,
      "slide": 14,
      "text": "La regola ExplodingTensor segnala valori non finiti, cioè infiniti o NaN."
     },
     {
-     "t0": 1338.38,
-     "t1": 1343.14,
+     "t0": 1156.51,
+     "t1": 1160.43,
      "slide": 14,
      "text": "LossNotDecreasing segnala una loss che non scende a un ritmo adeguato."
     },
     {
-     "t0": 1343.39,
-     "t1": 1347.74,
+     "t0": 1160.68,
+     "t1": 1164.26,
      "slide": 14,
      "text": "Overfit confronta la loss di validazione con quella di training."
     },
     {
-     "t0": 1347.99,
-     "t1": 1355.19,
+     "t0": 1164.51,
+     "t1": 1169.83,
      "slide": 14,
      "text": "Overtraining segnala il momento in cui il modello smette di migliorare e la validazione comincia a salire."
     },
     {
-     "t0": 1355.44,
-     "t1": 1362.58,
+     "t0": 1170.08,
+     "t1": 1176.76,
      "slide": 14,
      "text": "StalledTrainingRule scatta se nessun tensore viene emesso entro la soglia, che di default è 1800 secondi."
     },
     {
-     "t0": 1362.83,
-     "t1": 1365.55,
+     "t0": 1177.01,
+     "t1": 1179.71,
      "slide": 14,
      "text": "Ogni job può avere al massimo 20 regole."
     },
     {
-     "t0": 1365.8,
-     "t1": 1369.6,
+     "t0": 1179.96,
+     "t1": 1184.32,
      "slide": 14,
      "text": "Debugger compare nella guida MLA-C01 per la convergenza."
     },
     {
-     "t0": 1369.85,
-     "t1": 1378.28,
+     "t0": 1184.57,
+     "t1": 1193.29,
      "slide": 14,
      "text": "Dal 30 luglio 2026 ha chiuso ai nuovi clienti, mentre chi lo usava già può continuare, e la guida MLA-C02 non lo nomina più."
     },
     {
-     "t0": 1378.53,
-     "t1": 1389.34,
+     "t0": 1193.54,
+     "t1": 1203.04,
      "slide": 14,
      "text": "TensorBoard su SageMaker visualizza i tensori dei job di PyTorch, TensorFlow e Hugging Face Transformers, e permette di confrontare più job nello stesso posto."
     },
     {
-     "t0": 1389.59,
-     "t1": 1401.08,
+     "t0": 1203.29,
+     "t1": 1213.39,
      "slide": 14,
      "text": "Il suggerimento d'esame: gradienti vicini a zero indicano vanishing, valori NaN indicano exploding, e il rimedio include un learning rate più basso e la normalizzazione."
     },
     {
-     "t0": 1401.33,
-     "t1": 1407.65,
+     "t0": 1213.64,
+     "t1": 1218.94,
      "slide": 15,
      "text": "Le metriche decidono se il modello è buono, e sbagliare metrica è un errore classico d'esame."
     },
     {
-     "t0": 1407.9,
-     "t1": 1418.02,
+     "t0": 1219.19,
+     "t1": 1227.67,
      "slide": 15,
      "text": "Con dati sbilanciati, per esempio frodi rare su milioni di transazioni, la ROC AUC può sembrare alta anche quando il modello trova poche frodi reali."
     },
     {
-     "t0": 1418.27,
-     "t1": 1426.36,
+     "t0": 1227.92,
+     "t1": 1234.96,
      "slide": 15,
      "text": "La PR-AUC, cioè l'area sotto la curva precision-recall, si concentra sulla classe positiva ed è quindi più informativa."
     },
     {
-     "t0": 1426.61,
-     "t1": 1435.31,
+     "t0": 1235.21,
+     "t1": 1242.19,
      "slide": 15,
      "text": "La documentazione scikit-learn osserva che con predizioni casuali l'average precision è pari alla frazione di campioni positivi."
     },
     {
-     "t0": 1435.56,
-     "t1": 1442.7,
+     "t0": 1242.44,
+     "t1": 1248.34,
      "slide": 15,
      "text": "Il baseline dipende quindi dalla rarità della classe, e con classi rare va confrontato con quel baseline."
     },
     {
-     "t0": 1442.95,
-     "t1": 1444.71,
+     "t0": 1248.59,
+     "t1": 1249.97,
      "slide": 15,
      "text": "Passiamo alla regressione."
     },
     {
-     "t0": 1444.96,
-     "t1": 1457.54,
+     "t0": 1250.22,
+     "t1": 1260.86,
      "slide": 15,
      "text": "La MAPE misura l'errore relativo medio: per ogni campione prende il valore assoluto della differenza tra vero e previsto, lo divide per il valore vero in valore assoluto, e fa la media."
     },
     {
-     "t0": 1457.79,
-     "t1": 1460.98,
+     "t0": 1261.11,
+     "t1": 1263.87,
      "slide": 15,
      "text": "Un piccolo epsilon evita la divisione per zero."
     },
     {
-     "t0": 1461.23,
-     "t1": 1469.59,
+     "t0": 1264.12,
+     "t1": 1271.02,
      "slide": 15,
      "text": "La metrica non cambia se il target viene scalato globalmente, ma diventa enorme quando i valori veri sono vicini allo zero."
     },
     {
-     "t0": 1469.84,
-     "t1": 1480.99,
+     "t0": 1271.27,
+     "t1": 1280.69,
      "slide": 15,
      "text": "Rispetto all'errore assoluto medio, che nell'esempio della documentazione riflette soprattutto l'errore sui valori grandi, la MAPE pesa gli errori in modo relativo."
     },
     {
-     "t0": 1481.24,
-     "t1": 1489.6,
+     "t0": 1280.94,
+     "t1": 1288.56,
      "slide": 15,
      "text": "Scikit-learn restituisce la MAPE come frazione e non come percentuale: va moltiplicata per 100 per leggerla in percentuale."
     },
     {
-     "t0": 1489.85,
-     "t1": 1493.99,
+     "t0": 1288.81,
+     "t1": 1292.85,
      "slide": 16,
      "text": "Clarify è il servizio AWS per il bias e per l'explainability."
     },
     {
-     "t0": 1494.24,
-     "t1": 1503.15,
+     "t0": 1293.1,
+     "t1": 1302.16,
      "slide": 16,
      "text": "Prima di tutto, una nota fondamentale: dal 30 luglio 2026 Clarify ha chiuso ai nuovi clienti, e AWS non prevede nuove funzionalità."
     },
     {
-     "t0": 1503.4,
-     "t1": 1505.57,
+     "t0": 1302.41,
+     "t1": 1304.21,
      "slide": 16,
      "text": "Chi lo usava già può continuare."
     },
     {
-     "t0": 1505.82,
-     "t1": 1508.27,
+     "t0": 1304.46,
+     "t1": 1306.58,
      "slide": 16,
      "text": "Stessa data per Debugger e Profiler."
     },
     {
-     "t0": 1508.52,
-     "t1": 1514.84,
+     "t0": 1306.83,
+     "t1": 1312.23,
      "slide": 16,
      "text": "Per un progetto nuovo conviene quindi conoscerne i concetti e le alternative indicate da AWS."
     },
     {
-     "t0": 1515.09,
-     "t1": 1521.34,
+     "t0": 1312.48,
+     "t1": 1318.36,
      "slide": 16,
      "text": "Per l'explainability c'è la libreria SHAP, per tracciare i risultati MLflow su SageMaker AI."
     },
     {
-     "t0": 1521.59,
-     "t1": 1528.53,
+     "t0": 1318.61,
+     "t1": 1324.51,
      "slide": 16,
      "text": "Per il monitoraggio ci sono CloudWatch e QuickSight, e per i modelli fondazionali Bedrock Evaluations."
     },
     {
-     "t0": 1528.78,
-     "t1": 1532.65,
+     "t0": 1324.76,
+     "t1": 1328.34,
      "slide": 16,
      "text": "Sul bias post-training, Clarify fornisce undici metriche."
     },
     {
-     "t0": 1532.9,
-     "t1": 1543.64,
+     "t0": 1328.59,
+     "t1": 1337.55,
      "slide": 16,
      "text": "La Difference in Positive Proportions in Predicted Labels, DPPL, confronta la proporzione di predizioni positive tra il gruppo favorito e quello svantaggiato."
     },
     {
-     "t0": 1543.89,
-     "t1": 1552.93,
+     "t0": 1337.8,
+     "t1": 1345.56,
      "slide": 16,
      "text": "Valori vicini a zero indicano proporzioni più uguali, valori positivi indicano che il gruppo favorito riceve più predizioni positive."
     },
     {
-     "t0": 1553.18,
-     "t1": 1567.59,
+     "t0": 1345.81,
+     "t1": 1358.03,
      "slide": 16,
      "text": "La Disparate Impact è il rapporto tra le stesse proporzioni: il valore 1 indica parità demografica, valori sotto 1 indicano che il gruppo favorito ha più predizioni positive, valori sopra 1 indicano il contrario."
     },
     {
-     "t0": 1567.84,
-     "t1": 1575.52,
+     "t0": 1358.28,
+     "t1": 1364.36,
      "slide": 16,
      "text": "Le altre metriche includono Accuracy Difference, Recall Difference, Treatment Equality e Counterfactual Fliptest."
     },
     {
-     "t0": 1575.77,
-     "t1": 1583.45,
+     "t0": 1364.61,
+     "t1": 1371.11,
      "slide": 16,
      "text": "Interpretare significa chiedersi quale gruppo subisce l'errore, e di quale tipo, falsi positivi o falsi negativi."
     },
     {
-     "t0": 1583.7,
-     "t1": 1589.88,
+     "t0": 1371.36,
+     "t1": 1376.72,
      "slide": 16,
      "text": "Sull'explainability, Clarify calcola i valori di Shapley con l'approssimazione Kernel SHAP."
     },
     {
-     "t0": 1590.13,
-     "t1": 1602.77,
+     "t0": 1376.97,
+     "t1": 1386.71,
      "slide": 16,
      "text": "Il valore SHAP di una feature misura il suo contributo alla predizione, e la somma dei contributi spiega la differenza tra la predizione del modello e quella di un modello senza feature."
     },
     {
-     "t0": 1603.02,
-     "t1": 1609.28,
+     "t0": 1386.96,
+     "t1": 1392.0,
      "slide": 16,
      "text": "Gli output includono anche i partial dependence plot, che mostrano l'effetto di una feature."
     },
     {
-     "t0": 1609.53,
-     "t1": 1618.5,
+     "t0": 1392.25,
+     "t1": 1400.71,
      "slide": 16,
      "text": "AWS suggerisce, come sostituti, la libreria SHAP per l'explainability e il calcolo diretto delle metriche con pandas e scikit-learn."
     },
     {
-     "t0": 1618.75,
-     "t1": 1625.95,
+     "t0": 1400.96,
+     "t1": 1408.92,
      "slide": 16,
      "text": "Per l'esame MLA-C01 Clarify e Debugger restano materia d'esame, mentre la guida MLA-C02 non li nomina più."
     },
     {
-     "t0": 1626.2,
-     "t1": 1629.47,
+     "t0": 1409.17,
+     "t1": 1411.87,
      "slide": 16,
      "text": "Profiler non compare in nessuna delle due guide."
     },
     {
-     "t0": 1629.72,
-     "t1": 1634.34,
+     "t0": 1412.12,
+     "t1": 1415.88,
      "slide": 17,
      "text": "L'ultimo gruppo riguarda la riproducibilità e il compromesso finale."
     },
     {
-     "t0": 1634.59,
-     "t1": 1649.81,
+     "t0": 1416.13,
+     "t1": 1429.65,
      "slide": 17,
      "text": "MLflow su SageMaker AI è il servizio gestito per tracciare esperimenti: un tracking server o una MLflow App registra parametri, metriche e run, mentre gli artefatti come pesi e file restano nel bucket S3 del proprio account."
     },
     {
-     "t0": 1650.06,
-     "t1": 1656.04,
+     "t0": 1429.9,
+     "t1": 1435.5,
      "slide": 17,
      "text": "Il tracking server ha dimensioni Small, Medium o Large, e Small è il valore predefinito."
     },
     {
-     "t0": 1656.29,
-     "t1": 1663.7,
+     "t0": 1435.75,
+     "t1": 1443.29,
      "slide": 17,
      "text": "SageMaker Experiments esiste ancora, ma solo in Studio Classic, e AWS raccomanda MLflow per i nuovi progetti."
     },
     {
-     "t0": 1663.95,
-     "t1": 1670.68,
+     "t0": 1443.54,
+     "t1": 1449.1,
      "slide": 17,
      "text": "Model Registry risponde a un'altra domanda: quale versione del modello è approvata e da dove viene."
     },
     {
-     "t0": 1670.93,
-     "t1": 1674.4,
+     "t0": 1449.35,
+     "t1": 1452.09,
      "slide": 17,
      "text": "I model group raccolgono le versioni di un modello."
     },
     {
-     "t0": 1674.65,
-     "t1": 1682.8,
+     "t0": 1452.34,
+     "t1": 1458.8,
      "slide": 17,
      "text": "Ogni versione ha metadati e lineage per la tracciabilità, e lo stato di approvazione governa il passaggio in produzione."
     },
     {
-     "t0": 1683.05,
-     "t1": 1688.49,
+     "t0": 1459.05,
+     "t1": 1463.87,
      "slide": 17,
      "text": "Per la domanda su ripetibilità e audit, la risposta combina tracking e registry."
     },
     {
-     "t0": 1688.74,
-     "t1": 1697.64,
+     "t0": 1464.12,
+     "t1": 1471.9,
      "slide": 17,
      "text": "Sul fronte generativo, Bedrock Prompt Management salva le versioni dei prompt, e Bedrock Evaluations valuta i modelli fondazionali."
     },
     {
-     "t0": 1697.89,
-     "t1": 1710.26,
+     "t0": 1472.15,
+     "t1": 1483.95,
      "slide": 17,
      "text": "SageMaker Canvas è l'interfaccia senza codice: importa dati, costruisce modelli di regressione, classificazione, forecasting di serie temporali e classificazione di immagini o testi."
     },
     {
-     "t0": 1710.51,
-     "t1": 1715.07,
+     "t0": 1484.2,
+     "t1": 1488.2,
      "slide": 17,
      "text": "Il compromesso finale è tra prestazioni, tempo di training e costo."
     },
     {
-     "t0": 1715.32,
-     "t1": 1720.75,
+     "t0": 1488.45,
+     "t1": 1492.59,
      "slide": 17,
      "text": "Un modello un po' più accurato può costare molto di più e richiedere ore in più."
     },
     {
-     "t0": 1721.0,
-     "t1": 1724.33,
+     "t0": 1492.84,
+     "t1": 1495.4,
      "slide": 17,
      "text": "La domanda d'esame cerca il trade-off dichiarato."
     },
     {
-     "t0": 1724.58,
-     "t1": 1729.34,
+     "t0": 1495.65,
+     "t1": 1499.69,
      "slide": 17,
      "text": "Se il vincolo è il budget, si accetta un modello leggermente peggiore."
     },
     {
-     "t0": 1729.59,
-     "t1": 1734.69,
+     "t0": 1499.94,
+     "t1": 1504.52,
      "slide": 17,
      "text": "Se conta la velocità di rilascio, si usano warm pool e spot con checkpoint."
     }
