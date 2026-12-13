@@ -17884,1865 +17884,1865 @@
   },
   "ch13-genai-agents": {
    "audio": "audio/ch13-genai-agents.mp3",
-   "duration": 1896.13,
+   "duration": 1649.82,
    "sentences": [
     {
      "t0": 0.0,
-     "t1": 3.28,
+     "t1": 2.96,
      "slide": 0,
      "text": "Benvenuti al capitolo sulla GenAI in produzione."
     },
     {
-     "t0": 3.53,
-     "t1": 9.88,
+     "t0": 3.21,
+     "t1": 8.89,
      "slide": 0,
      "text": "Qui vediamo come valutare, distribuire, controllare e pagare i foundation model e gli agenti."
     },
     {
-     "t0": 10.13,
-     "t1": 15.8,
+     "t0": 9.14,
+     "t1": 13.9,
      "slide": 0,
      "text": "Partiamo dalla valutazione, perché è il punto dove l'esame costruisce più trappole."
     },
     {
-     "t0": 16.05,
-     "t1": 22.06,
+     "t0": 14.15,
+     "t1": 19.59,
      "slide": 0,
      "text": "Con un modello di ML classico il risultato è una classe, un numero o un valore previsto."
     },
     {
-     "t0": 22.31,
-     "t1": 29.55,
+     "t0": 19.84,
+     "t1": 26.44,
      "slide": 0,
      "text": "Si confronta con un'etichetta vera, e le metriche sono quasi automatiche: accuratezza, precisione, recall."
     },
     {
-     "t0": 29.8,
-     "t1": 33.08,
+     "t0": 26.69,
+     "t1": 29.71,
      "slide": 0,
      "text": "Con un foundation model l'output è testo libero."
     },
     {
-     "t0": 33.33,
-     "t1": 37.02,
+     "t0": 29.96,
+     "t1": 33.14,
      "slide": 0,
      "text": "Due risposte diverse possono essere entrambe corrette."
     },
     {
-     "t0": 37.27,
-     "t1": 42.94,
+     "t0": 33.39,
+     "t1": 38.15,
      "slide": 0,
      "text": "Una risposta fluida può anche essere sbagliata, e questo è il problema più subdolo."
     },
     {
-     "t0": 43.19,
-     "t1": 47.84,
+     "t0": 38.4,
+     "t1": 42.34,
      "slide": 0,
      "text": "Per questo la valutazione di un sistema GenAI guarda più dimensioni."
     },
     {
-     "t0": 48.09,
-     "t1": 51.16,
+     "t0": 42.59,
+     "t1": 45.17,
      "slide": 0,
      "text": "L'accuratezza dice se la risposta è corretta."
     },
     {
-     "t0": 51.41,
-     "t1": 56.94,
+     "t0": 45.42,
+     "t1": 50.0,
      "slide": 0,
      "text": "La robustezza dice se il sistema resta affidabile quando la domanda cambia forma."
     },
     {
-     "t0": 57.19,
-     "t1": 60.61,
+     "t0": 50.25,
+     "t1": 53.37,
      "slide": 0,
      "text": "La tossicità misura contenuti offensivi o dannosi."
     },
     {
-     "t0": 60.86,
-     "t1": 67.49,
+     "t0": 53.62,
+     "t1": 59.14,
      "slide": 0,
      "text": "La fedeltà al contesto dice se la risposta resta dentro le informazioni fornite, senza inventare."
     },
     {
-     "t0": 67.74,
-     "t1": 69.58,
+     "t0": 59.39,
+     "t1": 61.09,
      "slide": 0,
      "text": "Serve anche un riferimento."
     },
     {
-     "t0": 69.83,
-     "t1": 79.12,
+     "t0": 61.34,
+     "t1": 69.24,
      "slide": 0,
      "text": "Può essere una risposta attesa, un contesto recuperato da un database di documenti, oppure criteri di qualità scritti in modo esplicito."
     },
     {
-     "t0": 79.37,
-     "t1": 86.41,
+     "t0": 69.49,
+     "t1": 75.35,
      "slide": 0,
      "text": "Se la domanda d'esame chiede come valutare un chatbot senza etichette, la risposta non è l'accuratezza."
     },
     {
-     "t0": 86.66,
-     "t1": 92.74,
+     "t0": 75.6,
+     "t1": 80.76,
      "slide": 0,
      "text": "Servono giudizi di qualità e di fedeltà, spesso fatti con un altro modello o con persone."
     },
     {
-     "t0": 92.99,
-     "t1": 101.05,
+     "t0": 81.01,
+     "t1": 88.21,
      "slide": 0,
      "text": "La regola da ricordare è semplice: nella GenAI la metrica si sceglie in base al compito, non si copia dal ML classico."
     },
     {
-     "t0": 101.3,
-     "t1": 109.7,
+     "t0": 88.46,
+     "t1": 95.42,
      "slide": 1,
      "text": "Le metriche NLP classiche nascono per misurare la qualità di traduzioni e riassunti, quando esiste un testo di riferimento."
     },
     {
-     "t0": 109.95,
-     "t1": 112.82,
+     "t0": 95.67,
+     "t1": 98.99,
      "slide": 1,
      "text": "Per la MLA-C02 bisogna conoscerne quattro."
     },
     {
-     "t0": 113.07,
-     "t1": 119.83,
+     "t0": 99.24,
+     "t1": 105.64,
      "slide": 1,
      "text": "BLEU, cioè bilingual evaluation understudy, è stato proposto nel 2002 per la traduzione automatica."
     },
     {
-     "t0": 120.08,
-     "t1": 126.64,
+     "t0": 105.89,
+     "t1": 111.33,
      "slide": 1,
      "text": "Confronta le sequenze di parole, gli n-grammi, tra la risposta generata e quella di riferimento."
     },
     {
-     "t0": 126.89,
-     "t1": 131.26,
+     "t0": 111.58,
+     "t1": 115.38,
      "slide": 1,
      "text": "Più parole coincidono nell'ordine giusto, più il punteggio sale."
     },
     {
-     "t0": 131.51,
-     "t1": 138.21,
+     "t0": 115.63,
+     "t1": 122.57,
      "slide": 1,
      "text": "ROUGE, cioè recall-oriented understudy for gisting evaluation, è del 2004 e nasce per i riassunti."
     },
     {
-     "t0": 138.46,
-     "t1": 144.4,
+     "t0": 122.82,
+     "t1": 127.8,
      "slide": 1,
      "text": "Qui il punto chiave è il richiamo: quante parole del riferimento compaiono nell'output."
     },
     {
-     "t0": 144.65,
-     "t1": 146.9,
+     "t0": 128.05,
+     "t1": 130.03,
      "slide": 1,
      "text": "Entrambe sono metriche lessicali."
     },
     {
-     "t0": 147.15,
-     "t1": 154.12,
+     "t0": 130.28,
+     "t1": 135.84,
      "slide": 1,
      "text": "Se la risposta dice la stessa cosa con parole diverse, il punteggio crolla anche se il senso è giusto."
     },
     {
-     "t0": 154.37,
-     "t1": 156.35,
+     "t0": 136.09,
+     "t1": 138.17,
      "slide": 1,
      "text": "BERTScore fa un passo avanti."
     },
     {
-     "t0": 156.6,
-     "t1": 163.98,
+     "t0": 138.42,
+     "t1": 144.34,
      "slide": 1,
      "text": "Confronta gli embedding contestuali dei token della risposta e del riferimento, quindi tollera le parafrasi."
     },
     {
-     "t0": 164.23,
-     "t1": 170.38,
+     "t0": 144.59,
+     "t1": 149.59,
      "slide": 1,
      "text": "Secondo gli autori, correla meglio con il giudizio umano rispetto alle metriche lessicali."
     },
     {
-     "t0": 170.63,
-     "t1": 177.67,
+     "t0": 149.84,
+     "t1": 155.9,
      "slide": 1,
      "text": "La similarità semantica confronta direttamente i vettori di due testi, e non conta le parole in comune."
     },
     {
-     "t0": 177.92,
-     "t1": 179.96,
+     "t0": 156.15,
+     "t1": 157.85,
      "slide": 1,
      "text": "Una trappola d'esame è questa."
     },
     {
-     "t0": 180.21,
-     "t1": 187.66,
+     "t0": 158.1,
+     "t1": 164.14,
      "slide": 1,
      "text": "Se la domanda chiede di valutare un riassunto con un riferimento e misurare il richiamo, la risposta è ROUGE."
     },
     {
-     "t0": 187.91,
-     "t1": 191.8,
+     "t0": 164.39,
+     "t1": 167.97,
      "slide": 1,
      "text": "Se chiede di valutare una traduzione, la risposta è BLEU."
     },
     {
-     "t0": 192.05,
-     "t1": 198.0,
+     "t0": 168.22,
+     "t1": 173.52,
      "slide": 1,
      "text": "Se vuole tollerare sinonimi e parafrasi, pensa a BERTScore o alla similarità semantica."
     },
     {
-     "t0": 198.25,
-     "t1": 205.35,
+     "t0": 173.77,
+     "t1": 179.91,
      "slide": 1,
      "text": "In tutti i casi, le metriche automatiche sono un segnale utile, ma non sostituiscono una verifica umana."
     },
     {
-     "t0": 205.6,
-     "t1": 210.32,
+     "t0": 180.16,
+     "t1": 184.32,
      "slide": 2,
      "text": "LLM as a judge significa usare un modello di linguaggio come giudice."
     },
     {
-     "t0": 210.57,
-     "t1": 215.62,
+     "t0": 184.57,
+     "t1": 189.03,
      "slide": 2,
      "text": "Il modello generatore riceve i prompt di un dataset e produce le risposte."
     },
     {
-     "t0": 215.87,
-     "t1": 222.7,
+     "t0": 189.28,
+     "t1": 194.86,
      "slide": 2,
      "text": "Il modello valutatore riceve la coppia prompt e risposta e assegna un punteggio secondo una metrica."
     },
     {
-     "t0": 222.95,
-     "t1": 228.28,
+     "t0": 195.11,
+     "t1": 199.99,
      "slide": 2,
      "text": "In Amazon Bedrock servono due modelli distinti: un generatore e un valutatore."
     },
     {
-     "t0": 228.53,
-     "t1": 237.14,
+     "t0": 200.24,
+     "t1": 208.0,
      "slide": 2,
      "text": "Le metriche integrate, come correttezza, completezza, fedeltà e utilità, usano ciascuna un prompt specifico per il valutatore."
     },
     {
-     "t0": 237.39,
-     "t1": 239.03,
+     "t0": 208.25,
+     "t1": 209.75,
      "slide": 2,
      "text": "Il vantaggio è la scala."
     },
     {
-     "t0": 239.28,
-     "t1": 244.06,
+     "t0": 210.0,
+     "t1": 213.98,
      "slide": 2,
      "text": "Si valutano migliaia di risposte senza che una persona le legga tutte."
     },
     {
-     "t0": 244.31,
-     "t1": 246.91,
+     "t0": 214.23,
+     "t1": 216.47,
      "slide": 2,
      "text": "Il secondo vantaggio è la spiegazione."
     },
     {
-     "t0": 247.16,
-     "t1": 255.35,
+     "t0": 216.72,
+     "t1": 223.5,
      "slide": 2,
      "text": "La console mostra il motivo del punteggio per le prime cinque coppie del dataset, e questo aiuta a capire un voto basso."
     },
     {
-     "t0": 255.6,
-     "t1": 256.83,
+     "t0": 223.75,
+     "t1": 225.01,
      "slide": 2,
      "text": "Il limite è reale."
     },
     {
-     "t0": 257.08,
-     "t1": 264.05,
+     "t0": 225.26,
+     "t1": 231.02,
      "slide": 2,
      "text": "Il giudice ha dei bias: può preferire risposte lunghe o lo stile del proprio modello, e può sbagliare."
     },
     {
-     "t0": 264.3,
-     "t1": 272.02,
+     "t0": 231.27,
+     "t1": 237.53,
      "slide": 2,
      "text": "Per questo si fanno controlli a campione con persone, e si confronta il giudizio del valutatore con quello umano."
     },
     {
-     "t0": 272.27,
-     "t1": 284.22,
+     "t0": 237.78,
+     "t1": 247.56,
      "slide": 2,
      "text": "Nelle domande d'esame, LLM as a judge è la risposta giusta quando si chiede una valutazione scalabile della qualità di testo generato, senza etichette umane per ogni risposta."
     },
     {
-     "t0": 284.47,
-     "t1": 293.97,
+     "t0": 247.81,
+     "t1": 255.63,
      "slide": 2,
      "text": "Lo stesso schema serve per la bias detection e per il controllo della qualità dei contenuti, purché il valutatore riceva criteri espliciti."
     },
     {
-     "t0": 294.22,
-     "t1": 297.57,
+     "t0": 255.88,
+     "t1": 259.12,
      "slide": 2,
      "text": "Ricordate: il giudice è uno strumento automatico."
     },
     {
-     "t0": 297.82,
-     "t1": 300.96,
+     "t0": 259.37,
+     "t1": 262.09,
      "slide": 2,
      "text": "Va tarato, e i suoi punteggi vanno verificati."
     },
     {
-     "t0": 301.21,
-     "t1": 306.54,
+     "t0": 262.34,
+     "t1": 266.82,
      "slide": 3,
      "text": "Amazon Bedrock Model Evaluation è il servizio che esegue i job di valutazione."
     },
     {
-     "t0": 306.79,
-     "t1": 312.8,
+     "t0": 267.07,
+     "t1": 272.71,
      "slide": 3,
      "text": "Un job si configura in tre modi: automatico, con un modello giudice, oppure con persone."
     },
     {
-     "t0": 313.05,
-     "t1": 318.51,
+     "t0": 272.96,
+     "t1": 277.92,
      "slide": 3,
      "text": "Il job ha un generatore, cioè il modello da valutare, e un eventuale valutatore."
     },
     {
-     "t0": 318.76,
-     "t1": 326.35,
+     "t0": 278.17,
+     "t1": 284.63,
      "slide": 3,
      "text": "Il generatore può essere un modello di Bedrock, un modello personalizzato o importato, oppure un prompt router."
     },
     {
-     "t0": 326.6,
-     "t1": 334.66,
+     "t0": 284.88,
+     "t1": 292.24,
      "slide": 3,
      "text": "Se hai già le risposte, puoi caricarle nel dataset: Bedrock salta la fase di invocazione e valuta direttamente i dati."
     },
     {
-     "t0": 334.91,
-     "t1": 337.91,
+     "t0": 292.49,
+     "t1": 295.51,
      "slide": 3,
      "text": "Questo è utile per i modelli esterni ad AWS."
     },
     {
-     "t0": 338.16,
-     "t1": 344.99,
+     "t0": 295.76,
+     "t1": 301.28,
      "slide": 3,
      "text": "Il valutatore deve essere uno dei modelli giudice supportati, e devi avere l'accesso a quel modello."
     },
     {
-     "t0": 345.24,
-     "t1": 359.59,
+     "t0": 301.53,
+     "t1": 314.33,
      "slide": 3,
      "text": "Le metriche integrate per il giudice includono correttezza, completezza, fedeltà al contesto, utilità, coerenza logica, rilevanza, aderenza alle istruzioni, stile professionale, dannosità, stereotipi e rifiuti."
     },
     {
-     "t0": 359.84,
-     "t1": 364.89,
+     "t0": 314.58,
+     "t1": 318.78,
      "slide": 3,
      "text": "Sono tutte scritte come prompt per il valutatore, e puoi definirne di tue."
     },
     {
-     "t0": 365.14,
-     "t1": 372.11,
+     "t0": 319.03,
+     "t1": 324.87,
      "slide": 3,
      "text": "La valutazione umana usa un team di lavoro scelto da te, per esempio dipendenti o esperti del settore."
     },
     {
-     "t0": 372.36,
-     "t1": 376.87,
+     "t0": 325.12,
+     "t1": 328.88,
      "slide": 3,
      "text": "Il team si gestisce in Amazon Cognito o in SageMaker Ground Truth."
     },
     {
-     "t0": 377.12,
-     "t1": 380.95,
+     "t0": 329.13,
+     "t1": 332.55,
      "slide": 3,
      "text": "Il report completo finisce nel bucket S3 che specifichi."
     },
     {
-     "t0": 381.2,
-     "t1": 383.38,
+     "t0": 332.8,
+     "t1": 334.56,
      "slide": 3,
      "text": "Attenzione alle domande d'esame."
     },
     {
-     "t0": 383.63,
-     "t1": 389.03,
+     "t0": 334.81,
+     "t1": 339.37,
      "slide": 3,
      "text": "La valutazione con giudice richiede due modelli, un generatore e un valutatore."
     },
     {
-     "t0": 389.28,
-     "t1": 396.59,
+     "t0": 339.62,
+     "t1": 345.76,
      "slide": 3,
      "text": "Per scegliere il tipo di job guarda due cose: quanto serve il giudizio umano, e quanto è grande il dataset."
     },
     {
-     "t0": 396.84,
-     "t1": 401.83,
+     "t0": 346.01,
+     "t1": 349.97,
      "slide": 4,
      "text": "La valutazione umana resta il riferimento quando la qualità è soggettiva."
     },
     {
-     "t0": 402.08,
-     "t1": 408.63,
+     "t0": 350.22,
+     "t1": 355.68,
      "slide": 4,
      "text": "Pensa al tono di una risposta, alla sua utilità per il cliente o alla sicurezza di un consiglio."
     },
     {
-     "t0": 408.88,
-     "t1": 412.16,
+     "t0": 355.93,
+     "t1": 358.65,
      "slide": 4,
      "text": "In questi casi nessuna metrica automatica basta."
     },
     {
-     "t0": 412.41,
-     "t1": 418.83,
+     "t0": 358.9,
+     "t1": 364.18,
      "slide": 4,
      "text": "Con Amazon Bedrock puoi creare un job di valutazione con persone scegliendo un team di lavoro."
     },
     {
-     "t0": 419.08,
-     "t1": 424.34,
+     "t0": 364.43,
+     "t1": 369.13,
      "slide": 4,
      "text": "È un gruppo che scegli tu, e può contenere al massimo 50 valutatori per team."
     },
     {
-     "t0": 424.59,
-     "t1": 428.69,
+     "t0": 369.38,
+     "t1": 372.62,
      "slide": 4,
      "text": "La notifica arriva solo quando aggiungi una persona al team."
     },
     {
-     "t0": 428.94,
-     "t1": 434.89,
+     "t0": 372.87,
+     "t1": 377.63,
      "slide": 4,
      "text": "Per i job successivi devi avvisare tu i valutatori e dare loro l'indirizzo del portale."
     },
     {
-     "t0": 435.14,
-     "t1": 437.8,
+     "t0": 377.88,
+     "t1": 380.12,
      "slide": 4,
      "text": "Le istruzioni sono parte della metrica."
     },
     {
-     "t0": 438.05,
-     "t1": 446.18,
+     "t0": 380.37,
+     "t1": 387.17,
      "slide": 4,
      "text": "Descrivi ogni metodo di valutazione, spiega la scala dei voti e, se ci sono risposte di riferimento, dillo chiaramente."
     },
     {
-     "t0": 446.43,
-     "t1": 454.15,
+     "t0": 387.42,
+     "t1": 393.18,
      "slide": 4,
      "text": "Il ciclo human in the loop nasce quando la persona non valuta solo alla fine del progetto, ma entra nel processo."
     },
     {
-     "t0": 454.4,
-     "t1": 462.8,
+     "t0": 393.43,
+     "t1": 400.59,
      "slide": 4,
      "text": "Rivede campioni periodici, corregge le risposte, e i suoi giudizi tornano nel dataset per migliorare le valutazioni future."
     },
     {
-     "t0": 463.05,
-     "t1": 471.79,
+     "t0": 400.84,
+     "t1": 408.62,
      "slide": 4,
      "text": "Il servizio Amazon A2I, Augmented AI, serve proprio a costruire flussi di revisione umana per le predizioni di machine learning."
     },
     {
-     "t0": 472.04,
-     "t1": 478.47,
+     "t0": 408.87,
+     "t1": 415.89,
      "slide": 4,
      "text": "Attenzione però: dal 30 luglio 2026 A2I, Ground Truth e Clarify hanno chiuso ai nuovi clienti."
     },
     {
-     "t0": 478.72,
-     "t1": 481.24,
+     "t0": 416.14,
+     "t1": 418.42,
      "slide": 4,
      "text": "Chi li usava prima continua a usarli."
     },
     {
-     "t0": 481.49,
-     "t1": 490.24,
+     "t0": 418.67,
+     "t1": 427.67,
      "slide": 4,
      "text": "Per valutare i foundation model, AWS indica oggi Amazon Bedrock Evaluations, con valutazione automatica, umana e LLM as a judge."
     },
     {
-     "t0": 490.49,
-     "t1": 493.9,
+     "t0": 427.92,
+     "t1": 430.94,
      "slide": 4,
      "text": "In alternativa c'è la libreria open source fmeval."
     },
     {
-     "t0": 494.15,
-     "t1": 503.92,
+     "t0": 431.19,
+     "t1": 439.51,
      "slide": 4,
      "text": "Nelle domande d'esame, se la richiesta insiste su giudizio umano, esperti di dominio o revisione periodica, la risposta è la valutazione umana."
     },
     {
-     "t0": 504.17,
-     "t1": 506.84,
+     "t0": 439.76,
+     "t1": 442.62,
      "slide": 4,
      "text": "Non è LLM as a judge, che è automatico."
     },
     {
-     "t0": 507.09,
-     "t1": 515.69,
+     "t0": 442.87,
+     "t1": 449.99,
      "slide": 5,
      "text": "La valutazione di un sistema RAG va separata in due parti, perché il problema può stare nel recupero oppure nella generazione."
     },
     {
-     "t0": 515.94,
-     "t1": 520.59,
+     "t0": 450.24,
+     "t1": 454.48,
      "slide": 5,
      "text": "Se valuti solo il retrieval, Bedrock misura le metriche di recupero."
     },
     {
-     "t0": 520.84,
-     "t1": 526.17,
+     "t0": 454.73,
+     "t1": 459.03,
      "slide": 5,
      "text": "Context relevance dice quanto i chunk recuperati sono pertinenti alla domanda."
     },
     {
-     "t0": 526.42,
-     "t1": 534.96,
+     "t0": 459.28,
+     "t1": 466.26,
      "slide": 5,
      "text": "Context coverage dice quanto i chunk coprono le informazioni del testo di riferimento, e per questo richiede un ground truth."
     },
     {
-     "t0": 535.21,
-     "t1": 542.52,
+     "t0": 466.51,
+     "t1": 472.89,
      "slide": 5,
      "text": "Se valuti anche la generazione, entrano correctness, completeness, faithfulness e le metriche di citazione."
     },
     {
-     "t0": 542.77,
-     "t1": 548.71,
+     "t0": 473.14,
+     "t1": 477.94,
      "slide": 5,
      "text": "Faithfulness misura quanto la risposta evita di inventare rispetto ai chunk recuperati."
     },
     {
-     "t0": 548.96,
-     "t1": 552.37,
+     "t0": 478.19,
+     "t1": 481.05,
      "slide": 5,
      "text": "È il controllo principale contro le allucinazioni."
     },
     {
-     "t0": 552.62,
-     "t1": 563.14,
+     "t0": 481.3,
+     "t1": 490.08,
      "slide": 5,
      "text": "Ogni metrica è una media normalizzata tra 0 e 1 su tutte le domande del dataset, e un valore vicino a 1 indica che quella caratteristica è molto presente."
     },
     {
-     "t0": 563.39,
-     "t1": 572.75,
+     "t0": 490.33,
+     "t1": 497.97,
      "slide": 5,
      "text": "Il monitoraggio dell'accuratezza del retrieval risponde a una domanda pratica: quando il modello sbaglia, ha ricevuto i documenti giusti?"
     },
     {
-     "t0": 573.0,
-     "t1": 582.09,
+     "t0": 498.22,
+     "t1": 506.36,
      "slide": 5,
      "text": "Se context relevance è bassa, il problema sta nella ricerca, nel chunking o negli embedding, e cambiare modello generatore non basta."
     },
     {
-     "t0": 582.34,
-     "t1": 587.94,
+     "t0": 506.61,
+     "t1": 511.61,
      "slide": 5,
      "text": "Se context relevance è alta ma faithfulness è bassa, il generatore sta inventando."
     },
     {
-     "t0": 588.19,
-     "t1": 591.26,
+     "t0": 511.86,
+     "t1": 514.48,
      "slide": 5,
      "text": "È una distinzione tipica dei quesiti d'esame."
     },
     {
-     "t0": 591.51,
-     "t1": 598.55,
+     "t0": 514.73,
+     "t1": 520.41,
      "slide": 5,
      "text": "Il RAG evaluation funziona sia con una Knowledge Base di Bedrock sia con un sistema RAG personalizzato."
     },
     {
-     "t0": 598.8,
-     "t1": 605.84,
+     "t0": 520.66,
+     "t1": 526.72,
      "slide": 6,
      "text": "Prompt management in Amazon Bedrock serve a creare, salvare e riusare i prompt come oggetti versionati."
     },
     {
-     "t0": 606.09,
-     "t1": 608.48,
+     "t0": 526.97,
+     "t1": 529.21,
      "slide": 6,
      "text": "Così non restano sparsi nel codice."
     },
     {
-     "t0": 608.73,
-     "t1": 615.49,
+     "t0": 529.46,
+     "t1": 535.02,
      "slide": 6,
      "text": "Un prompt può contenere variabili, cioè segnaposto valorizzati al test o al momento della chiamata."
     },
     {
-     "t0": 615.74,
-     "t1": 619.63,
+     "t0": 535.27,
+     "t1": 538.53,
      "slide": 6,
      "text": "Una variante è una configurazione alternativa del prompt."
     },
     {
-     "t0": 619.88,
-     "t1": 624.32,
+     "t0": 538.78,
+     "t1": 542.68,
      "slide": 6,
      "text": "Può cambiare il messaggio, il modello o i parametri di inferenza."
     },
     {
-     "t0": 624.57,
-     "t1": 631.13,
+     "t0": 542.93,
+     "t1": 548.17,
      "slide": 6,
      "text": "Puoi confrontare le varianti nella stessa schermata e tenere quella che produce output migliori."
     },
     {
-     "t0": 631.38,
-     "t1": 634.52,
+     "t0": 548.42,
+     "t1": 551.22,
      "slide": 6,
      "text": "Quando un prompt è pronto, salvi una versione."
     },
     {
-     "t0": 634.77,
-     "t1": 642.15,
+     "t0": 551.47,
+     "t1": 557.15,
      "slide": 6,
      "text": "L'applicazione richiama quella versione, quindi cambiare il testo non richiede un nuovo rilascio del codice."
     },
     {
-     "t0": 642.4,
-     "t1": 645.68,
+     "t0": 557.4,
+     "t1": 560.02,
      "slide": 6,
      "text": "Per il test dei prompt conta la riproducibilità."
     },
     {
-     "t0": 645.93,
-     "t1": 655.22,
+     "t0": 560.27,
+     "t1": 568.21,
      "slide": 6,
      "text": "Ogni esperimento deve usare lo stesso dataset, la stessa versione del prompt e gli stessi parametri, altrimenti i confronti non valgono."
     },
     {
-     "t0": 655.47,
-     "t1": 663.53,
+     "t0": 568.46,
+     "t1": 576.48,
      "slide": 6,
      "text": "Per tracciare gli esperimenti, confrontare i run e registrare i modelli, su AWS si usa MLflow gestito su SageMaker AI."
     },
     {
-     "t0": 663.78,
-     "t1": 668.91,
+     "t0": 576.73,
+     "t1": 581.35,
      "slide": 6,
      "text": "MLflow registra parametri e metriche, e li confronta nella sua interfaccia."
     },
     {
-     "t0": 669.16,
-     "t1": 676.6,
+     "t0": 581.6,
+     "t1": 588.14,
      "slide": 6,
      "text": "Il prompt management si integra con Amazon Bedrock Flows, dove un nodo prompt può usare una versione salvata."
     },
     {
-     "t0": 676.85,
-     "t1": 686.01,
+     "t0": 588.39,
+     "t1": 595.77,
      "slide": 6,
      "text": "Nell'esame, se la domanda chiede di cambiare il prompt senza rilasciare il codice, la risposta è il prompt management con le versioni."
     },
     {
-     "t0": 686.26,
-     "t1": 692.13,
+     "t0": 596.02,
+     "t1": 601.52,
      "slide": 6,
      "text": "Se chiede esperimenti riproducibili e confrontabili, pensa a MLflow e a dataset fissi."
     },
     {
-     "t0": 692.38,
-     "t1": 699.14,
+     "t0": 601.77,
+     "t1": 607.79,
      "slide": 7,
      "text": "Scegliere come distribuire un foundation model significa bilanciare costo, latenza e prevedibilità."
     },
     {
-     "t0": 699.39,
-     "t1": 701.17,
+     "t0": 608.04,
+     "t1": 609.56,
      "slide": 7,
      "text": "Il primo modo è on-demand."
     },
     {
-     "t0": 701.42,
-     "t1": 706.82,
+     "t0": 609.81,
+     "t1": 614.47,
      "slide": 7,
      "text": "Paghi per token di input e di output, senza impegno e senza capacità riservata."
     },
     {
-     "t0": 707.07,
-     "t1": 711.03,
+     "t0": 614.72,
+     "t1": 618.1,
      "slide": 7,
      "text": "È la scelta giusta per traffico variabile o per prototipi."
     },
     {
-     "t0": 711.28,
-     "t1": 713.81,
+     "t0": 618.35,
+     "t1": 620.59,
      "slide": 7,
      "text": "Il secondo modo è il batch inference."
     },
     {
-     "t0": 714.06,
-     "t1": 721.02,
+     "t0": 620.84,
+     "t1": 626.84,
      "slide": 7,
      "text": "Invii un file di richieste su S3, Bedrock elabora il job in modo asincrono e scrive i risultati su S3."
     },
     {
-     "t0": 721.27,
-     "t1": 728.58,
+     "t0": 627.09,
+     "t1": 633.15,
      "slide": 7,
      "text": "La pagina prezzi indica un prezzo inferiore del 50 per cento rispetto all'on-demand per i modelli elencati."
     },
     {
-     "t0": 728.83,
-     "t1": 734.85,
+     "t0": 633.4,
+     "t1": 638.1,
      "slide": 7,
      "text": "Il batch non è per il tempo reale, e non si usa con i modelli su Provisioned Throughput."
     },
     {
-     "t0": 735.1,
-     "t1": 737.96,
+     "t0": 638.35,
+     "t1": 640.67,
      "slide": 7,
      "text": "Il terzo modo è il Provisioned Throughput."
     },
     {
-     "t0": 738.21,
-     "t1": 743.95,
+     "t0": 640.92,
+     "t1": 645.76,
      "slide": 7,
      "text": "Prenoti capacità in model unit, che garantiscono un certo numero di token al minuto."
     },
     {
-     "t0": 744.2,
-     "t1": 748.92,
+     "t0": 646.01,
+     "t1": 650.05,
      "slide": 7,
      "text": "Puoi acquistarlo senza impegno, con impegno di un mese o di sei mesi."
     },
     {
-     "t0": 749.17,
-     "t1": 752.58,
+     "t0": 650.3,
+     "t1": 653.3,
      "slide": 7,
      "text": "Più lungo è l'impegno, più scende il costo orario."
     },
     {
-     "t0": 752.83,
-     "t1": 760.41,
+     "t0": 653.55,
+     "t1": 659.71,
      "slide": 7,
      "text": "Non puoi eliminarlo prima della fine del periodo di impegno, e la fatturazione continua finché non lo cancelli."
     },
     {
-     "t0": 760.66,
-     "t1": 766.27,
+     "t0": 659.96,
+     "t1": 664.34,
      "slide": 7,
      "text": "Un modello personalizzato in Bedrock di solito richiede il Provisioned Throughput."
     },
     {
-     "t0": 766.52,
-     "t1": 774.78,
+     "t0": 664.59,
+     "t1": 672.82,
      "slide": 7,
      "text": "Dal 2025 alcuni modelli Nova e Llama 3.3 personalizzati si possono usare anche in deployment on-demand, in poche Regioni."
     },
     {
-     "t0": 775.03,
-     "t1": 783.84,
+     "t0": 673.07,
+     "t1": 680.35,
      "slide": 7,
      "text": "Per il multi-Regione, il cross-region inference usa profili che instradano le richieste tra Regioni della stessa area geografica."
     },
     {
-     "t0": 784.09,
-     "t1": 789.22,
+     "t0": 680.6,
+     "t1": 685.06,
      "slide": 7,
      "text": "Infine, per i modelli pubblici puoi creare un endpoint SageMaker JumpStart."
     },
     {
-     "t0": 789.47,
-     "t1": 793.98,
+     "t0": 685.31,
+     "t1": 689.39,
      "slide": 7,
      "text": "Qui gestisci tu l'istanza, lo scaling e i costi di quell'endpoint."
     },
     {
-     "t0": 794.23,
-     "t1": 805.09,
+     "t0": 689.64,
+     "t1": 699.24,
      "slide": 7,
      "text": "Nell'esame, la parola chiave è il traffico: variabile si legge on-demand, grande e non urgente si legge batch, alto e costante si legge Provisioned Throughput."
     },
     {
-     "t0": 805.34,
-     "t1": 810.46,
+     "t0": 699.49,
+     "t1": 704.35,
      "slide": 8,
      "text": "Un modello costruito fuori AWS si porta in Bedrock con Custom Model Import."
     },
     {
-     "t0": 810.71,
-     "t1": 817.68,
+     "t0": 704.6,
+     "t1": 711.32,
      "slide": 8,
      "text": "Carichi su S3 i pesi nel formato Hugging Face, con file safetensors, il config e i file del tokenizer."
     },
     {
-     "t0": 817.93,
-     "t1": 821.28,
+     "t0": 711.57,
+     "t1": 714.25,
      "slide": 8,
      "text": "L'architettura deve essere tra quelle supportate."
     },
     {
-     "t0": 821.53,
-     "t1": 825.9,
+     "t0": 714.5,
+     "t1": 718.78,
      "slide": 8,
      "text": "Tra le famiglie ci sono Llama, Mistral, Mixtral, Qwen e GPT-OSS."
     },
     {
-     "t0": 826.15,
-     "t1": 835.3,
+     "t0": 719.03,
+     "t1": 728.51,
      "slide": 8,
      "text": "I pesi multimodali devono stare sotto i 100 GB, quelli testuali sotto i 200 GB, e il contesto massimo deve restare sotto i 128K token."
     },
     {
-     "t0": 835.55,
-     "t1": 841.36,
+     "t0": 728.76,
+     "t1": 733.72,
      "slide": 8,
      "text": "Il modello importato si usa con InvokeModel on-demand, ma non con il batch inference."
     },
     {
-     "t0": 841.61,
-     "t1": 845.16,
+     "t0": 733.97,
+     "t1": 736.81,
      "slide": 8,
      "text": "Per i modelli di embedding il servizio non è adatto."
     },
     {
-     "t0": 845.41,
-     "t1": 854.29,
+     "t0": 737.06,
+     "t1": 744.68,
      "slide": 8,
      "text": "La seconda opzione è portare il modello in SageMaker AI, con un container per LLM, quando serve più controllo sull'infrastruttura."
     },
     {
-     "t0": 854.54,
-     "t1": 861.1,
+     "t0": 744.93,
+     "t1": 750.77,
      "slide": 8,
      "text": "La trappola d'esame è questa: se il modello è già nel catalogo di Bedrock, non serve importarlo."
     },
     {
-     "t0": 861.35,
-     "t1": 867.09,
+     "t0": 751.02,
+     "t1": 755.88,
      "slide": 8,
      "text": "Custom Model Import serve per modelli personalizzati o costruiti fuori dal catalogo."
     },
     {
-     "t0": 867.34,
-     "t1": 873.42,
+     "t0": 756.13,
+     "t1": 761.15,
      "slide": 8,
      "text": "Sul fronte delle versioni, un modello fine-tuned va versionato come ogni altro artefatto."
     },
     {
-     "t0": 873.67,
-     "t1": 883.3,
+     "t0": 761.4,
+     "t1": 769.14,
      "slide": 8,
      "text": "Una pipeline di deploy automatico crea la nuova versione, la valida con i test e la promuove in produzione solo se i punteggi non peggiorano."
     },
     {
-     "t0": 883.55,
-     "t1": 894.82,
+     "t0": 769.39,
+     "t1": 778.53,
      "slide": 8,
      "text": "Per i modelli personalizzati di Bedrock la regola generale è il Provisioned Throughput, con l'eccezione del deployment on-demand per alcuni modelli Nova e Llama 3.3."
     },
     {
-     "t0": 895.07,
-     "t1": 904.63,
+     "t0": 778.78,
+     "t1": 786.06,
      "slide": 8,
      "text": "Quando la domanda chiede il costo di inferenza di un modello fine-tuned, controlla prima se quel modello è tra quelli ammessi all'on-demand."
     },
     {
-     "t0": 904.88,
-     "t1": 911.78,
+     "t0": 786.31,
+     "t1": 792.29,
      "slide": 9,
      "text": "I workload di AI pesano sulle GPU, quindi la prima domanda è se la capacità sia costante o variabile."
     },
     {
-     "t0": 912.03,
-     "t1": 918.52,
+     "t0": 792.54,
+     "t1": 798.26,
      "slide": 9,
      "text": "Su SageMaker HyperPod, la distribuzione dei modelli usa l'operatore di inferenza su Kubernetes."
     },
     {
-     "t0": 918.77,
-     "t1": 928.13,
+     "t0": 798.51,
+     "t1": 806.59,
      "slide": 9,
      "text": "Un modello pubblico si descrive con una risorsa JumpStartModel, mentre un modello fine-tuned o personale usa una configurazione dedicata."
     },
     {
-     "t0": 928.38,
-     "t1": 938.08,
+     "t0": 806.84,
+     "t1": 815.62,
      "slide": 9,
      "text": "Lo scaling è affidato a KEDA, che può reagire a metriche di CloudWatch, alla lunghezza di una coda SQS, a query Prometheus, e a CPU e memoria."
     },
     {
-     "t0": 938.33,
-     "t1": 944.48,
+     "t0": 815.87,
+     "t1": 822.17,
      "slide": 9,
      "text": "Un esempio tipico: come trigger si usa la metrica Invocations del namespace AWS SageMaker."
     },
     {
-     "t0": 944.73,
-     "t1": 953.68,
+     "t0": 822.42,
+     "t1": 830.02,
      "slide": 9,
      "text": "Con minReplicaCount uguale a zero, il deployment scende fino a zero pod quando è inattivo, e riparte con una soglia di attivazione."
     },
     {
-     "t0": 953.93,
-     "t1": 959.39,
+     "t0": 830.27,
+     "t1": 834.97,
      "slide": 9,
      "text": "Attenzione alla trappola: i trigger di CPU e memoria da soli non portano a zero."
     },
     {
-     "t0": 959.64,
-     "t1": 964.08,
+     "t0": 835.22,
+     "t1": 839.12,
      "slide": 9,
      "text": "Serve almeno un altro trigger, per esempio una coda o Prometheus."
     },
     {
-     "t0": 964.33,
-     "t1": 969.05,
+     "t0": 839.37,
+     "t1": 843.39,
      "slide": 9,
      "text": "Per la scelta tra HyperPod e un endpoint gestito, pensa al controllo."
     },
     {
-     "t0": 969.3,
-     "t1": 977.97,
+     "t0": 843.64,
+     "t1": 851.0,
      "slide": 9,
      "text": "HyperPod ti dà un cluster Kubernetes con GPU che governi tu, mentre un endpoint gestito riduce la gestione dell'infrastruttura."
     },
     {
-     "t0": 978.22,
-     "t1": 986.35,
+     "t0": 851.25,
+     "t1": 858.15,
      "slide": 9,
      "text": "Le metriche GPU vanno lette insieme a latenza e invocazioni, per capire se serve più capacità o un modello più piccolo."
     },
     {
-     "t0": 986.6,
-     "t1": 991.32,
+     "t0": 858.4,
+     "t1": 862.62,
      "slide": 9,
      "text": "Un'alternativa su endpoint SageMaker AI sono gli inference component."
     },
     {
-     "t0": 991.57,
-     "t1": 999.01,
+     "t0": 862.87,
+     "t1": 869.79,
      "slide": 9,
      "text": "Ogni modello diventa un inference component, a cui assegni numero di core CPU, acceleratori e memoria minima."
     },
     {
-     "t0": 999.26,
-     "t1": 1005.62,
+     "t0": 870.04,
+     "t1": 875.6,
      "slide": 9,
      "text": "Più modelli condividono così le stesse istanze, e ogni componente scala in modo indipendente."
     },
     {
-     "t0": 1005.87,
-     "t1": 1011.33,
+     "t0": 875.85,
+     "t1": 880.31,
      "slide": 9,
      "text": "Puoi portare un componente a zero copie, per liberare spazio a un altro modello."
     },
     {
-     "t0": 1011.58,
-     "t1": 1020.67,
+     "t0": 880.56,
+     "t1": 888.16,
      "slide": 9,
      "text": "Lo scale down to zero dell'endpoint richiede inference component, gestione automatica delle istanze e MinInstanceCount uguale a zero."
     },
     {
-     "t0": 1020.92,
-     "t1": 1030.89,
+     "t0": 888.41,
+     "t1": 895.97,
      "slide": 9,
      "text": "Quando arriva una richiesta a un endpoint a zero istanze, il provisioning richiede diversi minuti, e le chiamate in quell'intervallo danno errore."
     },
     {
-     "t0": 1031.14,
-     "t1": 1033.33,
+     "t0": 896.22,
+     "t1": 898.22,
      "slide": 9,
      "text": "Così non paghi istanze inattive."
     },
     {
-     "t0": 1033.58,
-     "t1": 1042.52,
+     "t0": 898.47,
+     "t1": 906.35,
      "slide": 9,
      "text": "Nell'esame, se la domanda chiede di scalare a zero un'inferenza su GPU con trigger personalizzati, la risposta è HyperPod con KEDA."
     },
     {
-     "t0": 1042.77,
-     "t1": 1052.0,
+     "t0": 906.6,
+     "t1": 913.94,
      "slide": 9,
      "text": "Se chiede più modelli su un endpoint condiviso, ciascuno con le sue risorse e il suo scaling, la risposta sono gli inference component."
     },
     {
-     "t0": 1052.25,
-     "t1": 1058.94,
+     "t0": 914.19,
+     "t1": 920.87,
      "slide": 10,
      "text": "Amazon Bedrock AgentCore è la piattaforma AWS per costruire, distribuire e far operare gli agenti."
     },
     {
-     "t0": 1059.19,
-     "t1": 1066.16,
+     "t0": 921.12,
+     "t1": 926.92,
      "slide": 10,
      "text": "Funziona con qualsiasi framework open source e con qualsiasi foundation model, anche fuori da Bedrock."
     },
     {
-     "t0": 1066.41,
-     "t1": 1070.99,
+     "t0": 927.17,
+     "t1": 931.33,
      "slide": 10,
      "text": "I suoi componenti sono modulari e si usano insieme o separatamente."
     },
     {
-     "t0": 1071.24,
-     "t1": 1076.29,
+     "t0": 931.58,
+     "t1": 935.98,
      "slide": 10,
      "text": "Runtime esegue l'agente in modo serverless, con isolamento della sessione."
     },
     {
-     "t0": 1076.54,
-     "t1": 1080.23,
+     "t0": 936.23,
+     "t1": 939.27,
      "slide": 10,
      "text": "Memory gestisce il contesto a breve e a lungo termine."
     },
     {
-     "t0": 1080.48,
-     "t1": 1086.15,
+     "t0": 939.52,
+     "t1": 945.02,
      "slide": 10,
      "text": "Gateway converte API, funzioni Lambda e server MCP in tool disponibili agli agenti."
     },
     {
-     "t0": 1086.4,
-     "t1": 1089.61,
+     "t0": 945.27,
+     "t1": 948.33,
      "slide": 10,
      "text": "Identity gestisce autenticazione e credenziali."
     },
     {
-     "t0": 1089.86,
-     "t1": 1095.8,
+     "t0": 948.58,
+     "t1": 953.54,
      "slide": 10,
      "text": "Code Interpreter e Browser sono ambienti isolati per eseguire codice e navigare il web."
     },
     {
-     "t0": 1096.05,
-     "t1": 1100.36,
+     "t0": 953.79,
+     "t1": 957.47,
      "slide": 10,
      "text": "Observability offre tracce e metriche in formato OpenTelemetry."
     },
     {
-     "t0": 1100.61,
-     "t1": 1105.94,
+     "t0": 957.72,
+     "t1": 963.28,
      "slide": 10,
      "text": "Ci sono anche Evaluations, Policy, Registry, Optimization, Payments e Harness."
     },
     {
-     "t0": 1106.19,
-     "t1": 1110.56,
+     "t0": 963.53,
+     "t1": 967.33,
      "slide": 10,
      "text": "Harness gestisce il ciclo dell'agente con una sola chiamata API."
     },
     {
-     "t0": 1110.81,
-     "t1": 1113.2,
+     "t0": 967.58,
+     "t1": 969.62,
      "slide": 10,
      "text": "Due protocolli contano per l'esame."
     },
     {
-     "t0": 1113.45,
-     "t1": 1117.48,
+     "t0": 969.87,
+     "t1": 974.09,
      "slide": 10,
      "text": "MCP, cioè Model Context Protocol, collega l'agente ai tool."
     },
     {
-     "t0": 1117.73,
-     "t1": 1121.62,
+     "t0": 974.34,
+     "t1": 978.68,
      "slide": 10,
      "text": "A2A, agent to agent, collega un agente a un altro agente."
     },
     {
-     "t0": 1121.87,
-     "t1": 1126.72,
+     "t0": 978.93,
+     "t1": 982.87,
      "slide": 10,
      "text": "La domanda tipica chiede quale componente o protocollo serve a un caso."
     },
     {
-     "t0": 1126.97,
-     "t1": 1138.79,
+     "t0": 983.12,
+     "t1": 993.12,
      "slide": 10,
      "text": "Il tranello più importante è questo: Amazon Bedrock Agents Classic ha chiuso ai nuovi clienti, e la documentazione indica AgentCore come alternativa per funzionalità simili."
     },
     {
-     "t0": 1139.04,
-     "t1": 1144.1,
+     "t0": 993.37,
+     "t1": 997.65,
      "slide": 10,
      "text": "Per un esame che chiede di costruire un nuovo agente, guarda ad AgentCore."
     },
     {
-     "t0": 1144.35,
-     "t1": 1148.17,
+     "t0": 997.9,
+     "t1": 1000.96,
      "slide": 10,
      "text": "Il servizio Classic resta usabile dai clienti esistenti."
     },
     {
-     "t0": 1148.42,
-     "t1": 1152.32,
+     "t0": 1001.21,
+     "t1": 1004.45,
      "slide": 11,
      "text": "Un agente senza memoria tratta ogni richiesta come nuova."
     },
     {
-     "t0": 1152.57,
-     "t1": 1156.39,
+     "t0": 1004.7,
+     "t1": 1008.0,
      "slide": 11,
      "text": "AgentCore Memory risolve questo con due tipi di memoria."
     },
     {
-     "t0": 1156.64,
-     "t1": 1160.88,
+     "t0": 1008.25,
+     "t1": 1011.79,
      "slide": 11,
      "text": "La short-term memory registra i turni di una singola sessione."
     },
     {
-     "t0": 1161.13,
-     "t1": 1166.59,
+     "t0": 1012.04,
+     "t1": 1016.58,
      "slide": 11,
      "text": "Così l'agente capisce il riferimento in una domanda di follow up, come e domani."
     },
     {
-     "t0": 1166.84,
-     "t1": 1176.47,
+     "t0": 1016.83,
+     "t1": 1025.19,
      "slide": 11,
      "text": "La long-term memory estrae e conserva insight che durano oltre la sessione: preferenze dell'utente, fatti importanti e riassunti di sessione."
     },
     {
-     "t0": 1176.72,
-     "t1": 1184.44,
+     "t0": 1025.44,
+     "t1": 1031.8,
      "slide": 11,
      "text": "Se un cliente dice che preferisce il posto vicino al finestrino, l'agente lo ricorda nelle prossime prenotazioni."
     },
     {
-     "t0": 1184.69,
-     "t1": 1193.03,
+     "t0": 1032.05,
+     "t1": 1038.93,
      "slide": 11,
      "text": "La memoria si può condividere tra più agenti, e questo è utile nei sistemi multi-agente che devono sincronizzare lo stato."
     },
     {
-     "t0": 1193.28,
-     "t1": 1207.96,
+     "t0": 1039.18,
+     "t1": 1051.32,
      "slide": 11,
      "text": "Il tema d'esame sulla gestione dello stato è questo: distinguere lo stato della sessione, temporaneo e legato a un identificativo di sessione, dallo stato di lungo periodo, che va salvato in una memoria persistente."
     },
     {
-     "t0": 1208.21,
-     "t1": 1215.11,
+     "t0": 1051.57,
+     "t1": 1057.39,
      "slide": 11,
      "text": "Lo stato di business, per esempio un ordine o un saldo, non va tenuto solo nella memoria dell'agente."
     },
     {
-     "t0": 1215.36,
-     "t1": 1217.14,
+     "t0": 1057.64,
+     "t1": 1059.18,
      "slide": 11,
      "text": "Va nel sistema di origine."
     },
     {
-     "t0": 1217.39,
-     "t1": 1223.13,
+     "t0": 1059.43,
+     "t1": 1064.31,
      "slide": 11,
      "text": "La memoria serve al contesto e alla personalizzazione, non a sostituire un database."
     },
     {
-     "t0": 1223.38,
-     "t1": 1231.17,
+     "t0": 1064.56,
+     "t1": 1070.9,
      "slide": 11,
      "text": "Per l'esame, se la domanda chiede di ricordare preferenze tra sessioni diverse, la risposta è la long-term memory."
     },
     {
-     "t0": 1231.42,
-     "t1": 1237.91,
+     "t0": 1071.15,
+     "t1": 1076.57,
      "slide": 11,
      "text": "Se chiede di seguire il filo di una conversazione in corso, la risposta è la short-term memory."
     },
     {
-     "t0": 1238.16,
-     "t1": 1245.74,
+     "t0": 1076.82,
+     "t1": 1083.48,
      "slide": 12,
      "text": "Per distribuire un agente servono due parti: un ambiente dove gira, e un modo per dargli accesso a tool e dati."
     },
     {
-     "t0": 1245.99,
-     "t1": 1248.86,
+     "t0": 1083.73,
+     "t1": 1086.55,
      "slide": 12,
      "text": "AgentCore Runtime è l'ambiente serverless."
     },
     {
-     "t0": 1249.11,
-     "t1": 1257.03,
+     "t0": 1086.8,
+     "t1": 1093.44,
      "slide": 12,
      "text": "Offre avvii rapidi per interazioni in tempo reale, supporto a esecuzioni asincrone lunghe e isolamento tra sessioni."
     },
     {
-     "t0": 1257.28,
-     "t1": 1267.12,
+     "t0": 1093.69,
+     "t1": 1103.41,
      "slide": 12,
      "text": "Funziona con framework come LangGraph, Strands Agents, CrewAI, LlamaIndex, Google ADK e OpenAI Agents SDK, e con modelli dentro o fuori Bedrock."
     },
     {
-     "t0": 1267.37,
-     "t1": 1270.31,
+     "t0": 1103.66,
+     "t1": 1106.88,
      "slide": 12,
      "text": "Il Runtime supporta i protocolli MCP e A2A."
     },
     {
-     "t0": 1270.56,
-     "t1": 1275.75,
+     "t0": 1107.13,
+     "t1": 1111.53,
      "slide": 12,
      "text": "AgentCore Gateway è il punto d'ingresso sicuro per il traffico degli agenti."
     },
     {
-     "t0": 1276.0,
-     "t1": 1283.03,
+     "t0": 1111.78,
+     "t1": 1118.62,
      "slide": 12,
      "text": "Converte API con specifica OpenAPI, funzioni Lambda e server MCP esistenti in tool compatibili con MCP."
     },
     {
-     "t0": 1283.28,
-     "t1": 1293.46,
+     "t0": 1118.87,
+     "t1": 1126.89,
      "slide": 12,
      "text": "Gestisce l'autenticazione in ingresso, cioè chi può chiamare l'agente, e quella in uscita, cioè come il Gateway si autentica verso i servizi a valle."
     },
     {
-     "t0": 1293.71,
-     "t1": 1298.97,
+     "t0": 1127.14,
+     "t1": 1131.64,
      "slide": 12,
      "text": "Ha anche una ricerca semantica dei tool, utile quando la lista è molto lunga."
     },
     {
-     "t0": 1299.22,
-     "t1": 1302.09,
+     "t0": 1131.89,
+     "t1": 1134.35,
      "slide": 12,
      "text": "Il tranello è confondere i due componenti."
     },
     {
-     "t0": 1302.34,
-     "t1": 1304.19,
+     "t0": 1134.6,
+     "t1": 1136.26,
      "slide": 12,
      "text": "Il Runtime esegue l'agente."
     },
     {
-     "t0": 1304.44,
-     "t1": 1306.14,
+     "t0": 1136.51,
+     "t1": 1138.17,
      "slide": 12,
      "text": "Il Gateway espone i tool."
     },
     {
-     "t0": 1306.39,
-     "t1": 1315.34,
+     "t0": 1138.42,
+     "t1": 1146.18,
      "slide": 12,
      "text": "Per l'esame, se la domanda chiede di trasformare una funzione Lambda in tool MCP senza riscrivere il codice, la risposta è Gateway."
     },
     {
-     "t0": 1315.59,
-     "t1": 1321.54,
+     "t0": 1146.43,
+     "t1": 1151.95,
      "slide": 12,
      "text": "Se chiede dove far girare un agente con isolamento per sessione, la risposta è Runtime."
     },
     {
-     "t0": 1321.79,
-     "t1": 1324.86,
+     "t0": 1152.2,
+     "t1": 1155.06,
      "slide": 13,
      "text": "Un agente di Bedrock si usa tramite un alias."
     },
     {
-     "t0": 1325.11,
-     "t1": 1330.57,
+     "t0": 1155.31,
+     "t1": 1159.79,
      "slide": 13,
      "text": "La documentazione dice che, prima di usarlo, devi distribuirlo creando un alias."
     },
     {
-     "t0": 1330.82,
-     "t1": 1336.84,
+     "t0": 1160.04,
+     "t1": 1165.08,
      "slide": 13,
      "text": "L'applicazione chiama l'agente con l'operazione InvokeAgent sull'alias, non sulla bozza."
     },
     {
-     "t0": 1337.09,
-     "t1": 1342.62,
+     "t0": 1165.33,
+     "t1": 1169.65,
      "slide": 13,
      "text": "Questo permette di pubblicare una nuova versione senza cambiare il codice client."
     },
     {
-     "t0": 1342.87,
-     "t1": 1347.99,
+     "t0": 1169.9,
+     "t1": 1174.24,
      "slide": 13,
      "text": "Sposti l'alias sulla versione nuova, e le chiamate successive usano quella."
     },
     {
-     "t0": 1348.24,
-     "t1": 1353.02,
+     "t0": 1174.49,
+     "t1": 1178.27,
      "slide": 13,
      "text": "Per tornare indietro basta riportare l'alias alla versione precedente."
     },
     {
-     "t0": 1353.27,
-     "t1": 1357.24,
+     "t0": 1178.52,
+     "t1": 1181.86,
      "slide": 13,
      "text": "Nelle pipeline di deploy automatico, il percorso è questo."
     },
     {
-     "t0": 1357.49,
-     "t1": 1361.59,
+     "t0": 1182.11,
+     "t1": 1185.55,
      "slide": 13,
      "text": "Codice e configurazione dell'agente stanno in un repository."
     },
     {
-     "t0": 1361.84,
-     "t1": 1364.57,
+     "t0": 1185.8,
+     "t1": 1188.28,
      "slide": 13,
      "text": "L'infrastruttura è definita come codice."
     },
     {
-     "t0": 1364.82,
-     "t1": 1370.35,
+     "t0": 1188.53,
+     "t1": 1193.17,
      "slide": 13,
      "text": "I test verificano il comportamento, e solo dopo il test l'alias viene aggiornato."
     },
     {
-     "t0": 1370.6,
-     "t1": 1378.53,
+     "t0": 1193.42,
+     "t1": 1199.98,
      "slide": 13,
      "text": "Con la multi-agent collaboration, un agente supervisore riceve la domanda e la smista a collaboratori specializzati."
     },
     {
-     "t0": 1378.78,
-     "t1": 1382.94,
+     "t0": 1200.23,
+     "t1": 1203.51,
      "slide": 13,
      "text": "Il supervisore va salvato prima di associare i collaboratori."
     },
     {
-     "t0": 1383.19,
-     "t1": 1387.5,
+     "t0": 1203.76,
+     "t1": 1207.68,
      "slide": 13,
      "text": "Ogni agente può avere action group, knowledge base e guardrail."
     },
     {
-     "t0": 1387.75,
-     "t1": 1394.17,
+     "t0": 1207.93,
+     "t1": 1213.53,
      "slide": 13,
      "text": "Il tranello d'esame è questo: per una versione stabile per gli utenti, la risposta è un alias."
     },
     {
-     "t0": 1394.42,
-     "t1": 1397.08,
+     "t0": 1213.78,
+     "t1": 1216.26,
      "slide": 13,
      "text": "Non è la bozza, né il nome dell'agente."
     },
     {
-     "t0": 1397.33,
-     "t1": 1401.57,
+     "t0": 1216.51,
+     "t1": 1220.13,
      "slide": 13,
      "text": "Ricorda che Bedrock Agents Classic ha chiuso ai nuovi clienti."
     },
     {
-     "t0": 1401.82,
-     "t1": 1405.64,
+     "t0": 1220.38,
+     "t1": 1223.46,
      "slide": 13,
      "text": "Per i nuovi progetti, valuta AgentCore come riferimento."
     },
     {
-     "t0": 1405.89,
-     "t1": 1411.7,
+     "t0": 1223.71,
+     "t1": 1228.83,
      "slide": 14,
      "text": "Monitorare un foundation model significa capire cosa entra, cosa esce e quanto costa."
     },
     {
-     "t0": 1411.95,
-     "t1": 1415.3,
+     "t0": 1229.08,
+     "t1": 1231.94,
      "slide": 14,
      "text": "Il primo strumento è il model invocation logging."
     },
     {
-     "t0": 1415.55,
-     "t1": 1417.25,
+     "t0": 1232.19,
+     "t1": 1233.69,
      "slide": 14,
      "text": "È disattivato di default."
     },
     {
-     "t0": 1417.5,
-     "t1": 1424.68,
+     "t0": 1233.94,
+     "t1": 1241.16,
      "slide": 14,
      "text": "Lo attivi nelle impostazioni di Bedrock e scegli la destinazione: Amazon S3, CloudWatch Logs, o entrambe."
     },
     {
-     "t0": 1424.93,
-     "t1": 1435.31,
+     "t0": 1241.41,
+     "t1": 1250.71,
      "slide": 14,
      "text": "Ogni record contiene metadati come il modello, l'operazione, l'identità chiamante e i conteggi di token, oltre al corpo di input e output fino a 100 KB."
     },
     {
-     "t0": 1435.56,
-     "t1": 1439.04,
+     "t0": 1250.96,
+     "t1": 1254.24,
      "slide": 14,
      "text": "I corpi più grandi e i dati binari finiscono su S3."
     },
     {
-     "t0": 1439.29,
-     "t1": 1448.11,
+     "t0": 1254.49,
+     "t1": 1262.25,
      "slide": 14,
      "text": "Il logging copre le chiamate Converse, ConverseStream, InvokeModel e InvokeModelWithResponseStream sull'endpoint bedrock-runtime."
     },
     {
-     "t0": 1448.36,
-     "t1": 1452.11,
+     "t0": 1262.5,
+     "t1": 1265.78,
      "slide": 14,
      "text": "Le chiamate su altri endpoint non risultano registrate."
     },
     {
-     "t0": 1452.36,
-     "t1": 1456.6,
+     "t0": 1266.03,
+     "t1": 1270.03,
      "slide": 14,
      "text": "Il secondo strumento è CloudWatch generative AI observability."
     },
     {
-     "t0": 1456.85,
-     "t1": 1458.01,
+     "t0": 1270.28,
+     "t1": 1271.3,
      "slide": 14,
      "text": "Ha due dashboard."
     },
     {
-     "t0": 1458.26,
-     "t1": 1464.0,
+     "t0": 1271.55,
+     "t1": 1277.27,
      "slide": 14,
      "text": "Model invocations mostra invocazioni, consumo di token, errori e log delle chiamate."
     },
     {
-     "t0": 1464.25,
-     "t1": 1467.66,
+     "t0": 1277.52,
+     "t1": 1280.56,
      "slide": 14,
      "text": "Bedrock AgentCore mostra le metriche degli agenti."
     },
     {
-     "t0": 1467.91,
-     "t1": 1473.79,
+     "t0": 1280.81,
+     "t1": 1286.95,
      "slide": 14,
      "text": "Le metriche includono la latenza media, P90 e P99, il tasso di errore e il throttling."
     },
     {
-     "t0": 1474.04,
-     "t1": 1476.84,
+     "t0": 1287.2,
+     "t1": 1289.66,
      "slide": 14,
      "text": "Il terzo passo è la valutazione continua."
     },
     {
-     "t0": 1477.09,
-     "t1": 1484.88,
+     "t0": 1289.91,
+     "t1": 1296.07,
      "slide": 14,
      "text": "Confronti periodicamente i punteggi di qualità, per vedere un peggioramento dopo un cambio di prompt o di modello."
     },
     {
-     "t0": 1485.13,
-     "t1": 1492.5,
+     "t0": 1296.32,
+     "t1": 1302.46,
      "slide": 14,
      "text": "Per l'esame, se la richiesta chiede prompt e risposte per un audit, la risposta è il logging di invocazione."
     },
     {
-     "t0": 1492.75,
-     "t1": 1500.0,
+     "t0": 1302.71,
+     "t1": 1308.71,
      "slide": 14,
      "text": "Se chiede latenza e throttling in tempo reale, la risposta sono le metriche della dashboard di CloudWatch."
     },
     {
-     "t0": 1500.25,
-     "t1": 1503.66,
+     "t0": 1308.96,
+     "t1": 1311.74,
      "slide": 15,
      "text": "Gli agenti falliscono in modi diversi dai modelli."
     },
     {
-     "t0": 1503.91,
-     "t1": 1509.72,
+     "t0": 1311.99,
+     "t1": 1317.27,
      "slide": 15,
      "text": "Il primo caso è il tool che fallisce: un'API risponde con errore, o scade il timeout."
     },
     {
-     "t0": 1509.97,
-     "t1": 1516.73,
+     "t0": 1317.52,
+     "t1": 1323.34,
      "slide": 15,
      "text": "Il secondo è lo streaming troncato: la risposta arriva a metà, e il client non sa che è incompleta."
     },
     {
-     "t0": 1516.98,
-     "t1": 1524.36,
+     "t0": 1323.59,
+     "t1": 1330.21,
      "slide": 15,
      "text": "Il terzo è il coordinamento tra agenti: il supervisore smista male, o due agenti lavorano sulla stessa cosa."
     },
     {
-     "t0": 1524.61,
-     "t1": 1528.16,
+     "t0": 1330.46,
+     "t1": 1333.14,
      "slide": 15,
      "text": "Per vedere questi errori serve tracciare ogni passo."
     },
     {
-     "t0": 1528.41,
-     "t1": 1537.56,
+     "t0": 1333.39,
+     "t1": 1341.27,
      "slide": 15,
      "text": "AgentCore Observability offre tracce e span dell'esecuzione dell'agente, con il percorso, gli output intermedi e i colli di bottiglia."
     },
     {
-     "t0": 1537.81,
-     "t1": 1543.96,
+     "t0": 1341.52,
+     "t1": 1346.98,
      "slide": 15,
      "text": "Le metriche includono numero di sessioni, latenza, durata, uso di token e tasso di errore."
     },
     {
-     "t0": 1544.21,
-     "t1": 1552.27,
+     "t0": 1347.23,
+     "t1": 1353.55,
      "slide": 15,
      "text": "I dati usano il formato OpenTelemetry, quindi si integrano con altri stack di monitoraggio, e finiscono in CloudWatch."
     },
     {
-     "t0": 1552.52,
-     "t1": 1560.72,
+     "t0": 1353.8,
+     "t1": 1361.36,
      "slide": 15,
      "text": "AWS X-Ray è il servizio di tracing distribuito: raccoglie i segmenti delle richieste e costruisce una mappa dei servizi."
     },
     {
-     "t0": 1560.97,
-     "t1": 1563.7,
+     "t0": 1361.61,
+     "t1": 1363.99,
      "slide": 15,
      "text": "Serve a trovare quale servizio rallenta."
     },
     {
-     "t0": 1563.95,
-     "t1": 1571.74,
+     "t0": 1364.24,
+     "t1": 1370.96,
      "slide": 15,
      "text": "Il consumo di risorse degli agenti va osservato per sessione: quanti token, quante chiamate ai tool, quanto tempo."
     },
     {
-     "t0": 1571.99,
-     "t1": 1578.14,
+     "t0": 1371.21,
+     "t1": 1376.07,
      "slide": 15,
      "text": "Un agente che entra in un ciclo di chiamate ai tool consuma molto senza dare una risposta."
     },
     {
-     "t0": 1578.39,
-     "t1": 1586.72,
+     "t0": 1376.32,
+     "t1": 1383.44,
      "slide": 15,
      "text": "Per l'esame, se la domanda chiede di seguire il percorso di una richiesta tra servizi, la risposta è il tracing con X-Ray."
     },
     {
-     "t0": 1586.97,
-     "t1": 1592.78,
+     "t0": 1383.69,
+     "t1": 1388.55,
      "slide": 15,
      "text": "Se chiede di vedere l'esecuzione di un agente, la risposta è AgentCore Observability."
     },
     {
-     "t0": 1593.03,
-     "t1": 1597.61,
+     "t0": 1388.8,
+     "t1": 1392.48,
      "slide": 16,
      "text": "Il costo di un foundation model in produzione si calcola per token."
     },
     {
-     "t0": 1597.86,
-     "t1": 1601.75,
+     "t0": 1392.73,
+     "t1": 1396.15,
      "slide": 16,
      "text": "Ogni richiesta paga i token di input e i token di output."
     },
     {
-     "t0": 1602.0,
-     "t1": 1605.01,
+     "t0": 1396.4,
+     "t1": 1398.96,
      "slide": 16,
      "text": "Il primo ottimizzatore è il batch inference."
     },
     {
-     "t0": 1605.26,
-     "t1": 1613.39,
+     "t0": 1399.21,
+     "t1": 1405.53,
      "slide": 16,
      "text": "Per carichi grandi e non urgenti il prezzo è più basso, circa la metà dell'on-demand per i modelli della pagina prezzi."
     },
     {
-     "t0": 1613.64,
-     "t1": 1620.06,
+     "t0": 1405.78,
+     "t1": 1410.82,
      "slide": 16,
      "text": "Non si usa con il Provisioned Throughput, e nei job Converse non supporta la chiamata di tool."
     },
     {
-     "t0": 1620.31,
-     "t1": 1622.97,
+     "t0": 1411.07,
+     "t1": 1413.13,
      "slide": 16,
      "text": "Il secondo è il Provisioned Throughput."
     },
     {
-     "t0": 1623.22,
-     "t1": 1630.8,
+     "t0": 1413.38,
+     "t1": 1419.78,
      "slide": 16,
      "text": "Conviene quando il traffico è alto, costante e prevedibile, perché paghi l'ora di capacità anche se non la usi."
     },
     {
-     "t0": 1631.05,
-     "t1": 1633.03,
+     "t0": 1420.03,
+     "t1": 1421.79,
      "slide": 16,
      "text": "Il terzo è il prompt caching."
     },
     {
-     "t0": 1633.28,
-     "t1": 1641.55,
+     "t0": 1422.04,
+     "t1": 1428.9,
      "slide": 16,
      "text": "Se il prompt inizia con un prefisso lungo e ripetuto, come le istruzioni di sistema o un documento, Bedrock può riusarlo."
     },
     {
-     "t0": 1641.8,
-     "t1": 1645.49,
+     "t0": 1429.15,
+     "t1": 1432.29,
      "slide": 16,
      "text": "Le letture dalla cache costano meno dei token normali."
     },
     {
-     "t0": 1645.74,
-     "t1": 1649.09,
+     "t0": 1432.54,
+     "t1": 1435.42,
      "slide": 16,
      "text": "Il caching funziona solo on-demand, non in batch."
     },
     {
-     "t0": 1649.34,
-     "t1": 1654.67,
+     "t0": 1435.67,
+     "t1": 1440.53,
      "slide": 16,
      "text": "Ha un TTL di 5 minuti, oppure di 1 ora per i modelli Claude che lo supportano."
     },
     {
-     "t0": 1654.92,
-     "t1": 1657.72,
+     "t0": 1440.78,
+     "t1": 1443.1,
      "slide": 16,
      "text": "Il quarto è l'intelligent prompt routing."
     },
     {
-     "t0": 1657.97,
-     "t1": 1667.6,
+     "t0": 1443.35,
+     "t1": 1451.13,
      "slide": 16,
      "text": "È un endpoint unico che instrada le richieste tra due modelli della stessa famiglia, scegliendo quello più economico con qualità sufficiente."
     },
     {
-     "t0": 1667.85,
-     "t1": 1677.62,
+     "t0": 1451.38,
+     "t1": 1459.3,
      "slide": 16,
      "text": "Non è garantito che costi di meno: il risultato dipende dal criterio di differenza di qualità che imposti, e dal modello di riferimento scelto."
     },
     {
-     "t0": 1677.87,
-     "t1": 1682.65,
+     "t0": 1459.55,
+     "t1": 1463.89,
      "slide": 16,
      "text": "Per l'esame, se il carico è grande e non urgente, la risposta è batch."
     },
     {
-     "t0": 1682.9,
-     "t1": 1685.36,
+     "t0": 1464.14,
+     "t1": 1466.64,
      "slide": 16,
      "text": "Se il prefisso si ripete, è caching."
     },
     {
-     "t0": 1685.61,
-     "t1": 1689.64,
+     "t0": 1466.89,
+     "t1": 1470.27,
      "slide": 16,
      "text": "Se due modelli della stessa famiglia vanno bene, è routing."
     },
     {
-     "t0": 1689.89,
-     "t1": 1694.06,
+     "t0": 1470.52,
+     "t1": 1473.94,
      "slide": 17,
      "text": "Un sistema RAG ha costi nascosti oltre al modello generatore."
     },
     {
-     "t0": 1694.31,
-     "t1": 1696.9,
+     "t0": 1474.19,
+     "t1": 1476.35,
      "slide": 17,
      "text": "Il primo è il calcolo degli embedding."
     },
     {
-     "t0": 1697.15,
-     "t1": 1703.98,
+     "t0": 1476.6,
+     "t1": 1482.5,
      "slide": 17,
      "text": "Ogni documento va trasformato in vettori, e ogni nuova versione del corpus richiede di ricalcolarli."
     },
     {
-     "t0": 1704.23,
-     "t1": 1711.81,
+     "t0": 1482.75,
+     "t1": 1489.15,
      "slide": 17,
      "text": "Il secondo è lo storage vettoriale: più vettori e più dimensioni significano più spazio e più costo di ricerca."
     },
     {
-     "t0": 1712.06,
-     "t1": 1717.26,
+     "t0": 1489.4,
+     "t1": 1493.84,
      "slide": 17,
      "text": "Chunk più piccoli producono più vettori, quindi più embedding e più storage."
     },
     {
-     "t0": 1717.51,
-     "t1": 1722.36,
+     "t0": 1494.09,
+     "t1": 1498.69,
      "slide": 17,
      "text": "Amazon S3 Vectors è una scelta economica per grandi dataset di vettori."
     },
     {
-     "t0": 1722.61,
-     "t1": 1726.23,
+     "t0": 1498.94,
+     "t1": 1502.22,
      "slide": 17,
      "text": "Bedrock Knowledge Bases può usarlo come vector store."
     },
     {
-     "t0": 1726.48,
-     "t1": 1737.68,
+     "t0": 1502.47,
+     "t1": 1511.49,
      "slide": 17,
      "text": "La documentazione dell'integrazione indica il vantaggio nel costo, con una latenza di interrogazione sotto il secondo al freddo e di circa 100 millisecondi a caldo."
     },
     {
-     "t0": 1737.93,
-     "t1": 1739.84,
+     "t0": 1511.74,
+     "t1": 1513.38,
      "slide": 17,
      "text": "Ci sono limiti da conoscere."
     },
     {
-     "t0": 1740.09,
-     "t1": 1742.83,
+     "t0": 1513.63,
+     "t1": 1516.35,
      "slide": 17,
      "text": "La ricerca è solo semantica, non ibrida."
     },
     {
-     "t0": 1743.08,
-     "t1": 1747.93,
+     "t0": 1516.6,
+     "t1": 1521.42,
      "slide": 17,
      "text": "Ogni vettore ha al massimo 1 KB di metadati personalizzati e 35 chiavi."
     },
     {
-     "t0": 1748.18,
-     "t1": 1751.86,
+     "t0": 1521.67,
+     "t1": 1524.85,
      "slide": 17,
      "text": "I vettori devono essere in virgola mobile, non binari."
     },
     {
-     "t0": 1752.11,
-     "t1": 1761.82,
+     "t0": 1525.1,
+     "t1": 1533.76,
      "slide": 17,
      "text": "Per l'esame, se la domanda chiede di ridurre il costo di storage di un RAG molto grande, e la latenza è accettabile, la risposta è S3 Vectors."
     },
     {
-     "t0": 1762.07,
-     "t1": 1767.53,
+     "t0": 1534.01,
+     "t1": 1538.87,
      "slide": 17,
      "text": "Se servono ricerca ibrida o metadati molto ricchi, valuta un altro vector store."
     },
     {
-     "t0": 1767.78,
-     "t1": 1775.16,
+     "t0": 1539.12,
+     "t1": 1545.68,
      "slide": 17,
      "text": "Il costo del RAG è quindi la somma di embedding, storage e interrogazioni, e non solo dei token del modello."
     },
     {
-     "t0": 1775.41,
-     "t1": 1778.96,
+     "t0": 1545.93,
+     "t1": 1548.97,
      "slide": 18,
      "text": "L'ultimo blocco riguarda sicurezza e responsabilità."
     },
     {
-     "t0": 1779.21,
-     "t1": 1784.81,
+     "t0": 1549.22,
+     "t1": 1553.54,
      "slide": 18,
      "text": "Il primo punto è la credenziale con cui l'applicazione chiama un foundation model."
     },
     {
-     "t0": 1785.06,
-     "t1": 1787.59,
+     "t0": 1553.79,
+     "t1": 1556.23,
      "slide": 18,
      "text": "Bedrock offre chiavi API di due tipi."
     },
     {
-     "t0": 1787.84,
-     "t1": 1795.49,
+     "t0": 1556.48,
+     "t1": 1563.02,
      "slide": 18,
      "text": "Quella di breve durata vale al massimo 12 ore, o per la durata della sessione che l'ha generata, se è più breve."
     },
     {
-     "t0": 1795.74,
-     "t1": 1802.16,
+     "t0": 1563.27,
+     "t1": 1568.59,
      "slide": 18,
      "text": "È legata alla Region in cui è stata creata, ed eredita i permessi del principal che la genera."
     },
     {
-     "t0": 1802.41,
-     "t1": 1809.04,
+     "t0": 1568.84,
+     "t1": 1574.44,
      "slide": 18,
      "text": "Quella di lungo termine crea un utente IAM dedicato, ed è consigliata solo per esplorare Bedrock."
     },
     {
-     "t0": 1809.29,
-     "t1": 1817.55,
+     "t0": 1574.69,
+     "t1": 1581.37,
      "slide": 18,
      "text": "Per applicazioni con requisiti di sicurezza più stringenti, la documentazione indica di passare a credenziali temporanee."
     },
     {
-     "t0": 1817.8,
-     "t1": 1829.62,
+     "t0": 1581.62,
+     "t1": 1591.62,
      "slide": 18,
      "text": "Nell'esame, la risposta giusta per un'applicazione in produzione è la credenziale temporanea, come un ruolo IAM o una chiave di breve durata, non la chiave di lungo termine."
     },
     {
-     "t0": 1829.87,
-     "t1": 1832.26,
+     "t0": 1591.87,
+     "t1": 1594.03,
      "slide": 18,
      "text": "Il secondo punto sono i Guardrails."
     },
     {
-     "t0": 1832.51,
-     "t1": 1834.84,
+     "t0": 1594.28,
+     "t1": 1596.28,
      "slide": 18,
      "text": "Offrono sei famiglie di controlli."
     },
     {
-     "t0": 1835.09,
-     "t1": 1842.39,
+     "t0": 1596.53,
+     "t1": 1603.35,
      "slide": 18,
      "text": "I filtri di contenuto coprono odio, insulti, sessualità, violenza, condotta scorretta e attacchi di prompt."
     },
     {
-     "t0": 1842.64,
-     "t1": 1849.0,
+     "t0": 1603.6,
+     "t1": 1609.44,
      "slide": 18,
      "text": "Le denied topics bloccano argomenti vietati, e i word filter bloccano parole o frasi precise."
     },
     {
-     "t0": 1849.25,
-     "t1": 1858.54,
+     "t0": 1609.69,
+     "t1": 1618.15,
      "slide": 18,
      "text": "Il filtro di informazioni sensibili blocca o maschera dati come l'SSN, la data di nascita o l'indirizzo, e accetta regex personalizzate."
     },
     {
-     "t0": 1858.79,
-     "t1": 1869.72,
+     "t0": 1618.4,
+     "t1": 1627.04,
      "slide": 18,
      "text": "Il contextual grounding verifica che la risposta sia fondata sul contesto e pertinente alla domanda, quindi è il controllo anti allucinazione per i sistemi RAG."
     },
     {
-     "t0": 1869.97,
-     "t1": 1875.3,
+     "t0": 1627.29,
+     "t1": 1631.85,
      "slide": 18,
      "text": "Automated Reasoning verifica la risposta contro regole logiche definite da te."
     },
     {
-     "t0": 1875.55,
-     "t1": 1881.97,
+     "t0": 1632.1,
+     "t1": 1637.6,
      "slide": 18,
      "text": "ApplyGuardrail applica i controlli a qualsiasi testo, anche prodotto da modelli fuori Bedrock."
     },
     {
-     "t0": 1882.22,
-     "t1": 1890.82,
+     "t0": 1637.85,
+     "t1": 1645.05,
      "slide": 18,
      "text": "Per l'esame: se la domanda chiede di verificare che una risposta sia fondata sul contesto, la risposta è contextual grounding."
     },
     {
-     "t0": 1891.07,
-     "t1": 1896.13,
+     "t0": 1645.3,
+     "t1": 1649.82,
      "slide": 18,
      "text": "Se chiede di mascherare dati personali, è il sensitive information filter."
     }
