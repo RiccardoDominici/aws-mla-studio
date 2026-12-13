@@ -16456,1427 +16456,1427 @@
   },
   "ch12-genai-rag": {
    "audio": "audio/ch12-genai-rag.mp3",
-   "duration": 1738.2,
+   "duration": 1522.26,
    "sentences": [
     {
      "t0": 0.0,
-     "t1": 7.3,
+     "t1": 5.9,
      "slide": 0,
      "text": "Il primo errore da evitare è scegliere un modello generativo guardando solo la sua fama o le sue dimensioni."
     },
     {
-     "t0": 7.55,
-     "t1": 12.83,
+     "t0": 6.15,
+     "t1": 10.85,
      "slide": 0,
      "text": "La domanda giusta è un'altra: quale compito devo svolgere, e quali vincoli ho."
     },
     {
-     "t0": 13.08,
-     "t1": 21.87,
+     "t0": 11.1,
+     "t1": 19.48,
      "slide": 0,
      "text": "Un foundation model, o FM, è un modello generico, addestrato su grandi quantità di dati, che puoi usare per molti compiti diversi."
     },
     {
-     "t0": 22.12,
-     "t1": 28.28,
+     "t0": 19.73,
+     "t1": 24.97,
      "slide": 0,
      "text": "Su Amazon Bedrock trovi modelli di più fornitori, e ogni modello ha punti di forza diversi."
     },
     {
-     "t0": 28.53,
-     "t1": 31.03,
+     "t0": 25.22,
+     "t1": 27.38,
      "slide": 0,
      "text": "I criteri da confrontare sono questi."
     },
     {
-     "t0": 31.28,
-     "t1": 37.03,
+     "t0": 27.63,
+     "t1": 32.51,
      "slide": 0,
      "text": "Il tipo di compito, per esempio riassunto, classificazione o generazione di immagini."
     },
     {
-     "t0": 37.28,
-     "t1": 42.15,
+     "t0": 32.76,
+     "t1": 37.08,
      "slide": 0,
      "text": "Le modalità di input e di output, cioè solo testo oppure anche immagini."
     },
     {
-     "t0": 42.4,
-     "t1": 48.08,
+     "t0": 37.33,
+     "t1": 41.91,
      "slide": 0,
      "text": "La context window, cioè quanti token il modello può leggere in una singola chiamata."
     },
     {
-     "t0": 48.33,
-     "t1": 49.75,
+     "t0": 42.16,
+     "t1": 44.08,
      "slide": 0,
      "text": "Le lingue supportate."
     },
     {
-     "t0": 50.0,
-     "t1": 52.3,
+     "t0": 44.33,
+     "t1": 46.85,
      "slide": 0,
      "text": "La latenza, il costo e la licenza."
     },
     {
-     "t0": 52.55,
-     "t1": 58.84,
+     "t0": 47.1,
+     "t1": 52.3,
      "slide": 0,
      "text": "Infine conta se il modello supporta le personalizzazioni che ti servono, come il fine-tuning."
     },
     {
-     "t0": 59.09,
-     "t1": 61.79,
+     "t0": 52.55,
+     "t1": 55.37,
      "slide": 0,
      "text": "Attenzione però: non sempre serve un FM."
     },
     {
-     "t0": 62.04,
-     "t1": 75.97,
+     "t0": 55.62,
+     "t1": 67.66,
      "slide": 0,
      "text": "Per un problema con dati strutturati e una risposta numerica, un algoritmo di machine learning classico, o un template di soluzione già pronto, è spesso più semplice, più economico e più facile da spiegare."
     },
     {
-     "t0": 76.22,
-     "t1": 83.73,
+     "t0": 67.91,
+     "t1": 74.12,
      "slide": 0,
      "text": "Un tranello tipico dell'esame: la domanda chiede la massima qualità, ma impone anche una latenza molto stretta."
     },
     {
-     "t0": 83.98,
-     "t1": 89.93,
+     "t0": 74.37,
+     "t1": 79.17,
      "slide": 0,
      "text": "In quel caso il modello più grande, che risponde più lentamente, non è la scelta giusta."
     },
     {
-     "t0": 90.18,
-     "t1": 98.16,
+     "t0": 79.42,
+     "t1": 86.5,
      "slide": 0,
      "text": "Amazon Bedrock Marketplace amplia la scelta: contiene oltre 100 modelli, in aggiunta ai modelli principali di Bedrock."
     },
     {
-     "t0": 98.41,
-     "t1": 103.76,
+     "t0": 86.75,
+     "t1": 91.45,
      "slide": 0,
      "text": "Ti iscrivi al modello e lo distribuisci su un endpoint gestito da SageMaker AI."
     },
     {
-     "t0": 104.01,
-     "t1": 111.85,
+     "t0": 91.7,
+     "t1": 98.74,
      "slide": 0,
      "text": "Una volta distribuito, lo usi con le stesse API di Bedrock, e puoi collegarlo ad agenti, Knowledge Base e Guardrail."
     },
     {
-     "t0": 112.1,
-     "t1": 121.84,
+     "t0": 98.99,
+     "t1": 106.71,
      "slide": 0,
      "text": "Scegli il Marketplace quando serve un modello che non trovi nel catalogo serverless, ma ricorda che l'endpoint lo distribuisci e lo gestisci tu."
     },
     {
-     "t0": 122.09,
-     "t1": 127.57,
+     "t0": 106.96,
+     "t1": 111.34,
      "slide": 1,
      "text": "I parametri di inferenza controllano come il modello sceglie il token successivo."
     },
     {
-     "t0": 127.82,
-     "t1": 137.42,
+     "t0": 111.59,
+     "t1": 119.61,
      "slide": 1,
      "text": "Ogni volta che genera un pezzo di testo, il modello calcola una distribuzione di probabilità su tutti i token possibili, e poi ne sceglie uno."
     },
     {
-     "t0": 137.67,
-     "t1": 141.53,
+     "t0": 119.86,
+     "t1": 123.06,
      "slide": 1,
      "text": "La temperature modifica la forma di questa distribuzione."
     },
     {
-     "t0": 141.78,
-     "t1": 149.49,
+     "t0": 123.31,
+     "t1": 129.39,
      "slide": 1,
      "text": "Con una temperature bassa il modello sceglie quasi sempre i token più probabili, e la risposta diventa ripetibile."
     },
     {
-     "t0": 149.74,
-     "t1": 156.9,
+     "t0": 129.64,
+     "t1": 135.72,
      "slide": 1,
      "text": "Con una temperature alta le alternative meno probabili diventano più frequenti, e la risposta è più varia."
     },
     {
-     "t0": 157.15,
-     "t1": 162.77,
+     "t0": 135.97,
+     "t1": 140.85,
      "slide": 1,
      "text": "Il top K limita la scelta ai K token più probabili, qualunque sia la distribuzione."
     },
     {
-     "t0": 163.02,
-     "t1": 169.58,
+     "t0": 141.1,
+     "t1": 146.72,
      "slide": 1,
      "text": "Il top P, invece, considera il gruppo di token la cui probabilità cumulata raggiunge la soglia P."
     },
     {
-     "t0": 169.83,
-     "t1": 179.23,
+     "t0": 146.97,
+     "t1": 157.77,
      "slide": 1,
      "text": "Per capire la differenza, immagina che la parola successiva abbia tre candidati: cavalli, zebre e unicorni, con probabilità 0,7, 0,2 e 0,1."
     },
     {
-     "t0": 179.48,
-     "t1": 183.74,
+     "t0": 158.02,
+     "t1": 161.94,
      "slide": 1,
      "text": "Con top K uguale a 2 il modello considera solo cavalli e zebre."
     },
     {
-     "t0": 183.99,
-     "t1": 191.29,
+     "t0": 162.19,
+     "t1": 169.47,
      "slide": 1,
      "text": "Con top P uguale a 0,7 considera solo cavalli, perché basta lui a coprire il 70 per cento della probabilità."
     },
     {
-     "t0": 191.54,
-     "t1": 194.72,
+     "t0": 169.72,
+     "t1": 173.72,
      "slide": 1,
      "text": "Con top P uguale a 0,9 entrano cavalli e zebre."
     },
     {
-     "t0": 194.97,
-     "t1": 205.52,
+     "t0": 173.97,
+     "t1": 183.05,
      "slide": 1,
      "text": "Poi ci sono il max tokens, che limita la lunghezza della risposta, e le stop sequences, che fermano la generazione quando compare una sequenza scelta da te."
     },
     {
-     "t0": 205.77,
-     "t1": 211.12,
+     "t0": 183.3,
+     "t1": 187.74,
      "slide": 1,
      "text": "Per un'estrazione di dati o una classificazione conviene una temperature bassa."
     },
     {
-     "t0": 211.37,
-     "t1": 213.94,
+     "t0": 187.99,
+     "t1": 190.17,
      "slide": 1,
      "text": "Per un brainstorming conviene alzarla."
     },
     {
-     "t0": 214.19,
-     "t1": 221.22,
+     "t0": 190.42,
+     "t1": 197.12,
      "slide": 1,
      "text": "Attenzione: il modello Titan Text Embeddings non accetta questi parametri, né il max tokens né il top P."
     },
     {
-     "t0": 221.47,
-     "t1": 226.88,
+     "t0": 197.37,
+     "t1": 202.05,
      "slide": 2,
      "text": "Il prompt engineering è la prima leva di personalizzazione, e costa quasi nulla."
     },
     {
-     "t0": 227.13,
-     "t1": 232.34,
+     "t0": 202.3,
+     "t1": 206.46,
      "slide": 2,
      "text": "Non addestra nessun peso del modello, quindi lo puoi provare in pochi minuti."
     },
     {
-     "t0": 232.59,
-     "t1": 238.47,
+     "t0": 206.71,
+     "t1": 212.09,
      "slide": 2,
      "text": "La tecnica più semplice è lo zero-shot: dai al modello solo l'istruzione, senza esempi."
     },
     {
-     "t0": 238.72,
-     "t1": 246.9,
+     "t0": 212.34,
+     "t1": 219.24,
      "slide": 2,
      "text": "Il few-shot aggiunge alcuni esempi di input e output corretti, e spesso migliora il formato e la coerenza della risposta."
     },
     {
-     "t0": 247.15,
-     "t1": 259.87,
+     "t0": 219.49,
+     "t1": 229.89,
      "slide": 2,
      "text": "Il chain-of-thought chiede al modello di ragionare passo dopo passo prima di dare la risposta finale, e aiuta nei problemi a più passaggi, come i calcoli o le decisioni con più condizioni."
     },
     {
-     "t0": 260.12,
-     "t1": 264.58,
+     "t0": 230.14,
+     "t1": 234.28,
      "slide": 2,
      "text": "Il system prompt definisce il ruolo, il tono e le regole generali."
     },
     {
-     "t0": 264.83,
-     "t1": 270.38,
+     "t0": 234.53,
+     "t1": 238.97,
      "slide": 2,
      "text": "I template con segnaposto permettono di riusare lo stesso prompt con dati diversi."
     },
     {
-     "t0": 270.63,
-     "t1": 282.53,
+     "t0": 239.22,
+     "t1": 249.62,
      "slide": 2,
      "text": "I delimitatori, come tre apici o tag XML, separano le istruzioni dal testo da elaborare, e riducono il rischio che il testo inserito dall'utente venga letto come un'istruzione."
     },
     {
-     "t0": 282.78,
-     "t1": 290.02,
+     "t0": 249.87,
+     "t1": 256.31,
      "slide": 2,
      "text": "Per l'output strutturato chiedi un formato preciso, per esempio JSON, e valida la risposta prima di usarla."
     },
     {
-     "t0": 290.27,
-     "t1": 294.12,
+     "t0": 256.56,
+     "t1": 259.82,
      "slide": 2,
      "text": "La regola per l'esame: prova prima il prompt engineering."
     },
     {
-     "t0": 294.37,
-     "t1": 305.6,
+     "t0": 260.07,
+     "t1": 268.97,
      "slide": 2,
      "text": "Passa al RAG se il modello non conosce i tuoi dati, e al fine-tuning solo se servono uno stile o un comportamento che il prompt non riesce a ottenere in modo stabile."
     },
     {
-     "t0": 305.85,
-     "t1": 313.63,
+     "t0": 269.22,
+     "t1": 275.7,
      "slide": 3,
      "text": "Quando un modello pre-addestrato non basta, hai diverse strade, e l'esame chiede di sceglierle in base al problema."
     },
     {
-     "t0": 313.88,
-     "t1": 316.85,
+     "t0": 275.95,
+     "t1": 278.43,
      "slide": 3,
      "text": "Il prompt engineering non cambia il modello."
     },
     {
-     "t0": 317.1,
-     "t1": 322.65,
+     "t0": 278.68,
+     "t1": 283.38,
      "slide": 3,
      "text": "Il RAG aggiunge conoscenza esterna al momento della domanda, senza toccare i pesi."
     },
     {
-     "t0": 322.9,
-     "t1": 331.55,
+     "t0": 283.63,
+     "t1": 291.71,
      "slide": 3,
      "text": "Il fine-tuning, invece, continua l'addestramento su esempi etichettati, cioè coppie di input e output attesi, e modifica i pesi."
     },
     {
-     "t0": 331.8,
-     "t1": 335.19,
+     "t0": 291.96,
+     "t1": 295.28,
      "slide": 3,
      "text": "Serve per adattare stile, formato o comportamento."
     },
     {
-     "t0": 335.44,
-     "t1": 345.78,
+     "t0": 295.53,
+     "t1": 303.93,
      "slide": 3,
      "text": "Il continued pre-training usa testo non etichettato del tuo dominio, per esempio documentazione interna, e insegna al modello il lessico di quel settore."
     },
     {
-     "t0": 346.03,
-     "t1": 354.76,
+     "t0": 304.18,
+     "t1": 312.08,
      "slide": 3,
      "text": "Oggi Amazon Bedrock elenca tre metodi di personalizzazione: fine-tuning supervisionato, fine-tuning per rinforzo e distillazione."
     },
     {
-     "t0": 355.01,
-     "t1": 365.63,
+     "t0": 312.33,
+     "t1": 322.89,
      "slide": 3,
      "text": "Il continued pre-training non compare più tra questi, ma l'idea resta materia d'esame, perché la skill 1.2.9 della guida MLA-C02 chiede di prepararne i dati."
     },
     {
-     "t0": 365.88,
-     "t1": 375.01,
+     "t0": 323.14,
+     "t1": 331.54,
      "slide": 3,
      "text": "La distillazione prende un modello grande, detto insegnante, e addestra un modello più piccolo, detto studente, a imitarne le risposte."
     },
     {
-     "t0": 375.26,
-     "t1": 378.16,
+     "t0": 331.79,
+     "t1": 334.11,
      "slide": 3,
      "text": "Dentro il fine-tuning ci sono due approcci."
     },
     {
-     "t0": 378.41,
-     "t1": 384.43,
+     "t0": 334.36,
+     "t1": 339.46,
      "slide": 3,
      "text": "Il full fine-tuning aggiorna tutti i parametri, ed è il più costoso in calcolo e memoria."
     },
     {
-     "t0": 384.68,
-     "t1": 396.92,
+     "t0": 339.71,
+     "t1": 349.98,
      "slide": 3,
      "text": "Il PEFT, cioè parameter-efficient fine-tuning, con la tecnica LoRA, lascia fermi i pesi del modello di base e addestra solo piccole matrici di basso rango inserite nei suoi livelli."
     },
     {
-     "t0": 397.17,
-     "t1": 402.72,
+     "t0": 350.23,
+     "t1": 355.03,
      "slide": 3,
      "text": "Il risultato è un adattatore piccolo, più economico da addestrare e da conservare."
     },
     {
-     "t0": 402.97,
-     "t1": 413.99,
+     "t0": 355.28,
+     "t1": 364.26,
      "slide": 3,
      "text": "Il rischio da conoscere si chiama catastrophic forgetting: un fine-tuning troppo lungo o troppo spinto fa dimenticare al modello capacità generali che aveva prima."
     },
     {
-     "t0": 414.24,
-     "t1": 422.56,
+     "t0": 364.51,
+     "t1": 370.95,
      "slide": 3,
      "text": "Per mitigarlo si bilanciano i dati nuovi con dati generali, e si valuta il modello anche su compiti che non hai addestrato."
     },
     {
-     "t0": 422.81,
-     "t1": 428.16,
+     "t0": 371.2,
+     "t1": 375.98,
      "slide": 3,
      "text": "Esiste anche il fine-tuning per rinforzo, in inglese reinforcement fine-tuning."
     },
     {
-     "t0": 428.41,
-     "t1": 431.79,
+     "t0": 376.23,
+     "t1": 379.19,
      "slide": 3,
      "text": "Qui non servono coppie di input e output corretti."
     },
     {
-     "t0": 432.04,
-     "t1": 444.62,
+     "t0": 379.44,
+     "t1": 389.82,
      "slide": 3,
      "text": "Serve una funzione di ricompensa che valuta ogni risposta, per esempio eseguendo un codice o usando un giudice automatico, e il modello impara a produrre risposte con punteggio più alto."
     },
     {
-     "t0": 444.87,
-     "t1": 452.51,
+     "t0": 390.07,
+     "t1": 396.47,
      "slide": 3,
      "text": "Conviene quando puoi misurare la qualità in modo oggettivo e quando etichettare esempi è costoso o impraticabile."
     },
     {
-     "t0": 452.76,
-     "t1": 461.62,
+     "t0": 396.72,
+     "t1": 403.58,
      "slide": 3,
      "text": "Il fine-tuning supervisionato resta la scelta se il punteggio iniziale è quasi zero, perché il modello deve prima imparare le basi."
     },
     {
-     "t0": 461.87,
-     "t1": 467.95,
+     "t0": 403.83,
+     "t1": 409.97,
      "slide": 3,
      "text": "Il consiglio AWS è partire da 100 o 200 prompt, validando prima la funzione di ricompensa."
     },
     {
-     "t0": 468.2,
-     "t1": 477.94,
+     "t0": 410.22,
+     "t1": 418.94,
      "slide": 4,
      "text": "Per il fine-tuning i dati vanno preparati in file JSONL, cioè un file di testo in cui ogni riga è un oggetto JSON completo, un esempio per riga."
     },
     {
-     "t0": 478.19,
-     "t1": 490.77,
+     "t0": 419.19,
+     "t1": 429.95,
      "slide": 4,
      "text": "Per i compiti non conversazionali, come domande e risposte, riassunti o estrazione di informazioni, ogni riga ha un campo prompt e un campo completion, cioè l'input e la risposta attesa."
     },
     {
-     "t0": 491.02,
-     "t1": 499.81,
+     "t0": 430.2,
+     "t1": 437.16,
      "slide": 4,
      "text": "Per i modelli conversazionali il formato è a messaggi: un blocco di sistema e una sequenza di messaggi con ruolo user e assistant."
     },
     {
-     "t0": 500.06,
-     "t1": 508.52,
+     "t0": 437.41,
+     "t1": 444.31,
      "slide": 4,
      "text": "Non tutti i modelli usano lo stesso formato, quindi controlla la documentazione del modello scelto prima di preparare i dati."
     },
     {
-     "t0": 508.77,
-     "t1": 517.02,
+     "t0": 444.56,
+     "t1": 451.12,
      "slide": 4,
      "text": "Il continued pre-training usa dati non etichettati, cioè testo del tuo dominio senza una risposta attesa per ogni esempio."
     },
     {
-     "t0": 517.27,
-     "t1": 518.35,
+     "t0": 451.37,
+     "t1": 452.49,
      "slide": 4,
      "text": "Dove si fa oggi?"
     },
     {
-     "t0": 518.6,
-     "t1": 528.0,
+     "t0": 452.74,
+     "t1": 461.54,
      "slide": 4,
      "text": "Il modo più vicino è la domain adaptation fine-tuning di SageMaker AI JumpStart, che accetta file TXT, CSV o JSON con il testo del dominio."
     },
     {
-     "t0": 528.25,
-     "t1": 536.5,
+     "t0": 461.79,
+     "t1": 468.03,
      "slide": 4,
      "text": "La documentazione non la chiama continued pre-training, quindi all'esame riconosci il concetto dalla descrizione del dato."
     },
     {
-     "t0": 536.75,
-     "t1": 543.58,
+     "t0": 468.28,
+     "t1": 473.76,
      "slide": 4,
      "text": "Serve quando vuoi che il modello conosca il lessico e lo stile di un settore, non un singolo compito."
     },
     {
-     "t0": 543.83,
-     "t1": 552.9,
+     "t0": 474.01,
+     "t1": 481.69,
      "slide": 4,
      "text": "Nella distillazione, invece, parti da un insieme di prompt, e il modello insegnante genera le risposte con cui addestrare lo studente."
     },
     {
-     "t0": 553.15,
-     "t1": 556.19,
+     "t0": 481.94,
+     "t1": 484.47,
      "slide": 4,
      "text": "Ci sono anche limiti numerici da controllare."
     },
     {
-     "t0": 556.44,
-     "t1": 560.5,
+     "t0": 484.72,
+     "t1": 488.4,
      "slide": 4,
      "text": "Per Claude 3 Haiku il fine-tuning richiede almeno 32 record."
     },
     {
-     "t0": 560.75,
-     "t1": 567.24,
+     "t0": 488.65,
+     "t1": 494.17,
      "slide": 4,
      "text": "Per i modelli Llama 3.1 la somma tra record di training e di validazione deve essere almeno 100."
     },
     {
-     "t0": 567.49,
-     "t1": 579.66,
+     "t0": 494.42,
+     "t1": 505.18,
      "slide": 4,
      "text": "Un tranello dell'esame: se il dataset è sotto il minimo, il job non rispetta i requisiti del modello, e il primo passo è raccogliere più esempi, non cambiare tipo di addestramento."
     },
     {
-     "t0": 579.91,
-     "t1": 584.92,
+     "t0": 505.43,
+     "t1": 509.67,
      "slide": 5,
      "text": "Prima di spendere ore di addestramento, verifica che i dati siano integri."
     },
     {
-     "t0": 585.17,
-     "t1": 593.96,
+     "t0": 509.92,
+     "t1": 517.1,
      "slide": 5,
      "text": "Il controllo più importante riguarda le coppie prompt-response: ogni risposta deve rispondere davvero al prompt a cui è associata."
     },
     {
-     "t0": 594.21,
-     "t1": 604.29,
+     "t0": 517.35,
+     "t1": 525.93,
      "slide": 5,
      "text": "Una risposta copiata dal prompt sbagliato, o troncata a metà, insegna al modello un comportamento sbagliato, senza che nessun errore venga segnalato."
     },
     {
-     "t0": 604.54,
-     "t1": 614.41,
+     "t0": 526.18,
+     "t1": 534.36,
      "slide": 5,
      "text": "Controlla anche il formato: ogni riga deve essere un JSON valido, con i campi richiesti dal modello, e non devono esserci righe vuote o duplicate."
     },
     {
-     "t0": 614.66,
-     "t1": 617.43,
+     "t0": 534.61,
+     "t1": 536.93,
      "slide": 5,
      "text": "Il secondo controllo è la content safety."
     },
     {
-     "t0": 617.68,
-     "t1": 626.21,
+     "t0": 537.18,
+     "t1": 544.54,
      "slide": 5,
      "text": "Scansiona gli esempi per contenuti tossici, offensivi o pericolosi, e rimuovili o riscrivili, perché il modello li imiterebbe."
     },
     {
-     "t0": 626.46,
-     "t1": 629.09,
+     "t0": 544.79,
+     "t1": 547.25,
      "slide": 5,
      "text": "Il terzo controllo riguarda la privacy."
     },
     {
-     "t0": 629.34,
-     "t1": 639.28,
+     "t0": 547.5,
+     "t1": 556.46,
      "slide": 5,
      "text": "Cerca dati personali, come indirizzi email, numeri di telefono o codici fiscali, e anonimizzali o eliminali prima di caricare il file su Amazon S3."
     },
     {
-     "t0": 639.53,
-     "t1": 648.53,
+     "t0": 556.71,
+     "t1": 564.33,
      "slide": 5,
      "text": "Separa un set di validazione dal training, dove il modello lo supporta, per misurare se il modello generalizza invece di memorizzare."
     },
     {
-     "t0": 648.78,
-     "t1": 660.55,
+     "t0": 564.58,
+     "t1": 574.9,
      "slide": 5,
      "text": "Non tutti i modelli accettano un set di validazione: per i modelli di generazione di immagini e di embedding di immagini, per esempio, il set di validazione non è supportato."
     },
     {
-     "t0": 660.8,
-     "t1": 666.01,
+     "t0": 575.15,
+     "t1": 579.15,
      "slide": 5,
      "text": "Infine prova il job su un campione piccolo prima di lanciare quello completo."
     },
     {
-     "t0": 666.26,
-     "t1": 671.4,
+     "t0": 579.4,
+     "t1": 583.44,
      "slide": 5,
      "text": "Ogni errore trovato in questa fase costa meno di un addestramento sbagliato."
     },
     {
-     "t0": 671.65,
-     "t1": 674.42,
+     "t0": 583.69,
+     "t1": 586.47,
      "slide": 6,
      "text": "Un modello non legge parole, legge token."
     },
     {
-     "t0": 674.67,
-     "t1": 682.17,
+     "t0": 586.72,
+     "t1": 592.92,
      "slide": 6,
      "text": "Un token è un pezzo di testo che può essere una parola intera, una parte di parola o un segno di punteggiatura."
     },
     {
-     "t0": 682.42,
-     "t1": 688.17,
+     "t0": 593.17,
+     "t1": 598.15,
      "slide": 6,
      "text": "La tokenizzazione divide il testo in questi pezzi, e ogni modello usa regole proprie."
     },
     {
-     "t0": 688.42,
-     "t1": 701.27,
+     "t0": 598.4,
+     "t1": 609.04,
      "slide": 6,
      "text": "Molti tokenizzatori moderni usano le subword: le parole rare vengono spezzate in frammenti frequenti, così il vocabolario resta gestibile e le parole nuove si possono comunque rappresentare."
     },
     {
-     "t0": 701.52,
-     "t1": 703.89,
+     "t0": 609.29,
+     "t1": 611.29,
      "slide": 6,
      "text": "Questo ha due conseguenze pratiche."
     },
     {
-     "t0": 704.14,
-     "t1": 705.97,
+     "t0": 611.54,
+     "t1": 613.06,
      "slide": 6,
      "text": "La prima riguarda i limiti."
     },
     {
-     "t0": 706.22,
-     "t1": 714.4,
+     "t0": 613.31,
+     "t1": 620.43,
      "slide": 6,
      "text": "La context window si misura in token, non in caratteri, e l'input più l'output devono stare dentro il limite del modello."
     },
     {
-     "t0": 714.65,
-     "t1": 723.17,
+     "t0": 620.68,
+     "t1": 630.18,
      "slide": 6,
      "text": "Per l'inglese, il Titan Text Embeddings V2 usa in media circa 4,7 caratteri per token, e accetta fino a 8.192 token per input."
     },
     {
-     "t0": 723.42,
-     "t1": 732.01,
+     "t0": 630.43,
+     "t1": 637.43,
      "slide": 6,
      "text": "Per stimare la dimensione di un dataset di fine-tuning, la documentazione Bedrock usa una stima di circa 6 caratteri per token."
     },
     {
-     "t0": 732.26,
-     "t1": 735.1,
+     "t0": 637.68,
+     "t1": 640.04,
      "slide": 6,
      "text": "La seconda conseguenza riguarda la lingua."
     },
     {
-     "t0": 735.35,
-     "t1": 745.77,
+     "t0": 640.29,
+     "t1": 648.83,
      "slide": 6,
      "text": "Un tokenizzatore addestrato soprattutto sull'inglese spezza in più frammenti il testo di altre lingue, e quindi consuma più token per lo stesso contenuto."
     },
     {
-     "t0": 746.02,
-     "t1": 753.39,
+     "t0": 649.08,
+     "t1": 655.64,
      "slide": 6,
      "text": "Il preprocessing include anche la normalizzazione, cioè uniformare spazi, codifica dei caratteri e maiuscole."
     },
     {
-     "t0": 753.64,
-     "t1": 765.07,
+     "t0": 655.89,
+     "t1": 665.61,
      "slide": 6,
      "text": "E include l'augmentation specifica del dominio: generare varianti di una frase con sinonimi o formulazioni del settore, per aumentare i dati senza raccoglierne di nuovi."
     },
     {
-     "t0": 765.32,
-     "t1": 774.24,
+     "t0": 665.86,
+     "t1": 673.34,
      "slide": 6,
      "text": "Il tranello: l'augmentation non deve cambiare il significato dei termini tecnici, altrimenti il modello impara un lessico sbagliato."
     },
     {
-     "t0": 774.49,
-     "t1": 780.99,
+     "t0": 673.59,
+     "t1": 678.57,
      "slide": 7,
      "text": "Un embedding è un vettore di numeri che rappresenta il significato di un testo o di un'immagine."
     },
     {
-     "t0": 781.24,
-     "t1": 791.38,
+     "t0": 678.82,
+     "t1": 687.38,
      "slide": 7,
      "text": "Due testi con significato simile producono vettori vicini nello spazio, e questo permette la ricerca semantica, anche quando le parole non coincidono."
     },
     {
-     "t0": 791.63,
-     "t1": 797.31,
+     "t0": 687.63,
+     "t1": 692.37,
      "slide": 7,
      "text": "Su Bedrock il modello di riferimento per il testo è Amazon Titan Text Embeddings V2."
     },
     {
-     "t0": 797.56,
-     "t1": 808.65,
+     "t0": 692.62,
+     "t1": 703.26,
      "slide": 7,
      "text": "Il suo vettore ha 1024 dimensioni di default, ma puoi chiederne 512 o 256, per ridurre spazio di archiviazione e tempo di ricerca a fronte di un po' meno dettaglio."
     },
     {
-     "t0": 808.9,
-     "t1": 817.43,
+     "t0": 703.51,
+     "t1": 711.53,
      "slide": 7,
      "text": "Il Titan Multimodal Embeddings G1 converte testo e immagini in vettori, e nelle Knowledge Bases supporta solo 1024 dimensioni."
     },
     {
-     "t0": 817.68,
-     "t1": 823.63,
+     "t0": 711.78,
+     "t1": 717.78,
      "slide": 7,
      "text": "Cohere Embed, nelle versioni English e Multilingual, produce vettori da 1024 dimensioni."
     },
     {
-     "t0": 823.88,
-     "t1": 832.2,
+     "t0": 718.03,
+     "t1": 724.79,
      "slide": 7,
      "text": "Per la misura di somiglianza più usata, la similarità coseno confronta l'angolo tra due vettori e ignora la loro lunghezza."
     },
     {
-     "t0": 832.45,
-     "t1": 842.12,
+     "t0": 725.04,
+     "t1": 732.96,
      "slide": 7,
      "text": "Per questo molti sistemi normalizzano i vettori, cioè li riportano a lunghezza uno, così il prodotto scalare coincide con la similarità coseno."
     },
     {
-     "t0": 842.37,
-     "t1": 848.05,
+     "t0": 733.21,
+     "t1": 738.07,
      "slide": 7,
      "text": "Il database vettoriale esegue il calcolo di similarità, non il modello di embedding."
     },
     {
-     "t0": 848.3,
-     "t1": 857.02,
+     "t0": 738.32,
+     "t1": 745.56,
      "slide": 7,
      "text": "Durante la ricerca conviene la versione a bassa latenza dell'invocazione, perché ogni domanda deve generare un vettore in fretta."
     },
     {
-     "t0": 857.27,
-     "t1": 863.83,
+     "t0": 745.81,
+     "t1": 751.09,
      "slide": 7,
      "text": "Durante l'indicizzazione di grandi archivi conviene invece un job batch, orientato al throughput."
     },
     {
-     "t0": 864.08,
-     "t1": 873.28,
+     "t0": 751.34,
+     "t1": 758.92,
      "slide": 7,
      "text": "Il tranello dell'esame: se cambi modello di embedding, devi reindicizzare tutto, perché i vettori vecchi e nuovi non sono confrontabili."
     },
     {
-     "t0": 873.53,
-     "t1": 880.63,
+     "t0": 759.17,
+     "t1": 764.97,
      "slide": 8,
      "text": "Una volta creati i vettori, devi archiviarli in un database vettoriale capace di cercare per somiglianza."
     },
     {
-     "t0": 880.88,
-     "t1": 883.92,
+     "t0": 765.22,
+     "t1": 768.02,
      "slide": 8,
      "text": "Il primo esempio è Amazon OpenSearch Service."
     },
     {
-     "t0": 884.17,
-     "t1": 897.63,
+     "t0": 768.27,
+     "t1": 780.65,
      "slide": 8,
      "text": "La versione Serverless crea una vector search collection e un indice vettoriale che usa il motore faiss e il metodo HNSW, un grafo gerarchico di vicini che rende la ricerca approssimata molto veloce."
     },
     {
-     "t0": 897.88,
-     "t1": 901.33,
+     "t0": 780.9,
+     "t1": 783.68,
      "slide": 8,
      "text": "Per le Knowledge Bases il motore deve essere faiss."
     },
     {
-     "t0": 901.58,
-     "t1": 912.67,
+     "t0": 783.93,
+     "t1": 794.58,
      "slide": 8,
      "text": "Il dominio gestito di OpenSearch richiede invece accesso pubblico, perché i domini dentro una VPC non sono supportati, e una versione 2.13 o successiva per il k-NN."
     },
     {
-     "t0": 912.92,
-     "t1": 917.79,
+     "t0": 794.83,
+     "t1": 799.31,
      "slide": 8,
      "text": "Il secondo esempio è Amazon Aurora PostgreSQL con l'estensione pgvector."
     },
     {
-     "t0": 918.04,
-     "t1": 924.54,
+     "t0": 799.56,
+     "t1": 804.92,
      "slide": 8,
      "text": "È la scelta naturale se hai già un database relazionale e vuoi tenere i vettori accanto ai dati."
     },
     {
-     "t0": 924.79,
-     "t1": 934.73,
+     "t0": 805.17,
+     "t1": 814.11,
      "slide": 8,
      "text": "Serve un indice hnsw con vector_cosine_ops sulla colonna degli embedding, e un indice gin sulla colonna del testo per la ricerca per parole chiave."
     },
     {
-     "t0": 934.98,
-     "t1": 937.48,
+     "t0": 814.36,
+     "t1": 817.08,
      "slide": 8,
      "text": "Il terzo esempio è Amazon S3 Vectors."
     },
     {
-     "t0": 937.73,
-     "t1": 945.51,
+     "t0": 817.33,
+     "t1": 823.89,
      "slide": 8,
      "text": "È archiviazione vettoriale a costo basso, con query sotto il secondo, pensata per carichi con poche interrogazioni."
     },
     {
-     "t0": 945.76,
-     "t1": 948.6,
+     "t0": 824.14,
+     "t1": 826.66,
      "slide": 8,
      "text": "Supporta solo embedding in virgola mobile."
     },
     {
-     "t0": 948.85,
-     "t1": 955.27,
+     "t0": 826.91,
+     "t1": 832.67,
      "slide": 8,
      "text": "Il quarto è Amazon Neptune Analytics, un grafo con un indice vettoriale, usato per il GraphRAG."
     },
     {
-     "t0": 955.52,
-     "t1": 961.88,
+     "t0": 832.92,
+     "t1": 839.44,
      "slide": 8,
      "text": "Infine ci sono database di terze parti, come Pinecone, Redis Enterprise Cloud e MongoDB Atlas."
     },
     {
-     "t0": 962.13,
-     "t1": 972.48,
+     "t0": 839.69,
+     "t1": 848.57,
      "slide": 8,
      "text": "Il criterio di scelta è la specifica del progetto: volume dei dati, frequenza delle query, infrastruttura già presente e bisogno di relazioni tra entità."
     },
     {
-     "t0": 972.73,
-     "t1": 980.1,
+     "t0": 848.82,
+     "t1": 854.4,
      "slide": 9,
      "text": "Un documento lungo non si può dare al modello intero, e non si può nemmeno cercare bene come un unico blocco."
     },
     {
-     "t0": 980.35,
-     "t1": 982.38,
+     "t0": 854.65,
+     "t1": 856.15,
      "slide": 9,
      "text": "Per questo lo dividi in chunk."
     },
     {
-     "t0": 982.63,
-     "t1": 987.56,
+     "t0": 856.4,
+     "t1": 860.4,
      "slide": 9,
      "text": "La strategia di chunking è una delle decisioni che l'esame valuta di più."
     },
     {
-     "t0": 987.81,
-     "t1": 1000.94,
+     "t0": 860.65,
+     "t1": 871.29,
      "slide": 9,
      "text": "Con il fixed-size chunking scegli un numero massimo di token per chunk e una percentuale di overlap, cioè quanto ogni chunk si sovrappone al successivo, per non spezzare un'idea tra due blocchi."
     },
     {
-     "t0": 1001.19,
-     "t1": 1008.08,
+     "t0": 871.54,
+     "t1": 877.54,
      "slide": 9,
      "text": "Il chunking di default divide il testo in chunk di circa 300 token, rispettando i confini delle frasi."
     },
     {
-     "t0": 1008.33,
-     "t1": 1019.9,
+     "t0": 877.79,
+     "t1": 887.55,
      "slide": 9,
      "text": "Il chunking gerarchico crea due livelli: chunk figli piccoli, più precisi nella ricerca, e chunk padri più grandi, che vengono restituiti al modello per dare più contesto."
     },
     {
-     "t0": 1020.15,
-     "t1": 1022.99,
+     "t0": 887.8,
+     "t1": 890.4,
      "slide": 9,
      "text": "Qui l'overlap si indica in token assoluti."
     },
     {
-     "t0": 1023.24,
-     "t1": 1028.92,
+     "t0": 890.65,
+     "t1": 895.53,
      "slide": 9,
      "text": "Il chunking semantico spezza il testo dove cambia il significato, usando un modello."
     },
     {
-     "t0": 1029.17,
-     "t1": 1039.72,
+     "t0": 895.78,
+     "t1": 904.89,
      "slide": 9,
      "text": "Ha parametri come i token massimi, la buffer size e il percentile di breakpoint, e costa di più, perché usa un modello di fondazione per decidere i confini."
     },
     {
-     "t0": 1039.97,
-     "t1": 1047.41,
+     "t0": 905.14,
+     "t1": 911.62,
      "slide": 9,
      "text": "Infine, nessun chunking tratta ogni documento come un unico chunk: è utile se hai già spezzato i file a monte."
     },
     {
-     "t0": 1047.66,
-     "t1": 1050.23,
+     "t0": 911.87,
+     "t1": 914.03,
      "slide": 9,
      "text": "I metadati completano la preparazione."
     },
     {
-     "t0": 1050.48,
-     "t1": 1056.09,
+     "t0": 914.28,
+     "t1": 919.22,
      "slide": 9,
      "text": "Ogni documento può avere un file di metadati con campi come data, autore o reparto."
     },
     {
-     "t0": 1056.34,
-     "t1": 1062.56,
+     "t0": 919.47,
+     "t1": 925.83,
      "slide": 9,
      "text": "Su S3 Vectors puoi associare fino a 1 KB di metadati personalizzati e 35 chiavi per vettore."
     },
     {
-     "t0": 1062.81,
-     "t1": 1069.92,
+     "t0": 926.08,
+     "t1": 931.8,
      "slide": 9,
      "text": "Questi campi permettono di filtrare la ricerca, per esempio cercando solo i documenti del reparto legale."
     },
     {
-     "t0": 1070.17,
-     "t1": 1081.33,
+     "t0": 932.05,
+     "t1": 941.15,
      "slide": 9,
      "text": "Un tranello: se il documento contiene una tabella, la knowledge base può restituire il contesto più ampio della pagina, purché sia lungo al massimo 10.000 caratteri."
     },
     {
-     "t0": 1081.58,
-     "t1": 1086.78,
+     "t0": 941.4,
+     "t1": 945.88,
      "slide": 10,
      "text": "I pattern RAG si distinguono per quanta logica metti prima e dopo la ricerca."
     },
     {
-     "t0": 1087.03,
-     "t1": 1094.07,
+     "t0": 946.13,
+     "t1": 952.57,
      "slide": 10,
      "text": "Il RAG base esegue una query, recupera i chunk più simili, li inserisce nel prompt e genera la risposta."
     },
     {
-     "t0": 1094.32,
-     "t1": 1096.48,
+     "t0": 952.82,
+     "t1": 954.7,
      "slide": 10,
      "text": "È semplice e spesso sufficiente."
     },
     {
-     "t0": 1096.73,
-     "t1": 1109.11,
+     "t0": 954.95,
+     "t1": 965.83,
      "slide": 10,
      "text": "Quando i risultati sono rumorosi, aggiungi un reranker: recuperi più candidati, e un modello di reranking li riordina per pertinenza, così passi al modello generativo solo i migliori."
     },
     {
-     "t0": 1109.36,
-     "t1": 1115.04,
+     "t0": 966.08,
+     "t1": 970.48,
      "slide": 10,
      "text": "La ricerca ibrida combina la similarità vettoriale con la ricerca per parole chiave."
     },
     {
-     "t0": 1115.29,
-     "t1": 1122.73,
+     "t0": 970.73,
+     "t1": 977.05,
      "slide": 10,
      "text": "È utile quando nelle domande compaiono codici, nomi di prodotto o sigle, che gli embedding rappresentano male."
     },
     {
-     "t0": 1122.98,
-     "t1": 1133.93,
+     "t0": 977.3,
+     "t1": 986.74,
      "slide": 10,
      "text": "Il GraphRAG costruisce un grafo di entità e relazioni, per esempio persone, progetti e date, e lo attraversa per rispondere a domande che collegano più documenti."
     },
     {
-     "t0": 1134.18,
-     "t1": 1138.99,
+     "t0": 986.99,
+     "t1": 991.27,
      "slide": 10,
      "text": "Amazon Neptune Analytics rende possibile questo pattern dentro Bedrock."
     },
     {
-     "t0": 1139.24,
-     "t1": 1146.67,
+     "t0": 991.52,
+     "t1": 997.8,
      "slide": 10,
      "text": "Il RAG agentico lascia a un agente la decisione di quando cercare, cosa cercare e se il primo risultato basta."
     },
     {
-     "t0": 1146.92,
-     "t1": 1155.72,
+     "t0": 998.05,
+     "t1": 1005.21,
      "slide": 10,
      "text": "Infine la scomposizione della query divide una domanda complessa in sotto-domande, le cerca separatamente e ricompone la risposta."
     },
     {
-     "t0": 1155.97,
-     "t1": 1156.98,
+     "t0": 1005.46,
+     "t1": 1006.36,
      "slide": 10,
      "text": "Come scegliere?"
     },
     {
-     "t0": 1157.23,
-     "t1": 1162.37,
+     "t0": 1006.61,
+     "t1": 1011.21,
      "slide": 10,
      "text": "Se la domanda è semplice e la base documentale è pulita, parti dal RAG base."
     },
     {
-     "t0": 1162.62,
-     "t1": 1167.56,
+     "t0": 1011.46,
+     "t1": 1015.74,
      "slide": 10,
      "text": "Se il problema è la precisione dei primi risultati, aggiungi il reranker."
     },
     {
-     "t0": 1167.81,
-     "t1": 1171.53,
+     "t0": 1015.99,
+     "t1": 1019.31,
      "slide": 10,
      "text": "Se la domanda collega molte entità, valuta il GraphRAG."
     },
     {
-     "t0": 1171.78,
-     "t1": 1176.17,
+     "t0": 1019.56,
+     "t1": 1023.62,
      "slide": 10,
      "text": "Se richiede più passaggi e fonti diverse, valuta il RAG agentico."
     },
     {
-     "t0": 1176.42,
-     "t1": 1184.67,
+     "t0": 1023.87,
+     "t1": 1031.25,
      "slide": 10,
      "text": "Un tranello: il GraphRAG richiede di costruire e mantenere il grafo, quindi non va scelto solo perché sembra più avanzato."
     },
     {
-     "t0": 1184.92,
-     "t1": 1193.99,
+     "t0": 1031.5,
+     "t1": 1038.56,
      "slide": 11,
      "text": "Ottimizzare il retrieval significa migliorare la lista di chunk che arriva al modello, prima ancora di cambiare il modello generativo."
     },
     {
-     "t0": 1194.24,
-     "t1": 1195.59,
+     "t0": 1038.81,
+     "t1": 1040.11,
      "slide": 11,
      "text": "Le leve sono cinque."
     },
     {
-     "t0": 1195.84,
-     "t1": 1207.27,
+     "t0": 1040.36,
+     "t1": 1049.48,
      "slide": 11,
      "text": "Primo, il reranker: un modello dedicato legge la query insieme a ogni chunk, e assegna un punteggio di pertinenza più fine di quello di un semplice confronto di vettori."
     },
     {
-     "t0": 1207.52,
-     "t1": 1209.95,
+     "t0": 1049.73,
+     "t1": 1051.81,
      "slide": 11,
      "text": "Il reranking riguarda solo il testo."
     },
     {
-     "t0": 1210.2,
-     "t1": 1218.59,
+     "t0": 1052.06,
+     "t1": 1059.78,
      "slide": 11,
      "text": "Secondo, la ricerca ibrida: combina la similarità vettoriale con la ricerca per parole chiave, e i due ranking vengono fusi."
     },
     {
-     "t0": 1218.84,
-     "t1": 1230.74,
+     "t0": 1060.03,
+     "t1": 1070.37,
      "slide": 11,
      "text": "Su Aurora PostgreSQL si crea un indice gin su to_tsvector, e per i contenuti in inglese conviene il dizionario english al posto di simple, perché migliora precisione e latenza."
     },
     {
-     "t0": 1230.99,
-     "t1": 1238.16,
+     "t0": 1070.62,
+     "t1": 1077.1,
      "slide": 11,
      "text": "Terzo, il numero di risultati: più chunk aumentano la copertura, ma anche il rumore e il costo del prompt."
     },
     {
-     "t0": 1238.41,
-     "t1": 1243.01,
+     "t0": 1077.35,
+     "t1": 1081.25,
      "slide": 11,
      "text": "Con un reranker puoi recuperarne di più e passarne pochi al modello."
     },
     {
-     "t0": 1243.26,
-     "t1": 1245.29,
+     "t0": 1081.5,
+     "t1": 1083.58,
      "slide": 11,
      "text": "Quarto, i filtri sui metadati."
     },
     {
-     "t0": 1245.54,
-     "t1": 1258.73,
+     "t0": 1083.83,
+     "t1": 1097.01,
      "slide": 11,
      "text": "Attenzione con Aurora: senza le iterative scan di pgvector 0.8.0 o successivo, il filtro si applica dopo la scansione HNSW, e un filtro molto selettivo può restituire meno risultati del previsto."
     },
     {
-     "t0": 1258.98,
-     "t1": 1266.82,
+     "t0": 1097.26,
+     "t1": 1103.5,
      "slide": 11,
      "text": "Con l'impostazione relaxed order la ricerca continua a scandire l'indice finché trova abbastanza risultati filtrati."
     },
     {
-     "t0": 1267.07,
-     "t1": 1272.69,
+     "t0": 1103.75,
+     "t1": 1108.71,
      "slide": 11,
      "text": "Quinto, la scelta dell'embedding: cambiare modello richiede di reindicizzare tutto."
     },
     {
-     "t0": 1272.94,
-     "t1": 1283.42,
+     "t0": 1108.96,
+     "t1": 1117.6,
      "slide": 11,
      "text": "Il tranello dell'esame: se i risultati giusti non compaiono affatto nel recupero, il reranker non serve, perché può solo riordinare ciò che ha già trovato."
     },
     {
-     "t0": 1283.67,
-     "t1": 1288.61,
+     "t0": 1117.85,
+     "t1": 1121.83,
      "slide": 12,
      "text": "Nelle Knowledge Bases le configurazioni di RAG si fanno in fase di query."
     },
     {
-     "t0": 1288.86,
-     "t1": 1291.02,
+     "t0": 1122.08,
+     "t1": 1123.96,
      "slide": 12,
      "text": "Ci sono due chiamate principali."
     },
     {
-     "t0": 1291.27,
-     "t1": 1301.41,
+     "t0": 1124.21,
+     "t1": 1132.99,
      "slide": 12,
      "text": "Retrieve restituisce i chunk recuperati con i loro punteggi, senza generare nulla: serve quando vuoi costruire tu il prompt o controllare i risultati."
     },
     {
-     "t0": 1301.66,
-     "t1": 1308.02,
+     "t0": 1133.24,
+     "t1": 1138.7,
      "slide": 12,
      "text": "RetrieveAndGenerate fa anche la generazione, e restituisce la risposta insieme alle citazioni."
     },
     {
-     "t0": 1308.27,
-     "t1": 1312.6,
+     "t0": 1138.95,
+     "t1": 1142.71,
      "slide": 12,
      "text": "Il parametro numberOfResults decide quanti risultati restituire."
     },
     {
-     "t0": 1312.85,
-     "t1": 1320.56,
+     "t0": 1142.96,
+     "t1": 1149.32,
      "slide": 12,
      "text": "Puoi anche aggiungere un reranker, e i suoi risultati sostituiscono l'ordinamento di default della knowledge base."
     },
     {
-     "t0": 1320.81,
-     "t1": 1330.75,
+     "t0": 1149.57,
+     "t1": 1162.33,
      "slide": 12,
      "text": "Su Bedrock sono disponibili Amazon Rerank 1.0, con identificatore amazon.rerank-v1:0, e Cohere Rerank 3.5, con identificatore cohere.rerank-v3-5:0."
     },
     {
-     "t0": 1331.0,
-     "t1": 1339.46,
+     "t0": 1162.58,
+     "t1": 1171.56,
      "slide": 12,
      "text": "Attenzione alla regione: Amazon Rerank 1.0 non è disponibile nella regione us-east-1, dove puoi usare solo Cohere Rerank 3.5."
     },
     {
-     "t0": 1339.71,
-     "t1": 1344.44,
+     "t0": 1171.81,
+     "t1": 1175.83,
      "slide": 12,
      "text": "Il reranker è pensato per recuperare meno risultati ma più pertinenti."
     },
     {
-     "t0": 1344.69,
-     "t1": 1351.11,
+     "t0": 1176.08,
+     "t1": 1181.66,
      "slide": 12,
      "text": "Questo riduce il costo e la latenza del modello generativo, perché il prompt diventa più corto."
     },
     {
-     "t0": 1351.36,
-     "t1": 1363.67,
+     "t0": 1181.91,
+     "t1": 1192.55,
      "slide": 12,
      "text": "Quando scegli la strategia di retrieval, valuta tre cose: quanti risultati ti servono, se il contenuto è testo, perché il reranking riguarda solo il testo, e in quale regione lavori."
     },
     {
-     "t0": 1363.92,
-     "t1": 1369.54,
+     "t0": 1192.8,
+     "t1": 1196.94,
      "slide": 12,
      "text": "Un tranello dell'esame è pensare che il reranker aumenti la conoscenza del modello."
     },
     {
-     "t0": 1369.79,
-     "t1": 1375.47,
+     "t0": 1197.19,
+     "t1": 1201.97,
      "slide": 12,
      "text": "Non aggiunge nulla al corpus: riordina soltanto ciò che il retrieval ha già trovato."
     },
     {
-     "t0": 1375.72,
-     "t1": 1389.45,
+     "t0": 1202.22,
+     "t1": 1214.24,
      "slide": 13,
      "text": "Creare una Knowledge Base significa mettere insieme alcuni pezzi: il modello di embedding, il vector store, il data source e un ruolo IAM che Bedrock può assumere per leggere i dati e scrivere i vettori."
     },
     {
-     "t0": 1389.7,
-     "t1": 1393.75,
+     "t0": 1214.49,
+     "t1": 1218.13,
      "slide": 13,
      "text": "Il data source può essere un bucket S3 oppure un connettore."
     },
     {
-     "t0": 1394.0,
-     "t1": 1401.78,
+     "t0": 1218.38,
+     "t1": 1225.9,
      "slide": 13,
      "text": "Con la Managed Knowledge Base ci sono sette connettori nativi, tra cui S3, SharePoint, Confluence e il Web Crawler."
     },
     {
-     "t0": 1402.03,
-     "t1": 1405.55,
+     "t0": 1226.15,
+     "t1": 1229.43,
      "slide": 13,
      "text": "Dopo la creazione, i dati non sono ancora cercabili."
     },
     {
-     "t0": 1405.8,
-     "t1": 1412.7,
+     "t0": 1229.68,
+     "t1": 1236.06,
      "slide": 13,
      "text": "Devi fare un ingestion job: Bedrock li parsa, li divide in chunk, genera gli embedding e li indicizza."
     },
     {
-     "t0": 1412.95,
-     "t1": 1423.84,
+     "t0": 1236.31,
+     "t1": 1246.33,
      "slide": 13,
      "text": "Con l'API lo avvii con StartIngestionJob, indicando knowledgeBaseId e dataSourceId, e controlli lo stato con GetIngestionJob, che a fine lavoro riporta COMPLETE."
     },
     {
-     "t0": 1424.09,
-     "t1": 1431.12,
+     "t0": 1246.58,
+     "t1": 1252.5,
      "slide": 13,
      "text": "Con vector store diversi da Aurora, i vettori possono impiegare alcuni minuti per comparire nelle query."
     },
     {
-     "t0": 1431.37,
-     "t1": 1433.87,
+     "t0": 1252.75,
+     "t1": 1254.66,
      "slide": 13,
      "text": "Per il recupero ci sono due chiamate."
     },
     {
-     "t0": 1434.12,
-     "t1": 1439.33,
+     "t0": 1254.91,
+     "t1": 1259.25,
      "slide": 13,
      "text": "Retrieve restituisce i chunk, e RetrieveAndGenerate genera anche la risposta."
     },
     {
-     "t0": 1439.58,
-     "t1": 1454.12,
+     "t0": 1259.5,
+     "t1": 1271.7,
      "slide": 13,
      "text": "Una pipeline di retrieval tipica è questa: l'applicazione riceve la domanda, chiama Retrieve con eventuali filtri sui metadati, passa i chunk al modello insieme al prompt, e restituisce la risposta con le citazioni."
     },
     {
-     "t0": 1454.37,
-     "t1": 1456.8,
+     "t0": 1271.95,
+     "t1": 1274.25,
      "slide": 13,
      "text": "Un caso particolare è Amazon Kendra."
     },
     {
-     "t0": 1457.05,
-     "t1": 1472.81,
+     "t0": 1274.5,
+     "t1": 1288.92,
      "slide": 13,
      "text": "Un indice GenAI Enterprise Edition può essere usato come retriever gestito di una Knowledge Base, ma Kendra ha chiuso ai nuovi clienti, l'indice GenAI è disponibile solo in us-east-1 e us-west-2, e supporta solo contenuti in inglese."
     },
     {
-     "t0": 1473.06,
-     "t1": 1476.71,
+     "t0": 1289.17,
+     "t1": 1292.87,
      "slide": 13,
      "text": "Questo punto compare nel banco di domande per MLA-C01."
     },
     {
-     "t0": 1476.96,
-     "t1": 1480.28,
+     "t0": 1293.12,
+     "t1": 1296.62,
      "slide": 13,
      "text": "Attenzione anche alla data del 30 settembre 2026."
     },
     {
-     "t0": 1480.53,
-     "t1": 1490.4,
+     "t0": 1296.87,
+     "t1": 1305.25,
      "slide": 13,
      "text": "Da quel giorno non si possono più creare connettori per Confluence, SharePoint, Salesforce e Web Crawler sulle Knowledge Base gestite dal cliente."
     },
     {
-     "t0": 1490.65,
-     "t1": 1496.87,
+     "t0": 1305.5,
+     "t1": 1311.3,
      "slide": 13,
      "text": "I connettori esistenti continuano a funzionare, ma AWS raccomanda la Managed Knowledge Base."
     },
     {
-     "t0": 1497.12,
-     "t1": 1507.13,
+     "t0": 1311.55,
+     "t1": 1320.37,
      "slide": 13,
      "text": "Per progetti nuovi la scelta è una Knowledge Base di Bedrock, oppure la Managed Knowledge Base, che gestisce da sola ingestion, storage e retrieval."
     },
     {
-     "t0": 1507.38,
-     "t1": 1511.71,
+     "t0": 1320.62,
+     "t1": 1324.24,
      "slide": 14,
      "text": "Una knowledge base è utile solo se riflette i documenti di oggi."
     },
     {
-     "t0": 1511.96,
-     "t1": 1520.01,
+     "t0": 1324.49,
+     "t1": 1331.71,
      "slide": 14,
      "text": "Ogni volta che aggiungi, modifichi o cancelli file nel data source, devi lanciare un sync, cioè un nuovo ingestion job."
     },
     {
-     "t0": 1520.26,
-     "t1": 1527.56,
+     "t0": 1331.96,
+     "t1": 1338.5,
      "slide": 14,
      "text": "Il sync è incrementale: Bedrock elabora solo i documenti aggiunti, modificati o cancellati dall'ultimo sync."
     },
     {
-     "t0": 1527.81,
-     "t1": 1530.32,
+     "t0": 1338.75,
+     "t1": 1341.05,
      "slide": 14,
      "text": "Un documento invariato viene saltato."
     },
     {
-     "t0": 1530.57,
-     "t1": 1539.43,
+     "t0": 1341.3,
+     "t1": 1348.72,
      "slide": 14,
      "text": "Un documento modificato viene riparsato, rispezzato e reindicizzato, mentre un documento cancellato viene rimosso dal vector store."
     },
     {
-     "t0": 1539.68,
-     "t1": 1542.04,
+     "t0": 1348.97,
+     "t1": 1351.03,
      "slide": 14,
      "text": "Ci sono due eccezioni da conoscere."
     },
     {
-     "t0": 1542.29,
-     "t1": 1556.02,
+     "t0": 1351.28,
+     "t1": 1362.92,
      "slide": 14,
      "text": "Se cambi solo un file di metadati, Bedrock può aggiornare i metadati senza richiamare il modello di embedding, a patto che i file di contenuto non siano CSV e che non ci sia una Lambda di trasformazione."
     },
     {
-     "t0": 1556.27,
-     "t1": 1559.45,
+     "t0": 1363.17,
+     "t1": 1366.75,
      "slide": 14,
      "text": "I file CSV, invece, vengono sempre rielaborati."
     },
     {
-     "t0": 1559.7,
-     "t1": 1571.47,
+     "t0": 1367.0,
+     "t1": 1376.62,
      "slide": 14,
      "text": "Per automatizzare il ciclo di aggiornamento, un pattern comune è una regola di EventBridge che avvia periodicamente una funzione Lambda, e la Lambda chiama StartIngestionJob."
     },
     {
-     "t0": 1571.72,
-     "t1": 1581.8,
+     "t0": 1376.87,
+     "t1": 1385.81,
      "slide": 14,
      "text": "Per flussi più articolati, con sync, controllo dello stato, retry e notifica, puoi usare Step Functions, che orchestra i passi e gestisce gli errori."
     },
     {
-     "t0": 1582.05,
-     "t1": 1592.87,
+     "t0": 1386.06,
+     "t1": 1394.46,
      "slide": 14,
      "text": "Il tranello dell'esame: quando ti chiedono un refresh pianificato della knowledge base, la risposta corretta combina un trigger temporale con un'azione di sync."
     },
     {
-     "t0": 1593.12,
-     "t1": 1597.72,
+     "t0": 1394.71,
+     "t1": 1398.61,
      "slide": 14,
      "text": "Ricreare la knowledge base a ogni aggiornamento è costoso e inutile."
     },
     {
-     "t0": 1597.97,
-     "t1": 1605.47,
+     "t0": 1398.86,
+     "t1": 1405.94,
      "slide": 15,
      "text": "L'ultima scelta è il tradeoff tra soluzione custom, managed service, modello pre-addestrato e foundation model."
     },
     {
-     "t0": 1605.72,
-     "t1": 1613.03,
+     "t0": 1406.19,
+     "t1": 1412.47,
      "slide": 15,
      "text": "Una soluzione custom ti dà il massimo controllo su ogni componente, ma richiede più sviluppo e manutenzione."
     },
     {
-     "t0": 1613.28,
-     "t1": 1623.69,
+     "t0": 1412.72,
+     "t1": 1421.42,
      "slide": 15,
      "text": "Un managed service, come una Knowledge Base o la Managed Knowledge Base, riduce il lavoro operativo, ma ti vincola alle sue funzioni e ai suoi connettori."
     },
     {
-     "t0": 1623.94,
-     "t1": 1633.61,
+     "t0": 1421.67,
+     "t1": 1430.11,
      "slide": 15,
      "text": "Un modello pre-addestrato, come un classificatore già addestrato su un compito simile, è pronto subito, ma personalizzabile in misura limitata."
     },
     {
-     "t0": 1633.86,
-     "t1": 1639.14,
+     "t0": 1430.36,
+     "t1": 1434.92,
      "slide": 15,
      "text": "Un foundation model è il più flessibile, e spesso il più costoso per chiamata."
     },
     {
-     "t0": 1639.39,
-     "t1": 1647.84,
+     "t0": 1435.17,
+     "t1": 1442.33,
      "slide": 15,
      "text": "La domanda d'esame tipica ha un tratto chiaro: se il team è piccolo e i tempi sono stretti, la risposta è un managed service."
     },
     {
-     "t0": 1648.09,
-     "t1": 1653.98,
+     "t0": 1442.58,
+     "t1": 1447.6,
      "slide": 15,
      "text": "Se i dati non possono uscire da una certa area geografica, conta la residenza dei dati."
     },
     {
-     "t0": 1654.23,
-     "t1": 1658.62,
+     "t0": 1447.85,
+     "t1": 1451.97,
      "slide": 15,
      "text": "Sul fronte delle prestazioni, latenza e costo si muovono insieme."
     },
     {
-     "t0": 1658.87,
-     "t1": 1668.0,
+     "t0": 1452.22,
+     "t1": 1460.06,
      "slide": 15,
      "text": "Un modello più piccolo, o distillato, risponde più in fretta e costa meno, ma la sua qualità va misurata sul tuo compito e non assunta."
     },
     {
-     "t0": 1668.25,
-     "t1": 1676.5,
+     "t0": 1460.31,
+     "t1": 1466.91,
      "slide": 15,
      "text": "Sul piano dell'inferenza, la cross-region inference instrada le richieste verso altre regioni per aumentare il throughput."
     },
     {
-     "t0": 1676.75,
-     "t1": 1678.11,
+     "t0": 1467.16,
+     "t1": 1468.48,
      "slide": 15,
      "text": "Ci sono due profili."
     },
     {
-     "t0": 1678.36,
-     "t1": 1684.44,
+     "t0": 1468.73,
+     "t1": 1473.87,
      "slide": 15,
      "text": "Il profilo geografico resta dentro una geografia, come gli Stati Uniti o l'Unione Europea."
     },
     {
-     "t0": 1684.69,
-     "t1": 1691.12,
+     "t0": 1474.12,
+     "t1": 1479.86,
      "slide": 15,
      "text": "Il profilo globale può usare qualunque regione commerciale, e costa circa 10 per cento in meno."
     },
     {
-     "t0": 1691.37,
-     "t1": 1699.08,
+     "t0": 1480.11,
+     "t1": 1487.37,
      "slide": 15,
      "text": "Il tranello: se la domanda impone la residenza dei dati, il profilo globale è sbagliato, anche se è più economico."
     },
     {
-     "t0": 1699.33,
-     "t1": 1706.83,
+     "t0": 1487.62,
+     "t1": 1494.16,
      "slide": 15,
      "text": "Per la latenza, Bedrock offre anche la latency-optimized inference, ancora in anteprima e soggetta a modifiche."
     },
     {
-     "t0": 1707.08,
-     "t1": 1714.73,
+     "t0": 1494.41,
+     "t1": 1500.93,
      "slide": 15,
      "text": "Imposti il campo performanceConfig su optimized nella chiamata, senza addestramento né configurazioni aggiuntive."
     },
     {
-     "t0": 1714.98,
-     "t1": 1724.38,
+     "t0": 1501.18,
+     "t1": 1510.84,
      "slide": 15,
      "text": "Riguarda pochi modelli, tra cui Claude 3.5 Haiku, Nova Pro e Llama 3.1, ed è disponibile tramite cross-region inference, in alcune regioni."
     },
     {
-     "t0": 1724.63,
-     "t1": 1732.54,
+     "t0": 1511.09,
+     "t1": 1517.43,
      "slide": 15,
      "text": "Oltre la quota di latenza ottimizzata, la richiesta passa alla latenza standard e viene fatturata a tariffa standard."
     },
     {
-     "t0": 1732.79,
-     "t1": 1738.2,
+     "t0": 1517.68,
+     "t1": 1522.26,
      "slide": 15,
      "text": "Per l'esame è una leva di configurazione dell'inferenza, non un modello diverso."
     }
