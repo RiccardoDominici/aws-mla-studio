@@ -1,6 +1,8 @@
 # MLA Studio
 
-Sito di studio interattivo per l'esame **AWS Certified Machine Learning Engineer – Associate (MLA-C01)** — appunti in italiano, audio-lezioni con sintesi vocale locale, slide sincronizzate, quiz e tracciamento dei progressi.
+Sito di studio interattivo per l'esame **AWS Certified Machine Learning Engineer – Associate (MLA-C02)** — appunti in italiano, audio-lezioni con sintesi vocale locale, slide sincronizzate, quiz e tracciamento dei progressi.
+
+Sito: https://mla-studio.pages.dev
 
 Appunti e sito web a cura di Riccardo Dominici.
 
@@ -10,16 +12,16 @@ Appunti e sito web a cura di Riccardo Dominici.
 
 | Area | Capitoli |
 |------|----------|
-| Fondamenti | 1. Guida all'esame MLA-C01 · 2. Data Preparation for ML · 8. Dati in profondità |
+| Fondamenti | 1. Guida all'esame · 2. Data Preparation for ML · 8. Dati in profondità |
 | Pratica MLOps | 3. Sviluppo modelli ML · 4. Deployment e orchestrazione · 5. Monitoraggio e sicurezza · 9. Training avanzato · 10. Infrastruttura e CI/CD · 11. Costi e sicurezza |
 | Applicazioni | 6. GenAI su AWS: Bedrock e RAG · 7. Strategia d'esame e casi pratici · 12. GenAI: RAG avanzato · 13. Agenti e valutazione · 14. Servizi AI |
 | Ripasso | Scheda rapida pre-esame (servizi AWS, trappole, checklist) |
 
 Ogni capitolo ha 4 schede: **Lezione guidata** (audio + slide + trascrizione karaoke), **Riassunto** (con le fonti online), **Parole chiave**, **Quiz**. Un capitolo senza file mostra "contenuti in arrivo".
 
-In più, un **banco domande** con risposta singola e multipla, filtri, simulazioni a tempo per MLA-C01 e MLA-C02 e spiegazione per ogni domanda. Conteggi di domande, minuti di audio e capitoli con audio si calcolano al caricamento e compaiono in home: questo file non li riporta.
+In più, un **banco domande** con risposta singola e multipla, filtri, simulazioni a tempo per MLA-C02 e MLA-C01 e spiegazione per ogni domanda. Conteggi di domande, minuti di audio e capitoli con audio si calcolano al caricamento e compaiono in home: questo file non li riporta.
 
-Il sito copre l'esame MLA-C01 (in inglese fino al 28/09/2026). La beta MLA-C02, dal 29/09/2026, aggiunge GenAI e agenti in tutti i domini.
+Il sito è pensato per l'esame MLA-C02 (beta dal 29/09/2026, GA prevista a inizio 2027), che porta GenAI, RAG e agenti in tutti i domini. La precedente MLA-C01 (in inglese fino al 28/09/2026) resta coperta: i capitoli segnalano cosa vale solo per l'una o per l'altra guida.
 
 Lo stato della copertura rispetto all'esame è in `docs/TODO.md` (generato da `docs/todo.json`).
 
@@ -202,7 +204,7 @@ anche quando le parole coincidono.
 
 Ogni capitolo ha il suo file in `content/questions/<id>.json`. Il banco mostra le domande
 singole e quelle a risposta multipla (tutto-o-niente, come all'esame). Due preset avviano una
-simulazione a tempo: quella MLA-C01 e quella MLA-C02, con i pesi dei domini di ciascun esame.
+simulazione a tempo: quella MLA-C02 e quella MLA-C01, con i pesi dei domini di ciascun esame.
 
 Controllo di copertura rispetto alla to-do dell'esame:
 
@@ -210,7 +212,7 @@ Controllo di copertura rispetto alla to-do dell'esame:
 python3 tools/check_coverage.py      # una riga per voce e riepilogo per gruppo
 ```
 
-Domande in stile MLA-C01 in `content/questions/<capitolo>.json`,
+Domande in stile esame in `content/questions/<capitolo>.json`,
 una per file secondo il contratto in `content/questions/README`. La pagina
 `domande.html` le filtra per capitolo, difficoltà, stato, origine e testo libero
 (con selezione multipla per riga: OR dentro la riga, AND tra righe); le
