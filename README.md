@@ -94,6 +94,7 @@ npx wrangler pages dev .
 ├── trappole.js           # estrazione e rendering di trappole, regole e numeri
 ├── stats.js              # numeri della home: domande, minuti di audio, capitoli con audio
 ├── tracker.js            # progressi in localStorage (chiave: mla-progress)
+├── migrate.js            # importa i progressi arrivati dal vecchio dominio
 ├── style.css             # tema carta-penna leggibile
 ├── _routes.json          # Cloudflare Pages: solo /audio/* passa dalla Function
 ├── functions/
@@ -309,6 +310,15 @@ Solo la prima volta, per creare il progetto:
 ```bash
 npx wrangler pages project create mla-studio
 ```
+
+### Vecchio indirizzo
+
+`mla-c01-studio.pages.dev` (vecchio progetto `mla-c01-studio`) reindirizza a
+`mla-studio.pages.dev` mantenendo percorso e query: `tools/redirect-old/` contiene
+la Function che lo fa e il suo `deploy.sh`. Le pagine passano anche i progressi in
+`localStorage` (chiavi `mla-*`, legate al dominio) nel frammento dell'URL, e
+`migrate.js` li importa sul nuovo dominio senza sovrascrivere dati già presenti.
+Audio, JSON e API ricevono un semplice 301.
 
 ## Fonti dei contenuti
 
